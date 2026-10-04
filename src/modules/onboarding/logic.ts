@@ -4,6 +4,7 @@ export type GuideStepId =
 	| "intro"
 	| "audio"
 	| "lyrics"
+	| "project"
 	| "review"
 	| "sync"
 	| "songwriters"
@@ -14,6 +15,7 @@ export const GUIDE_STEP_IDS: GuideStepId[] = [
 	"intro",
 	"audio",
 	"lyrics",
+	"project",
 	"review",
 	"sync",
 	"songwriters",
@@ -27,6 +29,7 @@ const GUIDE_ANCHORS: Record<GuideStepId, string> = {
 	intro: "",
 	audio: "/doc/1-import-the-song-iHfycCuOSU",
 	lyrics: "/doc/2-import-the-lyrics-CK0YxRxPwp",
+	project: "",
 	review: "/doc/3-check-the-lyrics-ZHDMonddCz",
 	sync: "/doc/4-sync-the-lyrics-MJsQ3M0dIS",
 	songwriters: "/doc/5-add-the-songwriters-cP7OWZhyKd",

@@ -9,6 +9,7 @@ import {
 	Progress,
 	Text,
 } from "@radix-ui/themes";
+import { isTauri } from "@tauri-apps/api/core";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import {
@@ -31,8 +32,15 @@ import {
 	type ImportSourceId,
 } from "$/modules/lyrics-import/components/ImportSourceCards";
 import { openImportLyricsAtom } from "$/modules/lyrics-import/states";
+import {
+	activeProjectDirAtom,
+	createProjectPromptAtom,
+} from "$/modules/project/folder-project/state";
 import { type ExportTranslation, saveTTML } from "$/modules/project/ttml-save";
-import { geniusApiKeyAtom } from "$/modules/settings/states";
+import {
+	folderProjectsEnabledAtom,
+	geniusApiKeyAtom,
+} from "$/modules/settings/states";
 import {
 	metadataEditorDialogAtom,
 	settingsDialogAtom,
@@ -71,6 +79,10 @@ const GUIDE_COPY = {
 	lyrics: {
 		title: "Import the lyrics",
 		text: "Choose a lyrics source below. It opens the import screen, where you can switch between Paste, LRCLIB and Genius at the top, clean up the text and import it.",
+	},
+	project: {
+		title: "Save it as a project (optional)",
+		text: "A project keeps the audio and TTML together in one folder, so you can reopen both later from File > Projects. Saving the project saves the lyrics too.",
 	},
 	review: {
 		title: "Check lyrics and line types",
@@ -113,6 +125,9 @@ export const BeginnerGuide = () => {
 	const store = useStore();
 	const duration = useAtomValue(currentDurationAtom);
 	const geniusApiKey = useAtomValue(geniusApiKeyAtom);
+	const activeProjectDir = useAtomValue(activeProjectDirAtom);
+	const folderProjectsEnabled = useAtomValue(folderProjectsEnabledAtom);
+	const setCreateProjectPrompt = useSetAtom(createProjectPromptAtom);
 	const [showGeniusSetup, setShowGeniusSetup] = useState(false);
 	const [welcomeOpen, setWelcomeOpen] = useAtom(guideWelcomeOpenAtom);
 	const [panelOpen, setPanelOpen] = useAtom(guidePanelOpenAtom);
@@ -210,12 +225,13 @@ export const BeginnerGuide = () => {
 		const id = GUIDE_STEP_IDS[step];
 		if (id === "audio") return duration > 0 || audioEngine.musicLoaded;
 		if (id === "lyrics") return hasImportedLyrics(lyrics);
+		if (id === "project") return activeProjectDir !== null;
 		if (id === "review") return false;
 		if (id === "sync") return hasCompleteTiming(lyrics);
 		if (id === "songwriters") return hasSongwriters(lyrics);
 		if (id === "export") return exported;
 		return false;
-	}, [duration, exported, lyrics, step]);
+	}, [activeProjectDir, duration, exported, lyrics, step]);
 
 	const openImportSource = useCallback(
 		(source: ImportSourceId) => {
@@ -265,7 +281,11 @@ export const BeginnerGuide = () => {
 	const waitingKey =
 		currentId === "review" && !hasNoEmptyLyricLines(lyrics)
 			? "beginnerGuide.steps.review.waitingEmptyLines"
-			: `beginnerGuide.steps.${currentId}.waiting`;
+			: currentId === "project" && !isTauri()
+				? "beginnerGuide.steps.project.waitingWeb"
+				: currentId === "project" && !folderProjectsEnabled
+					? "beginnerGuide.steps.project.waitingOff"
+					: `beginnerGuide.steps.${currentId}.waiting`;
 	const waitingText =
 		currentId === "intro"
 			? "Read the full guide, then continue when you are ready to begin."
@@ -284,6 +304,12 @@ export const BeginnerGuide = () => {
 								: currentId === "export"
 									? "Choose Save TTML and complete the file picker."
 									: "Open the local testing instructions, verify the file in Spicy Lyrics, then finish the guide.";
+
+	const projectWaitingText = !isTauri()
+		? "Projects are only available in the desktop app. Continue to the next step."
+		: folderProjectsEnabled
+			? "Choose Create in the project prompt and pick a location, or continue without a project."
+			: "Projects are turned off. Turn them on in Preferences > Import & files, or continue without one.";
 
 	useEffect(() => {
 		if (!panelOpen) return;
@@ -542,11 +568,36 @@ export const BeginnerGuide = () => {
 													"beginnerGuide.status.complete",
 													"Done. The tool detected that this step is complete.",
 												)
-											: t(waitingKey, waitingText)}
+											: t(
+													waitingKey,
+													currentId === "project"
+														? projectWaitingText
+														: waitingText,
+												)}
 									</Text>
 								</Card>
 								{currentId === "lyrics" && !stepComplete && (
 									<ImportSourceCards compact onSelect={openImportSource} />
+								)}
+								{currentId === "project" && !stepComplete && isTauri() && (
+									<Button
+										variant="soft"
+										onClick={() => {
+											if (folderProjectsEnabled) {
+												setCreateProjectPrompt(true);
+											} else {
+												setSettingsTab("files");
+												setSettingsOpen(true);
+											}
+										}}
+									>
+										{folderProjectsEnabled
+											? t("beginnerGuide.project.setup", "Set up a project")
+											: t(
+													"beginnerGuide.project.enable",
+													"Open project settings",
+												)}
+									</Button>
 								)}
 								<Flex gap="1" justify="between" align="center">
 									<Button
@@ -571,7 +622,9 @@ export const BeginnerGuide = () => {
 										<BookOpen24Regular />{" "}
 										{t("beginnerGuide.readMore", "Full guide")}
 									</Button>
-									{currentId === "intro" || stepComplete ? (
+									{currentId === "intro" ||
+									currentId === "project" ||
+									stepComplete ? (
 										<Button
 											size="2"
 											color={stepComplete ? "green" : undefined}

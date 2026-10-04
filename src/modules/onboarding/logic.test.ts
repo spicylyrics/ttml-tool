@@ -87,20 +87,24 @@ describe("beginner guide navigation", () => {
 			"intro",
 			"audio",
 			"lyrics",
+			"project",
 			"review",
 			"sync",
 			"songwriters",
 			"export",
 			"test",
 		]);
-		expect(getGuideStepNumber(0)).toEqual({ current: 0, total: 7 });
-		expect(getGuideStepNumber(7)).toEqual({ current: 7, total: 7 });
+		expect(getGuideStepNumber(0)).toEqual({ current: 0, total: 8 });
+		expect(getGuideStepNumber(8)).toEqual({ current: 8, total: 8 });
 		expect(getGuideProgress(0)).toBe(0);
-		expect(getGuideProgress(7)).toBe(100);
+		expect(getGuideProgress(8)).toBe(100);
 	});
 
 	it("builds URLs using the documentation's generated heading IDs", () => {
 		expect(getGuideUrl("intro")).toBe("https://guides.spicylyrics.org/s/ttml");
+		expect(getGuideUrl("project")).toBe(
+			"https://guides.spicylyrics.org/s/ttml",
+		);
 		expect(getGuideUrl("audio")).toBe(
 			"https://guides.spicylyrics.org/s/ttml/doc/1-import-the-song-iHfycCuOSU",
 		);

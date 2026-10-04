@@ -80,6 +80,10 @@
     },
     "readMore": "Guía completa",
     "continue": "Continuar",
+    "project": {
+      "setup": "Configurar un proyecto",
+      "enable": "Abrir ajustes de proyectos"
+    },
     "review": {
       "confirm": "He revisado la letra"
     },
@@ -121,6 +125,13 @@
         "title": "Importa la letra",
         "description": "Elige abajo una fuente de letras. Se abre la pantalla de importación, donde cambias entre Pegar, LRCLIB y Genius arriba, limpias el texto y lo importas.",
         "waiting": "Elige una fuente abajo e importa la letra desde la pantalla de importación."
+      },
+      "project": {
+        "title": "Guárdalo como proyecto (opcional)",
+        "description": "Un proyecto guarda el audio y el TTML juntos en una carpeta, para que puedas volver a abrir ambos desde Archivo > Proyectos. Al guardar el proyecto también se guarda la letra.",
+        "waiting": "Elige Crear en el aviso del proyecto y escoge una ubicación, o continúa sin proyecto.",
+        "waitingWeb": "Los proyectos solo están disponibles en la app de escritorio. Continúa con el siguiente paso.",
+        "waitingOff": "Los proyectos están desactivados. Actívalos en Preferencias > Importación y archivos, o continúa sin proyecto."
       },
       "review": {
         "title": "Revisa la letra y los tipos de línea",

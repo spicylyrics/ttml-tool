@@ -80,6 +80,10 @@
     },
     "readMore": "Full guide",
     "continue": "Continue",
+    "project": {
+      "setup": "Set up a project",
+      "enable": "Open project settings"
+    },
     "review": {
       "confirm": "I checked the lyrics"
     },
@@ -121,6 +125,13 @@
         "title": "Import the lyrics",
         "description": "Choose a lyrics source below. It opens the import screen, where you can switch between Paste, LRCLIB and Genius at the top, clean up the text and import it.",
         "waiting": "Choose a source below and import the lyrics from the import screen."
+      },
+      "project": {
+        "title": "Save it as a project (optional)",
+        "description": "A project keeps the audio and TTML together in one folder, so you can reopen both later from File > Projects. Saving the project saves the lyrics too.",
+        "waiting": "Choose Create in the project prompt and pick a location, or continue without a project.",
+        "waitingWeb": "Projects are only available in the desktop app. Continue to the next step.",
+        "waitingOff": "Projects are turned off. Turn them on in Preferences > Import & files, or continue without one."
       },
       "review": {
         "title": "Check lyrics and line types",
