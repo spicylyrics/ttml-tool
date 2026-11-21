@@ -37,6 +37,19 @@ export function isRecentProjectEntry(
 	return true;
 }
 
+function normalizeProjectDir(dir: string): string {
+	const normalized = dir.replace(/\\/g, "/").replace(/\/+$/, "");
+	if (/^[a-z]:\//i.test(normalized) || normalized.startsWith("//")) {
+		return normalized.toLowerCase();
+	}
+	return normalized;
+}
+
+/** Compares project folders the way the host filesystem does. */
+export function isSameProjectDir(a: string, b: string): boolean {
+	return normalizeProjectDir(a) === normalizeProjectDir(b);
+}
+
 export async function getRecentProjectFileStatus(
 	entry: RecentProjectEntry,
 ): Promise<RecentProjectFileStatus | null> {
@@ -134,7 +147,9 @@ export async function upsertRecentProject(
 			lastOpened: entry.lastOpened ?? entry.updatedAt ?? Date.now(),
 			updatedAt: entry.updatedAt ?? entry.lastOpened ?? Date.now(),
 		};
-		const filtered = list.filter((p) => p.dir !== normalized.dir);
+		const filtered = list.filter(
+			(p) => !isSameProjectDir(p.dir, normalized.dir),
+		);
 		const next = [normalized, ...filtered].slice(0, MAX_RECENT_PROJECTS);
 		saveRecentProjectsSync(next);
 	} catch (e) {
@@ -145,9 +160,50 @@ export async function upsertRecentProject(
 export async function removeRecentProject(dir: string): Promise<void> {
 	try {
 		const list = await getRecentProjects();
-		const next = list.filter((p) => p.dir !== dir);
+		const next = list.filter((p) => !isSameProjectDir(p.dir, dir));
 		saveRecentProjectsSync(next);
 	} catch (e) {
 		logError("Failed to remove recent project", e);
+	}
+}
+
+/**
+ * Points an existing recent entry at a new folder without changing its place
+ * in the list. Returns the updated entry, or null when it was not listed.
+ */
+export async function relocateRecentProject(
+	oldDir: string,
+	newDir: string,
+	details: {
+		name: string;
+		audioFile: string;
+		lyricFile: string;
+		updatedAt?: number;
+		linked?: RecentProjectEntry["linked"];
+	},
+): Promise<RecentProjectEntry | null> {
+	try {
+		const list = await getRecentProjects();
+		const index = list.findIndex((p) => isSameProjectDir(p.dir, oldDir));
+		if (index === -1) return null;
+		const previous = list[index];
+		const relocated: RecentProjectEntry = {
+			dir: newDir,
+			name: details.name,
+			audioFile: details.audioFile,
+			lyricFile: details.lyricFile,
+			lastOpened: previous.lastOpened,
+			updatedAt: details.updatedAt ?? previous.updatedAt,
+			...(details.linked ? { linked: details.linked } : {}),
+		};
+		const next = list.flatMap((p, i) => {
+			if (i === index) return [relocated];
+			return isSameProjectDir(p.dir, newDir) ? [] : [p];
+		});
+		saveRecentProjectsSync(next);
+		return relocated;
+	} catch (e) {
+		logError("Failed to relocate recent project", e);
+		return null;
 	}
 }

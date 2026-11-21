@@ -3,6 +3,7 @@ import {
 	DeleteRegular,
 	DocumentRegular,
 	FolderOpenRegular,
+	FolderSearchRegular,
 	LinkRegular,
 	MusicNote1Regular,
 	SaveRegular,
@@ -22,7 +23,7 @@ import {
 	TextField,
 } from "@radix-ui/themes";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
@@ -42,6 +43,7 @@ import {
 	type RecentProjectFileStatus,
 	removeRecentProject,
 } from "$/modules/project/folder-project/recent-projects";
+import { relocateRecentProjectFlow } from "$/modules/project/folder-project/relocate-project";
 import {
 	activeProjectDirAtom,
 	activeProjectManifestAtom,
@@ -360,12 +362,16 @@ const RecentTab = ({
 	query: string;
 	onClose: () => void;
 }) => {
-	const { t } = useTranslation();
+	const { t: rawT } = useTranslation();
+	const t = rawT as (key: string, fallback?: string) => string;
+	const store = useStore();
+	const setConfirmDialog = useSetAtom(confirmDialogAtom);
 	const [projects, setProjects] = useState<RecentProjectEntry[]>([]);
 	const [fileStatus, setFileStatus] = useState<
 		Record<string, RecentProjectFileStatus | null>
 	>({});
 	const [loading, setLoading] = useState(false);
+	const [busyDir, setBusyDir] = useState<string | null>(null);
 	const { openProjectFromDir } = useFolderProject();
 
 	const loadProjects = useCallback(async () => {
@@ -402,13 +408,38 @@ const RecentTab = ({
 		[openProjectFromDir, onClose],
 	);
 
-	const handleRemove = useCallback(
+	const handleRelocate = useCallback(
 		async (e: React.MouseEvent, dir: string) => {
 			e.stopPropagation();
-			await removeRecentProject(dir);
-			await loadProjects();
+			setBusyDir(dir);
+			try {
+				if (await relocateRecentProjectFlow(store, t, dir)) {
+					await loadProjects();
+				}
+			} finally {
+				setBusyDir(null);
+			}
 		},
-		[loadProjects],
+		[loadProjects, store, t],
+	);
+
+	const handleRemove = useCallback(
+		(e: React.MouseEvent, entry: RecentProjectEntry) => {
+			e.stopPropagation();
+			setConfirmDialog({
+				open: true,
+				title: t("projectsDialog.removeRecentTitle", "Remove recent project?"),
+				description: t(
+					"projectsDialog.removeRecentDescription",
+					"The project is removed from this list. Your TTML and audio files are not deleted.",
+				),
+				onConfirm: async () => {
+					await removeRecentProject(entry.dir);
+					await loadProjects();
+				},
+			});
+		},
+		[loadProjects, setConfirmDialog, t],
 	);
 
 	const visible = projects.filter((p) =>
@@ -422,7 +453,12 @@ const RecentTab = ({
 	);
 
 	return (
-		<ScrollArea type="auto" scrollbars="vertical" style={{ flexGrow: 1 }}>
+		<ScrollArea
+			type="auto"
+			scrollbars="vertical"
+			className={styles.listScroll}
+			style={{ flexGrow: 1, maxHeight: "46vh" }}
+		>
 			<Flex direction="column" gap="2" pr="3">
 				{visible.length === 0 ? (
 					<Text size="2" color="gray" align="center" my="4" as="div">
@@ -448,7 +484,7 @@ const RecentTab = ({
 									<Flex
 										direction="column"
 										gap="1"
-										style={{ flexGrow: 1, overflow: "hidden" }}
+										style={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}
 									>
 										<Text weight="bold" truncate>
 											{p.name}
@@ -478,14 +514,44 @@ const RecentTab = ({
 											</Flex>
 										</Flex>
 									</Flex>
-									<IconButton
-										size="1"
-										variant="ghost"
-										color="gray"
-										onClick={(e) => handleRemove(e, p.dir)}
-									>
-										<DeleteRegular />
-									</IconButton>
+									<Flex gap="1" align="center" style={{ flexShrink: 0 }}>
+										{!p.linked && isTauri() && (
+											<IconButton
+												size="1"
+												variant="ghost"
+												color="gray"
+												disabled={busyDir !== null}
+												aria-label={t(
+													"projectsDialog.relocateProject",
+													"Relocate project folder",
+												)}
+												title={t(
+													"projectsDialog.relocateProject",
+													"Relocate project folder",
+												)}
+												onClick={(e) => handleRelocate(e, p.dir)}
+											>
+												<FolderSearchRegular />
+											</IconButton>
+										)}
+										<IconButton
+											size="1"
+											variant="ghost"
+											color="red"
+											disabled={busyDir !== null}
+											aria-label={t(
+												"projectsDialog.removeRecent",
+												"Remove from recent projects",
+											)}
+											title={t(
+												"projectsDialog.removeRecent",
+												"Remove from recent projects",
+											)}
+											onClick={(e) => handleRemove(e, p)}
+										>
+											<DeleteRegular />
+										</IconButton>
+									</Flex>
 								</Flex>
 							</Card>
 						);
@@ -635,6 +701,7 @@ const LinkedTab = ({
 				<ScrollArea
 					type="auto"
 					scrollbars="vertical"
+					className={styles.listScroll}
 					style={{ maxHeight: "46vh" }}
 				>
 					<Flex direction="column" gap="2" pr="3">
@@ -665,7 +732,11 @@ const LinkedTab = ({
 											<Flex
 												direction="column"
 												gap="1"
-												style={{ flexGrow: 1, overflow: "hidden" }}
+												style={{
+													flexGrow: 1,
+													minWidth: 0,
+													overflow: "hidden",
+												}}
 											>
 												<Text weight="bold" truncate>
 													{manifest.name}
@@ -794,6 +865,7 @@ const WorkspaceTab = ({
 				<ScrollArea
 					type="auto"
 					scrollbars="vertical"
+					className={styles.listScroll}
 					style={{ maxHeight: "46vh" }}
 				>
 					<Flex direction="column" gap="2" pr="3">

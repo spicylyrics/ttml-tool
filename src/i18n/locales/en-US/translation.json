@@ -490,7 +490,15 @@
     "searchPlaceholder": "Search by name or location",
     "removeLinkTitle": "Remove linked project?",
     "removeLinkDescription": "The project entry is removed from the app. Your TTML and audio files are not deleted.",
-    "showBackup": "Show backup location"
+    "showBackup": "Show backup location",
+    "relocateProject": "Relocate project folder",
+    "relocateSuccess": "Project folder updated",
+    "relocateInvalid": "That folder does not contain a valid project",
+    "relocateDifferentProject": "That folder belongs to a different project",
+    "relocateFailed": "Could not relocate the project",
+    "removeRecent": "Remove from recent projects",
+    "removeRecentTitle": "Remove recent project?",
+    "removeRecentDescription": "The project is removed from this list. Your TTML and audio files are not deleted."
   },
   "projectBrowser": {
     "fileMissing": "{file} (missing)",

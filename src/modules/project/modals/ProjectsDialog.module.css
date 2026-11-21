@@ -10,6 +10,15 @@
 	justify-content: center;
 }
 
+/*
+ * Radix wraps scroll content in a display: table box so it can scroll
+ * horizontally. Long project paths make that box grow past the viewport and
+ * clip the row actions, so pin it to the viewport width and let text truncate.
+ */
+.listScroll :global(.rt-ScrollAreaViewport) > div {
+	width: 0;
+}
+
 @keyframes fadeIn {
 	from {
 		opacity: 0;

@@ -490,7 +490,15 @@
     "searchPlaceholder": "Buscar por nombre o ubicación",
     "removeLinkTitle": "¿Quitar proyecto vinculado?",
     "removeLinkDescription": "La entrada del proyecto se elimina de la app. Tus archivos TTML y de audio no se borran.",
-    "showBackup": "Mostrar ubicación de la copia de seguridad"
+    "showBackup": "Mostrar ubicación de la copia de seguridad",
+    "relocateProject": "Reubicar carpeta del proyecto",
+    "relocateSuccess": "Carpeta del proyecto actualizada",
+    "relocateInvalid": "Esa carpeta no contiene un proyecto válido",
+    "relocateDifferentProject": "Esa carpeta pertenece a otro proyecto",
+    "relocateFailed": "No se pudo reubicar el proyecto",
+    "removeRecent": "Quitar de proyectos recientes",
+    "removeRecentTitle": "¿Quitar proyecto reciente?",
+    "removeRecentDescription": "El proyecto se quita de esta lista. Tus archivos TTML y de audio no se borran."
   },
   "projectBrowser": {
     "fileMissing": "{file} (falta)",
