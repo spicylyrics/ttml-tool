@@ -1,4 +1,5 @@
-import { atom, type ExtractAtomValue } from "jotai";
+import { isTauri } from "@tauri-apps/api/core";
+import { atom, type ExtractAtomValue, type SetStateAction } from "jotai";
 import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import { type EffectsMode, usesLiteEffects } from "../logic/effects-mode";
 import { clampGlassBlur } from "../logic/glass-blur";
@@ -58,9 +59,21 @@ export const restoreSessionAutomaticallyAtom = atomWithStorage(
 	{ getOnInit: true },
 );
 export const autosaveLimitAtom = atomWithStorage("autosaveLimit", 10);
-export const folderProjectsEnabledAtom = atomWithStorage(
+const storedFolderProjectsEnabledAtom = atomWithStorage(
 	"folderProjectsEnabled",
 	false,
+);
+// Folder projects need desktop file access, so the web build always reads this
+// as off and refuses to turn it on, even if localStorage was set previously.
+export const folderProjectsEnabledAtom = atom(
+	(get) => isTauri() && get(storedFolderProjectsEnabledAtom),
+	(get, set, value: SetStateAction<boolean>) => {
+		const next =
+			typeof value === "function"
+				? value(get(folderProjectsEnabledAtom))
+				: value;
+		set(storedFolderProjectsEnabledAtom, isTauri() && next);
+	},
 );
 export const folderProjectsAutosaveAtom = atomWithStorage(
 	"folderProjectsAutosave",
