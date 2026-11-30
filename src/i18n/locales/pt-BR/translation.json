@@ -259,6 +259,41 @@
       "invalid": "O padrão não é válido"
     }
   },
+  "copyAsText": {
+    "menu": "Copiar como texto...",
+    "title": "Copiar como texto",
+    "description": "Copie a letra como texto simples, preparada para onde você vai colar.",
+    "textLabel": "Texto a copiar",
+    "editHint": "Se precisar, edite o texto aqui antes de copiar.",
+    "editedHint": "Mudar uma configuração gera o texto de novo e descarta suas edições.",
+    "style": "Estilo",
+    "styles": {
+      "plain": "Texto simples",
+      "genius": "Genius",
+      "custom": "Personalizado"
+    },
+    "headers": "Cabeçalhos de seção",
+    "sectionGaps": "Linha em branco entre seções",
+    "voiceTags": "Linhas em dueto em negrito, vocais de fundo em itálico",
+    "background": "Vocais de fundo",
+    "backgroundOptions": {
+      "inline": "Depois da linha deles",
+      "inlineHint": "Entre parênteses no fim da linha que acompanham",
+      "ownLine": "Em uma linha própria",
+      "ownLineHint": "Entre parênteses em uma linha separada",
+      "omit": "Deixar de fora"
+    },
+    "lines": "Linhas",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Tradução",
+      "romanization": "Romanização"
+    },
+    "linesHint": "Cada linha é substituída, como em uma página de tradução do Genius. Linhas sem uma ficam como estão.",
+    "keepOriginal": "Linha original acima de cada uma",
+    "copied": "Letra copiada",
+    "copyFailed": "Não foi possível copiar a letra"
+  },
   "editAsText": {
     "menuItem": "Editar como texto...",
     "title": "Editar como texto",

@@ -259,6 +259,41 @@
       "invalid": "Patroon is ongeldig"
     }
   },
+  "copyAsText": {
+    "menu": "Kopiëren als tekst...",
+    "title": "Kopiëren als tekst",
+    "description": "Kopieer de songtekst als platte tekst, opgemaakt voor de plek waar je hem plakt.",
+    "textLabel": "Tekst om te kopiëren",
+    "editHint": "Pas de tekst hier aan voordat je kopieert als dat nodig is.",
+    "editedHint": "Een instelling wijzigen bouwt de tekst opnieuw op en gooit je aanpassingen weg.",
+    "style": "Stijl",
+    "styles": {
+      "plain": "Platte tekst",
+      "genius": "Genius",
+      "custom": "Aangepast"
+    },
+    "headers": "Sectiekoppen",
+    "sectionGaps": "Lege regel tussen secties",
+    "voiceTags": "Duetregels vet, achtergrondzang cursief",
+    "background": "Achtergrondzang",
+    "backgroundOptions": {
+      "inline": "Na hun regel",
+      "inlineHint": "Tussen haakjes aan het eind van de regel waar ze bij horen",
+      "ownLine": "Op een eigen regel",
+      "ownLineHint": "Tussen haakjes op een aparte regel",
+      "omit": "Weglaten"
+    },
+    "lines": "Regels",
+    "linesOptions": {
+      "original": "Origineel",
+      "translation": "Vertaling",
+      "romanization": "Romanisatie"
+    },
+    "linesHint": "Elke regel wordt vervangen, zoals op een vertaalpagina van Genius. Regels zonder blijven zoals ze zijn.",
+    "keepOriginal": "Originele regel boven elke regel",
+    "copied": "Songtekst gekopieerd",
+    "copyFailed": "Kan de songtekst niet kopiëren"
+  },
   "editAsText": {
     "menuItem": "Bewerken als tekst...",
     "title": "Bewerken als tekst",

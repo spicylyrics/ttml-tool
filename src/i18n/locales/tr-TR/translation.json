@@ -259,6 +259,41 @@
       "invalid": "Desen geçerli değil"
     }
   },
+  "copyAsText": {
+    "menu": "Metin olarak kopyala...",
+    "title": "Metin olarak kopyala",
+    "description": "Sözleri, yapıştıracağın yere göre düzenlenmiş düz metin olarak kopyala.",
+    "textLabel": "Kopyalanacak metin",
+    "editHint": "Gerekirse kopyalamadan önce metni burada düzenle.",
+    "editedHint": "Bir ayarı değiştirmek metni yeniden oluşturur ve düzenlemelerini siler.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Düz metin",
+      "genius": "Genius",
+      "custom": "Özel"
+    },
+    "headers": "Bölüm başlıkları",
+    "sectionGaps": "Bölümler arasında boş satır",
+    "voiceTags": "Düet satırları kalın, arka vokaller italik",
+    "background": "Arka vokaller",
+    "backgroundOptions": {
+      "inline": "Kendi satırlarından sonra",
+      "inlineHint": "Eşlik ettikleri satırın sonunda parantez içinde",
+      "ownLine": "Ayrı bir satırda",
+      "ownLineHint": "Kendi satırlarında parantez içinde",
+      "omit": "Dahil etme"
+    },
+    "lines": "Satırlar",
+    "linesOptions": {
+      "original": "Orijinal",
+      "translation": "Çeviri",
+      "romanization": "Romanizasyon"
+    },
+    "linesHint": "Her satır, Genius çeviri sayfasındaki gibi değiştirilir. Çevirisi olmayan satırlar olduğu gibi kalır.",
+    "keepOriginal": "Her birinin üstünde orijinal satır",
+    "copied": "Sözler kopyalandı",
+    "copyFailed": "Sözler kopyalanamadı"
+  },
   "editAsText": {
     "menuItem": "Metin olarak düzenle...",
     "title": "Metin olarak düzenle",

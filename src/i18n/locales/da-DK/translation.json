@@ -259,6 +259,41 @@
       "invalid": "Mønsteret er ikke gyldigt"
     }
   },
+  "copyAsText": {
+    "menu": "Kopiér som tekst...",
+    "title": "Kopiér som tekst",
+    "description": "Kopiér sangteksten som ren tekst, sat op til der hvor du indsætter den.",
+    "textLabel": "Tekst der kopieres",
+    "editHint": "Ret teksten her før du kopierer, hvis du har brug for det.",
+    "editedHint": "Hvis du ændrer en indstilling, bygges teksten igen, og dine rettelser forsvinder.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Ren tekst",
+      "genius": "Genius",
+      "custom": "Tilpasset"
+    },
+    "headers": "Afsnitsoverskrifter",
+    "sectionGaps": "Tom linje mellem afsnit",
+    "voiceTags": "Fed skrift til duetlinjer, kursiv til baggrundsvokal",
+    "background": "Baggrundsvokal",
+    "backgroundOptions": {
+      "inline": "Efter deres linje",
+      "inlineHint": "I parentes sidst på den linje, de hører til",
+      "ownLine": "På deres egen linje",
+      "ownLineHint": "I parentes på en linje for sig",
+      "omit": "Udelad"
+    },
+    "lines": "Linjer",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Oversættelse",
+      "romanization": "Romanisering"
+    },
+    "linesHint": "Hver linje erstattes, som på en oversættelsesside på Genius. Linjer uden en bliver, som de er.",
+    "keepOriginal": "Den originale linje over hver",
+    "copied": "Sangteksten er kopieret",
+    "copyFailed": "Kunne ikke kopiere sangteksten"
+  },
   "editAsText": {
     "menuItem": "Rediger som tekst...",
     "title": "Rediger som tekst",

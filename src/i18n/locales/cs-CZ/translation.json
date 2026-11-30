@@ -259,6 +259,41 @@
       "invalid": "Vzor není platný"
     }
   },
+  "copyAsText": {
+    "menu": "Kopírovat jako text...",
+    "title": "Kopírovat jako text",
+    "description": "Zkopírujte text písně jako prostý text upravený pro místo, kam ho vložíte.",
+    "textLabel": "Text ke zkopírování",
+    "editHint": "Před zkopírováním můžete text tady upravit.",
+    "editedHint": "Změna nastavení text znovu vytvoří a vaše úpravy zahodí.",
+    "style": "Styl",
+    "styles": {
+      "plain": "Prostý text",
+      "genius": "Genius",
+      "custom": "Vlastní"
+    },
+    "headers": "Záhlaví sekcí",
+    "sectionGaps": "Prázdný řádek mezi sekcemi",
+    "voiceTags": "Tučně duetní řádky, kurzívou doprovodné vokály",
+    "background": "Doprovodné vokály",
+    "backgroundOptions": {
+      "inline": "Za svým řádkem",
+      "inlineHint": "V závorkách na konci řádku, ke kterému patří",
+      "ownLine": "Na vlastním řádku",
+      "ownLineHint": "V závorkách na samostatném řádku",
+      "omit": "Vynechat"
+    },
+    "lines": "Řádky",
+    "linesOptions": {
+      "original": "Původní",
+      "translation": "Překlad",
+      "romanization": "Romanizace"
+    },
+    "linesHint": "Každý řádek se nahradí, jako na stránce s překladem na Genius. Řádky bez něj zůstanou beze změny.",
+    "keepOriginal": "Původní řádek nad každým",
+    "copied": "Text zkopírován",
+    "copyFailed": "Text se nepodařilo zkopírovat"
+  },
   "editAsText": {
     "menuItem": "Upravit jako text...",
     "title": "Upravit jako text",

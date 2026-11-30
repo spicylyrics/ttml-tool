@@ -85,6 +85,7 @@ export function LyricMarkupEditor({
 	ariaLabel,
 	placeholder,
 	tools,
+	textOnly = false,
 }: {
 	value: string;
 	onChange: (value: string) => void;
@@ -92,6 +93,8 @@ export function LyricMarkupEditor({
 	ariaLabel: string;
 	placeholder?: string;
 	tools?: LyricMarkupTool[];
+	/** Text that never goes back into lines: no role or syllable buttons, no hint. */
+	textOnly?: boolean;
 }) {
 	const { t } = useTranslation();
 	const wrapperRef = useRef<HTMLDivElement>(null);
@@ -328,39 +331,43 @@ export function LyricMarkupEditor({
 				role="toolbar"
 				aria-label={t("lyricMarkup.toolbar", "Line tools")}
 			>
-				<IconButton
-					size="1"
-					variant="ghost"
-					color="gray"
-					disabled={!prefixesOn || !format.bgLyricPrefix}
-					aria-label={t("lyricMarkup.background", "Background line")}
-					title={`${t("lyricMarkup.background", "Background line")} (Alt+B)`}
-					onClick={() => run(toggleLinePrefix("background"))}
-				>
-					<SlIcon name="background" className={styles.roleBackground} />
-				</IconButton>
-				<IconButton
-					size="1"
-					variant="ghost"
-					color="gray"
-					disabled={!prefixesOn || !format.duetLyricPrefix}
-					aria-label={t("lyricMarkup.duet", "Duet line")}
-					title={`${t("lyricMarkup.duet", "Duet line")} (Alt+D)`}
-					onClick={() => run(toggleLinePrefix("duet"))}
-				>
-					<SlIcon name="duet" className={styles.roleDuet} />
-				</IconButton>
-				<IconButton
-					size="1"
-					variant="ghost"
-					color="gray"
-					disabled={!format.wordSeparator}
-					aria-label={t("lyricMarkup.split", "Split or join syllable")}
-					title={`${t("lyricMarkup.split", "Split or join syllable")} (Alt+S)`}
-					onClick={() => run(splitOrJoin)}
-				>
-					<TextWordCountRegular />
-				</IconButton>
+				{!textOnly && (
+					<>
+						<IconButton
+							size="1"
+							variant="ghost"
+							color="gray"
+							disabled={!prefixesOn || !format.bgLyricPrefix}
+							aria-label={t("lyricMarkup.background", "Background line")}
+							title={`${t("lyricMarkup.background", "Background line")} (Alt+B)`}
+							onClick={() => run(toggleLinePrefix("background"))}
+						>
+							<SlIcon name="background" className={styles.roleBackground} />
+						</IconButton>
+						<IconButton
+							size="1"
+							variant="ghost"
+							color="gray"
+							disabled={!prefixesOn || !format.duetLyricPrefix}
+							aria-label={t("lyricMarkup.duet", "Duet line")}
+							title={`${t("lyricMarkup.duet", "Duet line")} (Alt+D)`}
+							onClick={() => run(toggleLinePrefix("duet"))}
+						>
+							<SlIcon name="duet" className={styles.roleDuet} />
+						</IconButton>
+						<IconButton
+							size="1"
+							variant="ghost"
+							color="gray"
+							disabled={!format.wordSeparator}
+							aria-label={t("lyricMarkup.split", "Split or join syllable")}
+							title={`${t("lyricMarkup.split", "Split or join syllable")} (Alt+S)`}
+							onClick={() => run(splitOrJoin)}
+						>
+							<TextWordCountRegular />
+						</IconButton>
+					</>
+				)}
 				<IconButton
 					size="1"
 					variant="ghost"
@@ -374,12 +381,14 @@ export function LyricMarkupEditor({
 				>
 					<SearchRegular />
 				</IconButton>
-				<Text size="1" className={styles.hint}>
-					{t(
-						"lyricMarkup.hint",
-						"Alt+click between letters to split, click a dot to join. Alt+C changes a section.",
-					)}
-				</Text>
+				{!textOnly && (
+					<Text size="1" className={styles.hint}>
+						{t(
+							"lyricMarkup.hint",
+							"Alt+click between letters to split, click a dot to join. Alt+C changes a section.",
+						)}
+					</Text>
+				)}
 				{tools && tools.length > 0 && (
 					<Flex gap="1" align="center" className={styles.tools}>
 						{tools.map((tool) => (

@@ -44,6 +44,7 @@ export const confirmDialogAtom = atom<{
 });
 export const historyRestoreDialogAtom = atom(false);
 export const songwriterFinderDialogAtom = atom(false);
+export const copyAsTextDialogAtom = atom(false);
 /** Write `true` to open Preferences on the Changelog page. */
 export const changelogDialogAtom = atom(null, (_get, set, open: boolean) => {
 	if (!open) return;

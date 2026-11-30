@@ -259,6 +259,41 @@
       "invalid": "Le motif n'est pas valide"
     }
   },
+  "copyAsText": {
+    "menu": "Copier en texte...",
+    "title": "Copier en texte",
+    "description": "Copiez les paroles en texte brut, mises en forme pour l'endroit où vous les collez.",
+    "textLabel": "Texte à copier",
+    "editHint": "Modifiez le texte ici avant de le copier si besoin.",
+    "editedHint": "Changer un réglage reconstruit le texte et supprime vos modifications.",
+    "style": "Style",
+    "styles": {
+      "plain": "Texte brut",
+      "genius": "Genius",
+      "custom": "Personnalisé"
+    },
+    "headers": "En-têtes de section",
+    "sectionGaps": "Ligne vide entre les sections",
+    "voiceTags": "Lignes en duo en gras, chœurs en italique",
+    "background": "Chœurs",
+    "backgroundOptions": {
+      "inline": "Après leur ligne",
+      "inlineHint": "Entre parenthèses à la fin de la ligne qu'ils accompagnent",
+      "ownLine": "Sur leur propre ligne",
+      "ownLineHint": "Entre parenthèses sur une ligne à part",
+      "omit": "Ne pas inclure"
+    },
+    "lines": "Lignes",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Traduction",
+      "romanization": "Romanisation"
+    },
+    "linesHint": "Chaque ligne est remplacée, comme sur une page de traduction Genius. Les lignes sans traduction restent telles quelles.",
+    "keepOriginal": "Ligne originale au-dessus de chacune",
+    "copied": "Paroles copiées",
+    "copyFailed": "Impossible de copier les paroles"
+  },
   "editAsText": {
     "menuItem": "Modifier en texte...",
     "title": "Modifier en texte",

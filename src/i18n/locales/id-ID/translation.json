@@ -259,6 +259,41 @@
       "invalid": "Pola tidak valid"
     }
   },
+  "copyAsText": {
+    "menu": "Salin sebagai teks...",
+    "title": "Salin sebagai teks",
+    "description": "Salin lirik sebagai teks biasa, diatur sesuai tempat kamu menempelkannya.",
+    "textLabel": "Teks yang disalin",
+    "editHint": "Edit teksnya di sini sebelum menyalin jika perlu.",
+    "editedHint": "Mengubah pengaturan akan membuat ulang teks dan membuang editanmu.",
+    "style": "Gaya",
+    "styles": {
+      "plain": "Teks biasa",
+      "genius": "Genius",
+      "custom": "Kustom"
+    },
+    "headers": "Judul bagian",
+    "sectionGaps": "Baris kosong di antara bagian",
+    "voiceTags": "Baris duet tebal, vokal latar miring",
+    "background": "Vokal latar",
+    "backgroundOptions": {
+      "inline": "Setelah barisnya",
+      "inlineHint": "Dalam tanda kurung di akhir baris yang diiringinya",
+      "ownLine": "Di baris sendiri",
+      "ownLineHint": "Dalam tanda kurung di baris tersendiri",
+      "omit": "Jangan sertakan"
+    },
+    "lines": "Baris",
+    "linesOptions": {
+      "original": "Asli",
+      "translation": "Terjemahan",
+      "romanization": "Romanisasi"
+    },
+    "linesHint": "Setiap baris diganti, seperti halaman terjemahan Genius. Baris yang tidak punya tetap seperti semula.",
+    "keepOriginal": "Baris asli di atas setiap baris",
+    "copied": "Lirik disalin",
+    "copyFailed": "Tidak dapat menyalin lirik"
+  },
   "editAsText": {
     "menuItem": "Edit sebagai teks...",
     "title": "Edit sebagai teks",
