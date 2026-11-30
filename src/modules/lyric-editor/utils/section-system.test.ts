@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { newLyricLine, newLyricWord, type TTMLLyric } from "$/types/ttml";
+import { GENIUS_HEADER_WORDS } from "./genius-header-aliases";
 import {
 	applyReviewedSections,
 	assignHighConfidenceRepeatGroups,
@@ -40,6 +41,43 @@ describe("section header normalization", () => {
 			category: "verse",
 			ordinal: 3,
 		});
+	});
+
+	it.each([
+		["[Coro]", "chorus", undefined],
+		["[Verso 2: Bad Bunny]", "verse", 2],
+		["[Pré-Refrão]", "pre-chorus", undefined],
+		["[Pre-Ritornello]", "pre-chorus", undefined],
+		["[Refren]", "chorus", undefined],
+		["[Куплет 1]", "verse", 1],
+		["[Припев]", "chorus", undefined],
+		["[Ön Nakarat]", "pre-chorus", undefined],
+		["[主歌1]", "verse", 1],
+		["[副歌２]", "chorus", 2],
+		["[קדם־פזמון]", "pre-chorus", undefined],
+		[`[پیش هم${String.fromCharCode(0x200c)}خوان]`, "pre-chorus", undefined],
+		["[코러스: 아이유]", "chorus", undefined],
+	])("reads the non-English header %s", (header, category, ordinal) => {
+		expect(normalizeSectionHeader(header)).toMatchObject({
+			category,
+			ordinal,
+			confidence: 1,
+		});
+	});
+
+	it("reads every header on Genius's language list as its own part", () => {
+		const misread = Object.entries(GENIUS_HEADER_WORDS).flatMap(
+			([language, words]) =>
+				Object.entries(words).flatMap(([category, list]) =>
+					list
+						.filter(
+							(word) =>
+								normalizeSectionHeader(`[${word} 2]`)?.category !== category,
+						)
+						.map((word) => `${language}: ${word}`),
+				),
+		);
+		expect(misread).toEqual([]);
 	});
 
 	it("preserves unknown labels as other", () => {
