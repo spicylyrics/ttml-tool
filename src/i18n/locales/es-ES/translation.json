@@ -259,6 +259,41 @@
       "invalid": "El patrón no es válido"
     }
   },
+  "copyAsText": {
+    "menu": "Copiar como texto...",
+    "title": "Copiar como texto",
+    "description": "Copia la letra como texto sin formato, preparada para donde la vayas a pegar.",
+    "textLabel": "Texto que se copiará",
+    "editHint": "Si lo necesitas, edita el texto aquí antes de copiarlo.",
+    "editedHint": "Cambiar un ajuste vuelve a generar el texto y descarta tus cambios.",
+    "style": "Estilo",
+    "styles": {
+      "plain": "Texto sin formato",
+      "genius": "Genius",
+      "custom": "Personalizado"
+    },
+    "headers": "Encabezados de sección",
+    "sectionGaps": "Línea en blanco entre secciones",
+    "voiceTags": "Negrita para líneas a dúo, cursiva para voces de fondo",
+    "background": "Voces de fondo",
+    "backgroundOptions": {
+      "inline": "Tras su línea",
+      "inlineHint": "Entre paréntesis al final de la línea a la que acompañan",
+      "ownLine": "En su propia línea",
+      "ownLineHint": "Entre paréntesis en una línea aparte",
+      "omit": "Omitir"
+    },
+    "lines": "Líneas",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Traducción",
+      "romanization": "Romanización"
+    },
+    "linesHint": "Cada línea se reemplaza, como en una página de traducción de Genius. Las líneas sin una se quedan igual.",
+    "keepOriginal": "Línea original encima de cada una",
+    "copied": "Letra copiada",
+    "copyFailed": "No se pudo copiar la letra"
+  },
   "editAsText": {
     "menuItem": "Editar como texto...",
     "title": "Editar como texto",

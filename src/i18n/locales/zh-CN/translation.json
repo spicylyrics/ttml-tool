@@ -259,6 +259,41 @@
       "invalid": "模式无效"
     }
   },
+  "copyAsText": {
+    "menu": "复制为文本...",
+    "title": "复制为文本",
+    "description": "将歌词复制为纯文本，按你要粘贴的地方排好格式。",
+    "textLabel": "要复制的文本",
+    "editHint": "如有需要，可以在复制前在这里编辑文本。",
+    "editedHint": "更改设置会重新生成文本，你的编辑将丢失。",
+    "style": "样式",
+    "styles": {
+      "plain": "纯文本",
+      "genius": "Genius",
+      "custom": "自定义"
+    },
+    "headers": "段落标题",
+    "sectionGaps": "段落之间空一行",
+    "voiceTags": "对唱行加粗，和声用斜体",
+    "background": "和声",
+    "backgroundOptions": {
+      "inline": "接在所属行后",
+      "inlineHint": "用括号放在所属行的末尾",
+      "ownLine": "单独一行",
+      "ownLineHint": "用括号单独放一行",
+      "omit": "不包含"
+    },
+    "lines": "歌词行",
+    "linesOptions": {
+      "original": "原文",
+      "translation": "翻译",
+      "romanization": "罗马音"
+    },
+    "linesHint": "每行都会被替换，就像 Genius 的翻译页面。没有对应内容的行保持原样。",
+    "keepOriginal": "在每行上方保留原文",
+    "copied": "已复制歌词",
+    "copyFailed": "无法复制歌词"
+  },
   "editAsText": {
     "menuItem": "以文本编辑...",
     "title": "以文本编辑",

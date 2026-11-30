@@ -259,6 +259,41 @@
       "invalid": "Hakulauseke ei kelpaa"
     }
   },
+  "copyAsText": {
+    "menu": "Kopioi tekstinä...",
+    "title": "Kopioi tekstinä",
+    "description": "Kopioi sanat pelkkänä tekstinä siihen muotoon, jota liittämispaikka käyttää.",
+    "textLabel": "Kopioitava teksti",
+    "editHint": "Voit muokata tekstiä tässä ennen kopiointia.",
+    "editedHint": "Asetuksen muuttaminen luo tekstin uudelleen ja hylkää muokkauksesi.",
+    "style": "Tyyli",
+    "styles": {
+      "plain": "Pelkkä teksti",
+      "genius": "Genius",
+      "custom": "Mukautettu"
+    },
+    "headers": "Osioiden otsikot",
+    "sectionGaps": "Tyhjä rivi osioiden välissä",
+    "voiceTags": "Duettorivit lihavoituina, taustalaulu kursiivilla",
+    "background": "Taustalaulu",
+    "backgroundOptions": {
+      "inline": "Oman rivinsä perässä",
+      "inlineHint": "Sulkeissa sen rivin lopussa, johon ne kuuluvat",
+      "ownLine": "Omalla rivillään",
+      "ownLineHint": "Sulkeissa omalla rivillään",
+      "omit": "Jätä pois"
+    },
+    "lines": "Rivit",
+    "linesOptions": {
+      "original": "Alkuperäinen",
+      "translation": "Käännös",
+      "romanization": "Latinisointi"
+    },
+    "linesHint": "Jokainen rivi korvataan, kuten Geniuksen käännössivulla. Rivit ilman sitä pysyvät ennallaan.",
+    "keepOriginal": "Alkuperäinen rivi kunkin yläpuolella",
+    "copied": "Sanat kopioitu",
+    "copyFailed": "Sanoja ei voitu kopioida"
+  },
   "editAsText": {
     "menuItem": "Muokkaa tekstinä...",
     "title": "Muokkaa tekstinä",

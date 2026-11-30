@@ -34,6 +34,7 @@ import {
 import {
 	changelogDialogAtom,
 	combineWordsDialogAtom,
+	copyAsTextDialogAtom,
 	importLyricsDialogAtom,
 	reportDialogAtom,
 	settingsDialogAtom,
@@ -238,6 +239,16 @@ export const MENU_ACTIONS = {
 		"ass",
 		[key("topBar.menu.exportLyric.toASS"), "ASS subtitles"],
 		key("settingsDialog.keybindings.exportAss"),
+	),
+	copyAsText: defineAction(
+		"copyAsText",
+		"File",
+		[key("copyAsText.menu"), "Copy as text..."],
+		{
+			keywords: "plain text genius clipboard export",
+			enabledAtom: hasLyricLinesAtom,
+			run: ({ store }) => store.set(copyAsTextDialogAtom, true),
+		},
 	),
 
 	// Edit

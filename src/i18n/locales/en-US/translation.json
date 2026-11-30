@@ -259,6 +259,41 @@
       "invalid": "Pattern isn't valid"
     }
   },
+  "copyAsText": {
+    "menu": "Copy as text...",
+    "title": "Copy as text",
+    "description": "Copy the lyrics as plain text, set up for where you paste them.",
+    "textLabel": "Text to copy",
+    "editHint": "Edit the text here before copying if you need to.",
+    "editedHint": "Changing a setting rebuilds the text and drops your edits.",
+    "style": "Style",
+    "styles": {
+      "plain": "Plain text",
+      "genius": "Genius",
+      "custom": "Custom"
+    },
+    "headers": "Section headers",
+    "sectionGaps": "Blank line between sections",
+    "voiceTags": "Bold duet lines, italic background vocals",
+    "background": "Background vocals",
+    "backgroundOptions": {
+      "inline": "After their line",
+      "inlineHint": "In parentheses at the end of the line they go with",
+      "ownLine": "On their own line",
+      "ownLineHint": "In parentheses on a line of their own",
+      "omit": "Leave out"
+    },
+    "lines": "Lines",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Translation",
+      "romanization": "Romanization"
+    },
+    "linesHint": "Each line is replaced, like a Genius translation page. Lines without one stay as they are.",
+    "keepOriginal": "Original line above each",
+    "copied": "Copied the lyrics",
+    "copyFailed": "Couldn't copy the lyrics"
+  },
   "editAsText": {
     "menuItem": "Edit as text...",
     "title": "Edit as text",

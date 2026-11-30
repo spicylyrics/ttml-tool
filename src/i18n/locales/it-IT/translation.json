@@ -259,6 +259,41 @@
       "invalid": "Il modello non è valido"
     }
   },
+  "copyAsText": {
+    "menu": "Copia come testo...",
+    "title": "Copia come testo",
+    "description": "Copia il testo della canzone come testo semplice, pronto per dove lo incolli.",
+    "textLabel": "Testo da copiare",
+    "editHint": "Se serve, modifica il testo qui prima di copiarlo.",
+    "editedHint": "Cambiare un'impostazione rigenera il testo e scarta le tue modifiche.",
+    "style": "Stile",
+    "styles": {
+      "plain": "Testo semplice",
+      "genius": "Genius",
+      "custom": "Personalizzato"
+    },
+    "headers": "Intestazioni delle sezioni",
+    "sectionGaps": "Riga vuota tra le sezioni",
+    "voiceTags": "Righe in duetto in grassetto, cori in corsivo",
+    "background": "Cori",
+    "backgroundOptions": {
+      "inline": "Dopo la loro riga",
+      "inlineHint": "Tra parentesi alla fine della riga che accompagnano",
+      "ownLine": "Su una riga a parte",
+      "ownLineHint": "Tra parentesi su una riga tutta loro",
+      "omit": "Escludi"
+    },
+    "lines": "Righe",
+    "linesOptions": {
+      "original": "Originale",
+      "translation": "Traduzione",
+      "romanization": "Romanizzazione"
+    },
+    "linesHint": "Ogni riga viene sostituita, come in una pagina di traduzione di Genius. Le righe senza restano come sono.",
+    "keepOriginal": "Riga originale sopra ciascuna",
+    "copied": "Testo copiato",
+    "copyFailed": "Impossibile copiare il testo"
+  },
   "editAsText": {
     "menuItem": "Modifica come testo...",
     "title": "Modifica come testo",

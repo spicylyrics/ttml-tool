@@ -259,6 +259,41 @@
       "invalid": "Wzorzec jest nieprawidłowy"
     }
   },
+  "copyAsText": {
+    "menu": "Kopiuj jako tekst...",
+    "title": "Kopiuj jako tekst",
+    "description": "Skopiuj tekst piosenki jako zwykły tekst, przygotowany pod miejsce, w które go wklejasz.",
+    "textLabel": "Tekst do skopiowania",
+    "editHint": "W razie potrzeby popraw tekst tutaj przed skopiowaniem.",
+    "editedHint": "Zmiana ustawienia tworzy tekst od nowa i odrzuca twoje poprawki.",
+    "style": "Styl",
+    "styles": {
+      "plain": "Zwykły tekst",
+      "genius": "Genius",
+      "custom": "Własny"
+    },
+    "headers": "Nagłówki sekcji",
+    "sectionGaps": "Pusta linia między sekcjami",
+    "voiceTags": "Linie w duecie pogrubione, wokale w tle kursywą",
+    "background": "Wokale w tle",
+    "backgroundOptions": {
+      "inline": "Po swojej linii",
+      "inlineHint": "W nawiasie na końcu linii, do której należą",
+      "ownLine": "W osobnej linii",
+      "ownLineHint": "W nawiasie w osobnej linii",
+      "omit": "Pomiń"
+    },
+    "lines": "Linie",
+    "linesOptions": {
+      "original": "Oryginał",
+      "translation": "Tłumaczenie",
+      "romanization": "Romanizacja"
+    },
+    "linesHint": "Każda linia zostaje zastąpiona, jak na stronie tłumaczenia na Genius. Linie bez niego zostają bez zmian.",
+    "keepOriginal": "Oryginalna linia nad każdą",
+    "copied": "Skopiowano tekst",
+    "copyFailed": "Nie udało się skopiować tekstu"
+  },
   "editAsText": {
     "menuItem": "Edytuj jako tekst...",
     "title": "Edytuj jako tekst",

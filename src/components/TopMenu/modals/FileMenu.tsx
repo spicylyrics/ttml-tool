@@ -31,6 +31,7 @@ const FileMenuItems = () => {
 			{item(MENU_ACTIONS.restoreFromHistory)}
 			<DropdownMenu.Separator />
 			{item(MENU_ACTIONS.saveToClipboard)}
+			{item(MENU_ACTIONS.copyAsText)}
 			<DropdownMenu.Separator />
 			<ImportExportLyric context={context} />
 		</>

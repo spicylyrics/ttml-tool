@@ -11,6 +11,7 @@ import { ReplaceWordDialog } from "$/modules/lyric-editor/tools/ReplaceWordDialo
 import { TimeShiftDialog } from "$/modules/lyric-editor/tools/TimeShift.tsx";
 import { TimeStretchDialog } from "$/modules/lyric-editor/tools/TimeStretch.tsx";
 import { ImportLyricsDialog } from "$/modules/lyrics-import/modals/ImportLyricsDialog.tsx";
+import { CopyAsTextDialog } from "$/modules/project/modals/CopyAsTextDialog.tsx";
 import { HistoryRestoreDialog } from "$/modules/project/modals/HistoryRestore.tsx";
 import { MetadataEditor } from "$/modules/project/modals/MetadataEditor.tsx";
 import { RomanizationPanel } from "$/modules/romanization/RomanizationPanel.tsx";
@@ -65,6 +66,7 @@ export const Dialogs = () => {
 			<SuggestedSplitsDialog />
 			<CommandPalette />
 			<EditAsTextDialog />
+			<CopyAsTextDialog />
 			<ReportDialog />
 		</>
 	);

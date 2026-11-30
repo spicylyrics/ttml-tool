@@ -259,6 +259,41 @@
       "invalid": "Modelul nu este valid"
     }
   },
+  "copyAsText": {
+    "menu": "Copiază ca text...",
+    "title": "Copiază ca text",
+    "description": "Copiază versurile ca text simplu, pregătite pentru locul unde le lipești.",
+    "textLabel": "Text de copiat",
+    "editHint": "Dacă e nevoie, editează textul aici înainte să-l copiezi.",
+    "editedHint": "Schimbarea unei setări reface textul și renunță la modificările tale.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Text simplu",
+      "genius": "Genius",
+      "custom": "Personalizat"
+    },
+    "headers": "Titluri de secțiune",
+    "sectionGaps": "Rând gol între secțiuni",
+    "voiceTags": "Rândurile în duet îngroșate, vocile de fundal cursiv",
+    "background": "Voci de fundal",
+    "backgroundOptions": {
+      "inline": "După rândul lor",
+      "inlineHint": "În paranteze la finalul rândului pe care îl însoțesc",
+      "ownLine": "Pe un rând separat",
+      "ownLineHint": "În paranteze, pe un rând doar al lor",
+      "omit": "Omite"
+    },
+    "lines": "Rânduri",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Traducere",
+      "romanization": "Romanizare"
+    },
+    "linesHint": "Fiecare rând e înlocuit, ca pe o pagină de traducere Genius. Rândurile fără una rămân la fel.",
+    "keepOriginal": "Rândul original deasupra fiecăruia",
+    "copied": "Versurile au fost copiate",
+    "copyFailed": "Versurile nu au putut fi copiate"
+  },
   "editAsText": {
     "menuItem": "Editează ca text...",
     "title": "Editează ca text",

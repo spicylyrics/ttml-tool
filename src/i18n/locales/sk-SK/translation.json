@@ -259,6 +259,41 @@
       "invalid": "Vzor nie je platný"
     }
   },
+  "copyAsText": {
+    "menu": "Kopírovať ako text...",
+    "title": "Kopírovať ako text",
+    "description": "Skopírujte text piesne ako obyčajný text upravený pre miesto, kam ho vložíte.",
+    "textLabel": "Text na skopírovanie",
+    "editHint": "Pred skopírovaním môžete text tu upraviť.",
+    "editedHint": "Zmena nastavenia text znova vytvorí a vaše úpravy zahodí.",
+    "style": "Štýl",
+    "styles": {
+      "plain": "Obyčajný text",
+      "genius": "Genius",
+      "custom": "Vlastný"
+    },
+    "headers": "Hlavičky sekcií",
+    "sectionGaps": "Prázdny riadok medzi sekciami",
+    "voiceTags": "Duetové riadky tučne, sprievodné vokály kurzívou",
+    "background": "Sprievodné vokály",
+    "backgroundOptions": {
+      "inline": "Za svojím riadkom",
+      "inlineHint": "V zátvorkách na konci riadku, ku ktorému patria",
+      "ownLine": "Na vlastnom riadku",
+      "ownLineHint": "V zátvorkách na samostatnom riadku",
+      "omit": "Vynechať"
+    },
+    "lines": "Riadky",
+    "linesOptions": {
+      "original": "Pôvodné",
+      "translation": "Preklad",
+      "romanization": "Romanizácia"
+    },
+    "linesHint": "Každý riadok sa nahradí, ako na stránke s prekladom na Genius. Riadky bez neho zostanú bez zmeny.",
+    "keepOriginal": "Pôvodný riadok nad každým",
+    "copied": "Text skopírovaný",
+    "copyFailed": "Text sa nepodarilo skopírovať"
+  },
   "editAsText": {
     "menuItem": "Upraviť ako text...",
     "title": "Upraviť ako text",
