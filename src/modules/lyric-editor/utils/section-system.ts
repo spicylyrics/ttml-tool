@@ -365,10 +365,12 @@ export function getOrderedSections(lyrics: TTMLLyric) {
 	return ordered;
 }
 
+// A word carries its own trailing space, so joining a line's words without a
+// separator reads "beau" + "ti" + "ful " as "beautiful", however it is split.
 const normalizedLyricsText = (lines: LyricLine[], sectionId: string) =>
 	lines
 		.filter((line) => line.sectionId === sectionId)
-		.flatMap((line) => line.words.map((word) => word.word))
+		.map((line) => line.words.map((word) => word.word).join(""))
 		.join(" ")
 		.normalize("NFKC")
 		.toLowerCase()

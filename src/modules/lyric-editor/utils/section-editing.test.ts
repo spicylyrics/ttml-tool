@@ -31,12 +31,49 @@ const line = (
 	sectionId?: string,
 	times?: Array<[number, number]>,
 ): LyricLine => {
-	const words = text.split(" ").map((word, index) => ({
+	// Each word keeps its trailing space, as the editor stores it.
+	const words = text.split(/(?<= )/).map((word, index) => ({
 		...newLyricWord(),
 		word,
 		startTime: times?.[index]?.[0] ?? 0,
 		endTime: times?.[index]?.[1] ?? 0,
 	}));
+	const timed = words.filter((word) => word.endTime > 0);
+	return {
+		...newLyricLine(),
+		sectionId,
+		words,
+		startTime: timed[0]?.startTime ?? 0,
+		endTime: timed[timed.length - 1]?.endTime ?? 0,
+	};
+};
+
+/**
+ * A line of words split into syllables, as the editor stores it: the word's
+ * last syllable carries the space. With `from`, each syllable is timed 100 ms
+ * after the one before.
+ */
+const splitLine = (
+	sectionId: string,
+	syllables: string[][],
+	from?: number,
+): LyricLine => {
+	let time = from ?? 0;
+	const words = syllables.flatMap((word, wordIndex) =>
+		word.map((text, index) => {
+			const startTime = from === undefined ? 0 : time;
+			if (from !== undefined) time += 100;
+			return {
+				...newLyricWord(),
+				word:
+					index === word.length - 1 && wordIndex < syllables.length - 1
+						? `${text} `
+						: text,
+				startTime,
+				endTime: from === undefined ? 0 : time,
+			};
+		}),
+	);
 	const timed = words.filter((word) => word.endTime > 0);
 	return {
 		...newLyricLine(),
@@ -253,6 +290,23 @@ describe("findTimingSources", () => {
 		});
 		expect(sources[1].suggested).toBe(false);
 	});
+
+	it("scores a section split into syllables like the same text unsplit", () => {
+		const lyrics = lyric(
+			[
+				splitLine("c1", [["hold"], ["me"], ["beau", "ti", "ful"]], 1000),
+				splitLine("c2", [["Hold"], ["me,"], ["beautiful"]]),
+			],
+			[
+				section("c1", "chorus", "[Chorus 1]", 1),
+				section("c2", "chorus", "[Chorus 2]", 2),
+			],
+		);
+		expect(findTimingSources(lyrics, "c2")[0]).toMatchObject({
+			similarity: 1,
+			suggested: true,
+		});
+	});
 });
 
 describe("applySectionTimings", () => {
@@ -339,10 +393,74 @@ describe("applySectionTimings", () => {
 	it("anchors on a first word with only its start marked", () => {
 		const lyrics = make();
 		const second = lyrics.lyricLines.find(
-			(item) => item.sectionId === "c2" && item.words[0].word === "brand",
+			(item) =>
+				item.sectionId === "c2" && item.words[0].word.trim() === "brand",
 		);
 		if (!second) throw new Error("missing line");
 		second.words[0].startTime = 21000;
 		expect(sectionTimingAnchor(lyrics, "c2")).toBe(21000);
+	});
+
+	describe("sections split into syllables differently", () => {
+		const SOURCE = [["You're"], ["so"], ["beau", "ti", "ful"]];
+		const apply = (target: string[][], source = SOURCE) => {
+			const lyrics = lyric(
+				[splitLine("c1", source, 1000), splitLine("c2", target)],
+				[
+					section("c1", "chorus", "[Chorus 1]", 1),
+					section("c2", "chorus", "[Chorus 2]", 2),
+				],
+			);
+			const result = applySectionTimings(lyrics, "c2", "c1", 5000);
+			return {
+				result,
+				times: lyrics.lyricLines[1].words.map((word) => [
+					word.startTime,
+					word.endTime,
+				]),
+			};
+		};
+
+		it("times a whole word from the syllables it was split into", () => {
+			expect(apply([["you’re"], ["So,"], ["beautiful"]])).toEqual({
+				result: { copiedLines: 1, totalLines: 1, untimedWords: 0 },
+				times: [
+					[5000, 5100],
+					[5100, 5200],
+					[5200, 5500],
+				],
+			});
+		});
+
+		it("times only the syllables whose edges line up", () => {
+			expect(apply([["You're"], ["so"], ["beaut", "i", "ful"]])).toEqual({
+				result: { copiedLines: 1, totalLines: 1, untimedWords: 2 },
+				times: [
+					[5000, 5100],
+					[5100, 5200],
+					[0, 0],
+					[0, 0],
+					[5400, 5500],
+				],
+			});
+		});
+
+		it("does not guess syllable timings from an unsplit word", () => {
+			expect(
+				apply(
+					[["You're"], ["so"], ["beau", "ti", "ful"]],
+					[["You're"], ["so"], ["beautiful"]],
+				),
+			).toEqual({
+				result: { copiedLines: 1, totalLines: 1, untimedWords: 3 },
+				times: [
+					[5000, 5100],
+					[5100, 5200],
+					[0, 0],
+					[0, 0],
+					[0, 0],
+				],
+			});
+		});
 	});
 });

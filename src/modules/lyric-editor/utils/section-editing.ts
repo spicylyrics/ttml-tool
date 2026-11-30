@@ -289,15 +289,43 @@ function lcsPairs<T>(
 	return pairs.reverse();
 }
 
-interface Token {
+/** A syllable's place inside its whole word's normalized text. */
+interface Chip {
+	/** Index in `line.words`. */
 	index: number;
-	text: string;
+	from: number;
+	to: number;
 }
 
-const tokensOf = (line: LyricLine): Token[] =>
-	line.words
-		.map((word, index) => ({ index, text: normalizeToken(word.word) }))
-		.filter((token) => token.text);
+/** A whole sung word, however it is split into syllables. */
+interface Token {
+	text: string;
+	chips: Chip[];
+}
+
+/**
+ * Whole words of a line. Syllables join until one ends with a space, so
+ * "beau" + "ti" + "ful " is one word "beautiful", the same as an unsplit one.
+ */
+const tokensOf = (line: LyricLine): Token[] => {
+	const tokens: Token[] = [];
+	let current: Token | undefined;
+	line.words.forEach((word, index) => {
+		const text = normalizeToken(word.word);
+		if (text) {
+			current ??= { text: "", chips: [] };
+			const from = current.text.length;
+			current.chips.push({ index, from, to: from + text.length });
+			current.text += text;
+		}
+		if (current && /\s$/.test(word.word)) {
+			tokens.push(current);
+			current = undefined;
+		}
+	});
+	if (current) tokens.push(current);
+	return tokens;
+};
 
 const matchWords = (target: Token[], source: Token[]) =>
 	lcsPairs(target, source, (a, b) => (a.text === b.text ? 1 : 0));
@@ -311,6 +339,25 @@ function lineMatchScore(target: LyricLine, source: LyricLine) {
 	if (longest === 0) return 0;
 	const matched = matchWords(targetTokens, sourceTokens).length;
 	return matched / longest >= 0.5 ? matched : 0;
+}
+
+/**
+ * Which source syllables time each target syllable of one matched word. A
+ * target syllable is timed only when both its edges fall on source syllable
+ * edges: "beautiful" takes "beau" to "ful", and "beaut" from "beau/ti/ful"
+ * gets nothing rather than a guess.
+ */
+function chipSources(target: Token, source: Token) {
+	const starts = new Map(source.chips.map((chip) => [chip.from, chip.index]));
+	const ends = new Map(source.chips.map((chip) => [chip.to, chip.index]));
+	const result = new Map<number, { start: number; end: number }>();
+	for (const chip of target.chips) {
+		const start = starts.get(chip.from);
+		const end = ends.get(chip.to);
+		if (start !== undefined && end !== undefined)
+			result.set(chip.index, { start, end });
+	}
+	return result;
 }
 
 export interface ApplyTimingsResult {
@@ -354,19 +401,21 @@ export function applySectionTimings(
 		const copy = shifted[sourceIndex];
 		const targetTokens = tokensOf(target);
 		const sourceTokens = tokensOf(source);
-		const matchedWordIndexes = new Map<number, number>();
+		const matchedChips = new Map<number, { start: number; end: number }>();
 		for (const [t, s] of matchWords(targetTokens, sourceTokens)) {
-			matchedWordIndexes.set(targetTokens[t].index, sourceTokens[s].index);
+			for (const [index, from] of chipSources(targetTokens[t], sourceTokens[s]))
+				matchedChips.set(index, from);
 		}
 		target.words.forEach((word, wordIndex) => {
 			if (!word.word.trim()) return;
-			const sourceWordIndex = matchedWordIndexes.get(wordIndex);
+			const from = matchedChips.get(wordIndex);
 			if (
-				sourceWordIndex !== undefined &&
-				isTimedWord(source.words[sourceWordIndex])
+				from &&
+				isTimedWord(source.words[from.start]) &&
+				isTimedWord(source.words[from.end])
 			) {
-				word.startTime = copy.words[sourceWordIndex].startTime;
-				word.endTime = copy.words[sourceWordIndex].endTime;
+				word.startTime = copy.words[from.start].startTime;
+				word.endTime = copy.words[from.end].endTime;
 				return;
 			}
 			// No match: keep whatever sync the word already has.
