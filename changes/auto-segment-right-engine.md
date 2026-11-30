@@ -3,6 +3,6 @@ type: fix
 impact: 3
 highlight: false
 ---
-Auto segment splits with the engine you pick
+Syllable splits follow the song's language
 
-English songs no longer get split like "enou/gh" or "tru/st" by another language's rules after picking an engine
+Split syllables in Import and Auto segment no longer split English like "enou/gh" or "tru/st" with another language's rules
