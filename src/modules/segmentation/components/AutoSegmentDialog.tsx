@@ -29,9 +29,10 @@ export const AutoSegmentDialog = () => {
 	const setSplitEnglish = useSetAtom(segmentationSplitEnglishAtom);
 	const editLyricLines = useSetImmerAtom(lyricLinesAtom);
 	const lyrics = useLyricLinesWhileOpen(open);
-	const { config, isLoading } = useSegmentationConfig();
 	const [selectedEngine, setSelectedEngine] =
 		useState<SegmentationEngineId>(savedEngine);
+	// Load the selected engine's hyphenation patterns, not the saved one's.
+	const { config, isLoading } = useSegmentationConfig(selectedEngine);
 	const suggestedEngine = useMemo(
 		() => detectSyllabificationEngine(lyrics.lyricLines),
 		[lyrics.lyricLines],

@@ -8,7 +8,8 @@ import {
 const lyrics = (text: string) =>
 	[
 		{
-			words: text.split(/\s+/).map((word) => ({ word })),
+			// Each word keeps its trailing space, as in the editor.
+			words: text.split(/(?<=\s)/).map((word) => ({ word })),
 		},
 	] as LyricLine[];
 
@@ -40,6 +41,43 @@ describe("detectSyllabificationEngine", () => {
 				),
 			),
 		).toBe("hyphenation-pl");
+	});
+
+	it("reads an already split song as whole words", () => {
+		// Syllables as the editor stores them: only a word's last syllable
+		// carries the trailing space. Read as "E very me lo dy", franc took
+		// these lines for Dutch.
+		const splitLine = (syllables: string[][]) =>
+			({
+				words: syllables.flatMap((word) =>
+					word.map((syllable, index) => ({
+						word: index === word.length - 1 ? `${syllable} ` : syllable,
+					})),
+				),
+			}) as LyricLine;
+		const song = [
+			splitLine([
+				["We"],
+				["were"],
+				["dan", "cing"],
+				["in"],
+				["the"],
+				["mid", "dle"],
+				["of"],
+				["the"],
+				["sum", "mer"],
+			]),
+			splitLine([
+				["E", "very"],
+				["me", "lo", "dy"],
+				["re", "minds"],
+				["me"],
+				["of"],
+				["you"],
+			]),
+		];
+
+		expect(detectSyllabificationEngine(song)).toBe("prosodic");
 	});
 
 	it("does not guess when there are no lyrics", () => {

@@ -40,6 +40,8 @@ import {
 	loadedAudioSongAtom,
 } from "$/modules/project/song-metadata-state";
 import { useJapaneseDictionary } from "$/modules/romanization/useJapaneseDictionary";
+import { segmentationEngineAtom } from "$/modules/segmentation/states";
+import { detectSyllabificationEngine } from "$/modules/segmentation/utils/detect-syllabification-engine";
 import { segmentWord } from "$/modules/segmentation/utils/segmentation";
 import { useSegmentationConfig } from "$/modules/segmentation/utils/useSegmentationConfig";
 import {
@@ -122,8 +124,21 @@ export const ImportLyricsDialog = () => {
 	const setEnableSpecialPrefix = useSetAtom(enableSpecialPrefixAtom);
 	const setBgLyricPrefix = useSetAtom(bgLyricPrefixAtom);
 	const setConfirmDialog = useSetAtom(confirmDialogAtom);
+	// Split syllables picks the engine the way Auto segment does: from the
+	// lyrics' language first, the saved engine only when that can't be told.
+	// Trusting the saved engine alone split English with Italian patterns for
+	// anyone who once saved Italian.
+	const savedEngine = useAtomValue(segmentationEngineAtom);
+	const detectText = useDeferredValue(text);
+	const splitEngine = useMemo(
+		() =>
+			detectSyllabificationEngine(
+				importTextToLines(detectText, format, false),
+			) ?? savedEngine,
+		[detectText, format, savedEngine],
+	);
 	const { config: segmentationConfig, isLoading: segmentationLoading } =
-		useSegmentationConfig();
+		useSegmentationConfig(splitEngine);
 	// Process lyrics splits Japanese into words with the dictionary.
 	const japaneseDictionary = useJapaneseDictionary(text);
 	// Lyrics that just landed in an empty box, waiting for the Japanese dictionary.
