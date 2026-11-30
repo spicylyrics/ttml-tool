@@ -31,6 +31,13 @@ import { error as logError } from "$/utils/logging";
 
 const TOAST_ID = "restore-last-session";
 const AUDIO_TOAST_ID = "restore-last-session-audio";
+/**
+ * The offer closes on its own after this long (paused while hovered or while
+ * the window is in the background). Letting it close decides nothing: the
+ * autosave stays, so the next launch asks again, and Restore from history
+ * still has it. Only Start fresh marks it as handled.
+ */
+const OFFER_DURATION_MS = 15_000;
 
 /** Desktop only: lets the prompt turn itself off, mirrored in Preferences. */
 const AlwaysRestoreCheckbox = () => {
@@ -66,6 +73,7 @@ export const SessionRestoreOffer = () => {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: once per page load
 	useEffect(() => {
 		let cancelled = false;
+		let stopOfferWatch: (() => void) | undefined;
 
 		const askForAudio = (name: string | undefined) => {
 			const { loadAudio, t } = audio.current;
@@ -192,14 +200,28 @@ export const SessionRestoreOffer = () => {
 							</Flex>
 						</Flex>
 					),
-					{ toastId: TOAST_ID, autoClose: false, closeOnClick: false },
+					{
+						toastId: TOAST_ID,
+						autoClose: OFFER_DURATION_MS,
+						closeOnClick: false,
+					},
 				);
+				// Writing new lyrics answers the question: restore only fills an
+				// empty editor, so the offer gets out of the way.
+				const stopWatching = store.sub(lyricLinesAtom, () => {
+					if (store.get(lyricLinesAtom).lyricLines.length === 0) return;
+					stopWatching();
+					// The change may land mid-render; close the toast after it.
+					setTimeout(() => toast.dismiss(TOAST_ID));
+				});
+				stopOfferWatch = stopWatching;
 			} catch (e) {
 				logError("Failed to look for an autosaved session", e);
 			}
 		})();
 		return () => {
 			cancelled = true;
+			stopOfferWatch?.();
 		};
 	}, []);
 
