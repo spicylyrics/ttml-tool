@@ -61,7 +61,11 @@ export interface MarkupLine {
 	kind: MarkupLineKind;
 	category?: LyricSectionCategory;
 	warning?: MarkupWarning;
-	/** A section whose first main line is a duet line sits on the duet side. */
+	/**
+	 * Sits on the duet side without being a plain duet line: a section whose
+	 * first main line is a duet line, a background line that is also a duet
+	 * line, and a duet line's translation and romanization rows.
+	 */
 	duetSide?: boolean;
 	spans: MarkupSpan[];
 }
@@ -132,12 +136,19 @@ function lyricSpans(
 	line: string,
 	format: LyricMarkupFormat,
 	subs: SubKind[],
-): { spans: MarkupSpan[]; kind: MarkupLineKind; missing?: SubKind } {
+): {
+	spans: MarkupSpan[];
+	kind: MarkupLineKind;
+	/** Has the duet prefix, alone or together with the background one. */
+	duet: boolean;
+	missing?: SubKind;
+} {
 	const spans: MarkupSpan[] = [];
 	const lead = line.match(/^\s*/)?.[0].length ?? 0;
 	if (lead) spans.push({ from: 0, to: lead, type: "text" });
 	let index = lead;
 	let kind: MarkupLineKind = "lyric";
+	let duet = false;
 	const prefixes = format.enableSpecialPrefix
 		? ([
 				[format.bgLyricPrefix, "background"],
@@ -150,7 +161,10 @@ function lyricSpans(
 			if (prefix && line.startsWith(prefix, index)) {
 				spans.push({ from: index, to: index + prefix.length, type: "prefix" });
 				index += prefix.length;
-				if (kind === "lyric") kind = prefixKind;
+				// The importer reads the prefixes in any order, and a line with
+				// both is a background line on the duet side.
+				if (kind === "lyric" || prefixKind === "background") kind = prefixKind;
+				if (prefixKind === "duet") duet = true;
 				found = true;
 			}
 		}
@@ -162,7 +176,7 @@ function lyricSpans(
 		!!format.lineSeparator;
 	if (!sameLine) {
 		spans.push(...bodySpans(line, index, line.length, format.wordSeparator));
-		return { spans, kind };
+		return { spans, kind, duet };
 	}
 	const separator = format.lineSeparator;
 	const cut = line.indexOf(separator, index);
@@ -192,7 +206,7 @@ function lyricSpans(
 	}
 	if (position < line.length)
 		spans.push({ from: position, to: line.length, type: "subText" });
-	return { spans, kind, missing };
+	return { spans, kind, duet, missing };
 }
 
 const wholeLine = (
@@ -255,10 +269,12 @@ export function parseMarkup(
 			continue;
 		}
 
-		const { spans, kind, missing } = lyricSpans(row, format, subs);
+		const { spans, kind, duet, missing } = lyricSpans(row, format, subs);
+		// A plain duet line already sits on the duet side through its kind.
 		result.push({
 			kind,
 			spans,
+			...(duet && kind !== "duet" ? { duetSide: true } : {}),
 			...(missing ? { warning: missingWarning(missing) } : {}),
 		});
 		for (const sub of subRows) {
@@ -266,6 +282,7 @@ export function parseMarkup(
 			result.push({
 				kind: sub,
 				spans: wholeLine(subRow),
+				...(duet ? { duetSide: true } : {}),
 				...(subRow.trim() ? {} : { warning: missingWarning(sub) }),
 			});
 		}
