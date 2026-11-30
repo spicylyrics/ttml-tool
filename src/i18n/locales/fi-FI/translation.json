@@ -1016,7 +1016,8 @@
       },
       "spectrogramHoverSync": "Ajoita hiiren kohdalla",
       "changelog": "Muutosloki ja päivitykset",
-      "projects": "Projektit"
+      "projects": "Projektit",
+      "keyboardShortcuts": "Pikanäppäimet"
     }
   },
   "header": {
@@ -1108,7 +1109,7 @@
       "movePrevWordAndPlay": "Ajoitus - Siirry edelliseen sanaan ja toista",
       "moveNextWordAndPlay": "Ajoitus - Siirry seuraavaan sanaan ja toista",
       "syncStart": "Ajoitus - Aloita",
-      "syncNext": "Ajoitus - Seuraava",
+      "syncNext": "Ajoitus - Lopeta sana ja aloita seuraava",
       "syncEnd": "Ajoitus - Lopeta",
       "toggleWordHighlight": "Ajoitus - Vaihda aktiivisen sanan korostusta",
       "urbanDictionary": "Muokkaus - Hae Urban Dictionarysta",

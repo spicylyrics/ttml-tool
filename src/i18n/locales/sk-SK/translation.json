@@ -1016,7 +1016,8 @@
       },
       "spectrogramHoverSync": "Synchronizovať na pozícii myši",
       "changelog": "Zoznam zmien a aktualizácie",
-      "projects": "Projekty"
+      "projects": "Projekty",
+      "keyboardShortcuts": "Klávesové skratky"
     }
   },
   "header": {
@@ -1108,7 +1109,7 @@
       "movePrevWordAndPlay": "Časovanie – prejsť na predchádzajúce slovo a prehrať",
       "moveNextWordAndPlay": "Časovanie – prejsť na ďalšie slovo a prehrať",
       "syncStart": "Časovanie – Začiatok",
-      "syncNext": "Časovanie – Ďalšie",
+      "syncNext": "Časovanie – Ukončiť slovo a začať ďalšie",
       "syncEnd": "Časovanie – Koniec",
       "toggleWordHighlight": "Časovanie – prepnúť zvýraznenie aktívneho slova",
       "urbanDictionary": "Úpravy – vyhľadať v Urban Dictionary",

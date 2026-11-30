@@ -1016,7 +1016,8 @@
       },
       "spectrogramHoverSync": "Sinkronkan di posisi mouse",
       "changelog": "Log perubahan & pembaruan",
-      "projects": "Proyek"
+      "projects": "Proyek",
+      "keyboardShortcuts": "Pintasan keyboard"
     }
   },
   "header": {
@@ -1108,7 +1109,7 @@
       "movePrevWordAndPlay": "Sinkronisasi - Pindah ke kata sebelumnya dan putar",
       "moveNextWordAndPlay": "Sinkronisasi - Pindah ke kata berikutnya dan putar",
       "syncStart": "Sinkronisasi - Mulai",
-      "syncNext": "Sinkronisasi - Berikutnya",
+      "syncNext": "Sinkronisasi - Akhiri kata dan mulai berikutnya",
       "syncEnd": "Sinkronisasi - Akhiri",
       "toggleWordHighlight": "Sinkronisasi - Alihkan sorotan kata aktif",
       "urbanDictionary": "Edit - Cari di Urban Dictionary",

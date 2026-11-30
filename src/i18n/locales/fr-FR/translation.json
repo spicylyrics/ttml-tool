@@ -1016,7 +1016,8 @@
       },
       "spectrogramHoverSync": "Synchroniser à la position de la souris",
       "changelog": "Journal des modifications et mises à jour",
-      "projects": "Projets"
+      "projects": "Projets",
+      "keyboardShortcuts": "Raccourcis clavier"
     }
   },
   "header": {
@@ -1108,7 +1109,7 @@
       "movePrevWordAndPlay": "Synchronisation - Aller au mot précédent et lire",
       "moveNextWordAndPlay": "Synchronisation - Aller au mot suivant et lire",
       "syncStart": "Synchronisation - Démarrer",
-      "syncNext": "Synchronisation - Suivant",
+      "syncNext": "Synchronisation - Terminer le mot et démarrer le suivant",
       "syncEnd": "Synchronisation - Terminer",
       "toggleWordHighlight": "Synchronisation - Activer/désactiver le surlignage du mot actif",
       "urbanDictionary": "Modifier – Rechercher dans Urban Dictionary",
