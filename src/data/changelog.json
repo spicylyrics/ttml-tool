@@ -1,5 +1,126 @@
 [
 	{
+		"version": "0.25.0-3",
+		"summary": "Copy as text, Time combine",
+		"color": "iris",
+		"date": "2026-11-30",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "feature",
+				"title": "Nudge timings with the keyboard",
+				"body": "`,` and `.` move a word's start or a line, `-` and `=` its end, with `Shift` for 10 times as far and `Alt` for 1 ms",
+				"highlight": true,
+				"impact": 4
+			},
+			{
+				"type": "feature",
+				"title": "Copy lyrics as plain text or for Genius",
+				"body": "**File › Copy as text** shows an editable preview with headers, background vocals and translations as you pick",
+				"highlight": true,
+				"impact": 3
+			},
+			{
+				"type": "feature",
+				"title": "Combine words while syncing",
+				"body": "In Time mode, Shift+click words in a line and right-click **Combine words**; syncing carries on from the combined word",
+				"highlight": true,
+				"impact": 3
+			},
+			{
+				"type": "feature",
+				"title": "Section headers read in more languages",
+				"body": "Headers like [Coro], [Куплет 1], [Nakarat] or [副歌] get the right section type, following Genius's own spellings",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "feature",
+				"title": "Keyboard shortcuts in the Help menu",
+				"body": "Help opens the shortcut list directly, and the Next key's name now says it ends the word and starts the next one",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "change",
+				"title": "Import processes pasted lyrics for new users",
+				"body": "Lyrics you paste or pick are split into words right away, with **Undo** on the toast and a checkbox to turn it off",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "change",
+				"title": "TTML checklist is now Songs to sync",
+				"body": "Same list of songs you plan to sync, under a name that says what it is, and the old name still finds it",
+				"highlight": false,
+				"impact": 1
+			},
+			{
+				"type": "change",
+				"title": "The offer to restore your last session closes on its own",
+				"body": "It goes away after 15 seconds or once you start writing, and asks again next time since nothing was thrown away",
+				"highlight": false,
+				"impact": 1
+			},
+			{
+				"type": "fix",
+				"title": "Syllable splits follow the song's language",
+				"body": "Import and Auto segment no longer split English like \"enou/gh\" or \"tru/st\" with another language's rules",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "A custom accent no longer tints everything",
+				"body": "Gray text, borders and placeholders keep their color, new custom accents start lavender instead of error red",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Romanization reads like Spicy Lyrics",
+				"body": "Korean reads by sound, Japanese groups words the way lyrics write them, and each sentence starts with a capital",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Apply timings works across differently split sections",
+				"body": "A synced chorus split into syllables now copies its timings to a repeat that is split differently or not split yet",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Less jumping around while you work",
+				"body": "The ribbon keeps one height in every mode, Time mode loses the gap above line 1, and preview notices float",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Background duet lines show on the duet side in text editing",
+				"body": "Import and Edit as text now show background duet lines and duet translations on the right, as they will import",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Messages show above open windows",
+				"body": "Notices from a dialog, like Import's, used to appear behind it and now sit on top where you can read and click them",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Messages stay out of the way",
+				"body": "Toasts sit below the title bar on a solid background, and Play without audio asks you to load a file",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.25.0-2",
 		"summary": "Firefox sync, preview offset",
 		"color": "blue",
