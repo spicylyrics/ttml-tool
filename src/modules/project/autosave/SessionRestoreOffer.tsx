@@ -15,6 +15,10 @@ import {
 	markProjectSaved,
 	type ProjectInfo,
 } from "$/modules/project/autosave/autosave";
+import {
+	recordRestoreOffer,
+	shouldOfferRestore,
+} from "$/modules/project/autosave/restore-offer-memory";
 import { readAudioFileAt } from "$/modules/project/folder-project/audio-io";
 import {
 	autosaveEnabledAtom,
@@ -33,9 +37,10 @@ const TOAST_ID = "restore-last-session";
 const AUDIO_TOAST_ID = "restore-last-session-audio";
 /**
  * The offer closes on its own after this long (paused while hovered or while
- * the window is in the background). Letting it close decides nothing: the
- * autosave stays, so the next launch asks again, and Restore from history
- * still has it. Only Start fresh marks it as handled.
+ * the window is in the background). Closing or ignoring it decides nothing
+ * about the autosave, which Restore from history still has, but the same
+ * autosave is only offered twice (see restore-offer-memory); only Start fresh
+ * marks it as handled right away.
  */
 const OFFER_DURATION_MS = 15_000;
 
@@ -156,6 +161,9 @@ export const SessionRestoreOffer = () => {
 					);
 					return;
 				}
+
+				if (!shouldOfferRestore(latest)) return;
+				recordRestoreOffer(latest);
 
 				const { t } = audio.current;
 				toast.info(
