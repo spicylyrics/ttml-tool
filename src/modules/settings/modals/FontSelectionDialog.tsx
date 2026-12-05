@@ -59,11 +59,14 @@ export const FontSelectionDialog = () => {
 				</Flex>
 
 				<Flex direction="column" gap="5" height="calc(100% - 50px)">
-					<FontStyleSection {...state} />
+					{/* The controls keep their size; the list takes whatever is left. */}
+					<Flex direction="column" gap="4" flexShrink="0">
+						<FontStyleSection {...state} />
 
-					<FontSearchSection {...state} />
+						<FontSearchSection {...state} />
 
-					<CustomFontSection {...state} />
+						<CustomFontSection {...state} />
+					</Flex>
 
 					<FontLibrarySection {...state} />
 

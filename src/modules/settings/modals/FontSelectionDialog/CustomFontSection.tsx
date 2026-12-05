@@ -1,6 +1,7 @@
 import { Delete20Regular } from "@fluentui/react-icons";
 import { Button, Flex, IconButton, Text } from "@radix-ui/themes";
 import { Panel } from "$/components/Panel";
+import { fontStack } from "./fontHelpers";
 import type { FontSelection } from "./useFontSelection";
 export const CustomFontSection = ({
 	t,
@@ -19,10 +20,7 @@ export const CustomFontSection = ({
 					<Text size="1" weight="bold" style={{ color: "var(--accent-11)" }}>
 						{t("settings.appearance.customFontActive", "Local custom font")}
 					</Text>
-					<Text
-						size="3"
-						style={{ fontFamily: `"${customFontName}", sans-serif` }}
-					>
+					<Text size="3" style={{ fontFamily: fontStack(customFontName) }}>
 						{customFontName}
 					</Text>
 				</Flex>
@@ -30,10 +28,8 @@ export const CustomFontSection = ({
 					<Button
 						variant="solid"
 						size="1"
-						onClick={() =>
-							handleSelectFont(`"${customFontName}", sans-serif`, false)
-						}
-						disabled={appFont === `"${customFontName}", sans-serif`}
+						onClick={() => handleSelectFont(fontStack(customFontName))}
+						disabled={appFont === fontStack(customFontName)}
 					>
 						{t("common.apply", "Apply")}
 					</Button>

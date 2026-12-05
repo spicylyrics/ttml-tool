@@ -16,10 +16,10 @@ export const FontStyleSection = ({
 	| "appFontStyle"
 	| "setAppFontStyle"
 >) => (
-	<Panel tone="sunken" style={{ padding: "var(--space-7)" }}>
+	<Panel tone="sunken" style={{ padding: "var(--space-4)" }}>
 		<Grid columns="2" gap="6" width="100%">
-			<Flex direction="column" gap="3">
-				<Text size="4" weight="bold" mb="2">
+			<Flex direction="column" gap="2">
+				<Text size="3" weight="bold">
 					{t("settings.appearance.fontWeight", "Font weight")}
 				</Text>
 				<OptionPicker
@@ -41,8 +41,8 @@ export const FontStyleSection = ({
 					]}
 				/>
 			</Flex>
-			<Flex direction="column" gap="3">
-				<Text size="4" weight="bold" mb="2">
+			<Flex direction="column" gap="2">
+				<Text size="3" weight="bold">
 					{t("settings.appearance.fontStyle", "Font style")}
 				</Text>
 				<OptionPicker

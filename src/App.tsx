@@ -45,6 +45,10 @@ import { useTranslation } from "react-i18next";
 import { Bounce, cssTransition, ToastContainer, toast } from "react-toastify";
 import semverGt from "semver/functions/gt";
 import { DidYouKnowHints } from "$/modules/did-you-know/DidYouKnowHints";
+import {
+	googleFontFromStack,
+	loadGoogleFont,
+} from "$/modules/settings/modals/FontSelectionDialog/googleFonts";
 import { backgroundGradients } from "$/modules/settings/states/gradients";
 import {
 	accentColorAtom,
@@ -298,25 +302,11 @@ function App() {
 	const vSelection = useAtomValue(advSelectionColorAtom);
 	const appLayoutOrder = useAtomValue(appLayoutOrderAtom);
 	useEffect(() => {
-		// Extract font name from appFont string (e.g., '"Inter", sans-serif' -> 'Inter')
-		const match = appFont.match(/"([^"]+)"/);
-		if (match) {
-			const fontName = match[1];
-			// Only load if it's not the custom font and not a system default
-			if (
-				fontName !== customFontName &&
-				!["MiSans", "Inter", "system-ui"].includes(fontName)
-			) {
-				const fontId = `google-font-${fontName.replace(/\s+/g, "-")}`;
-				if (!document.getElementById(fontId)) {
-					const link = document.createElement("link");
-					link.id = fontId;
-					link.rel = "stylesheet";
-					// Load Regular(400), Bold(700) and their Italic versions
-					link.href = `https://fonts.googleapis.com/css2?family=${fontName.replace(/\s+/g, "+")}:ital,wght@0,400;0,700;1,400;1,700&display=swap`;
-					document.head.appendChild(link);
-				}
-			}
+		// Only a font picked from the library is fetched. Default stacks, system
+		// fonts and imports (even one named like a library font) are not.
+		const libraryFont = googleFontFromStack(appFont);
+		if (libraryFont && libraryFont !== customFontName) {
+			loadGoogleFont(libraryFont);
 		}
 	}, [appFont, customFontName]);
 

@@ -12,7 +12,8 @@ import {
 	DEFAULT_APP_FONT,
 } from "../../states/index.ts";
 import { GOOGLE_FONTS, SYSTEM_FONTS } from "./catalog";
-import { filterFonts, getImportedFontName } from "./fontHelpers";
+import { filterFonts, fontStack, getImportedFontName } from "./fontHelpers";
+import { createInstalledFontCheck } from "./installedFonts";
 export function useFontSelection() {
 	const { t } = useTranslation();
 	const [isOpen, setIsOpen] = useAtom(fontSelectionDialogAtom);
@@ -26,18 +27,16 @@ export function useFontSelection() {
 	const filteredGoogleFonts = useMemo(() => {
 		return filterFonts(GOOGLE_FONTS, searchQuery);
 	}, [searchQuery]);
+	// The catalog is a wish list; only offer what this machine actually has.
+	const installedSystemFonts = useMemo(
+		() => SYSTEM_FONTS.filter(createInstalledFontCheck()),
+		[],
+	);
 	const filteredSystemFonts = useMemo(() => {
-		return filterFonts(SYSTEM_FONTS, searchQuery);
-	}, [searchQuery]);
-	const handleSelectFont = (fontFamily: string, isGoogleFont = true) => {
-		if (isGoogleFont) {
-			setAppFont(`"${fontFamily}", sans-serif`);
-			// Ensure it's loaded - simple way is to touch a hidden element or just rely on CSS injection
-		} else {
-			setAppFont(fontFamily);
-		}
-		// setIsOpen(false); // Keep it open for user to "preview" maybe?
-	};
+		return filterFonts(installedSystemFonts, searchQuery);
+	}, [installedSystemFonts, searchQuery]);
+	/** `stack` is saved as given. App.tsx loads a library font once it's the saved font. */
+	const handleSelectFont = (stack: string) => setAppFont(stack);
 	const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
@@ -48,7 +47,7 @@ export function useFontSelection() {
 			const fontName = getImportedFontName(file.name);
 			setCustomFontData(dataUrl);
 			setCustomFontName(fontName);
-			setAppFont(`"${fontName}", sans-serif`);
+			setAppFont(fontStack(fontName));
 			toast.success(
 				t("settings.appearance.fontImportSuccess", "Font imported"),
 			);
