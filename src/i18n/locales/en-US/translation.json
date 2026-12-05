@@ -167,6 +167,10 @@
     "splitHint": "Marks syllables with the word separator, using your segmentation settings and learned splits. Fix any marks in the text before importing.",
     "splitDone": "Syllables marked. Check them before importing.",
     "splitNothing": "Nothing to split.",
+    "processNothing": "Nothing to change.",
+    "autoProcess": "Process lyrics when you paste or pick them",
+    "autoProcessed": "Lyrics processed.",
+    "undoProcess": "Undo",
     "restoreOriginal": "Restore original text",
     "sectionsTitle": "Section headers",
     "sectionsFound": "{count, plural, one {# header found} other {# headers found}}",
@@ -255,6 +259,41 @@
       "invalid": "Pattern isn't valid"
     }
   },
+  "copyAsText": {
+    "menu": "Copy as text...",
+    "title": "Copy as text",
+    "description": "Copy the lyrics as plain text, set up for where you paste them.",
+    "textLabel": "Text to copy",
+    "editHint": "Edit the text here before copying if you need to.",
+    "editedHint": "Changing a setting rebuilds the text and drops your edits.",
+    "style": "Style",
+    "styles": {
+      "plain": "Plain text",
+      "genius": "Genius",
+      "custom": "Custom"
+    },
+    "headers": "Section headers",
+    "sectionGaps": "Blank line between sections",
+    "voiceTags": "Bold duet lines, italic background vocals",
+    "background": "Background vocals",
+    "backgroundOptions": {
+      "inline": "After their line",
+      "inlineHint": "In parentheses at the end of the line they go with",
+      "ownLine": "On their own line",
+      "ownLineHint": "In parentheses on a line of their own",
+      "omit": "Leave out"
+    },
+    "lines": "Lines",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Translation",
+      "romanization": "Romanization"
+    },
+    "linesHint": "Each line is replaced, like a Genius translation page. Lines without one stay as they are.",
+    "keepOriginal": "Original line above each",
+    "copied": "Copied the lyrics",
+    "copyFailed": "Couldn't copy the lyrics"
+  },
   "editAsText": {
     "menuItem": "Edit as text...",
     "title": "Edit as text",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "delete": {
+      "title": "Delete \"{name}\"?",
+      "description": "This can't be undone.",
+      "confirm": "Delete"
+    },
     "useMetadataName": {
       "title": "Use metadata name?",
       "description": "Use \"{name}\" as the file name?"
     },
     "newFile": {
       "title": "Start new lyrics?",
-      "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new file?"
+      "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new file?",
+      "descriptionLoaded": "This closes the lyrics that are open. Start new lyrics?"
     },
     "untimedLyrics": {
       "title": "Untimed lyrics found",
@@ -540,7 +585,6 @@
       "displayOptions": "Display options",
       "showTimestamps": "Show timestamps",
       "highlightActiveWord": "Highlight active word",
-      "enableGlowAnimation": "Enable glow animation",
       "highlightErrors": "Highlight errors",
       "showPerWordRomanization": "Show per-word romanization",
       "startSync": "Start",
@@ -600,7 +644,9 @@
         "interval": "Save every (minutes)",
         "intervalDesc": "Minimum time between snapshots. Your latest changes are still saved after every edit.",
         "limit": "Snapshots to keep",
-        "limitDesc": "How many snapshots to keep for each song. The oldest are deleted first."
+        "limitDesc": "How many snapshots to keep for each song. The oldest are deleted first.",
+        "restoreAutomatically": "Restore unsaved work automatically",
+        "restoreAutomaticallyDesc": "Skip the prompt on launch and reopen what you had when you last closed with unsaved changes."
       },
       "customBackground": "Custom background",
       "customBackgroundDesc": "Choose an image to use as the background.",
@@ -895,7 +941,8 @@
       "palette": "Color palette",
       "paletteCustom": "Custom",
       "gradientEditorDesc": "A position of 0.0 is the quietest part and 1.0 the loudest. Brighter colors at higher positions usually read best.",
-      "addStop": "Add color stop"
+      "addStop": "Add color stop",
+      "stopPosition": "Stop position"
     },
     "preview": {
       "vsync": "Smooth preview (every frame)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Show a romanization field on each word.",
       "showTimestampsDesc": "Show start and end times on each word.",
       "highlightActiveWordDesc": "Highlight the word that is playing right now.",
-      "enableGlowAnimationDesc": "Fill each word with a glow as it plays.",
       "showPerWordRomanizationDesc": "Show each word's romanization under it.",
       "previewPanelDesc": "Show a live lyric preview next to the word list.",
       "bgLyricSyncDesc": "How G and H treat background lines while syncing.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Show a frame rate counter on the preview.",
       "previewModeDesc": "Choose which preview the Preview tab shows.",
       "spicyBackgroundDesc": "What shows behind the Spicy preview.",
-      "fadeWidthDesc": "How soft the edge of the highlight is as a word fills in the Standard and Toxi previews."
+      "fadeWidthDesc": "How soft the edge of the highlight is as a word fills in the Standard and Toxi previews.",
+      "spicyPreviewOffset": "Spicy preview offset",
+      "spicyPreviewOffsetDesc": "Milliseconds the Spicy preview runs ahead of the sound. The Spicy Lyrics extension runs about 100 ms ahead, so 100 makes the preview look like it."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Advanced segmentation…",
       "learnedSplits": "Learned splits…",
       "syncLineTimestamps": "Fit lines to their words",
-      "ttmlChecklist": "TTML checklist",
+      "ttmlChecklist": "Songs to sync",
       "tool": "Tools",
       "importLyric": {
         "import": "Import lyrics..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Sync at mouse position",
       "changelog": "Changelog & updates",
-      "projects": "Projects"
+      "projects": "Projects",
+      "keyboardShortcuts": "Keyboard shortcuts"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Timing - Move to previous word and play",
       "moveNextWordAndPlay": "Timing - Move to next word and play",
       "syncStart": "Timing - Start",
-      "syncNext": "Timing - Next",
+      "syncNext": "Timing - End word and start the next",
       "syncEnd": "Timing - End",
       "toggleWordHighlight": "Timing - Toggle active word highlight",
       "urbanDictionary": "Edit - Look up in Urban Dictionary",
       "urbanDictionarySync": "Timing - Look up in Urban Dictionary",
       "moveFirstWordAndPlay": "Timing - Move to first word and play",
       "moveLastWordAndPlay": "Timing - Move to last word and play",
+      "nudgeEarlier": "Timing - Nudge start earlier",
+      "nudgeLater": "Timing - Nudge start later",
+      "nudgeEndEarlier": "Timing - Nudge end earlier",
+      "nudgeEndLater": "Timing - Nudge end later",
       "playPause": "Playback - Play/pause",
       "seekForward": "Playback - Seek forward",
       "seekBackward": "Playback - Seek backward",
@@ -1187,6 +1240,9 @@
     "seekStep": "Seek by",
     "seekStepDesc": "How far each press jumps. Hold the key to keep seeking.",
     "seekStepUnit": "s",
+    "nudgeStep": "Nudge by",
+    "nudgeStepDesc": "How far each press moves the selected word's start or end, or the selected lines in Edit mode. Shift moves 10 times as far, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "Also on this key",
     "closePanel": "Close"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Unsupported file format: {ext}",
     "openFileFailed": "Failed to open file",
+    "noLyricsInFile": "No lyrics found in {name}",
     "linkedProjectInvalidPath": "The selected files cannot be linked. Choose a .ttml file and an audio file on a local drive. Network shares are not supported.",
     "linkedProjectBackupFailed": "Could not back up the original TTML file, so it was not overwritten",
     "linkedProjectNoBackup": "No backup found for this project",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Apply {applied} of {total} timings starting here",
     "timingsApplied": "{count, plural, one {Applied timing to # line.} other {Applied timing to # lines.}}",
     "partialTimingCopy": "Only {applied} of {total} source timings fit before the end of the lyrics.",
+    "timingCopyOriginalTimes": "Nothing above is timed, so the copied lines kept their original times.",
     "wordTimingMismatch": "{count, plural, one {# line had a different word count, so only matching word positions were copied.} other {# lines had different word counts, so only matching word positions were copied.}}",
     "insertLine": "Insert new line here",
     "insertWord": "Insert word here…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Release to load"
   },
+  "sessionRestore": {
+    "title": "Pick up where you left off?",
+    "note": "Your last autosaved lyrics are still here: {name}.",
+    "restore": "Restore",
+    "dismiss": "Start fresh",
+    "always": "Always restore automatically",
+    "audioNamed": "Your lyrics are back. Load {name} again to keep syncing.",
+    "audio": "Your lyrics are back. Load the audio again to keep syncing.",
+    "chooseAudio": "Choose audio",
+    "later": "Later",
+    "auto": "Restored your unsaved work from last time."
+  },
   "historyRestoreDialog": {
     "loadError": "Failed to load history",
     "confirm": {
@@ -1727,12 +1797,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML checklist",
+    "title": "Songs to sync",
     "description": "Keep track of songs and ideas you want to sync later.",
     "songPlaceholder": "Song title *",
     "artistPlaceholder": "Artist (optional)",
     "notesPlaceholder": "Notes, version, source, or timing idea (optional)",
-    "add": "Add to checklist",
+    "add": "Add song",
     "save": "Save",
     "cancel": "Cancel",
     "empty": "No future TTMLs yet. Add the next song before the idea disappears.",
@@ -1741,8 +1811,8 @@
     "hideCompleted": "Hide completed",
     "markDone": "Done",
     "reopen": "Reopen",
-    "edit": "Edit checklist item",
-    "delete": "Delete checklist item"
+    "edit": "Edit song",
+    "delete": "Delete song"
   },
   "autoSegmentDialog": {
     "title": "Auto segment",

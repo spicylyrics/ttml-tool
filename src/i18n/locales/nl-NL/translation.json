@@ -167,6 +167,10 @@
     "splitHint": "Markeert lettergrepen met het woordscheidingsteken, volgens je segmentatie-instellingen en geleerde splitsingen. Corrigeer de markeringen in de tekst voordat je importeert.",
     "splitDone": "Lettergrepen gemarkeerd. Controleer ze voordat je importeert.",
     "splitNothing": "Niets om te splitsen.",
+    "processNothing": "Niets te wijzigen.",
+    "autoProcess": "Songtekst verwerken bij plakken of kiezen",
+    "autoProcessed": "Songtekst verwerkt.",
+    "undoProcess": "Ongedaan maken",
     "restoreOriginal": "Oorspronkelijke tekst herstellen",
     "sectionsTitle": "Sectiekoppen",
     "sectionsFound": "{count, plural, one {# kop gevonden} other {# koppen gevonden}}",
@@ -255,6 +259,41 @@
       "invalid": "Patroon is ongeldig"
     }
   },
+  "copyAsText": {
+    "menu": "Kopiëren als tekst...",
+    "title": "Kopiëren als tekst",
+    "description": "Kopieer de songtekst als platte tekst, opgemaakt voor de plek waar je hem plakt.",
+    "textLabel": "Tekst om te kopiëren",
+    "editHint": "Pas de tekst hier aan voordat je kopieert als dat nodig is.",
+    "editedHint": "Een instelling wijzigen bouwt de tekst opnieuw op en gooit je aanpassingen weg.",
+    "style": "Stijl",
+    "styles": {
+      "plain": "Platte tekst",
+      "genius": "Genius",
+      "custom": "Aangepast"
+    },
+    "headers": "Sectiekoppen",
+    "sectionGaps": "Lege regel tussen secties",
+    "voiceTags": "Duetregels vet, achtergrondzang cursief",
+    "background": "Achtergrondzang",
+    "backgroundOptions": {
+      "inline": "Na hun regel",
+      "inlineHint": "Tussen haakjes aan het eind van de regel waar ze bij horen",
+      "ownLine": "Op een eigen regel",
+      "ownLineHint": "Tussen haakjes op een aparte regel",
+      "omit": "Weglaten"
+    },
+    "lines": "Regels",
+    "linesOptions": {
+      "original": "Origineel",
+      "translation": "Vertaling",
+      "romanization": "Romanisatie"
+    },
+    "linesHint": "Elke regel wordt vervangen, zoals op een vertaalpagina van Genius. Regels zonder blijven zoals ze zijn.",
+    "keepOriginal": "Originele regel boven elke regel",
+    "copied": "Songtekst gekopieerd",
+    "copyFailed": "Kan de songtekst niet kopiëren"
+  },
   "editAsText": {
     "menuItem": "Bewerken als tekst...",
     "title": "Bewerken als tekst",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Annuleren",
     "confirm": "Bevestigen",
+    "delete": {
+      "title": "\"{name}\" verwijderen?",
+      "description": "Dit kan niet ongedaan worden gemaakt.",
+      "confirm": "Verwijderen"
+    },
     "useMetadataName": {
       "title": "Naam uit metagegevens gebruiken?",
       "description": "\"{name}\" als bestandsnaam gebruiken?"
     },
     "newFile": {
       "title": "Nieuwe songtekst beginnen?",
-      "description": "Je hebt niet-opgeslagen wijzigingen. Als je doorgaat, zullen deze wijzigingen verloren gaan. Weet je zeker dat je een nieuw bestand wilt aanmaken?"
+      "description": "Je hebt niet-opgeslagen wijzigingen. Als je doorgaat, zullen deze wijzigingen verloren gaan. Weet je zeker dat je een nieuw bestand wilt aanmaken?",
+      "descriptionLoaded": "De geopende songtekst wordt gesloten. Nieuwe songtekst beginnen?"
     },
     "untimedLyrics": {
       "title": "Songtekst zonder timing",
@@ -540,7 +585,6 @@
       "displayOptions": "Weergaveopties",
       "showTimestamps": "Tijdstempels weergeven",
       "highlightActiveWord": "Actief woord markeren",
-      "enableGlowAnimation": "Gloedanimatie inschakelen",
       "highlightErrors": "Fouten markeren",
       "showPerWordRomanization": "Romanisatie per woord tonen",
       "startSync": "Start",
@@ -600,7 +644,9 @@
         "interval": "Opslaan om de (minuten)",
         "intervalDesc": "Minimale tijd tussen momentopnamen. Je laatste wijzigingen worden nog steeds na elke bewerking opgeslagen.",
         "limit": "Aantal te bewaren momentopnamen",
-        "limitDesc": "Hoeveel momentopnamen per nummer bewaard blijven. De oudste worden eerst verwijderd."
+        "limitDesc": "Hoeveel momentopnamen per nummer bewaard blijven. De oudste worden eerst verwijderd.",
+        "restoreAutomatically": "Niet-opgeslagen werk automatisch herstellen",
+        "restoreAutomaticallyDesc": "Sla de vraag bij het opstarten over en open wat je had bij de laatste keer afsluiten met niet-opgeslagen wijzigingen."
       },
       "customBackground": "Aangepaste achtergrond",
       "customBackgroundDesc": "Kies een afbeelding om als achtergrond te gebruiken.",
@@ -895,7 +941,8 @@
       "palette": "Kleurenpalet",
       "paletteCustom": "Aangepast",
       "gradientEditorDesc": "Positie 0.0 is het zachtste deel en 1.0 het luidste. Heldere kleuren op hogere posities zijn meestal het duidelijkst.",
-      "addStop": "Kleurstop toevoegen"
+      "addStop": "Kleurstop toevoegen",
+      "stopPosition": "Positie van het kleurpunt"
     },
     "preview": {
       "vsync": "Vloeiend voorbeeld (elk frame)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Toon een romanisatieveld bij elk woord.",
       "showTimestampsDesc": "Toon begin- en eindtijden bij elk woord.",
       "highlightActiveWordDesc": "Markeer het woord dat nu speelt.",
-      "enableGlowAnimationDesc": "Vul elk woord met een gloed terwijl het speelt.",
       "showPerWordRomanizationDesc": "Toon de romanisatie van elk woord eronder.",
       "previewPanelDesc": "Toon een live voorbeeld van de tekst naast de woordenlijst.",
       "bgLyricSyncDesc": "Hoe G en H met achtergrondregels omgaan tijdens het synchroniseren.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Toon een framerateteller op het voorbeeld.",
       "previewModeDesc": "Kies welk voorbeeld het tabblad Voorbeeld toont.",
       "spicyBackgroundDesc": "Wat er achter het Spicy-voorbeeld te zien is.",
-      "fadeWidthDesc": "Hoe zacht de rand van de markering is terwijl een woord vult in de Standard- en Toxi-voorbeelden."
+      "fadeWidthDesc": "Hoe zacht de rand van de markering is terwijl een woord vult in de Standard- en Toxi-voorbeelden.",
+      "spicyPreviewOffset": "Spicy-voorbeeldverschuiving",
+      "spicyPreviewOffsetDesc": "Milliseconden dat het Spicy-voorbeeld voorloopt op het geluid. De Spicy Lyrics-extensie loopt ongeveer 100 ms voor, dus met 100 ziet het voorbeeld er hetzelfde uit."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Geavanceerd splitsen…",
       "learnedSplits": "Geleerde splitsingen…",
       "syncLineTimestamps": "Regeltijden afstemmen op woorden",
-      "ttmlChecklist": "TTML-controlelijst",
+      "ttmlChecklist": "Nummers om te timen",
       "tool": "Hulpmiddelen",
       "importLyric": {
         "import": "Songteksten importeren..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Synchroniseren op muispositie",
       "changelog": "Wijzigingslogboek en updates",
-      "projects": "Projecten"
+      "projects": "Projecten",
+      "keyboardShortcuts": "Sneltoetsen"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Timing - Naar vorig woord en afspelen",
       "moveNextWordAndPlay": "Timing - Naar volgend woord en afspelen",
       "syncStart": "Timing - Start",
-      "syncNext": "Timing - Volgende",
+      "syncNext": "Timing - Woord beëindigen en volgende starten",
       "syncEnd": "Timing - Einde",
       "toggleWordHighlight": "Timing - Markering actief woord aan/uit",
       "urbanDictionary": "Bewerken - Opzoeken in Urban Dictionary",
       "urbanDictionarySync": "Timing - Opzoeken in Urban Dictionary",
       "moveFirstWordAndPlay": "Timing - Naar eerste woord en afspelen",
       "moveLastWordAndPlay": "Timing - Naar laatste woord en afspelen",
+      "nudgeEarlier": "Timing - Begin iets eerder",
+      "nudgeLater": "Timing - Begin iets later",
+      "nudgeEndEarlier": "Timing - Einde iets eerder",
+      "nudgeEndLater": "Timing - Einde iets later",
       "playPause": "Afspelen - Afspelen/pauzeren",
       "seekForward": "Afspelen - Vooruit",
       "seekBackward": "Afspelen - Achteruit",
@@ -1187,6 +1240,9 @@
     "seekStep": "Springen met",
     "seekStepDesc": "Hoe ver elke druk springt. Houd de toets ingedrukt om door te gaan.",
     "seekStepUnit": "s",
+    "nudgeStep": "Verschuiven met",
+    "nudgeStepDesc": "Hoe ver elke druk het begin of einde van het geselecteerde woord verschuift, of de geselecteerde regels in de bewerkmodus. Shift verschuift 10 keer zo ver, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "Ook op deze toets",
     "closePanel": "Sluiten"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Niet-ondersteunde bestandsindeling: {ext}",
     "openFileFailed": "Kan bestand niet openen",
+    "noLyricsInFile": "Geen songtekst gevonden in {name}",
     "linkedProjectInvalidPath": "De geselecteerde bestanden kunnen niet worden gekoppeld. Kies een .ttml-bestand en een audiobestand op een lokaal station. Netwerkshares worden niet ondersteund.",
     "linkedProjectBackupFailed": "Er kon geen back-up worden gemaakt van het originele TTML-bestand, dus het werd niet overschreven",
     "linkedProjectNoBackup": "Er is geen back-up gevonden voor dit project",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Vanaf hier {applied} van {total} timings toepassen",
     "timingsApplied": "{count, plural, one {Timing toegepast op # regel.} other {Timing toegepast op # regels.}}",
     "partialTimingCopy": "Slechts {applied} van {total} brontimings passen vóór het einde van de songtekst.",
+    "timingCopyOriginalTimes": "Erboven is niets getimed, dus de gekopieerde regels hielden hun oorspronkelijke tijden.",
     "wordTimingMismatch": "{count, plural, one {# regel had een ander aantal woorden; alleen overeenkomende woordposities zijn gekopieerd.} other {# regels hadden een ander aantal woorden; alleen overeenkomende woordposities zijn gekopieerd.}}",
     "insertLine": "Voeg hier een nieuwe regel in",
     "insertWord": "Woord hier invoegen…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Loslaten om te laden"
   },
+  "sessionRestore": {
+    "title": "Verdergaan waar je gebleven was?",
+    "note": "Je laatst automatisch opgeslagen songtekst staat er nog: {name}.",
+    "restore": "Herstellen",
+    "dismiss": "Opnieuw beginnen",
+    "always": "Altijd automatisch herstellen",
+    "audioNamed": "Je songtekst is terug. Laad {name} opnieuw om verder te synchroniseren.",
+    "audio": "Je songtekst is terug. Laad de audio opnieuw om verder te synchroniseren.",
+    "chooseAudio": "Audio kiezen",
+    "later": "Later",
+    "auto": "Je niet-opgeslagen werk van de vorige keer is hersteld."
+  },
   "historyRestoreDialog": {
     "loadError": "Kon geschiedenis niet laden",
     "confirm": {
@@ -1727,12 +1797,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML-controlelijst",
+    "title": "Nummers om te timen",
     "description": "Houd nummers en ideeën bij die je later wilt synchroniseren.",
     "songPlaceholder": "Titel van het nummer *",
     "artistPlaceholder": "Artiest (optioneel)",
     "notesPlaceholder": "Opmerkingen, versie, bron of timingidee (optioneel)",
-    "add": "Toevoegen aan controlelijst",
+    "add": "Nummer toevoegen",
     "save": "Opslaan",
     "cancel": "Annuleren",
     "empty": "Nog geen geplande TTML's. Voeg het volgende nummer toe voordat je het idee vergeet.",
@@ -1741,8 +1811,8 @@
     "hideCompleted": "Voltooide items verbergen",
     "markDone": "Klaar",
     "reopen": "Heropenen",
-    "edit": "Controlelijstitem bewerken",
-    "delete": "Controlelijstitem verwijderen"
+    "edit": "Nummer bewerken",
+    "delete": "Nummer verwijderen"
   },
   "autoSegmentDialog": {
     "title": "Automatisch splitsen",

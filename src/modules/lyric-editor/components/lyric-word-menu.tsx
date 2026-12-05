@@ -29,11 +29,7 @@ import {
 	combineWordsIgnoreCaseAtom,
 } from "../tools/combine-words-options";
 import { getWordCombinationSelection } from "../tools/replace-word-combination";
-import {
-	combineMatchingWordSequences,
-	combineSelectedWords,
-	getCombineWordSelection,
-} from "../utils/combine-words";
+import { applyCombine } from "../utils/apply-combine";
 import {
 	deleteWordsFromLines,
 	normalizeLineTime,
@@ -189,31 +185,9 @@ export const LyricWordMenu = ({
 					const combineImmediately = combineShiftClickRef.current;
 					combineShiftClickRef.current = false;
 					if (combineImmediately) {
-						editLyricLines((state) => {
-							const sourceLine = state.lyricLines[lineIndex];
-							if (!sourceLine) return;
-
-							const selectedWordIds = store.get(selectedWordsAtom);
-							const selection = getCombineWordSelection(
-								sourceLine.words,
-								selectedWordIds,
-							);
-							if (!selection) return;
-
-							if (combineApplyToAll && selection.isContiguous) {
-								for (const line of state.lyricLines) {
-									line.words = combineMatchingWordSequences(
-										line.words,
-										selection.words,
-										combineIgnoreCase,
-									);
-								}
-							} else {
-								sourceLine.words = combineSelectedWords(
-									sourceLine.words,
-									selectedWordIds,
-								);
-							}
+						applyCombine(store, lineIndex, {
+							applyToAll: combineApplyToAll,
+							ignoreCase: combineIgnoreCase,
 						});
 						return;
 					}

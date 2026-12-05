@@ -1,5 +1,5 @@
 import { getLearnedWordParts } from "$/modules/segmentation/utils/learned-rules";
-import { type LyricWord, newLyricWord } from "$/types/ttml";
+import { type LyricLine, type LyricWord, newLyricWord } from "$/types/ttml";
 
 export interface CombineWordSelection {
 	firstIndex: number;
@@ -53,11 +53,26 @@ export function combineRomanWords(words: LyricWord[]): string {
 	return result;
 }
 
+const isUntimed = (word: LyricWord) =>
+	word.startTime === 0 && word.endTime === 0;
+
+/**
+ * The span of the parts that have timing, so combining a synced syllable with
+ * one not synced yet doesn't end the word at 0. A word synced mid-way can have
+ * no end yet; the result never ends before it starts.
+ */
+function combinedTiming(words: LyricWord[]) {
+	const timed = words.filter((word) => !isUntimed(word));
+	if (timed.length === 0) return { startTime: 0, endTime: 0 };
+	const startTime = Math.min(...timed.map((word) => word.startTime));
+	const endTime = Math.max(...timed.map((word) => word.endTime));
+	return { startTime, endTime: Math.max(startTime, endTime) };
+}
+
 function createCombinedWord(words: LyricWord[]): LyricWord {
 	const combinedWord = newLyricWord();
 	combinedWord.word = words.map((word) => word.word).join("");
-	combinedWord.startTime = words[0].startTime;
-	combinedWord.endTime = words[words.length - 1].endTime;
+	Object.assign(combinedWord, combinedTiming(words));
 	combinedWord.romanWord = combineRomanWords(words);
 	return combinedWord;
 }
@@ -123,4 +138,52 @@ export function combineMatchingWordSequences(
 	}
 
 	return matched ? result : words;
+}
+
+export interface CombineOptions {
+	/** Also combine the same run of words everywhere it appears. */
+	applyToAll: boolean;
+	ignoreCase: boolean;
+}
+
+/** Where a word starts in its line's text; combining never moves text. */
+const textOffset = (words: readonly LyricWord[], index: number) =>
+	words.slice(0, index).reduce((sum, word) => sum + word.word.length, 0);
+
+/**
+ * Combines the selected words of one line, or with `applyToAll` (contiguous
+ * selections only) the same run in every line. Returns the new lines and the
+ * combined word in the source line, so it can stay selected.
+ */
+export function combineSelection(
+	lines: readonly LyricLine[],
+	lineIndex: number,
+	selectedWordIds: ReadonlySet<string>,
+	options: CombineOptions,
+): { lines: LyricLine[]; combinedId: string | undefined } | null {
+	const source = lines[lineIndex];
+	if (!source) return null;
+	const selection = getCombineWordSelection(source.words, selectedWordIds);
+	if (!selection) return null;
+	const everywhere = options.applyToAll && selection.isContiguous;
+	const next = lines.map((line, index) => {
+		const words = everywhere
+			? combineMatchingWordSequences(
+					line.words,
+					selection.words,
+					options.ignoreCase,
+				)
+			: index === lineIndex
+				? combineSelectedWords(line.words, selectedWordIds)
+				: line.words;
+		return words === line.words ? line : { ...line, words };
+	});
+
+	const start = textOffset(source.words, selection.firstIndex);
+	const oldIds = new Set(source.words.map((word) => word.id));
+	const combined = next[lineIndex].words.find(
+		(word, index, words) =>
+			!oldIds.has(word.id) && textOffset(words, index) === start,
+	);
+	return { lines: next, combinedId: combined?.id };
 }

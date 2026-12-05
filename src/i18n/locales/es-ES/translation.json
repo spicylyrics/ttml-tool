@@ -167,6 +167,10 @@
     "splitHint": "Marca las sílabas con el separador de palabras según tus ajustes de segmentación y tus divisiones aprendidas. Corrige las marcas en el texto antes de importar.",
     "splitDone": "Sílabas marcadas. Revísalas antes de importar.",
     "splitNothing": "No hay nada que dividir.",
+    "processNothing": "No hay nada que cambiar.",
+    "autoProcess": "Procesar la letra al pegarla o elegirla",
+    "autoProcessed": "Letra procesada.",
+    "undoProcess": "Deshacer",
     "restoreOriginal": "Restaurar texto original",
     "sectionsTitle": "Encabezados de sección",
     "sectionsFound": "{count, plural, one {# encabezado encontrado} many {# encabezados encontrados} other {# encabezados encontrados}}",
@@ -255,6 +259,41 @@
       "invalid": "El patrón no es válido"
     }
   },
+  "copyAsText": {
+    "menu": "Copiar como texto...",
+    "title": "Copiar como texto",
+    "description": "Copia la letra como texto sin formato, preparada para donde la vayas a pegar.",
+    "textLabel": "Texto que se copiará",
+    "editHint": "Si lo necesitas, edita el texto aquí antes de copiarlo.",
+    "editedHint": "Cambiar un ajuste vuelve a generar el texto y descarta tus cambios.",
+    "style": "Estilo",
+    "styles": {
+      "plain": "Texto sin formato",
+      "genius": "Genius",
+      "custom": "Personalizado"
+    },
+    "headers": "Encabezados de sección",
+    "sectionGaps": "Línea en blanco entre secciones",
+    "voiceTags": "Negrita para líneas a dúo, cursiva para voces de fondo",
+    "background": "Voces de fondo",
+    "backgroundOptions": {
+      "inline": "Tras su línea",
+      "inlineHint": "Entre paréntesis al final de la línea a la que acompañan",
+      "ownLine": "En su propia línea",
+      "ownLineHint": "Entre paréntesis en una línea aparte",
+      "omit": "Omitir"
+    },
+    "lines": "Líneas",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Traducción",
+      "romanization": "Romanización"
+    },
+    "linesHint": "Cada línea se reemplaza, como en una página de traducción de Genius. Las líneas sin una se quedan igual.",
+    "keepOriginal": "Línea original encima de cada una",
+    "copied": "Letra copiada",
+    "copyFailed": "No se pudo copiar la letra"
+  },
   "editAsText": {
     "menuItem": "Editar como texto...",
     "title": "Editar como texto",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Cancelar",
     "confirm": "Confirmar",
+    "delete": {
+      "title": "¿Eliminar \"{name}\"?",
+      "description": "Esta acción no se puede deshacer.",
+      "confirm": "Eliminar"
+    },
     "useMetadataName": {
       "title": "¿Usar nombre de metadatos?",
       "description": "¿Usar «{name}» como nombre de archivo?"
     },
     "newFile": {
       "title": "¿Empezar una letra nueva?",
-      "description": "Tienes cambios sin guardar. Si continúas, se perderán. ¿Seguro que quieres crear un archivo nuevo?"
+      "description": "Tienes cambios sin guardar. Si continúas, se perderán. ¿Seguro que quieres crear un archivo nuevo?",
+      "descriptionLoaded": "Se cerrará la letra abierta. ¿Empezar una letra nueva?"
     },
     "untimedLyrics": {
       "title": "Letra sin sincronizar",
@@ -540,7 +585,6 @@
       "displayOptions": "Opciones de visualización",
       "showTimestamps": "Mostrar marcas de tiempo",
       "highlightActiveWord": "Resaltar palabra activa",
-      "enableGlowAnimation": "Habilitar animación luminosa",
       "highlightErrors": "Resaltar errores",
       "showPerWordRomanization": "Mostrar romanización por palabra",
       "startSync": "Iniciar",
@@ -600,7 +644,9 @@
         "interval": "Guardar cada (minutos)",
         "intervalDesc": "Tiempo mínimo entre instantáneas. Tus últimos cambios se siguen guardando tras cada edición.",
         "limit": "Instantáneas para conservar",
-        "limitDesc": "Cuántas instantáneas conservar por canción. Las más antiguas se eliminan primero."
+        "limitDesc": "Cuántas instantáneas conservar por canción. Las más antiguas se eliminan primero.",
+        "restoreAutomatically": "Restaurar el trabajo sin guardar automáticamente",
+        "restoreAutomaticallyDesc": "Omite la pregunta al iniciar y reabre lo que tenías al cerrar por última vez con cambios sin guardar."
       },
       "customBackground": "Fondo personalizado",
       "customBackgroundDesc": "Elige una imagen para usarla como fondo.",
@@ -895,7 +941,8 @@
       "palette": "Paleta de colores",
       "paletteCustom": "Personalizada",
       "gradientEditorDesc": "La posición 0,0 representa el sonido más tenue y 1,0 el más fuerte. Los colores más claros en posiciones altas suelen facilitar la lectura.",
-      "addStop": "Añadir punto de color"
+      "addStop": "Añadir punto de color",
+      "stopPosition": "Posición de la parada"
     },
     "preview": {
       "vsync": "Vista previa fluida (cada fotograma)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Muestra un campo de romanización en cada palabra.",
       "showTimestampsDesc": "Muestra el tiempo de inicio y fin en cada palabra.",
       "highlightActiveWordDesc": "Resalta la palabra que se está reproduciendo.",
-      "enableGlowAnimationDesc": "Llena cada palabra con un brillo mientras suena.",
       "showPerWordRomanizationDesc": "Muestra la romanización de cada palabra debajo de ella.",
       "previewPanelDesc": "Muestra una vista previa en vivo de la letra junto a la lista de palabras.",
       "bgLyricSyncDesc": "Cómo tratan G y H las líneas de voces de fondo al sincronizar.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Muestra un contador de fotogramas por segundo en la vista previa.",
       "previewModeDesc": "Elige qué vista previa muestra la pestaña Vista previa.",
       "spicyBackgroundDesc": "Lo que se muestra detrás de la vista previa de Spicy.",
-      "fadeWidthDesc": "Qué tan suave es el borde del resaltado mientras se llena una palabra en las vistas previas Standard y Toxi."
+      "fadeWidthDesc": "Qué tan suave es el borde del resaltado mientras se llena una palabra en las vistas previas Standard y Toxi.",
+      "spicyPreviewOffset": "Desfase de la vista previa de Spicy",
+      "spicyPreviewOffsetDesc": "Milisegundos que la vista previa de Spicy se adelanta al sonido. La extensión de Spicy Lyrics se adelanta unos 100 ms, así que 100 hace que la vista previa se vea igual."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Segmentación avanzada…",
       "learnedSplits": "Divisiones aprendidas...",
       "syncLineTimestamps": "Ajustar las líneas a sus palabras",
-      "ttmlChecklist": "Lista de verificación TTML",
+      "ttmlChecklist": "Canciones por sincronizar",
       "tool": "Herramientas",
       "importLyric": {
         "import": "Importar letras..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Sincronizar en la posición del ratón",
       "changelog": "Registro de cambios y actualizaciones",
-      "projects": "Proyectos"
+      "projects": "Proyectos",
+      "keyboardShortcuts": "Atajos de teclado"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Sincronización: pasar a la palabra anterior y reproducir",
       "moveNextWordAndPlay": "Sincronización: pasar a la siguiente palabra y reproducir",
       "syncStart": "Sincronización - Iniciar",
-      "syncNext": "Sincronización - Siguiente",
+      "syncNext": "Sincronización - Terminar palabra e iniciar la siguiente",
       "syncEnd": "Sincronización - Finalizar",
       "toggleWordHighlight": "Sincronización: alternar resaltado de palabra activa",
       "urbanDictionary": "Editar - Buscar en Urban Dictionary",
       "urbanDictionarySync": "Sincronización: buscar en Urban Dictionary",
       "moveFirstWordAndPlay": "Sincronización - Ir a la primera palabra y reproducir",
       "moveLastWordAndPlay": "Sincronización - Ir a la última palabra y reproducir",
+      "nudgeEarlier": "Sincronización - Adelantar el inicio",
+      "nudgeLater": "Sincronización - Retrasar el inicio",
+      "nudgeEndEarlier": "Sincronización - Adelantar el final",
+      "nudgeEndLater": "Sincronización - Retrasar el final",
       "playPause": "Reproducción - Reproducir/pausar",
       "seekForward": "Reproducción - Avanzar",
       "seekBackward": "Reproducción - Retroceder",
@@ -1187,6 +1240,9 @@
     "seekStep": "Saltar",
     "seekStepDesc": "Cuánto salta cada pulsación. Mantén la tecla para seguir avanzando.",
     "seekStepUnit": "s",
+    "nudgeStep": "Mover en",
+    "nudgeStepDesc": "Cuánto mueve cada pulsación el inicio o el final de la palabra seleccionada, o las líneas seleccionadas en el modo Edición. Shift mueve 10 veces más, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "También en esta tecla",
     "closePanel": "Cerrar"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Formato de archivo no compatible: {ext}",
     "openFileFailed": "No se pudo abrir el archivo",
+    "noLyricsInFile": "No se encontró letra en {name}",
     "linkedProjectInvalidPath": "Los archivos seleccionados no se pueden vincular. Elige un archivo .ttml y un archivo de audio en una unidad local. Los recursos compartidos de red no son compatibles.",
     "linkedProjectBackupFailed": "No se pudo hacer una copia de seguridad del archivo TTML original, así que no se sobrescribió",
     "linkedProjectNoBackup": "No se encontró ninguna copia de seguridad de este proyecto",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Aplicar {applied} de {total} tiempos comenzando aquí",
     "timingsApplied": "{count, plural, one {Tiempos aplicados a # línea.} many {Tiempos aplicados a # líneas.} other {Tiempos aplicados a # líneas.}}",
     "partialTimingCopy": "Solo {applied} de {total} tiempos de origen encajan antes del final de la letra.",
+    "timingCopyOriginalTimes": "No hay nada con tiempo por encima, así que las líneas copiadas conservaron sus tiempos originales.",
     "wordTimingMismatch": "{count, plural, one {# línea tenía un número distinto de palabras; solo se copiaron las posiciones coincidentes.} many {# líneas tenían un número distinto de palabras; solo se copiaron las posiciones coincidentes.} other {# líneas tenían un número distinto de palabras; solo se copiaron las posiciones coincidentes.}}",
     "insertLine": "Insertar nueva línea aquí",
     "insertWord": "Insertar palabra aquí…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Soltar para cargar"
   },
+  "sessionRestore": {
+    "title": "¿Continuar donde lo dejaste?",
+    "note": "Tu última letra autoguardada sigue aquí: {name}.",
+    "restore": "Restaurar",
+    "dismiss": "Empezar de cero",
+    "always": "Restaurar siempre automáticamente",
+    "audioNamed": "Tu letra ha vuelto. Carga {name} de nuevo para seguir sincronizando.",
+    "audio": "Tu letra ha vuelto. Carga el audio de nuevo para seguir sincronizando.",
+    "chooseAudio": "Elegir audio",
+    "later": "Más tarde",
+    "auto": "Se ha restaurado tu trabajo sin guardar de la última vez."
+  },
   "historyRestoreDialog": {
     "loadError": "No se pudo cargar el historial",
     "confirm": {
@@ -1727,7 +1797,7 @@
     }
   },
   "ttmlChecklist": {
-    "title": "Lista de verificación TTML",
+    "title": "Canciones por sincronizar",
     "description": "Apunta canciones e ideas que quieras sincronizar más adelante.",
     "songPlaceholder": "Título de la canción *",
     "artistPlaceholder": "Artista (opcional)",

@@ -214,6 +214,24 @@ describe("shortcut normalization and dispatch", () => {
 		expect(callback).toHaveBeenCalledOnce();
 	});
 
+	it("behind an open dialog only bindings that opt in run", () => {
+		const editor = vi.fn();
+		const tap = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyG"], editor));
+		cleanups.push(keyboard.registerKeyBindings(["KeyG"], tap, false, true));
+		Object.assign(document, { querySelector: () => ({}) });
+		cleanups.push(() => Reflect.deleteProperty(document, "querySelector"));
+		key("keydown", "KeyG");
+		key("keyup", "KeyG");
+		expect(tap).toHaveBeenCalledOnce();
+		expect(editor).not.toHaveBeenCalled();
+		Reflect.deleteProperty(document, "querySelector");
+		key("keydown", "KeyG");
+		key("keyup", "KeyG");
+		expect(editor).toHaveBeenCalledOnce();
+		expect(tap).toHaveBeenCalledTimes(2);
+	});
+
 	it.each([
 		"INPUT",
 		"TEXTAREA",
@@ -398,6 +416,23 @@ describe("shortcut recording and storage", () => {
 		key("keyup", "Escape");
 		key("keyup", "ControlLeft");
 		expect(await recording).toEqual(["Control", "Escape"]);
+	});
+
+	it("keeps a modifier that was already held when recording began", async () => {
+		const recording = keyboard.recordShortcut();
+		// No ControlLeft keydown reaches the recorder, only the flag on the event.
+		key("keydown", "KeyP", 0, { ctrlKey: true });
+		key("keyup", "KeyP", 0, { ctrlKey: true });
+		expect(await recording).toEqual(["Control", "KeyP"]);
+	});
+
+	it("keeps listening after a modifier alone, so it can't be saved by itself", async () => {
+		const recording = keyboard.recordShortcut();
+		key("keydown", "ShiftLeft");
+		key("keyup", "ShiftLeft");
+		key("keydown", "KeyK");
+		key("keyup", "KeyK");
+		expect(await recording).toEqual(["KeyK"]);
 	});
 
 	it("ignores the key release that opened the recorder", async () => {

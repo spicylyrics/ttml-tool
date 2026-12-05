@@ -167,6 +167,10 @@
     "splitHint": "Heceleri, bölme ayarlarınıza ve öğrenilen bölmelere göre kelime ayırıcıyla işaretler. İçe aktarmadan önce işaretleri metinde düzeltin.",
     "splitDone": "Heceler işaretlendi. İçe aktarmadan önce kontrol edin.",
     "splitNothing": "Bölünecek bir şey yok.",
+    "processNothing": "Değiştirilecek bir şey yok.",
+    "autoProcess": "Sözleri yapıştırınca veya seçince işle",
+    "autoProcessed": "Sözler işlendi.",
+    "undoProcess": "Geri al",
     "restoreOriginal": "Orijinal metni geri yükle",
     "sectionsTitle": "Bölüm başlıkları",
     "sectionsFound": "{count, plural, one {# başlık bulundu} other {# başlık bulundu}}",
@@ -255,6 +259,41 @@
       "invalid": "Desen geçerli değil"
     }
   },
+  "copyAsText": {
+    "menu": "Metin olarak kopyala...",
+    "title": "Metin olarak kopyala",
+    "description": "Sözleri, yapıştıracağın yere göre düzenlenmiş düz metin olarak kopyala.",
+    "textLabel": "Kopyalanacak metin",
+    "editHint": "Gerekirse kopyalamadan önce metni burada düzenle.",
+    "editedHint": "Bir ayarı değiştirmek metni yeniden oluşturur ve düzenlemelerini siler.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Düz metin",
+      "genius": "Genius",
+      "custom": "Özel"
+    },
+    "headers": "Bölüm başlıkları",
+    "sectionGaps": "Bölümler arasında boş satır",
+    "voiceTags": "Düet satırları kalın, arka vokaller italik",
+    "background": "Arka vokaller",
+    "backgroundOptions": {
+      "inline": "Kendi satırlarından sonra",
+      "inlineHint": "Eşlik ettikleri satırın sonunda parantez içinde",
+      "ownLine": "Ayrı bir satırda",
+      "ownLineHint": "Kendi satırlarında parantez içinde",
+      "omit": "Dahil etme"
+    },
+    "lines": "Satırlar",
+    "linesOptions": {
+      "original": "Orijinal",
+      "translation": "Çeviri",
+      "romanization": "Romanizasyon"
+    },
+    "linesHint": "Her satır, Genius çeviri sayfasındaki gibi değiştirilir. Çevirisi olmayan satırlar olduğu gibi kalır.",
+    "keepOriginal": "Her birinin üstünde orijinal satır",
+    "copied": "Sözler kopyalandı",
+    "copyFailed": "Sözler kopyalanamadı"
+  },
   "editAsText": {
     "menuItem": "Metin olarak düzenle...",
     "title": "Metin olarak düzenle",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "İptal",
     "confirm": "Onayla",
+    "delete": {
+      "title": "\"{name}\" silinsin mi?",
+      "description": "Bu işlem geri alınamaz.",
+      "confirm": "Sil"
+    },
     "useMetadataName": {
       "title": "Meta verilerdeki ad kullanılsın mı?",
       "description": "Dosya ismi \"{name}\" olarak kullanılsın mı?"
     },
     "newFile": {
       "title": "Yeni şarkı sözlerine başlansın mı?",
-      "description": "Kaydedilmemiş değişiklikleriniz var. Eğer devam ederseniz, bunlar kaybolacak. Yeni bir dosya oluşturmak istediğinize emin misiniz?"
+      "description": "Kaydedilmemiş değişiklikleriniz var. Eğer devam ederseniz, bunlar kaybolacak. Yeni bir dosya oluşturmak istediğinize emin misiniz?",
+      "descriptionLoaded": "Açık olan sözler kapatılacak. Yeni söz başlatılsın mı?"
     },
     "untimedLyrics": {
       "title": "Zamanlanmamış sözler bulundu",
@@ -540,7 +585,6 @@
       "displayOptions": "Görünüm seçenekleri",
       "showTimestamps": "Zaman damgalarını göster",
       "highlightActiveWord": "Etkin kelimeyi vurgula",
-      "enableGlowAnimation": "Parlama animasyonunu etkinleştir",
       "highlightErrors": "Hataları vurgula",
       "showPerWordRomanization": "Kelimelerin Latin harflerine çevirisini göster",
       "startSync": "Başlat",
@@ -600,7 +644,9 @@
         "interval": "Kayıt aralığı (dakika)",
         "intervalDesc": "Anlık görüntüler arasındaki en kısa süre. Son değişiklikleriniz yine de her düzenlemeden sonra kaydedilir.",
         "limit": "Tutulacak anlık görüntü sayısı",
-        "limitDesc": "Her şarkı için tutulacak anlık görüntü sayısı. En eskiler önce silinir."
+        "limitDesc": "Her şarkı için tutulacak anlık görüntü sayısı. En eskiler önce silinir.",
+        "restoreAutomatically": "Kaydedilmemiş çalışmayı otomatik geri yükle",
+        "restoreAutomaticallyDesc": "Açılışta soruyu atlar ve kaydedilmemiş değişikliklerle en son kapattığında elindekini yeniden açar."
       },
       "customBackground": "Özel arka plan",
       "customBackgroundDesc": "Arka plan olarak kullanılacak bir resim seçin.",
@@ -895,7 +941,8 @@
       "palette": "Renk paleti",
       "paletteCustom": "Özel",
       "gradientEditorDesc": "0.0 konumu en sessiz, 1.0 en yüksek sesli kısımdır. Yüksek konumlarda daha parlak renkler genellikle daha okunaklıdır.",
-      "addStop": "Renk noktası ekle"
+      "addStop": "Renk noktası ekle",
+      "stopPosition": "Durak konumu"
     },
     "preview": {
       "vsync": "Akıcı önizleme (her kare)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Her kelimede Latin harflerine çeviri alanı gösterir.",
       "showTimestampsDesc": "Her kelimenin başlangıç ve bitiş zamanını gösterir.",
       "highlightActiveWordDesc": "O anda çalan kelimeyi vurgular.",
-      "enableGlowAnimationDesc": "Her kelimeyi çalarken parıltıyla doldurur.",
       "showPerWordRomanizationDesc": "Her kelimenin altında Latin harflerine çevirisini gösterir.",
       "previewPanelDesc": "Kelime listesinin yanında şarkı sözlerinin canlı önizlemesini gösterir.",
       "bgLyricSyncDesc": "G ve H'nin senkronizasyon sırasında arka vokal satırlarını nasıl ele aldığı.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Önizlemede kare hızı sayacı gösterir.",
       "previewModeDesc": "Önizleme sekmesinin hangi önizlemeyi göstereceğini seçin.",
       "spicyBackgroundDesc": "Spicy önizlemesinin arkasında ne görüneceği.",
-      "fadeWidthDesc": "Standard ve Toxi önizlemelerinde bir kelime dolarken vurgunun kenarının ne kadar yumuşak olacağı."
+      "fadeWidthDesc": "Standard ve Toxi önizlemelerinde bir kelime dolarken vurgunun kenarının ne kadar yumuşak olacağı.",
+      "spicyPreviewOffset": "Spicy önizleme kaydırması",
+      "spicyPreviewOffsetDesc": "Spicy önizlemesinin sesin kaç milisaniye önünde çalıştığı. Spicy Lyrics uzantısı yaklaşık 100 ms öndedir, bu yüzden 100 önizlemeyi ona benzetir."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Gelişmiş bölme…",
       "learnedSplits": "Öğrenilen bölmeler…",
       "syncLineTimestamps": "Satırları kelimelerine uydur",
-      "ttmlChecklist": "TTML yapılacaklar listesi",
+      "ttmlChecklist": "Zamanlanacak şarkılar",
       "tool": "Araçlar",
       "importLyric": {
         "import": "Şarkı sözlerini içe aktar..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Fare konumunda senkronize et",
       "changelog": "Değişiklik günlüğü ve güncellemeler",
-      "projects": "Projeler"
+      "projects": "Projeler",
+      "keyboardShortcuts": "Klavye kısayolları"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Zamanlama - Önceki kelimeye geç ve oynat",
       "moveNextWordAndPlay": "Zamanlama - Sonraki kelimeye geç ve oynat",
       "syncStart": "Zamanlama - Başlat",
-      "syncNext": "Zamanlama - Sonraki",
+      "syncNext": "Zamanlama - Kelimeyi bitir ve sonrakini başlat",
       "syncEnd": "Zamanlama - Bitir",
       "toggleWordHighlight": "Zamanlama - Etkin kelime vurgusunu aç/kapat",
       "urbanDictionary": "Düzenle - Urban Dictionary'de ara",
       "urbanDictionarySync": "Zamanlama - Urban Dictionary'de ara",
       "moveFirstWordAndPlay": "Zamanlama - İlk kelimeye geç ve oynat",
       "moveLastWordAndPlay": "Zamanlama - Son kelimeye geç ve oynat",
+      "nudgeEarlier": "Zamanlama - Başlangıcı biraz öne al",
+      "nudgeLater": "Zamanlama - Başlangıcı biraz geri al",
+      "nudgeEndEarlier": "Zamanlama - Bitişi biraz öne al",
+      "nudgeEndLater": "Zamanlama - Bitişi biraz geri al",
       "playPause": "Oynatma - Oynat/duraklat",
       "seekForward": "Oynatma - İleri git",
       "seekBackward": "Oynatma - Geri git",
@@ -1187,6 +1240,9 @@
     "seekStep": "Atlama miktarı",
     "seekStepDesc": "Her basışta ne kadar atlanır. Devam etmek için tuşu basılı tutun.",
     "seekStepUnit": "sn",
+    "nudgeStep": "Kaydırma adımı",
+    "nudgeStepDesc": "Her basışın seçili kelimenin başlangıcını veya bitişini, Düzenleme modunda seçili satırları ne kadar kaydıracağı. Shift 10 kat daha fazla, Alt 1 ms kaydırır.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "Bu tuşta ayrıca",
     "closePanel": "Kapat"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Desteklenmeyen dosya biçimi: {ext}",
     "openFileFailed": "Dosya açılamadı",
+    "noLyricsInFile": "{name} içinde söz bulunamadı",
     "linkedProjectInvalidPath": "Seçilen dosyalar bağlanamıyor. Yerel sürücüde bir .ttml dosyası ve bir ses dosyası seçin. Ağ paylaşımları desteklenmez.",
     "linkedProjectBackupFailed": "Orijinal TTML dosyası yedeklenemediği için üzerine yazılmadı",
     "linkedProjectNoBackup": "Bu proje için yedek bulunamadı",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Buradan başlayarak {total} zamanlamadan {applied} tanesini uygula",
     "timingsApplied": "{count, plural, one {# satıra} other {# satıra}} zamanlama uygulandı.",
     "partialTimingCopy": "Şarkı sözlerinin sonuna kadar {total} kaynak zamanlamasından yalnızca {applied} tanesi sığıyor.",
+    "timingCopyOriginalTimes": "Yukarıda zamanlanmış satır yok, bu yüzden kopyalanan satırlar özgün zamanlarını korudu.",
     "wordTimingMismatch": "{count, plural, one {# satırda kelime sayısı farklıydı; yalnızca eşleşen kelime konumları kopyalandı.} other {# satırda kelime sayısı farklıydı; yalnızca eşleşen kelime konumları kopyalandı.}}",
     "insertLine": "Buraya yeni satır ekle",
     "insertWord": "Buraya kelime ekle…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Yüklemek için bırakın"
   },
+  "sessionRestore": {
+    "title": "Kaldığın yerden devam edilsin mi?",
+    "note": "Son otomatik kaydedilen söz metni hâlâ burada: {name}.",
+    "restore": "Geri yükle",
+    "dismiss": "Sıfırdan başla",
+    "always": "Her zaman otomatik geri yükle",
+    "audioNamed": "Söz metni geri geldi. Senkronize etmeye devam etmek için {name} dosyasını yeniden yükle.",
+    "audio": "Söz metni geri geldi. Senkronize etmeye devam etmek için sesi yeniden yükle.",
+    "chooseAudio": "Ses seç",
+    "later": "Sonra",
+    "auto": "Geçen seferki kaydedilmemiş çalışman geri yüklendi."
+  },
   "historyRestoreDialog": {
     "loadError": "Geçmiş yüklenemedi",
     "confirm": {
@@ -1727,12 +1797,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML yapılacaklar listesi",
+    "title": "Zamanlanacak şarkılar",
     "description": "Daha sonra senkronize etmek istediğiniz şarkıları ve fikirleri takip edin.",
     "songPlaceholder": "Şarkı adı *",
     "artistPlaceholder": "Sanatçı (isteğe bağlı)",
     "notesPlaceholder": "Notlar, sürüm, kaynak veya zamanlama fikri (isteğe bağlı)",
-    "add": "Yapılacaklar listesine ekle",
+    "add": "Şarkı ekle",
     "save": "Kaydet",
     "cancel": "İptal",
     "empty": "Henüz planlanan TTML yok. Fikir aklınızdan uçmadan sıradaki şarkıyı ekleyin.",
@@ -1741,8 +1811,8 @@
     "hideCompleted": "Tamamlananları gizle",
     "markDone": "Bitti",
     "reopen": "Yeniden aç",
-    "edit": "Yapılacaklar listesi öğesini düzenle",
-    "delete": "Yapılacaklar listesi öğesini sil"
+    "edit": "Şarkıyı düzenle",
+    "delete": "Şarkıyı sil"
   },
   "autoSegmentDialog": {
     "title": "Otomatik bölme",

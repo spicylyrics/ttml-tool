@@ -1,5 +1,5 @@
 import { atom, type ExtractAtomValue } from "jotai";
-import { atomWithStorage } from "jotai/utils";
+import { atomWithStorage, createJSONStorage } from "jotai/utils";
 import { type EffectsMode, usesLiteEffects } from "../logic/effects-mode";
 import { clampGlassBlur } from "../logic/glass-blur";
 import { atomWithMigratedStorage } from "./migrated-storage";
@@ -40,8 +40,23 @@ export const showLineRomanizationAtom = atomWithStorage(
 	true,
 );
 
-export const autosaveEnabledAtom = atomWithStorage("autosaveEnabled", true);
+export const autosaveEnabledAtom = atomWithStorage(
+	"autosaveEnabled",
+	true,
+	undefined,
+	{
+		getOnInit: true,
+	},
+);
 export const autosaveIntervalAtom = atomWithStorage("autosaveInterval", 10);
+/** Desktop: skip the restore prompt and reopen the unsaved session on launch. */
+export const restoreSessionAutomaticallyAtom = atomWithStorage(
+	"restoreSessionAutomatically",
+	false,
+	undefined,
+	// Read once at launch before anything subscribes, so it must not start at the default.
+	{ getOnInit: true },
+);
 export const autosaveLimitAtom = atomWithStorage("autosaveLimit", 10);
 export const folderProjectsEnabledAtom = atomWithStorage(
 	"folderProjectsEnabled",
@@ -96,11 +111,6 @@ export const highlightActiveWordAtom = atomWithStorage(
 	true,
 );
 
-export const enableSyncGlowAnimationAtom = atomWithStorage(
-	"enableSyncGlowAnimation",
-	false,
-);
-
 export const highlightErrorsAtom = atomWithStorage("highlightErrors", true);
 
 export const smartLastWordAtom = atomWithStorage("smartLastWord", false);
@@ -148,9 +158,45 @@ export const useCustomAccentAtom = atomWithStorage<boolean>(
 	false,
 );
 
+/** Lavender, so a fresh custom accent doesn't read as an error. */
+export const DEFAULT_CUSTOM_ACCENT = "#b19eef";
+/** The old default, kept for people who turned the custom accent on without picking a color. */
+const LEGACY_CUSTOM_ACCENT = "#e5484d";
+
+/** Picks the stored custom accent, or the old red for someone who enabled it without picking one. */
+export function resolveStoredCustomAccent(
+	storage: Pick<Storage, "getItem">,
+): string {
+	const raw = storage.getItem("customAccentColor");
+	if (raw === null) {
+		return storage.getItem("useCustomAccent") === "true"
+			? LEGACY_CUSTOM_ACCENT
+			: DEFAULT_CUSTOM_ACCENT;
+	}
+	try {
+		const parsed: unknown = JSON.parse(raw);
+		if (typeof parsed === "string") return parsed;
+	} catch {
+		// Fall through to the default.
+	}
+	return DEFAULT_CUSTOM_ACCENT;
+}
+
 export const customAccentColorAtom = atomWithStorage<string>(
 	"customAccentColor",
-	"#e5484d",
+	DEFAULT_CUSTOM_ACCENT,
+	{
+		...createJSONStorage<string>(),
+		getItem: () => {
+			try {
+				return resolveStoredCustomAccent(window.localStorage);
+			} catch {
+				// Storage can be unavailable in private browsing.
+				return DEFAULT_CUSTOM_ACCENT;
+			}
+		},
+	},
+	{ getOnInit: true },
 );
 
 export const useCustomGradientAtom = atomWithStorage<boolean>(

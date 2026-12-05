@@ -186,6 +186,17 @@
 	text-align: right;
 }
 
+/* Background and translation rows on the duet side indent from the right. */
+.editor :global(.cm-line.lm-duet.lm-background) {
+	padding-left: var(--space-3);
+	padding-right: calc(var(--space-4) + 1.5em);
+}
+
+.editor :global(.cm-line.lm-duet.lm-sub) {
+	padding-left: var(--space-3);
+	padding-right: calc(var(--space-4) + 1em);
+}
+
 .editor :global(.cm-line.lm-sub) {
 	padding-left: calc(var(--space-3) + 1em);
 	color: var(--gray-11);

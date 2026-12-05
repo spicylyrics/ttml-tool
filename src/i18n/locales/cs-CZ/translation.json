@@ -167,6 +167,10 @@
     "splitHint": "Označí slabiky oddělovačem slov podle vašeho nastavení dělení a naučených dělení. Před importem opravte značky přímo v textu.",
     "splitDone": "Slabiky označeny. Před importem je zkontrolujte.",
     "splitNothing": "Není co rozdělit.",
+    "processNothing": "Není co měnit.",
+    "autoProcess": "Zpracovat text po vložení nebo výběru",
+    "autoProcessed": "Text zpracován.",
+    "undoProcess": "Zpět",
     "restoreOriginal": "Obnovit původní text",
     "sectionsTitle": "Záhlaví sekcí",
     "sectionsFound": "{count, plural, one {Nalezeno # záhlaví} few {Nalezena # záhlaví} many {Nalezeno # záhlaví} other {Nalezeno # záhlaví}}",
@@ -255,6 +259,41 @@
       "invalid": "Vzor není platný"
     }
   },
+  "copyAsText": {
+    "menu": "Kopírovat jako text...",
+    "title": "Kopírovat jako text",
+    "description": "Zkopírujte text písně jako prostý text upravený pro místo, kam ho vložíte.",
+    "textLabel": "Text ke zkopírování",
+    "editHint": "Před zkopírováním můžete text tady upravit.",
+    "editedHint": "Změna nastavení text znovu vytvoří a vaše úpravy zahodí.",
+    "style": "Styl",
+    "styles": {
+      "plain": "Prostý text",
+      "genius": "Genius",
+      "custom": "Vlastní"
+    },
+    "headers": "Záhlaví sekcí",
+    "sectionGaps": "Prázdný řádek mezi sekcemi",
+    "voiceTags": "Tučně duetní řádky, kurzívou doprovodné vokály",
+    "background": "Doprovodné vokály",
+    "backgroundOptions": {
+      "inline": "Za svým řádkem",
+      "inlineHint": "V závorkách na konci řádku, ke kterému patří",
+      "ownLine": "Na vlastním řádku",
+      "ownLineHint": "V závorkách na samostatném řádku",
+      "omit": "Vynechat"
+    },
+    "lines": "Řádky",
+    "linesOptions": {
+      "original": "Původní",
+      "translation": "Překlad",
+      "romanization": "Romanizace"
+    },
+    "linesHint": "Každý řádek se nahradí, jako na stránce s překladem na Genius. Řádky bez něj zůstanou beze změny.",
+    "keepOriginal": "Původní řádek nad každým",
+    "copied": "Text zkopírován",
+    "copyFailed": "Text se nepodařilo zkopírovat"
+  },
   "editAsText": {
     "menuItem": "Upravit jako text...",
     "title": "Upravit jako text",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Zrušit",
     "confirm": "Potvrdit",
+    "delete": {
+      "title": "Smazat „{name}“?",
+      "description": "Tuto akci nelze vrátit zpět.",
+      "confirm": "Smazat"
+    },
     "useMetadataName": {
       "title": "Použít název z metadat?",
       "description": "Použít jako název souboru \"{name}\"?"
     },
     "newFile": {
       "title": "Začít nový text písně?",
-      "description": "Máte neuložené změny. Pokud budete pokračovat, tyto změny budou ztraceny. Opravdu chcete vytvořit nový soubor?"
+      "description": "Máte neuložené změny. Pokud budete pokračovat, tyto změny budou ztraceny. Opravdu chcete vytvořit nový soubor?",
+      "descriptionLoaded": "Otevřené texty se zavřou. Začít nové texty?"
     },
     "untimedLyrics": {
       "title": "Chybějící časování",
@@ -540,7 +585,6 @@
       "displayOptions": "Možnosti zobrazení",
       "showTimestamps": "Zobrazit časové značky",
       "highlightActiveWord": "Zvýraznit aktivní slovo",
-      "enableGlowAnimation": "Povolit animaci záře",
       "highlightErrors": "Zvýraznit chyby",
       "showPerWordRomanization": "Zobrazit přepis slov do latinky",
       "startSync": "Začátek",
@@ -600,7 +644,9 @@
         "interval": "Ukládat každých (minuty)",
         "intervalDesc": "Nejkratší doba mezi snímky. Poslední změny se i tak ukládají po každé úpravě.",
         "limit": "Počet snímků k uchování",
-        "limitDesc": "Kolik snímků uchovat pro každou skladbu. Nejstarší se mažou jako první."
+        "limitDesc": "Kolik snímků uchovat pro každou skladbu. Nejstarší se mažou jako první.",
+        "restoreAutomatically": "Obnovit neuloženou práci automaticky",
+        "restoreAutomaticallyDesc": "Přeskočí dotaz při spuštění a znovu otevře, co jste měli při posledním zavření s neuloženými změnami."
       },
       "customBackground": "Vlastní pozadí",
       "customBackgroundDesc": "Vyberte obrázek, který chcete použít jako pozadí.",
@@ -895,7 +941,8 @@
       "palette": "Barevná paleta",
       "paletteCustom": "Vlastní",
       "gradientEditorDesc": "Pozice 0.0 odpovídá nejtišší části a 1.0 nejhlasitější. U vyšších hodnot bývají nejčitelnější jasnější barvy.",
-      "addStop": "Přidat barevný bod"
+      "addStop": "Přidat barevný bod",
+      "stopPosition": "Pozice zarážky"
     },
     "preview": {
       "vsync": "Plynulý náhled (každý snímek)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Zobrazit pole přepisu do latinky u každého slova.",
       "showTimestampsDesc": "Zobrazit u každého slova čas začátku a konce.",
       "highlightActiveWordDesc": "Zvýraznit slovo, které právě hraje.",
-      "enableGlowAnimationDesc": "Během přehrávání postupně rozzářit každé slovo.",
       "showPerWordRomanizationDesc": "Zobrazit pod každým slovem jeho přepis do latinky.",
       "previewPanelDesc": "Zobrazit živý náhled textu vedle seznamu slov.",
       "bgLyricSyncDesc": "Jak G a H zacházejí s doprovodnými řádky při synchronizaci.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Zobrazit v náhledu počítadlo snímků za sekundu.",
       "previewModeDesc": "Vyberte, který náhled se zobrazí na kartě Náhled.",
       "spicyBackgroundDesc": "Co se zobrazuje za náhledem Spicy.",
-      "fadeWidthDesc": "Jak měkký je okraj zvýraznění při vyplňování slova v náhledech Standard a Toxi."
+      "fadeWidthDesc": "Jak měkký je okraj zvýraznění při vyplňování slova v náhledech Standard a Toxi.",
+      "spicyPreviewOffset": "Posun náhledu Spicy",
+      "spicyPreviewOffsetDesc": "Počet milisekund, o které náhled Spicy předbíhá zvuk. Rozšíření Spicy Lyrics předbíhá asi o 100 ms, takže hodnota 100 náhled přiblíží jeho vzhledu."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Pokročilé dělení…",
       "learnedSplits": "Naučená dělení…",
       "syncLineTimestamps": "Přizpůsobit řádky jejich slovům",
-      "ttmlChecklist": "Seznam plánovaných TTML",
+      "ttmlChecklist": "Skladby k časování",
       "tool": "Nástroje",
       "importLyric": {
         "import": "Importovat text písně..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Synchronizovat na pozici myši",
       "changelog": "Seznam změn a aktualizace",
-      "projects": "Projekty"
+      "projects": "Projekty",
+      "keyboardShortcuts": "Klávesové zkratky"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Časování – přejít na předchozí slovo a přehrát",
       "moveNextWordAndPlay": "Časování – přejít na další slovo a přehrát",
       "syncStart": "Časování – Začátek",
-      "syncNext": "Časování – Další",
+      "syncNext": "Časování – Ukončit slovo a začít další",
       "syncEnd": "Časování – Konec",
       "toggleWordHighlight": "Časování – přepnout zvýraznění aktivního slova",
       "urbanDictionary": "Úpravy – vyhledat v Urban Dictionary",
       "urbanDictionarySync": "Časování – vyhledat v Urban Dictionary",
       "moveFirstWordAndPlay": "Časování – přejít na první slovo a přehrát",
       "moveLastWordAndPlay": "Časování – přejít na poslední slovo a přehrát",
+      "nudgeEarlier": "Časování – posunout začátek dřív",
+      "nudgeLater": "Časování – posunout začátek později",
+      "nudgeEndEarlier": "Časování – posunout konec dřív",
+      "nudgeEndLater": "Časování – posunout konec později",
       "playPause": "Přehrávání – přehrát/pozastavit",
       "seekForward": "Přehrávání – přetočit vpřed",
       "seekBackward": "Přehrávání – přetočit zpět",
@@ -1187,6 +1240,9 @@
     "seekStep": "Přetáčet o",
     "seekStepDesc": "Jak daleko skočí jedno stisknutí. Podržením klávesy přetáčíte dál.",
     "seekStepUnit": "s",
+    "nudgeStep": "Posunout o",
+    "nudgeStepDesc": "O kolik každé stisknutí posune začátek nebo konec vybraného slova, v režimu úprav vybrané řádky. Shift posune 10× dál, Alt o 1 ms.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "Také na této klávese",
     "closePanel": "Zavřít"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Nepodporovaný formát souboru: {ext}",
     "openFileFailed": "Nepodařilo se otevřít soubor",
+    "noLyricsInFile": "V souboru {name} nebyly nalezeny žádné texty",
     "linkedProjectInvalidPath": "Vybrané soubory nelze propojit. Vyberte soubor .ttml a zvukový soubor na místním disku. Síťové sdílené položky nejsou podporovány.",
     "linkedProjectBackupFailed": "Původní soubor TTML se nepodařilo zálohovat, takže nebyl přepsán",
     "linkedProjectNoBackup": "Pro tento projekt nebyla nalezena žádná záloha",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Odtud použít {applied} z {total} časování",
     "timingsApplied": "Časování použito na {count, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}.",
     "partialTimingCopy": "Před konec textu se vejde jen {applied} z {total} zdrojových časování.",
+    "timingCopyOriginalTimes": "Nad tímto nic nemá čas, proto zkopírované řádky zachovaly původní časy.",
     "wordTimingMismatch": "{count, plural, one {# řádek měl} few {# řádky měly} many {# řádku mělo} other {# řádků mělo}} jiný počet slov. Zkopírovány byly jen odpovídající pozice slov.",
     "insertLine": "Vložit nový řádek zde",
     "insertWord": "Vložit slovo zde…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Uvolněte pro načtení"
   },
+  "sessionRestore": {
+    "title": "Navázat, kde jste skončili?",
+    "note": "Vaše poslední automaticky uložené texty jsou stále tady: {name}.",
+    "restore": "Obnovit",
+    "dismiss": "Začít od nuly",
+    "always": "Vždy obnovit automaticky",
+    "audioNamed": "Texty jsou zpět. Načtěte {name} znovu a pokračujte v synchronizaci.",
+    "audio": "Texty jsou zpět. Načtěte zvuk znovu a pokračujte v synchronizaci.",
+    "chooseAudio": "Vybrat zvuk",
+    "later": "Později",
+    "auto": "Neuložená práce z minula byla obnovena."
+  },
   "historyRestoreDialog": {
     "loadError": "Nepodařilo se načíst historii",
     "confirm": {
@@ -1727,7 +1797,7 @@
     }
   },
   "ttmlChecklist": {
-    "title": "Seznam plánovaných TTML",
+    "title": "Skladby k časování",
     "description": "Sledujte skladby a nápady, které chcete později synchronizovat.",
     "songPlaceholder": "Název písně *",
     "artistPlaceholder": "Interpret (volitelné)",

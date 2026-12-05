@@ -167,6 +167,10 @@
     "splitHint": "根据你的分词设置和已学习的拆分，用单词分隔符标记音节。导入前请在文本中修正标记。",
     "splitDone": "已标记音节。导入前请检查。",
     "splitNothing": "没有可拆分的内容。",
+    "processNothing": "没有需要更改的内容。",
+    "autoProcess": "粘贴或选取歌词时自动处理",
+    "autoProcessed": "歌词已处理。",
+    "undoProcess": "撤销",
     "restoreOriginal": "恢复原始文本",
     "sectionsTitle": "分段标题",
     "sectionsFound": "{count, plural, other {找到 # 个标题}}",
@@ -255,6 +259,41 @@
       "invalid": "模式无效"
     }
   },
+  "copyAsText": {
+    "menu": "复制为文本...",
+    "title": "复制为文本",
+    "description": "将歌词复制为纯文本，按你要粘贴的地方排好格式。",
+    "textLabel": "要复制的文本",
+    "editHint": "如有需要，可以在复制前在这里编辑文本。",
+    "editedHint": "更改设置会重新生成文本，你的编辑将丢失。",
+    "style": "样式",
+    "styles": {
+      "plain": "纯文本",
+      "genius": "Genius",
+      "custom": "自定义"
+    },
+    "headers": "段落标题",
+    "sectionGaps": "段落之间空一行",
+    "voiceTags": "对唱行加粗，和声用斜体",
+    "background": "和声",
+    "backgroundOptions": {
+      "inline": "接在所属行后",
+      "inlineHint": "用括号放在所属行的末尾",
+      "ownLine": "单独一行",
+      "ownLineHint": "用括号单独放一行",
+      "omit": "不包含"
+    },
+    "lines": "歌词行",
+    "linesOptions": {
+      "original": "原文",
+      "translation": "翻译",
+      "romanization": "罗马音"
+    },
+    "linesHint": "每行都会被替换，就像 Genius 的翻译页面。没有对应内容的行保持原样。",
+    "keepOriginal": "在每行上方保留原文",
+    "copied": "已复制歌词",
+    "copyFailed": "无法复制歌词"
+  },
   "editAsText": {
     "menuItem": "以文本编辑...",
     "title": "以文本编辑",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "取消",
     "confirm": "确定",
+    "delete": {
+      "title": "删除“{name}”？",
+      "description": "此操作无法撤销。",
+      "confirm": "删除"
+    },
     "useMetadataName": {
       "title": "使用元数据命名？",
       "description": "是否使用“{name}”作为文件名？"
     },
     "newFile": {
       "title": "开始制作新歌词？",
-      "description": "当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？"
+      "description": "当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？",
+      "descriptionLoaded": "当前打开的歌词将被关闭。要新建歌词吗？"
     },
     "untimedLyrics": {
       "title": "检测到未打轴歌词",
@@ -540,7 +585,6 @@
       "displayOptions": "显示选项",
       "showTimestamps": "显示时间戳",
       "highlightActiveWord": "高亮当前字",
-      "enableGlowAnimation": "启用发光动画",
       "highlightErrors": "高亮错误",
       "showPerWordRomanization": "显示逐字罗马音",
       "startSync": "开始",
@@ -600,7 +644,9 @@
         "interval": "保存间隔（分钟）",
         "intervalDesc": "两次快照之间的最短间隔。最新的修改仍会在每次编辑后保存。",
         "limit": "保留快照数量",
-        "limitDesc": "每首歌保留的快照数量。超出时会先删除最早的快照。"
+        "limitDesc": "每首歌保留的快照数量。超出时会先删除最早的快照。",
+        "restoreAutomatically": "自动恢复未保存的工作",
+        "restoreAutomaticallyDesc": "启动时跳过提示，直接重新打开上次带着未保存更改关闭时的内容。"
       },
       "customBackground": "自定义背景",
       "customBackgroundDesc": "选择一张图片作为背景。",
@@ -895,7 +941,8 @@
       "palette": "调色板",
       "paletteCustom": "自定义",
       "gradientEditorDesc": "位置 0.0 对应最轻的声音，1.0 对应最响的声音。较高位置使用更亮的颜色通常更易辨认。",
-      "addStop": "添加色标"
+      "addStop": "添加色标",
+      "stopPosition": "色标位置"
     },
     "preview": {
       "vsync": "流畅预览（每帧更新）"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "在每个字上显示罗马音输入框。",
       "showTimestampsDesc": "在每个字上显示开始和结束时间。",
       "highlightActiveWordDesc": "高亮当前正在播放的字。",
-      "enableGlowAnimationDesc": "字播放时以发光效果逐渐填充。",
       "showPerWordRomanizationDesc": "在每个字下方显示其罗马音。",
       "previewPanelDesc": "在字列表旁显示实时歌词预览。",
       "bgLyricSyncDesc": "打轴时 G 和 H 如何处理背景人声行。",
@@ -928,7 +974,9 @@
       "showFpsDesc": "在预览上显示帧率计数器。",
       "previewModeDesc": "选择预览标签页显示哪种预览。",
       "spicyBackgroundDesc": "Spicy 预览背后显示的内容。",
-      "fadeWidthDesc": "Standard 和 Toxi 预览中字高亮填充边缘的柔和程度。"
+      "fadeWidthDesc": "Standard 和 Toxi 预览中字高亮填充边缘的柔和程度。",
+      "spicyPreviewOffset": "Spicy 预览偏移",
+      "spicyPreviewOffsetDesc": "Spicy 预览比声音提前的毫秒数。Spicy Lyrics 扩展大约提前 100 毫秒，设为 100 即可让预览与其一致。"
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "高级分词...",
       "learnedSplits": "已学习的拆分…",
       "syncLineTimestamps": "将行时间与字时间对齐",
-      "ttmlChecklist": "TTML 检查清单",
+      "ttmlChecklist": "待打轴歌曲",
       "tool": "工具",
       "importLyric": {
         "import": "导入歌词..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "按鼠标位置打轴",
       "changelog": "更新日志与更新",
-      "projects": "项目"
+      "projects": "项目",
+      "keyboardShortcuts": "键盘快捷键"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "打轴 - 移至上一个字并播放",
       "moveNextWordAndPlay": "打轴 - 移至下一个字并播放",
       "syncStart": "打轴 - 开始",
-      "syncNext": "打轴 - 下一个",
+      "syncNext": "打轴 - 结束当前词并开始下一个",
       "syncEnd": "打轴 - 结束",
       "toggleWordHighlight": "打轴 - 切换当前字高亮",
       "urbanDictionary": "编辑 - 在 Urban Dictionary 中查找",
       "urbanDictionarySync": "打轴 - 在 Urban Dictionary 中查找",
       "moveFirstWordAndPlay": "打轴 - 移至首字并播放",
       "moveLastWordAndPlay": "打轴 - 移至末字并播放",
+      "nudgeEarlier": "打轴 - 开始时间微调提前",
+      "nudgeLater": "打轴 - 开始时间微调延后",
+      "nudgeEndEarlier": "打轴 - 结束时间微调提前",
+      "nudgeEndLater": "打轴 - 结束时间微调延后",
       "playPause": "播放 - 播放/暂停",
       "seekForward": "播放 - 快进",
       "seekBackward": "播放 - 快退",
@@ -1187,6 +1240,9 @@
     "seekStep": "跳转幅度",
     "seekStepDesc": "每次按键跳转的时长。按住按键可持续跳转。",
     "seekStepUnit": "秒",
+    "nudgeStep": "微调步长",
+    "nudgeStepDesc": "每次按键移动所选字的开始或结束时间，编辑模式下移动所选行。按住 Shift 移动 10 倍，按住 Alt 移动 1 毫秒。",
+    "nudgeStepUnit": "毫秒",
     "otherLayers": "此按键上的其他快捷键",
     "closePanel": "关闭"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "不支持的文件格式: {ext}",
     "openFileFailed": "打开文件失败",
+    "noLyricsInFile": "在 {name} 中未找到歌词",
     "linkedProjectInvalidPath": "无法链接所选文件。选择本地驱动器上的 .ttml 文件和音频文件。不支持网络共享。",
     "linkedProjectBackupFailed": "无法备份原始 TTML 文件，因此未被覆盖",
     "linkedProjectNoBackup": "找不到该项目的备份",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "从此处开始应用 {total} 组时间中的 {applied} 组",
     "timingsApplied": "{count, plural, other {已为 # 行应用时间。}}",
     "partialTimingCopy": "到歌词结尾只能容纳 {total} 组源时间中的 {applied} 组。",
+    "timingCopyOriginalTimes": "上方没有已打轴的行，因此复制的行保留了原来的时间。",
     "wordTimingMismatch": "{count, plural, other {# 行的字数不同，因此只复制了对应位置的字时间。}}",
     "insertLine": "在此处插入新行",
     "insertWord": "在此处插入字…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "松开以加载"
   },
+  "sessionRestore": {
+    "title": "从上次中断的地方继续？",
+    "note": "上次自动保存的歌词仍然保留：{name}。",
+    "restore": "恢复",
+    "dismiss": "重新开始",
+    "always": "始终自动恢复",
+    "audioNamed": "歌词已恢复。请重新加载 {name} 以继续同步。",
+    "audio": "歌词已恢复。请重新加载音频以继续同步。",
+    "chooseAudio": "选择音频",
+    "later": "稍后",
+    "auto": "已恢复上次未保存的工作。"
+  },
   "historyRestoreDialog": {
     "loadError": "加载历史记录失败",
     "confirm": {
@@ -1727,12 +1797,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML 检查清单",
+    "title": "待打轴歌曲",
     "description": "记录以后想打轴的歌曲和想法。",
     "songPlaceholder": "歌曲名称 *",
     "artistPlaceholder": "歌手（可选）",
     "notesPlaceholder": "备注、版本、来源或打轴想法（可选）",
-    "add": "添加到清单",
+    "add": "添加歌曲",
     "save": "保存",
     "cancel": "取消",
     "empty": "尚无待制作的 TTML。趁还记得，先添加下一首歌吧。",
@@ -1741,8 +1811,8 @@
     "hideCompleted": "隐藏已完成项目",
     "markDone": "完成",
     "reopen": "重新打开",
-    "edit": "编辑清单项目",
-    "delete": "删除清单项目"
+    "edit": "编辑歌曲",
+    "delete": "删除歌曲"
   },
   "autoSegmentDialog": {
     "title": "自动分词",

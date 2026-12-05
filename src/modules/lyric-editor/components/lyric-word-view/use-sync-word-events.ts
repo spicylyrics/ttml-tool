@@ -10,6 +10,7 @@
  */
 
 import type { KeyboardEvent, MouseEvent, PointerEvent, RefObject } from "react";
+import { extendWordSelection } from "$/modules/time-mode-editing/word-selection";
 import type { LyricLine, LyricWord } from "$/types/ttml.ts";
 import { msToTimestamp } from "$/utils/timestamp.ts";
 import type { useSyncWordEditing } from "./use-sync-word-editing";
@@ -61,19 +62,26 @@ export const useSyncWordEvents = ({
 		setEditingTextValue,
 		editingTextValueRef,
 		commitTimeEdit,
+		cancelTimeEdit,
 		commitTextEdit,
 		cancelTextEdit,
 	} = editing;
 	const onWordPointerDown = (evt: PointerEvent<HTMLDivElement>) => {
 		evt.stopPropagation();
 		evt.preventDefault();
+		const shift = evt.shiftKey;
+		// A right-click on a selected word opens the menu for the whole
+		// selection, so Combine words can act on it.
+		const keepSelection = evt.button === 2;
+		setSelectedWords((state) => {
+			if (keepSelection && state.has(syncId)) return;
+			const range = shift ? extendWordSelection(line, state, syncId) : null;
+			state.clear();
+			for (const id of range ?? [syncId]) state.add(id);
+		});
 		setSelectedLines((state) => {
 			state.clear();
 			state.add(line.id);
-		});
-		setSelectedWords((state) => {
-			state.clear();
-			state.add(syncId);
 		});
 	};
 	const onWordClick = (evt: MouseEvent<HTMLDivElement>) => {
@@ -110,15 +118,17 @@ export const useSyncWordEvents = ({
 		setEditingTime("start");
 	};
 	const onStartTimeKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === "Enter") commitTimeEdit("start", editingInput);
-		if (e.key === "Escape") setEditingTime(null);
 		e.stopPropagation();
+		if (e.nativeEvent.isComposing) return;
+		if (e.key === "Enter") commitTimeEdit("start", editingInput);
+		if (e.key === "Escape") cancelTimeEdit();
 	};
 	const onTextKeyDown = (
 		event: KeyboardEvent<HTMLInputElement>,
 		editingTextField: "word" | "romanWord",
 	) => {
 		event.stopPropagation();
+		if (event.nativeEvent.isComposing) return;
 		if (event.key === "Enter") {
 			event.preventDefault();
 			commitTextEdit(editingTextField, event.currentTarget.value);
@@ -135,9 +145,10 @@ export const useSyncWordEvents = ({
 		setEditingTime("end");
 	};
 	const onEndTimeKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-		if (e.key === "Enter") commitTimeEdit("end", editingInput);
-		if (e.key === "Escape") setEditingTime(null);
 		e.stopPropagation();
+		if (e.nativeEvent.isComposing) return;
+		if (e.key === "Enter") commitTimeEdit("end", editingInput);
+		if (e.key === "Escape") cancelTimeEdit();
 	};
 	return {
 		onWordPointerDown,

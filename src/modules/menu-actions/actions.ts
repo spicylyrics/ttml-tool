@@ -34,6 +34,7 @@ import {
 import {
 	changelogDialogAtom,
 	combineWordsDialogAtom,
+	copyAsTextDialogAtom,
 	importLyricsDialogAtom,
 	reportDialogAtom,
 	settingsDialogAtom,
@@ -41,6 +42,8 @@ import {
 	songwriterFinderDialogAtom,
 } from "$/states/dialogs.ts";
 import {
+	canRedoLyricLinesAtom,
+	canUndoLyricLinesAtom,
 	lyricLinesAtom,
 	selectedLinesAtom,
 	selectedWordsAtom,
@@ -71,6 +74,8 @@ export interface MenuAction {
 	label: (t: Translate) => string;
 	/** Left out of the palette because a Preferences page already covers it. */
 	paletteHidden?: boolean;
+	/** English words that still find it in the palette, such as a name it used to have. */
+	keywords?: string;
 	enabledAtom?: Atom<boolean>;
 	visibleAtom?: Atom<boolean>;
 	/** Set for toggles: the menu shows a checkbox and the palette a check mark. */
@@ -235,18 +240,30 @@ export const MENU_ACTIONS = {
 		[key("topBar.menu.exportLyric.toASS"), "ASS subtitles"],
 		key("settingsDialog.keybindings.exportAss"),
 	),
+	copyAsText: defineAction(
+		"copyAsText",
+		"File",
+		[key("copyAsText.menu"), "Copy as text..."],
+		{
+			keywords: "plain text genius clipboard export",
+			enabledAtom: hasLyricLinesAtom,
+			run: ({ store }) => store.set(copyAsTextDialogAtom, true),
+		},
+	),
 
 	// Edit
 	undo: {
 		command: cmdUndo,
 		boundElsewhere: true,
 		label: (t) => t("topBar.menu.undo", "Undo"),
+		enabledAtom: canUndoLyricLinesAtom,
 		run: ({ menu }) => menu.onUndo(),
 	},
 	redo: {
 		command: cmdRedo,
 		boundElsewhere: true,
 		label: (t) => t("topBar.menu.redo", "Redo"),
+		enabledAtom: canRedoLyricLinesAtom,
 		run: ({ menu }) => menu.onRedo(),
 	},
 	selectAll: {
@@ -437,8 +454,11 @@ export const MENU_ACTIONS = {
 	ttmlChecklist: defineAction(
 		"ttmlChecklist",
 		"Tools",
-		[key("topBar.menu.ttmlChecklist"), "TTML checklist"],
-		{ run: ({ menu }) => menu.onOpenTTMLChecklist() },
+		[key("topBar.menu.ttmlChecklist"), "Songs to sync"],
+		{
+			keywords: "TTML checklist to-do list",
+			run: ({ menu }) => menu.onOpenTTMLChecklist(),
+		},
 	),
 	// The metadata editor's songwriter finder. The id predates the MusicBrainz
 	// source and stays, so saved shortcuts keep working.
@@ -479,6 +499,17 @@ export const MENU_ACTIONS = {
 		"Help",
 		[key("topBar.menu.suggestSomething"), "Suggest something..."],
 		{ run: ({ store }) => store.set(reportDialogAtom, "suggestion") },
+	),
+	keyboardShortcuts: defineAction(
+		"openKeyboardShortcuts",
+		"Help",
+		[key("topBar.menu.keyboardShortcuts"), "Keyboard shortcuts"],
+		{
+			run: ({ store }) => {
+				store.set(settingsTabAtom, "keybinding");
+				store.set(settingsDialogAtom, true);
+			},
+		},
 	),
 	changelog: defineAction(
 		"openChangelog",

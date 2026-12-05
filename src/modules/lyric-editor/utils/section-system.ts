@@ -5,8 +5,9 @@ import type {
 	LyricSectionCategory,
 	TTMLLyric,
 } from "$/types/ttml.ts";
+import { GENIUS_HEADER_WORDS } from "./genius-header-aliases.ts";
 
-const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
+const BASE_ALIASES: Record<string, LyricSectionCategory> = {
 	intro: "intro",
 	introduction: "intro",
 	verse: "verse",
@@ -21,7 +22,8 @@ const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
 	prerefren: "pre-chorus",
 	"pre refren": "pre-chorus",
 	chorus: "chorus",
-	refren: "refrain",
+	// The chorus wherever Genius uses it (Polish, Romanian, Serbo-Croatian).
+	refren: "chorus",
 	refrain: "refrain",
 	postchorus: "post-chorus",
 	"post chorus": "post-chorus",
@@ -39,6 +41,42 @@ const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
 	sample: "sample",
 	outro: "outro",
 };
+
+const ZWNJ = new RegExp(String.fromCharCode(0x200c), "g");
+const MAQAF = new RegExp(String.fromCharCode(0x05be), "g");
+
+/**
+ * The lookup form of a header type: lowercase, hyphens (Hebrew maqaf too) as
+ * spaces, and no zero-width non-joiners (Persian writes them inside words).
+ */
+const aliasKey = (type: string) =>
+	type
+		.normalize("NFKC")
+		.replace(ZWNJ, "")
+		.replace(MAQAF, "-")
+		.replace(/[-_–—]+/g, " ")
+		.replace(/\s+/g, " ")
+		.trim()
+		.toLowerCase();
+
+const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
+	...Object.fromEntries(
+		Object.values(GENIUS_HEADER_WORDS).flatMap((words) =>
+			Object.entries(words).flatMap(([category, list]) =>
+				list.map((word) => [aliasKey(word), category as LyricSectionCategory]),
+			),
+		),
+	),
+	// The English names win where a language reuses one of them.
+	...BASE_ALIASES,
+};
+
+/**
+ * A trailing ordinal: a number, Roman numeral or English word after a space,
+ * or a number straight after a letter, as in `主歌1`.
+ */
+const ORDINAL_SUFFIX =
+	/(?:(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)|(?<=\p{L})(\d+))$/iu;
 
 const WORD_ORDINALS: Record<string, number> = {
 	one: 1,
@@ -118,23 +156,14 @@ export function normalizeSectionHeader(
 		.trim();
 	const [rawType, ...suffixParts] = inner.split(/\s*:\s*/);
 	const vocalist = suffixParts.join(": ").trim() || undefined;
-	const ordinalMatch = rawType.match(
-		/(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)$/i,
-	);
-	const ordinalToken = ordinalMatch?.[1]?.toLowerCase();
+	const ordinalMatch = rawType.match(ORDINAL_SUFFIX);
+	const ordinalToken = (ordinalMatch?.[1] ?? ordinalMatch?.[2])?.toLowerCase();
 	const ordinal = ordinalToken
 		? Number.parseInt(ordinalToken, 10) ||
 			WORD_ORDINALS[ordinalToken] ||
 			romanToNumber(ordinalToken)
 		: undefined;
-	const typeText = rawType
-		.replace(
-			/(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)$/i,
-			"",
-		)
-		.replace(/[-_]+/g, " ")
-		.trim()
-		.toLowerCase();
+	const typeText = aliasKey(rawType.replace(ORDINAL_SUFFIX, ""));
 	const category = CATEGORY_ALIASES[typeText] ?? "other";
 	const confidence = category === "other" ? 0.35 : 1;
 	return {
@@ -365,10 +394,12 @@ export function getOrderedSections(lyrics: TTMLLyric) {
 	return ordered;
 }
 
+// A word carries its own trailing space, so joining a line's words without a
+// separator reads "beau" + "ti" + "ful " as "beautiful", however it is split.
 const normalizedLyricsText = (lines: LyricLine[], sectionId: string) =>
 	lines
 		.filter((line) => line.sectionId === sectionId)
-		.flatMap((line) => line.words.map((word) => word.word))
+		.map((line) => line.words.map((word) => word.word).join(""))
 		.join(" ")
 		.normalize("NFKC")
 		.toLowerCase()

@@ -167,6 +167,10 @@
     "splitHint": "Markerer stavelser med ordseparatoren ud fra dine opdelingsindstillinger og indlærte opdelinger. Ret markeringerne i teksten før import.",
     "splitDone": "Stavelser markeret. Tjek dem før import.",
     "splitNothing": "Intet at opdele.",
+    "processNothing": "Intet at ændre.",
+    "autoProcess": "Behandl teksten, når du indsætter eller vælger den",
+    "autoProcessed": "Teksten er behandlet.",
+    "undoProcess": "Fortryd",
     "restoreOriginal": "Gendan oprindelig tekst",
     "sectionsTitle": "Sektionsoverskrifter",
     "sectionsFound": "{count, plural, one {# overskrift fundet} other {# overskrifter fundet}}",
@@ -255,6 +259,41 @@
       "invalid": "Mønsteret er ikke gyldigt"
     }
   },
+  "copyAsText": {
+    "menu": "Kopiér som tekst...",
+    "title": "Kopiér som tekst",
+    "description": "Kopiér sangteksten som ren tekst, sat op til der hvor du indsætter den.",
+    "textLabel": "Tekst der kopieres",
+    "editHint": "Ret teksten her før du kopierer, hvis du har brug for det.",
+    "editedHint": "Hvis du ændrer en indstilling, bygges teksten igen, og dine rettelser forsvinder.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Ren tekst",
+      "genius": "Genius",
+      "custom": "Tilpasset"
+    },
+    "headers": "Afsnitsoverskrifter",
+    "sectionGaps": "Tom linje mellem afsnit",
+    "voiceTags": "Fed skrift til duetlinjer, kursiv til baggrundsvokal",
+    "background": "Baggrundsvokal",
+    "backgroundOptions": {
+      "inline": "Efter deres linje",
+      "inlineHint": "I parentes sidst på den linje, de hører til",
+      "ownLine": "På deres egen linje",
+      "ownLineHint": "I parentes på en linje for sig",
+      "omit": "Udelad"
+    },
+    "lines": "Linjer",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Oversættelse",
+      "romanization": "Romanisering"
+    },
+    "linesHint": "Hver linje erstattes, som på en oversættelsesside på Genius. Linjer uden en bliver, som de er.",
+    "keepOriginal": "Den originale linje over hver",
+    "copied": "Sangteksten er kopieret",
+    "copyFailed": "Kunne ikke kopiere sangteksten"
+  },
   "editAsText": {
     "menuItem": "Rediger som tekst...",
     "title": "Rediger som tekst",
@@ -297,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Annuller",
     "confirm": "Bekræft",
+    "delete": {
+      "title": "Slet \"{name}\"?",
+      "description": "Dette kan ikke fortrydes.",
+      "confirm": "Slet"
+    },
     "useMetadataName": {
       "title": "Brug navn fra metadata?",
       "description": "Brug \"{name}\" som filnavn?"
     },
     "newFile": {
       "title": "Start ny sangtekst?",
-      "description": "Du har ikke-gemte ændringer. Hvis du fortsætter, vil disse ændringer gå tabt. Er du sikker på, at du vil oprette en ny fil?"
+      "description": "Du har ikke-gemte ændringer. Hvis du fortsætter, vil disse ændringer gå tabt. Er du sikker på, at du vil oprette en ny fil?",
+      "descriptionLoaded": "De åbne tekster lukkes. Start nye tekster?"
     },
     "untimedLyrics": {
       "title": "Sangtekst uden timing",
@@ -540,7 +585,6 @@
       "displayOptions": "Visningsmuligheder",
       "showTimestamps": "Vis tidsstempler",
       "highlightActiveWord": "Fremhæv aktivt ord",
-      "enableGlowAnimation": "Aktiver glødeanimation",
       "highlightErrors": "Fremhæv fejl",
       "showPerWordRomanization": "Vis romanisering pr. ord",
       "startSync": "Start",
@@ -600,7 +644,9 @@
         "interval": "Gem hvert (minutter)",
         "intervalDesc": "Mindste tid mellem øjebliksbilleder. Dine seneste ændringer gemmes stadig efter hver redigering.",
         "limit": "Antal øjebliksbilleder at beholde",
-        "limitDesc": "Hvor mange øjebliksbilleder der beholdes for hver sang. De ældste slettes først."
+        "limitDesc": "Hvor mange øjebliksbilleder der beholdes for hver sang. De ældste slettes først.",
+        "restoreAutomatically": "Gendan ugemt arbejde automatisk",
+        "restoreAutomaticallyDesc": "Spring spørgsmålet over ved start og åbn det, du havde, da du sidst lukkede med ugemte ændringer."
       },
       "customBackground": "Brugerdefineret baggrund",
       "customBackgroundDesc": "Vælg et billede, der skal bruges som baggrund.",
@@ -895,7 +941,8 @@
       "palette": "Farvepalet",
       "paletteCustom": "Brugerdefineret",
       "gradientEditorDesc": "Position 0.0 svarer til den svageste lyd og 1.0 til den kraftigste. Lysere farver ved højere positioner er typisk lettest at aflæse.",
-      "addStop": "Tilføj farvepunkt"
+      "addStop": "Tilføj farvepunkt",
+      "stopPosition": "Stopposition"
     },
     "preview": {
       "vsync": "Flydende forhåndsvisning (hvert billede)"
@@ -913,7 +960,6 @@
       "showWordRomanizationInputDesc": "Vis et romaniseringsfelt på hvert ord.",
       "showTimestampsDesc": "Vis start- og sluttid på hvert ord.",
       "highlightActiveWordDesc": "Fremhæv det ord, der spilles lige nu.",
-      "enableGlowAnimationDesc": "Fyld hvert ord med en glød, mens det spilles.",
       "showPerWordRomanizationDesc": "Vis hvert ords romanisering under det.",
       "previewPanelDesc": "Vis en live forhåndsvisning af teksten ved siden af ordlisten.",
       "bgLyricSyncDesc": "Hvordan G og H håndterer baggrundslinjer under synkronisering.",
@@ -928,7 +974,9 @@
       "showFpsDesc": "Vis en billedfrekvenstæller på forhåndsvisningen.",
       "previewModeDesc": "Vælg, hvilken forhåndsvisning fanen Forhåndsvisning viser.",
       "spicyBackgroundDesc": "Hvad der vises bag Spicy-forhåndsvisningen.",
-      "fadeWidthDesc": "Hvor blød kanten af fremhævningen er, når et ord fyldes i Standard- og Toxi-forhåndsvisningerne."
+      "fadeWidthDesc": "Hvor blød kanten af fremhævningen er, når et ord fyldes i Standard- og Toxi-forhåndsvisningerne.",
+      "spicyPreviewOffset": "Spicy-forhåndsvisningens forskydning",
+      "spicyPreviewOffsetDesc": "Millisekunder, som Spicy-forhåndsvisningen ligger foran lyden. Spicy Lyrics-udvidelsen ligger omkring 100 ms foran, så 100 får forhåndsvisningen til at ligne den."
     }
   },
   "timingOverview": {
@@ -986,7 +1034,7 @@
       "advancedSegment": "Avanceret opdeling…",
       "learnedSplits": "Indlærte opdelinger…",
       "syncLineTimestamps": "Tilpas linjer til deres ord",
-      "ttmlChecklist": "TTML-tjekliste",
+      "ttmlChecklist": "Sange at time",
       "tool": "Værktøjer",
       "importLyric": {
         "import": "Importér sangtekster..."
@@ -1003,7 +1051,8 @@
       },
       "spectrogramHoverSync": "Synkronisér ved musens position",
       "changelog": "Ændringslog og opdateringer",
-      "projects": "Projekter"
+      "projects": "Projekter",
+      "keyboardShortcuts": "Tastaturgenveje"
     }
   },
   "header": {
@@ -1095,13 +1144,17 @@
       "movePrevWordAndPlay": "Timing - Flyt til forrige ord og afspil",
       "moveNextWordAndPlay": "Timing - Flyt til næste ord og afspil",
       "syncStart": "Timing - Start",
-      "syncNext": "Timing - Næste",
+      "syncNext": "Timing - Afslut ord og start det næste",
       "syncEnd": "Timing - Slut",
       "toggleWordHighlight": "Timing - Slå fremhævning af aktivt ord til/fra",
       "urbanDictionary": "Rediger - Slå op i Urban Dictionary",
       "urbanDictionarySync": "Timing - Slå op i Urban Dictionary",
       "moveFirstWordAndPlay": "Timing - Flyt til første ord og afspil",
       "moveLastWordAndPlay": "Timing - Flyt til sidste ord og afspil",
+      "nudgeEarlier": "Timing - Skub start tidligere",
+      "nudgeLater": "Timing - Skub start senere",
+      "nudgeEndEarlier": "Timing - Skub slut tidligere",
+      "nudgeEndLater": "Timing - Skub slut senere",
       "playPause": "Afspilning - Afspil/pause",
       "seekForward": "Afspilning - Spol frem",
       "seekBackward": "Afspilning - Spol tilbage",
@@ -1187,6 +1240,9 @@
     "seekStep": "Spol med",
     "seekStepDesc": "Hvor langt hvert tryk springer. Hold tasten nede for at blive ved.",
     "seekStepUnit": "s",
+    "nudgeStep": "Skub med",
+    "nudgeStepDesc": "Hvor langt hvert tryk flytter starten eller slutningen af det valgte ord, eller de valgte linjer i redigeringstilstand. Shift flytter 10 gange så langt, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
     "otherLayers": "Også på denne tast",
     "closePanel": "Luk"
   },
@@ -1194,6 +1250,7 @@
   "error": {
     "unsupportedFileFormat": "Ikke-understøttet filformat: {ext}",
     "openFileFailed": "Kunne ikke åbne fil",
+    "noLyricsInFile": "Ingen tekster fundet i {name}",
     "linkedProjectInvalidPath": "De valgte filer kan ikke linkes. Vælg en .ttml-fil og en lydfil på et lokalt drev. Netværksshares understøttes ikke.",
     "linkedProjectBackupFailed": "Kunne ikke sikkerhedskopiere den originale TTML-fil, så den blev ikke overskrevet",
     "linkedProjectNoBackup": "Ingen sikkerhedskopi fundet for dette projekt",
@@ -1375,6 +1432,7 @@
     "applyPartialTimingsHere": "Anvend {applied} af {total} timinger fra denne linje",
     "timingsApplied": "{count, plural, one {Timing anvendt på # linje.} other {Timing anvendt på # linjer.}}",
     "partialTimingCopy": "Kun {applied} af {total} kildetiminger kan indsættes før sangtekstens slutning.",
+    "timingCopyOriginalTimes": "Intet ovenfor har tid, så de kopierede linjer beholdt deres oprindelige tider.",
     "wordTimingMismatch": "{count, plural, one {# linje havde et andet antal ord, så kun tilsvarende ordpositioner blev kopieret.} other {# linjer havde et andet antal ord, så kun tilsvarende ordpositioner blev kopieret.}}",
     "insertLine": "Indsæt ny linje her",
     "insertWord": "Indsæt ord her…"
@@ -1608,6 +1666,18 @@
   "globalDragOverlay": {
     "title": "Slip for at indlæse"
   },
+  "sessionRestore": {
+    "title": "Fortsæt, hvor du slap?",
+    "note": "Dine sidst autogemte tekster er her stadig: {name}.",
+    "restore": "Gendan",
+    "dismiss": "Start forfra",
+    "always": "Gendan altid automatisk",
+    "audioNamed": "Dine tekster er tilbage. Indlæs {name} igen for at fortsætte med at synkronisere.",
+    "audio": "Dine tekster er tilbage. Indlæs lyden igen for at fortsætte med at synkronisere.",
+    "chooseAudio": "Vælg lyd",
+    "later": "Senere",
+    "auto": "Dit ugemte arbejde fra sidst er gendannet."
+  },
   "historyRestoreDialog": {
     "loadError": "Kunne ikke indlæse historik",
     "confirm": {
@@ -1727,12 +1797,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML-tjekliste",
+    "title": "Sange at time",
     "description": "Hold styr på sange og idéer, du vil synkronisere senere.",
     "songPlaceholder": "Sangtitel *",
     "artistPlaceholder": "Kunstner (valgfrit)",
     "notesPlaceholder": "Noter, version, kilde eller timingidé (valgfrit)",
-    "add": "Tilføj til tjekliste",
+    "add": "Tilføj sang",
     "save": "Gem",
     "cancel": "Annuller",
     "empty": "Ingen planlagte TTML-filer endnu. Tilføj den næste sang, før du glemmer idéen.",
@@ -1741,8 +1811,8 @@
     "hideCompleted": "Skjul fuldførte",
     "markDone": "Færdig",
     "reopen": "Åbn igen",
-    "edit": "Rediger tjeklisteelement",
-    "delete": "Slet punkt på tjeklisten"
+    "edit": "Rediger sang",
+    "delete": "Slet sang"
   },
   "autoSegmentDialog": {
     "title": "Automatisk opdeling",

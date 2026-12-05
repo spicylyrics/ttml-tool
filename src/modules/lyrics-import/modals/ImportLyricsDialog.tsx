@@ -40,6 +40,8 @@ import {
 	loadedAudioSongAtom,
 } from "$/modules/project/song-metadata-state";
 import { useJapaneseDictionary } from "$/modules/romanization/useJapaneseDictionary";
+import { segmentationEngineAtom } from "$/modules/segmentation/states";
+import { detectSyllabificationEngine } from "$/modules/segmentation/utils/detect-syllabification-engine";
 import { segmentWord } from "$/modules/segmentation/utils/segmentation";
 import { useSegmentationConfig } from "$/modules/segmentation/utils/useSegmentationConfig";
 import {
@@ -79,6 +81,7 @@ import {
 } from "../logic/import-text";
 import { type ImportTrack, searchOnlineLyrics } from "../logic/online-sources";
 import {
+	autoProcessImportAtom,
 	bgLyricPrefixAtom,
 	enableSpecialPrefixAtom,
 	fetchImportedSongwritersAtom,
@@ -121,10 +124,31 @@ export const ImportLyricsDialog = () => {
 	const setEnableSpecialPrefix = useSetAtom(enableSpecialPrefixAtom);
 	const setBgLyricPrefix = useSetAtom(bgLyricPrefixAtom);
 	const setConfirmDialog = useSetAtom(confirmDialogAtom);
+	// Split syllables picks the engine the way Auto segment does: from the
+	// lyrics' language first, the saved engine only when that can't be told.
+	// Trusting the saved engine alone split English with Italian patterns for
+	// anyone who once saved Italian.
+	const savedEngine = useAtomValue(segmentationEngineAtom);
+	const detectText = useDeferredValue(text);
+	const splitEngine = useMemo(
+		() =>
+			detectSyllabificationEngine(
+				importTextToLines(detectText, format, false),
+			) ?? savedEngine,
+		[detectText, format, savedEngine],
+	);
 	const { config: segmentationConfig, isLoading: segmentationLoading } =
-		useSegmentationConfig();
+		useSegmentationConfig(splitEngine);
 	// Process lyrics splits Japanese into words with the dictionary.
 	const japaneseDictionary = useJapaneseDictionary(text);
+	// Lyrics that just landed in an empty box, waiting for the Japanese dictionary.
+	const [autoPending, setAutoPending] = useState<string | null>(null);
+	const queueAutoProcess = useCallback(
+		(next: string) => {
+			if (store.get(autoProcessImportAtom)) setAutoPending(next);
+		},
+		[store],
+	);
 
 	const [step, setStep] = useState<"edit" | "review">("edit");
 	const [reviewed, setReviewed] = useState<ReviewedSection[]>([]);
@@ -144,6 +168,9 @@ export const ImportLyricsDialog = () => {
 	const [results, setResults] = useState<ImportTrack[]>([]);
 	const [searching, setSearching] = useState(false);
 	const [hasSearched, setHasSearched] = useState(false);
+	const [searchError, setSearchError] = useState<string | null>(null);
+	// Only the newest search may fill the list; an older one finishing late is dropped.
+	const searchRun = useRef(0);
 	const [showResults, setShowResults] = useState(false);
 	const [loadingId, setLoadingId] = useState<ImportTrack["id"] | null>(null);
 	const [blockedSongUrl, setBlockedSongUrl] = useState<string | null>(null);
@@ -173,6 +200,9 @@ export const ImportLyricsDialog = () => {
 	const changeSource = (next: ImportSourceId) => {
 		setSource(next);
 		setResults([]);
+		setSearchError(null);
+		searchRun.current += 1;
+		setSearching(false);
 		setBlockedSongUrl(null);
 		setHasSearched(false);
 		setShowResults(next !== "plainText" && !text.trim());
@@ -180,25 +210,32 @@ export const ImportLyricsDialog = () => {
 
 	const handleSearch = useCallback(async () => {
 		if (!onlineSource || !query.trim()) return;
+		const run = ++searchRun.current;
 		setSearching(true);
 		setHasSearched(true);
 		setShowResults(true);
 		setResults([]);
+		setSearchError(null);
 		setBlockedSongUrl(null);
 		try {
-			setResults(await searchOnlineLyrics(onlineSource, query, geniusApiKey));
+			const found = await searchOnlineLyrics(onlineSource, query, geniusApiKey);
+			if (run === searchRun.current) setResults(found);
 		} catch (e) {
-			toast.error(
-				t(
-					"metadataDialog.fetchSongwriters.searchError",
-					"Search failed: {error}",
-					{ error: e instanceof Error ? e.message : String(e) },
-				),
-			);
+			if (run === searchRun.current)
+				setSearchError(e instanceof Error ? e.message : String(e));
 		} finally {
-			setSearching(false);
+			if (run === searchRun.current) setSearching(false);
 		}
-	}, [geniusApiKey, onlineSource, query, t]);
+	}, [geniusApiKey, onlineSource, query]);
+
+	// Saving a Genius token in the middle of a search runs that search again.
+	const hadGeniusKey = useRef(!!geniusApiKey);
+	useEffect(() => {
+		const hadKey = hadGeniusKey.current;
+		hadGeniusKey.current = !!geniusApiKey;
+		if (!hadKey && geniusApiKey && onlineSource === "genius" && query.trim())
+			void handleSearch();
+	}, [geniusApiKey, handleSearch, onlineSource, query]);
 
 	const handlePick = useCallback(
 		async (track: ImportTrack) => {
@@ -222,6 +259,7 @@ export const ImportLyricsDialog = () => {
 				setPickedTrack(track);
 				setShowResults(false);
 				setStep("edit");
+				queueAutoProcess(lyrics);
 			} catch (e) {
 				if (e instanceof GeniusLyricsBlockedError) {
 					setBlockedSongUrl(e.songUrl);
@@ -238,7 +276,7 @@ export const ImportLyricsDialog = () => {
 				setLoadingId(null);
 			}
 		},
-		[setOriginalText, setPickedTrack, setText, t],
+		[queueAutoProcess, setOriginalText, setPickedTrack, setText, t],
 	);
 
 	// Text transforms keep the text from before the first one, to restore.
@@ -249,22 +287,89 @@ export const ImportLyricsDialog = () => {
 		return true;
 	};
 
-	const handleProcess = () => {
+	/** Runs Process lyrics on `source`, returning the format it replaced, or null if nothing changed. */
+	const processText = (source: string) => {
 		const rows: JoinedBackgroundRow[] = [];
-		transformText(
-			prepareTextImport(text, true, store.get(processStepsAtom), rows),
+		const processed = prepareTextImport(
+			source,
+			true,
+			store.get(processStepsAtom),
+			rows,
 		);
-		if (rows.length) setJoined({ source: text, rows });
+		// Nothing was rewritten, so the user's own format settings stay as they are.
+		if (processed === source) return null;
+		const previous = {
+			text: source,
+			processed,
+			wordSeparator: store.get(wordSeparatorAtom),
+			enableSpecialPrefix: store.get(enableSpecialPrefixAtom),
+			bgLyricPrefix: store.get(bgLyricPrefixAtom),
+		};
+		setOriginalText((current) => current ?? source);
+		setText(processed);
+		if (rows.length) setJoined({ source, rows });
 		// Process lyrics writes this format.
 		setWordSeparator("\\");
 		setEnableSpecialPrefix(true);
 		setBgLyricPrefix("<");
+		return previous;
+	};
+
+	const handleProcess = () => {
+		if (!processText(text)) {
+			toast.info(t("importLyrics.processNothing", "Nothing to change."));
+			return;
+		}
 		toast.success(
 			t(
 				"textImportDialog.processedSuccess",
 				"Lyrics prepared for syllable syncing.",
 			),
 		);
+	};
+
+	// Runs once per arrival. processText and the setters are recreated every
+	// render, and listing them would process the text again on each one.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: see above
+	useEffect(() => {
+		if (autoPending === null || japaneseDictionary.loading) return;
+		setAutoPending(null);
+		// The user typed over it before the dictionary loaded.
+		if (store.get(importTextAtom) !== autoPending) return;
+		const previous = processText(autoPending);
+		if (!previous) return;
+		const undo = () => {
+			// Leave later edits alone; Restore original text is still there.
+			if (store.get(importTextAtom) !== previous.processed) return;
+			setText(previous.text);
+			setOriginalText(null);
+			setJoined(null);
+			setWordSeparator(previous.wordSeparator);
+			setEnableSpecialPrefix(previous.enableSpecialPrefix);
+			setBgLyricPrefix(previous.bgLyricPrefix);
+		};
+		toast.success(({ closeToast }) => (
+			<Flex align="center" justify="between" gap="3">
+				<span>{t("importLyrics.autoProcessed", "Lyrics processed.")}</span>
+				<Button
+					size="1"
+					variant="soft"
+					color="gray"
+					onClick={() => {
+						undo();
+						closeToast();
+					}}
+				>
+					{t("importLyrics.undoProcess", "Undo")}
+				</Button>
+			</Flex>
+		));
+	}, [autoPending, japaneseDictionary.loading]);
+
+	const handleTextChange = (next: string) => {
+		const arrived = !text.trim() && next.trim().includes("\n");
+		setText(next);
+		if (arrived) queueAutoProcess(next);
 	};
 
 	const handleSplit = () => {
@@ -519,6 +624,7 @@ export const ImportLyricsDialog = () => {
 									results={sortedResults}
 									searching={searching}
 									hasSearched={hasSearched}
+									searchError={searchError}
 									audioDuration={audioDuration}
 									loadingId={loadingId}
 									blockedSongUrl={blockedSongUrl}
@@ -550,7 +656,7 @@ export const ImportLyricsDialog = () => {
 								)}
 								<LyricMarkupEditor
 									value={text}
-									onChange={setText}
+									onChange={handleTextChange}
 									format={markupFormat}
 									ariaLabel={t("importLyrics.textLabel", "Lyrics text")}
 									placeholder={t(

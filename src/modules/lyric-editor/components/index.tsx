@@ -71,6 +71,17 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 		}
 	}, [store, toolMode]);
 
+	// Escape backs out of choosing where to paste copied timings.
+	useEffect(() => {
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== "Escape" || !store.get(timingCopyPlacementAtom)) return;
+			store.set(timingCopyPlacementAtom, null);
+			event.preventDefault();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [store]);
+
 	useLineDragDrop({ viewElRef, editLyric, toolMode, store, editLyricLines });
 
 	// A new view first draws the top of the song, then jumps to its saved line
@@ -217,10 +228,10 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 			<Box
 				flexGrow="1"
 				style={{
-					padding:
-						toolMode === ToolMode.Sync
-							? "clamp(24px, 12vh, 80px) 0"
-							: undefined,
+					// Bottom only: top padding left an empty band above line 1 and
+					// moved the list on every switch into Time mode.
+					paddingBottom:
+						toolMode === ToolMode.Sync ? "clamp(24px, 12vh, 80px)" : undefined,
 					height: "100%",
 					maxHeight: "100%",
 					overflowY: "auto",

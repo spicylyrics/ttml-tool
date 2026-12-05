@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { type LyricWord, newLyricWord } from "$/types/ttml";
+import {
+	type LyricLine,
+	type LyricWord,
+	newLyricLine,
+	newLyricWord,
+} from "$/types/ttml";
 import {
 	combineMatchingWordSequences,
 	combineSelectedWords,
+	combineSelection,
 	getCombineWordSelection,
 } from "./combine-words";
 
@@ -144,5 +150,82 @@ describe("combine words romanization", () => {
 		expect(
 			combineMatchingWordSequences(words, target, false)[0].romanWord,
 		).toBe("kore");
+	});
+
+	it("spans the timed parts when one part isn't synced yet", () => {
+		const timedFirst = [word("beau", 100, 200), word("ti", 0, 0)];
+		expect(
+			combineSelectedWords(
+				timedFirst,
+				new Set(timedFirst.map(({ id }) => id)),
+			)[0],
+		).toMatchObject({ startTime: 100, endTime: 200 });
+		const timedLast = [word("beau", 0, 0), word("ti", 300, 400)];
+		expect(
+			combineSelectedWords(
+				timedLast,
+				new Set(timedLast.map(({ id }) => id)),
+			)[0],
+		).toMatchObject({ startTime: 300, endTime: 400 });
+		const midSync = [word("beau", 100, 0), word("ti", 0, 0)];
+		expect(
+			combineSelectedWords(midSync, new Set(midSync.map(({ id }) => id)))[0],
+		).toMatchObject({ startTime: 100, endTime: 100 });
+	});
+});
+
+describe("combineSelection", () => {
+	const line = (...words: LyricWord[]): LyricLine => ({
+		...newLyricLine(),
+		words,
+	});
+
+	it("returns the combined word so it can stay selected", () => {
+		const lines = [
+			line(word("so ", 0, 0), word("beau", 0, 0), word("ti", 0, 0)),
+		];
+		const selected = new Set(lines[0].words.slice(1).map(({ id }) => id));
+		const result = combineSelection(lines, 0, selected, {
+			applyToAll: false,
+			ignoreCase: true,
+		});
+		const combined = result?.lines[0].words[1];
+		expect(combined?.word).toBe("beauti");
+		expect(result?.combinedId).toBe(combined?.id);
+		expect(result?.lines[0].words[0]).toBe(lines[0].words[0]);
+	});
+
+	it("finds the selected run when an earlier match in its line combined too", () => {
+		const lines = [
+			line(
+				word("beau", 0, 0),
+				word("ti ", 0, 0),
+				word("beau", 0, 0),
+				word("ti", 0, 0),
+			),
+			line(word("beau", 0, 0), word("ti", 0, 0)),
+		];
+		const selected = new Set([lines[0].words[2].id, lines[0].words[3].id]);
+		const result = combineSelection(lines, 0, selected, {
+			applyToAll: true,
+			ignoreCase: true,
+		});
+		expect(result?.lines[0].words.map((w) => w.word)).toEqual([
+			"beau",
+			"ti ",
+			"beauti",
+		]);
+		expect(result?.lines[1].words.map((w) => w.word)).toEqual(["beauti"]);
+		expect(result?.combinedId).toBe(result?.lines[0].words[2].id);
+	});
+
+	it("does nothing with fewer than two words selected", () => {
+		const lines = [line(word("beau", 0, 0), word("ti", 0, 0))];
+		expect(
+			combineSelection(lines, 0, new Set([lines[0].words[0].id]), {
+				applyToAll: false,
+				ignoreCase: true,
+			}),
+		).toBeNull();
 	});
 });
