@@ -77,6 +77,46 @@ describe("generateDiscordPost", () => {
 		expect(post).toContain("compare/v0.18.0-1...v0.18.0-2>");
 		expect(post).not.toContain("@");
 	});
+	it("gives betas an intro line and a how-to-try block with the stable version", () => {
+		const releases = [
+			{
+				version: "0.18.0-1",
+				prerelease: true,
+				entries: [{ type: "fix", title: "Crash", body: "Gone", impact: 3 }],
+			},
+			{ version: "0.17.0", entries: [{ type: "fix", title: "Old" }] },
+		];
+		const lines = generateDiscordPost(releases, "0.18.0-1").split("\n");
+		expect(lines[0]).toBe("# 📝 TTML Tool v0.18.0 Beta 1");
+		expect(lines[1]).toMatch(/^Betas get new features a few days before/);
+		expect(lines[2]).toBe("## Fixed");
+		const howTo = lines.indexOf("## How to try it");
+		expect(howTo).toBeGreaterThan(3);
+		expect(lines[howTo + 1]).toMatch(
+			/^- \*\*Desktop app\.\*\* Update to 0\.17\.0,/,
+		);
+		expect(lines.slice(howTo + 1, howTo + 5)).toHaveLength(4);
+		expect(lines[howTo + 5]).toBe("");
+		expect(lines[howTo + 6]).toMatch(/^\*\*Full Changelog\*\*/);
+	});
+	it("does not name a stable version when there is none to name", () => {
+		const post = generateDiscordPost(
+			[
+				{
+					version: "0.18.0-1",
+					prerelease: true,
+					entries: [{ type: "fix", title: "Crash" }],
+				},
+			],
+			"0.18.0-1",
+		);
+		expect(post).toContain("Update to the latest stable version, then");
+	});
+	it("keeps stable posts free of the beta intro and how-to block", () => {
+		const post = generateDiscordPost(changelog, "0.17.0");
+		expect(post).not.toContain("Betas get new features");
+		expect(post).not.toContain("How to try it");
+	});
 	it("links the tag's commits when there is no earlier release", () => {
 		expect(generateDiscordPost(changelog, "0.16.0")).toContain(
 			"<https://github.com/spicylyrics/ttml-tool/commits/v0.16.0>",
