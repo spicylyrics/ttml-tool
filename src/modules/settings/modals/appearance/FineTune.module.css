@@ -1,0 +1,151 @@
+.trigger {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	border-radius: var(--radius-2);
+}
+
+.trigger:focus-visible {
+	outline: 2px solid var(--focus-8);
+	outline-offset: 4px;
+}
+
+.chevron {
+	flex: none;
+	color: var(--gray-11);
+	transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.trigger[data-state="open"] .chevron {
+	transform: rotate(180deg);
+}
+
+.groupTitle {
+	color: var(--gray-12);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: var(--space-1) var(--space-5);
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	min-height: 36px;
+}
+
+.rowText {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rowLabel {
+	color: var(--gray-11);
+}
+
+.row[data-set] .rowLabel {
+	color: var(--gray-12);
+	font-weight: 500;
+}
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex: none;
+}
+
+/* Unset shows the live default behind a dashed edge; set gets a solid one. */
+.chip {
+	position: relative;
+	display: block;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border: 1px dashed var(--gray-a9);
+	border-radius: var(--radius-2);
+	cursor: pointer;
+}
+
+.row[data-set] .chip {
+	border-style: solid;
+	border-color: var(--gray-a8);
+}
+
+.chip:has(:focus-visible) {
+	outline: 2px solid var(--focus-8);
+	outline-offset: 2px;
+}
+
+.colorInput {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+	border: 0;
+	padding: 0;
+}
+
+.hex {
+	width: 84px;
+	font-variant-numeric: tabular-nums;
+}
+
+.slider {
+	width: 100px;
+}
+
+.number {
+	width: 40px;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	color: var(--gray-12);
+}
+
+/* Fixed width, so "Default" and the reset button swap without moving the row. */
+.status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+}
+
+.reset {
+	margin: 0;
+}
+
+.disabledNote {
+	color: var(--gray-11);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chevron {
+		transition: none;
+	}
+}
+
+@media (prefers-contrast: more) {
+	.chip,
+	.row[data-set] .chip {
+		border-color: var(--gray-12);
+	}
+
+	.rowLabel {
+		color: var(--gray-12);
+	}
+}
