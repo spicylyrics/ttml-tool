@@ -26,6 +26,19 @@ export interface SearchSelectOption {
 	hint?: ReactNode;
 }
 
+/** A row at the end of the list that runs something instead of picking a value. */
+export interface SearchSelectAction {
+	id: string;
+	label: string;
+	icon?: ReactNode;
+	onSelect: () => void;
+}
+
+type Row<T extends SearchSelectOption> =
+	| { kind: "option"; option: T }
+	| { kind: "custom"; option: T }
+	| { kind: "action"; action: SearchSelectAction };
+
 /** Options whose label or group contains every word of the query. */
 export function filterSearchOptions<T extends SearchSelectOption>(
 	options: readonly T[],
@@ -46,7 +59,7 @@ const PAGE = 8;
  * shows the choice; focus it and type to filter the list under it, arrow keys
  * to move, Enter to pick, Esc to close.
  */
-export function SearchSelect({
+export function SearchSelect<T extends SearchSelectOption>({
 	value,
 	options,
 	onValueChange,
@@ -54,9 +67,14 @@ export function SearchSelect({
 	searchPlaceholder,
 	emptyText,
 	label,
+	valueLabel,
+	renderLabel,
+	customOption,
+	actions,
+	onOpenChange,
 }: {
 	value: string | undefined;
-	options: readonly SearchSelectOption[];
+	options: readonly T[];
 	onValueChange: (value: string) => void;
 	/** Field text while nothing is picked. */
 	placeholder: string;
@@ -65,69 +83,118 @@ export function SearchSelect({
 	emptyText: string;
 	/** Accessible name for the field and the list. */
 	label: string;
+	/** Field text when `value` matches no option, such as a typed-in name. */
+	valueLabel?: string;
+	/** Draws an option's label, for example in its own font. Defaults to the plain label. */
+	renderLabel?: (option: T) => ReactNode;
+	/**
+	 * Offers what was typed as a value of its own, listed after the matches.
+	 * Return undefined when the text can't be used.
+	 */
+	customOption?: (query: string) => T | undefined;
+	/**
+	 * Rows that run instead of picking. Always listed, last for the arrow keys,
+	 * and pinned under the scrolling matches.
+	 */
+	actions?: readonly SearchSelectAction[];
+	onOpenChange?: (open: boolean) => void;
 }) {
-	const [open, setOpen] = useState(false);
+	const [open, setOpenState] = useState(false);
 	const [query, setQuery] = useState("");
 	const [activeIndex, setActiveIndex] = useState(0);
 	const anchorRef = useRef<HTMLDivElement>(null);
+	// The list follows the highlight on open and on key presses only. A pointer
+	// moving over a row also highlights it, and scrolling then would pull the
+	// list out from under the pointer.
+	// "frame" waits a frame, for the list that is still being laid out on open.
+	const scrollToActive = useRef<"now" | "frame" | null>(null);
 	const listId = useId();
 	const optionId = (index: number) => `${listId}-${index}`;
 
-	const results = useMemo(
+	const setOpen = (next: boolean) => {
+		setOpenState(next);
+		onOpenChange?.(next);
+	};
+
+	const matches = useMemo(
 		() => filterSearchOptions(options, query),
 		[options, query],
 	);
-	const active = Math.min(activeIndex, Math.max(results.length - 1, 0));
+	const rows = useMemo(() => {
+		const list: Row<T>[] = matches.map((option) => ({
+			kind: "option",
+			option,
+		}));
+		const typed = query.trim();
+		const exact = options.some((option) => fold(option.label) === fold(typed));
+		const custom = typed && !exact ? customOption?.(typed) : undefined;
+		if (custom) list.push({ kind: "custom", option: custom });
+		for (const action of actions ?? []) list.push({ kind: "action", action });
+		return list;
+	}, [matches, options, query, customOption, actions]);
+	const active = Math.min(activeIndex, Math.max(rows.length - 1, 0));
 	const selected = options.find((option) => option.value === value);
 
 	useEffect(() => {
-		if (!open || results.length === 0) return;
-		document
-			.getElementById(optionId(active))
-			?.scrollIntoView({ block: "nearest" });
+		const when = scrollToActive.current;
+		if (!open || !when) return;
+		scrollToActive.current = null;
+		const id = optionId(active);
+		const scroll = () =>
+			document.getElementById(id)?.scrollIntoView({ block: "nearest" });
+		// Not cancelled on the next render: opening often re-renders the parent
+		// before the frame comes, and the scroll should still happen.
+		if (when === "now") scroll();
+		else requestAnimationFrame(scroll);
 	});
+
+	const moveTo = (index: number, when: "now" | "frame" = "now") => {
+		scrollToActive.current = when;
+		setActiveIndex(index);
+	};
 
 	const show = () => {
 		if (open) return;
 		setQuery("");
 		const current = options.findIndex((option) => option.value === value);
-		setActiveIndex(Math.max(current, 0));
+		moveTo(Math.max(current, 0), "frame");
 		setOpen(true);
 	};
 
-	const pick = (option: SearchSelectOption | undefined) => {
-		if (!option) return;
-		onValueChange(option.value);
+	const choose = (row: Row<T> | undefined) => {
+		if (!row) return;
 		setOpen(false);
+		if (row.kind === "action") row.action.onSelect();
+		else onValueChange(row.option.value);
 	};
 
 	const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
 		if (event.nativeEvent.isComposing) return;
-		const last = results.length - 1;
+		const last = rows.length - 1;
 		switch (event.key) {
 			case "ArrowDown":
 				event.preventDefault();
 				if (!open) return show();
-				setActiveIndex(active >= last ? 0 : active + 1);
+				moveTo(active >= last ? 0 : active + 1);
 				break;
 			case "ArrowUp":
 				event.preventDefault();
 				if (!open) return show();
-				setActiveIndex(active <= 0 ? last : active - 1);
+				moveTo(active <= 0 ? last : active - 1);
 				break;
 			case "PageDown":
 				if (!open) return;
 				event.preventDefault();
-				setActiveIndex(Math.min(active + PAGE, last));
+				moveTo(Math.min(active + PAGE, last));
 				break;
 			case "PageUp":
 				if (!open) return;
 				event.preventDefault();
-				setActiveIndex(Math.max(active - PAGE, 0));
+				moveTo(Math.max(active - PAGE, 0));
 				break;
 			case "Enter":
 				event.preventDefault();
-				if (open) pick(results[active]);
+				if (open) choose(rows[active]);
 				else show();
 				break;
 			case "Escape":
@@ -140,6 +207,71 @@ export function SearchSelect({
 		}
 	};
 
+	const fieldText = selected?.label ?? valueLabel ?? "";
+
+	const renderRow = (row: Row<T>, index: number) => {
+		const group = row.kind === "option" ? row.option.group : undefined;
+		const previous = rows[index - 1];
+		const previousGroup =
+			previous?.kind === "option" ? previous.option.group : undefined;
+		const heading = group !== undefined && group !== previousGroup;
+		// A typed-in row sits apart from the matches above it.
+		const separated = row.kind === "custom" && previous?.kind === "option";
+		const isValue = row.kind === "option" && row.option.value === value;
+		const key =
+			row.kind === "action"
+				? `action:${row.action.id}`
+				: `${row.kind}:${row.option.value}`;
+		return (
+			<div
+				key={key}
+				className={styles.row}
+				data-separated={separated || undefined}
+			>
+				{heading && (
+					<Text
+						as="div"
+						size="1"
+						color="gray"
+						className={styles.group}
+						aria-hidden
+					>
+						{group}
+					</Text>
+				)}
+				<div
+					id={optionId(index)}
+					role="option"
+					aria-selected={index === active}
+					aria-checked={row.kind === "action" ? undefined : isValue}
+					className={styles.option}
+					onPointerMove={() => {
+						if (index !== active) setActiveIndex(index);
+					}}
+					onClick={() => choose(row)}
+				>
+					<span className={styles.check} aria-hidden>
+						{row.kind === "action"
+							? row.action.icon
+							: isValue && <Checkmark16Regular />}
+					</span>
+					<Text size="2" className={styles.label}>
+						{row.kind === "action"
+							? row.action.label
+							: row.kind === "option" && renderLabel
+								? renderLabel(row.option)
+								: row.option.label}
+					</Text>
+					{row.kind !== "action" && row.option.hint && (
+						<Text size="1" color="gray" className={styles.hint}>
+							{row.option.hint}
+						</Text>
+					)}
+				</div>
+			</div>
+		);
+	};
+
 	return (
 		<Popover.Root open={open} onOpenChange={setOpen}>
 			{/* The primitive's Anchor: Themes' wrapper drops its children. */}
@@ -147,26 +279,24 @@ export function SearchSelect({
 				<div ref={anchorRef} className={styles.field}>
 					<TextField.Root
 						size="2"
-						value={open ? query : (selected?.label ?? "")}
+						value={open ? query : fieldText}
 						onChange={(event) => {
 							setQuery(event.target.value);
-							setActiveIndex(0);
+							moveTo(0);
 							if (!open) setOpen(true);
 						}}
 						onFocus={show}
 						onClick={show}
 						onBlur={() => setOpen(false)}
 						onKeyDown={onKeyDown}
-						placeholder={
-							open ? (selected?.label ?? searchPlaceholder) : placeholder
-						}
+						placeholder={open ? fieldText || searchPlaceholder : placeholder}
 						role="combobox"
 						aria-label={label}
 						aria-expanded={open}
 						aria-controls={listId}
 						aria-autocomplete="list"
 						aria-activedescendant={
-							open && results.length > 0 ? optionId(active) : undefined
+							open && rows.length > 0 ? optionId(active) : undefined
 						}
 						autoComplete="off"
 						spellCheck={false}
@@ -200,57 +330,8 @@ export function SearchSelect({
 				// Keeps the field focused when an option is clicked.
 				onMouseDown={(event) => event.preventDefault()}
 			>
-				<div
-					id={listId}
-					role="listbox"
-					aria-label={label}
-					className={styles.list}
-				>
-					{results.map((option, index) => {
-						const heading =
-							option.group !== undefined &&
-							option.group !== results[index - 1]?.group;
-						return (
-							<div key={option.value} className={styles.row}>
-								{heading && (
-									<Text
-										as="div"
-										size="1"
-										color="gray"
-										className={styles.group}
-										aria-hidden
-									>
-										{option.group}
-									</Text>
-								)}
-								<div
-									id={optionId(index)}
-									role="option"
-									aria-selected={index === active}
-									aria-checked={option.value === value}
-									className={styles.option}
-									onPointerMove={() => {
-										if (index !== active) setActiveIndex(index);
-									}}
-									onClick={() => pick(option)}
-								>
-									<span className={styles.check} aria-hidden>
-										{option.value === value && <Checkmark16Regular />}
-									</span>
-									<Text size="2" className={styles.label}>
-										{option.label}
-									</Text>
-									{option.hint && (
-										<Text size="1" color="gray" className={styles.hint}>
-											{option.hint}
-										</Text>
-									)}
-								</div>
-							</div>
-						);
-					})}
-				</div>
-				{results.length === 0 && (
+				{/* Above any action rows, so it reads as the answer to the search. */}
+				{matches.length === 0 && !rows.some((row) => row.kind === "custom") && (
 					<Text
 						as="div"
 						size="2"
@@ -261,6 +342,26 @@ export function SearchSelect({
 						{emptyText}
 					</Text>
 				)}
+				<div
+					id={listId}
+					role="listbox"
+					aria-label={label}
+					className={styles.list}
+				>
+					<div className={styles.scroll}>
+						{rows.map(
+							(row, index) => row.kind !== "action" && renderRow(row, index),
+						)}
+					</div>
+					{/* Last for the arrow keys, but pinned so a long list never hides them. */}
+					{rows.some((row) => row.kind === "action") && (
+						<div className={styles.actions} data-search-actions>
+							{rows.map(
+								(row, index) => row.kind === "action" && renderRow(row, index),
+							)}
+						</div>
+					)}
+				</div>
 			</Popover.Content>
 		</Popover.Root>
 	);

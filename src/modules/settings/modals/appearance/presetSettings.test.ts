@@ -34,10 +34,7 @@ const settings: PresetSnapshotInput = {
 	advPrimaryText: "#ffffff",
 	advSecondaryText: "#888888",
 	vTitlebarBg: "",
-	vSidebarBg: "#000000",
-	vSidebarActive: "",
-	vMenuHover: "",
-	vEditorBg: "",
+	vEditorBg: "#000000",
 	vActiveLine: "",
 	vLineHover: "",
 	vSelection: "",
@@ -51,14 +48,11 @@ const settings: PresetSnapshotInput = {
 	vAudioBarBg: "",
 	vAudioBarText: "",
 	vScrollbar: "",
-	vDialogBg: "",
-	vDialogBorder: "",
 	vGlobalRadius: 12,
 	vGlobalBorderWidth: 0,
 	vShadow: 0,
 	layoutOrder: ["titlebar", "ribbonbar", "editor", "audio-controls"],
 	legacyDarkTheme: false,
-	legacySpaceLabels: true,
 	spicyLyricsDesign: false,
 	logoColorPreset: "custom",
 	logoColorCustom: "#12ab9f",
@@ -72,6 +66,21 @@ describe("appearance preset snapshots", () => {
 		expect(snapshot.customGradientColors).toBe(settings.customGradientColors);
 		expect(snapshot.customGradientCenter).toBe(settings.customGradientCenter);
 		expect(snapshot.layoutOrder).toBe(settings.layoutOrder);
+	});
+
+	// The page uses this snapshot as the live settings when it marks a saved
+	// preset, so these must stay out for old presets that carry them to match.
+	it("leaves out settings the page no longer has", () => {
+		const snapshot = capturePresetSettings(settings);
+		for (const key of [
+			"vSidebarBg",
+			"vSidebarActive",
+			"vMenuHover",
+			"vDialogBg",
+			"vDialogBorder",
+			"legacySpaceLabels",
+		])
+			expect(snapshot).not.toHaveProperty(key);
 	});
 
 	it("excludes dialog state and leaves the input unchanged", () => {

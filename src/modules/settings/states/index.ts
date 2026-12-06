@@ -357,6 +357,8 @@ export const advancedSecondaryTextColorAtom = atomWithStorage<string>(
 
 // --- 20+ Advanced Workspace Customizations ---
 export const advTitlebarBgAtom = atomWithStorage("advTitlebarBg", "");
+// No longer read, shown or saved (see appearance-slots.ts). Kept so the stored
+// values and old presets and backups still load.
 export const advSidebarBgAtom = atomWithStorage("advSidebarBg", "");
 export const advSidebarActiveAtom = atomWithStorage("advSidebarActive", "");
 export const advMenuHoverBgAtom = atomWithStorage("advMenuHoverBg", "");
@@ -400,6 +402,7 @@ export const advAudioBarBgAtom = atomWithStorage("advAudioBarBg", "");
 export const advAudioBarTextAtom = atomWithStorage("advAudioBarText", "");
 
 export const advScrollbarColorAtom = atomWithStorage("advScrollbarColor", "");
+// No longer read, shown or saved, like the sidebar ones above.
 export const advDialogBgAtom = atomWithStorage("advDialogBg", "");
 export const advDialogBorderAtom = atomWithStorage("advDialogBorder", "");
 
@@ -451,9 +454,12 @@ export interface AppearancePresetSettings {
 	advPrimaryText: string;
 	advSecondaryText: string;
 	vTitlebarBg: string;
-	vSidebarBg: string;
-	vSidebarActive: string;
-	vMenuHover: string;
+	/** Old presets only; nothing reads it. */
+	vSidebarBg?: string;
+	/** Old presets only; nothing reads it. */
+	vSidebarActive?: string;
+	/** Old presets only; nothing reads it. */
+	vMenuHover?: string;
 	vEditorBg: string;
 	vActiveLine: string;
 	vLineHover: string;
@@ -468,15 +474,18 @@ export interface AppearancePresetSettings {
 	vAudioBarBg: string;
 	vAudioBarText: string;
 	vScrollbar: string;
-	vDialogBg: string;
-	vDialogBorder: string;
+	/** Old presets only; nothing reads it. */
+	vDialogBg?: string;
+	/** Old presets only; nothing reads it. */
+	vDialogBorder?: string;
 	vGlobalRadius: number;
 	vGlobalBorderWidth: number;
 	vShadow: number;
 	vBackdrop: number;
 	layoutOrder: string[];
 	legacyDarkTheme: boolean;
-	legacySpaceLabels: boolean;
+	/** Old presets only: an Editing setting now, so loading a preset skips it. */
+	legacySpaceLabels?: boolean;
 	spicyLyricsDesign: boolean;
 	logoColorPreset: string;
 	logoColorCustom: string;

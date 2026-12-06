@@ -75,16 +75,12 @@
 				"keyDown": "Presionar la tecla"
 			},
 			"syncCommitOffsetDesc": "Desfase adicional solo para Siguiente (G por defecto), si siempre presionas demasiado pronto o demasiado tarde.",
-			"customBackgroundManage": "Configuración",
 			"spectrogramHoverSync": "Sincronizar en la posición del mouse"
 		},
 		"appearance": {
 			"advanced": {
-				"menuHoverColor": "Color del menú al pasar el mouse",
 				"lineHoverEffect": "Efecto de línea al pasar el mouse",
-				"legacySpaceLabelsDesc": "Muestra \"Espacio ×N\" en vez de celdas de espacio vacías compactas.",
-				"masterResetNote": "Restablece toda la configuración avanzada de esta página.",
-				"resetMaster": "Restablecer toda la configuración avanzada"
+				"legacySpaceLabelsDesc": "Muestra \"Espacio ×N\" en vez de celdas de espacio vacías compactas."
 			},
 			"resetDesc": "Restablece todos los colores, fondos, degradados y opciones personalizadas al tema predeterminado."
 		},

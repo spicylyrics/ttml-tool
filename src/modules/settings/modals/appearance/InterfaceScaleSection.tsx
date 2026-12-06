@@ -1,5 +1,5 @@
 import { FullScreenMaximize24Regular } from "@fluentui/react-icons";
-import { Button, Card, Flex, Heading, Slider, Text } from "@radix-ui/themes";
+import { Button, Card, Flex, Slider, Text } from "@radix-ui/themes";
 import {
 	DEFAULT_INTERFACE_SCALE,
 	MAX_INTERFACE_SCALE,
@@ -22,9 +22,9 @@ export const InterfaceScaleSection = ({
 >) =>
 	import.meta.env.TAURI_ENV_PLATFORM && (
 		<Flex direction="column" gap="3">
-			<Heading size="4">
+			<Text weight="medium">
 				{t("settings.appearance.interfaceScale", "Interface scale")}
-			</Heading>
+			</Text>
 			<Card>
 				<Flex gap="3" align="start">
 					<FullScreenMaximize24Regular />

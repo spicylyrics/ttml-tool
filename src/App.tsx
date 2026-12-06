@@ -48,36 +48,19 @@ import { DidYouKnowHints } from "$/modules/did-you-know/DidYouKnowHints";
 import {
 	googleFontFromStack,
 	loadGoogleFont,
-} from "$/modules/settings/modals/FontSelectionDialog/googleFonts";
+} from "$/modules/settings/fonts/googleFonts";
+import {
+	buildAppearanceCss,
+	panelBackdropFilter,
+} from "$/modules/settings/logic/appearance-css";
+import { appearanceSlotValuesAtom } from "$/modules/settings/logic/appearance-slots";
+import {
+	hasBackgroundAtom,
+	noWindowBackdropAtom,
+} from "$/modules/settings/states/backdrop";
 import { backgroundGradients } from "$/modules/settings/states/gradients";
 import {
 	accentColorAtom,
-	advActiveLineBgAtom,
-	advAudioBarBgAtom,
-	advAudioBarTextAtom,
-	advancedPrimaryTextColorAtom,
-	advancedSecondaryTextColorAtom,
-	advancedWaveformColorAtom,
-	advancedWaveformProgressColorAtom,
-	advChipBorderRadiusAtom,
-	advChipGapAtom,
-	advChipPaddingHorizontalAtom,
-	advChipPaddingVerticalAtom,
-	advDialogBgAtom,
-	advDialogBorderAtom,
-	advEditorBgAtom,
-	advGlobalBorderRadiusAtom,
-	advGlobalBorderWidthAtom,
-	advLineHoverBgAtom,
-	advMenuHoverBgAtom,
-	advRomanizationColorAtom,
-	advScrollbarColorAtom,
-	advSelectionColorAtom,
-	advShadowIntensityAtom,
-	advSidebarActiveAtom,
-	advSidebarBgAtom,
-	advTitlebarBgAtom,
-	advTranslationColorAtom,
 	appFontAtom,
 	appFontStyleAtom,
 	appFontWeightAtom,
@@ -273,33 +256,7 @@ function App() {
 	const customFontData = useAtomValue(customFontDataAtom);
 	const customFontName = useAtomValue(customFontNameAtom);
 	const glassmorphismBlur = useAtomValue(glassmorphismBlurAtom);
-	const advPrimaryText = useAtomValue(advancedPrimaryTextColorAtom);
-	const advSecondaryText = useAtomValue(advancedSecondaryTextColorAtom);
-	const advWaveformColor = useAtomValue(advancedWaveformColorAtom);
-	const advWaveformProgress = useAtomValue(advancedWaveformProgressColorAtom);
-
-	const vTitlebarBg = useAtomValue(advTitlebarBgAtom);
-	const vSidebarBg = useAtomValue(advSidebarBgAtom);
-	const vSidebarActive = useAtomValue(advSidebarActiveAtom);
-	const vMenuHover = useAtomValue(advMenuHoverBgAtom);
-	const vEditorBg = useAtomValue(advEditorBgAtom);
-	const vActiveLine = useAtomValue(advActiveLineBgAtom);
-	const vLineHover = useAtomValue(advLineHoverBgAtom);
-	const vChipRadius = useAtomValue(advChipBorderRadiusAtom);
-	const vChipGap = useAtomValue(advChipGapAtom);
-	const vChipPaddingV = useAtomValue(advChipPaddingVerticalAtom);
-	const vChipPaddingH = useAtomValue(advChipPaddingHorizontalAtom);
-	const vRomanColor = useAtomValue(advRomanizationColorAtom);
-	const vTransColor = useAtomValue(advTranslationColorAtom);
-	const vAudioBarBg = useAtomValue(advAudioBarBgAtom);
-	const vAudioBarText = useAtomValue(advAudioBarTextAtom);
-	const vScrollbar = useAtomValue(advScrollbarColorAtom);
-	const vDialogBg = useAtomValue(advDialogBgAtom);
-	const vDialogBorder = useAtomValue(advDialogBorderAtom);
-	const vGlobalRadius = useAtomValue(advGlobalBorderRadiusAtom);
-	const vGlobalBorderWidth = useAtomValue(advGlobalBorderWidthAtom);
-	const vShadow = useAtomValue(advShadowIntensityAtom);
-	const vSelection = useAtomValue(advSelectionColorAtom);
+	const appearanceOverrides = useAtomValue(appearanceSlotValuesAtom);
 	const appLayoutOrder = useAtomValue(appLayoutOrderAtom);
 	useEffect(() => {
 		// Only a font picked from the library is fetched. Default stacks, system
@@ -316,7 +273,8 @@ function App() {
 		(g) => g.id === selectedGradientId,
 	);
 
-	const [hasBackground, setHasBackground] = useState(false);
+	const hasBackground = useAtomValue(hasBackgroundAtom);
+	const setNoWindowBackdrop = useSetAtom(noWindowBackdropAtom);
 	// The Spicy Lyrics design is dark-only; the OS theme applies with it off.
 	const effectiveTheme = spicyLyricsDesign || isDarkTheme ? "dark" : "light";
 	const accentOverride = resolveAccentOverride({
@@ -360,162 +318,39 @@ function App() {
 			: appFont;
 	// Solid panels under the design unless the user picked a backdrop to see
 	// through. Lite effects always go solid: Radix blurs behind every card.
-	const solidPanels = liteEffects || (spicyLyricsDesign && !hasBackground);
-	const panelBackdrop = solidPanels
-		? "none"
-		: `blur(${glassmorphismBlur}px) saturate(160%)`;
-
-	const customStyleString = useMemo(() => {
-		let vars = "";
-		if (customThemeStyles) {
-			vars += Object.entries(customThemeStyles)
-				.map(([k, v]) => `${k}: ${v} !important;`)
-				.join("\n\t\t");
-		}
-
-		let customFontFace = "";
-		if (customFontData && customFontName) {
-			customFontFace = `
-			@font-face {
-				font-family: "${customFontName}";
-				src: url("${customFontData}");
-				font-weight: normal;
-				font-style: normal;
-			}
-			`;
-		}
-
-		return `
-		${customFontFace}
-		:root {
-			--default-font-family: ${uiFont} !important;
-			--preview-font-family: ${appFont};
-			--glass-blur: ${glassmorphismBlur}px !important;
-			--backdrop-blur: ${glassmorphismBlur}px !important;
-			--custom-backdrop-blur: ${glassmorphismBlur}px !important;
-		}
-		.radix-themes,
-		.radix-themes:is(.dark, .dark-theme),
-		.radix-themes:is(.light, .light-theme),
-		.radix-themes:is(.dark, .dark-theme):not([data-legacy-dark-theme="true"]) {
-			--default-font-family: ${uiFont} !important;
-			--glass-blur: ${glassmorphismBlur}px !important;
-			--backdrop-blur: ${glassmorphismBlur}px !important;
-			--backdrop-filter-panel: ${panelBackdrop} !important;
-			--custom-backdrop-blur: ${glassmorphismBlur}px !important;
-			${advPrimaryText ? `--gray-12: ${advPrimaryText} !important;` : ""}
-			${advSecondaryText ? `--gray-11: ${advSecondaryText} !important;` : ""}
-			${advWaveformColor ? `--adv-waveform-color: ${advWaveformColor} !important;` : ""}
-			${advWaveformProgress ? `--adv-waveform-progress: ${advWaveformProgress} !important;` : ""}
-			
-			${vTitlebarBg ? `--titlebar-bg: ${vTitlebarBg} !important;` : ""}
-			${vSidebarBg ? `--sidebar-bg: ${vSidebarBg} !important;` : ""}
-			${vSidebarActive ? `--sidebar-active: ${vSidebarActive} !important;` : ""}
-			${vMenuHover ? `--menu-hover: ${vMenuHover} !important;` : ""}
-			${vEditorBg ? `--editor-bg: ${vEditorBg} !important;` : ""}
-			${vActiveLine ? `--active-line-bg: ${vActiveLine} !important;` : ""}
-			${vLineHover ? `--line-hover-bg: ${vLineHover} !important;` : ""}
-			${vSelection ? `--selection-color: ${vSelection} !important;` : ""}
-			
-			--chip-radius: ${vChipRadius}px !important;
-			--chip-gap: ${vChipGap}px !important;
-			--chip-padding-v: ${vChipPaddingV}px !important;
-			--chip-padding-h: ${vChipPaddingH}px !important;
-			
-			${vRomanColor ? `--romanization-color: ${vRomanColor} !important;` : ""}
-			${vTransColor ? `--translation-color: ${vTransColor} !important;` : ""}
-			
-			${vAudioBarBg ? `--audio-bar-bg: ${vAudioBarBg} !important;` : ""}
-			${vAudioBarText ? `--audio-bar-text: ${vAudioBarText} !important;` : ""}
-			
-			${vScrollbar ? `--scrollbar-thumb-color: ${vScrollbar} !important;` : ""}
-			${vDialogBg ? `--dialog-bg: ${vDialogBg} !important;` : ""}
-			${vDialogBorder ? `--dialog-border: ${vDialogBorder} !important;` : ""}
-			
-			--global-radius: ${vGlobalRadius}px !important;
-			--global-border-width: ${vGlobalBorderWidth}px !important;
-			--shadow-intensity: ${vShadow} !important;
-			--custom-backdrop-blur: ${glassmorphismBlur}px !important;
-
-			--radius-factor: ${vGlobalRadius / 12} !important;
-
-			/* Comprehensive Overrides */
-			${vTitlebarBg ? `--color-panel-translucent: ${vTitlebarBg} !important;` : ""}
-			${vEditorBg ? `--color-background: ${vEditorBg} !important;` : ""}
-			${vSelection ? `--accent-a5: ${vSelection} !important;` : ""}
-			${vDialogBg ? `--rt-color-panel-solid: ${vDialogBg} !important;` : ""}
-			
-			/* Shadow Scaling */
-			--shadow-intensity: ${vShadow};
-			--rt-shadow-color: rgba(0, 0, 0, calc(0.1 * var(--shadow-intensity)));
-			--shadow-1: 0 1px 2px var(--rt-shadow-color);
-			--shadow-2: 0 3px 6px var(--rt-shadow-color);
-			--shadow-3: 0 10px 20px var(--rt-shadow-color);
-			--shadow-4: 0 15px 30px var(--rt-shadow-color);
-			--shadow-5: 0 20px 40px var(--rt-shadow-color);
-			--shadow-6: 0 25px 50px var(--rt-shadow-color);
-
-			/* Sidebar & Global Navigation */
-			${vSidebarBg ? `--sidebar-bg: ${vSidebarBg} !important;` : ""}
-			${vSidebarActive ? `--sidebar-active: ${vSidebarActive} !important;` : ""}
-			${vMenuHover ? `--rt-menu-item-hover-bg: ${vMenuHover} !important;` : ""}
-			${vMenuHover ? `--menu-hover: ${vMenuHover} !important;` : ""}
-
-			font-family: var(--default-font-family);
-			font-weight: ${appFontWeight} !important;
-			font-style: ${appFontStyle} !important;
-			${vars}
-		}
-		`;
-	}, [
-		customThemeStyles,
-		appFont,
-		uiFont,
-		panelBackdrop,
+	const panelBackdrop = panelBackdropFilter(
+		{ spicyLyricsDesign, hasBackground, liteEffects },
 		glassmorphismBlur,
-		advPrimaryText,
-		advSecondaryText,
-		advWaveformColor,
-		advWaveformProgress,
-		vTitlebarBg,
-		vSidebarBg,
-		vSidebarActive,
-		vMenuHover,
-		vEditorBg,
-		vActiveLine,
-		vLineHover,
-		vChipRadius,
-		vChipGap,
-		vChipPaddingV,
-		vChipPaddingH,
-		vRomanColor,
-		vTransColor,
-		vAudioBarBg,
-		vAudioBarText,
-		vScrollbar,
-		vDialogBg,
-		vDialogBorder,
-		vGlobalRadius,
-		vGlobalBorderWidth,
-		vShadow,
-		vSelection,
-		appFontWeight,
-		appFontStyle,
-		customFontData,
-		customFontName,
-	]);
+	);
 
-	useEffect(() => {
-		setHasBackground(
-			backgroundMode !== "none" &&
-				!!(customBackgroundImage || selectedGradient || useCustomGradient),
-		);
-	}, [
-		backgroundMode,
-		customBackgroundImage,
-		selectedGradient,
-		useCustomGradient,
-	]);
+	const customStyleString = useMemo(
+		() =>
+			buildAppearanceCss({
+				customThemeStyles,
+				customFontData,
+				customFontName,
+				uiFont,
+				appFont,
+				appFontWeight,
+				appFontStyle,
+				glassBlur: glassmorphismBlur,
+				panelBackdrop,
+				overrides: appearanceOverrides,
+			}),
+		[
+			customThemeStyles,
+			customFontData,
+			customFontName,
+			uiFont,
+			appFont,
+			appFontWeight,
+			appFontStyle,
+			glassmorphismBlur,
+			panelBackdrop,
+			appearanceOverrides,
+		],
+	);
+
 	const { checkUpdate, status, update } = useAppUpdate();
 	const hasNotifiedRef = useRef(false);
 	const setSettingsOpen = useSetAtom(settingsDialogAtom);
@@ -604,7 +439,7 @@ function App() {
 			const win = getCurrentWindow();
 			if (platform() === "windows") {
 				if (semverGt("10.0.22000", version())) {
-					setHasBackground(true);
+					setNoWindowBackdrop(true);
 					await win.clearEffects();
 				}
 			}
@@ -613,7 +448,7 @@ function App() {
 
 			await win.show();
 		})();
-	}, []);
+	}, [setNoWindowBackdrop]);
 
 	useEffect(() => {
 		// Dev reloads constantly; the "unsaved changes" prompt only gets in the way.
