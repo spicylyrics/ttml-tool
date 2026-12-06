@@ -1,5 +1,28 @@
 [
 	{
+		"version": "0.26.0-1",
+		"summary": "Appearance rework",
+		"color": "blue",
+		"date": "2026-12-06",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "change",
+				"title": "Change the whole look in one click",
+				"body": "Appearance opens on looks, accent, background and font, and each font in the list shows in its own typeface",
+				"highlight": true,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Image background without an image stays solid",
+				"body": "Choosing Image before picking a file no longer turns panels see-through over an empty background",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.25.0",
 		"summary": "Restore, nudge, copy as text",
 		"color": "green",
