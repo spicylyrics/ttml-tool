@@ -25,6 +25,14 @@ export function splitDirPath(dir: string): { parent: string; base: string } {
 	return { parent: normalized.slice(0, idx), base: normalized.slice(idx + 1) };
 }
 
+/** Alternate versions live in direct subfolders of the main project folder. */
+export function getMainProjectDir(
+	dir: string,
+	manifest: Pick<ProjectManifest, "variant"> | null | undefined,
+): string {
+	return manifest?.variant ? splitDirPath(dir).parent || dir : dir;
+}
+
 export async function resolveManifestFiles(
 	dir: string,
 	manifest: ProjectManifest,

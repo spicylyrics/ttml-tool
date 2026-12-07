@@ -16,6 +16,7 @@ import { getSuggestedTtmlFileName } from "$/modules/project/logic/metadata-filen
 import {
 	allowConsecutiveBackgroundLinesAtom,
 	lyricTextNormalizationOptionsAtom,
+	projectKeepOldFilesAtom,
 } from "$/modules/settings/states";
 import { confirmDialogAtom } from "$/states/dialogs";
 import {
@@ -41,7 +42,11 @@ import {
 	getFileNameFromPath,
 	sanitizeFileName,
 } from "./manifest";
-import { splitDirPath, syncProjectFolderName } from "./project-folder-sync";
+import {
+	getMainProjectDir,
+	splitDirPath,
+	syncProjectFolderName,
+} from "./project-folder-sync";
 import { getSongInfo } from "./project-naming";
 import { loadProjectFromDir } from "./project-open";
 import { upsertRecentProject } from "./recent-projects";
@@ -88,15 +93,40 @@ export function generateLyricTextFromStore(
 	}
 }
 
+export const OLD_FILES_DIRNAME = "old";
+
+/** `old/2026-12-06 14-05-09`: one folder per replacement, sorted by name = by time. */
+export function oldFilesFolderName(date = new Date()): string {
+	const pad = (n: number) => String(n).padStart(2, "0");
+	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
+}
+
+/** Moves a project file into `old/<date time>/` so a replacement never loses it. */
+export async function moveToOldFolder(
+	dir: string,
+	fileName: string,
+): Promise<string> {
+	const target = assertSafePath(
+		dir,
+		`${OLD_FILES_DIRNAME}/${oldFilesFolderName()}`,
+	);
+	await mkdir(target, { recursive: true });
+	const to = assertSafePath(target, fileName);
+	await rename(assertSafePath(dir, fileName), to);
+	return to;
+}
+
 /**
  * Removes a file superseded by a save. Only call this after the replacement
  * and manifest are written, so a failed save never loses the original.
+ * With `keepOld`, the file is moved into `old/<date time>/` instead.
  * Returns false when cleanup failed.
  */
 async function removeReplacedFile(
 	dir: string,
 	oldName: string | undefined,
 	newName: string,
+	keepOld = false,
 ): Promise<boolean> {
 	if (!oldName || !newName || oldName === newName) return true;
 	try {
@@ -108,7 +138,9 @@ async function removeReplacedFile(
 			if (!names.has(oldName) || !names.has(newName)) return true;
 		}
 		const oldPath = assertSafePath(dir, oldName);
-		if (await exists(oldPath)) await remove(oldPath);
+		if (!(await exists(oldPath))) return true;
+		if (keepOld) await moveToOldFolder(dir, oldName);
+		else await remove(oldPath);
 		return true;
 	} catch (e) {
 		logError(`Failed to remove replaced project file: ${oldName}`, e);
@@ -388,6 +420,7 @@ export async function saveProject(
 		);
 	}
 	const audioFile = store.get(projectAudioFileAtom);
+	const keepOld = store.get(projectKeepOldFilesAtom) === true;
 	const lyric = options?.prepared?.lyric ?? store.get(lyricLinesAtom);
 	const hasLyricContent = lyric.lyricLines.length > 0;
 	const shouldWriteLyric = hasLyricContent;
@@ -450,17 +483,27 @@ export async function saveProject(
 
 		store.set(activeProjectDirAtom, dir);
 		store.set(activeProjectManifestAtom, nextManifest);
-		await rememberProjectWorkspace(store, dir);
+		await rememberProjectWorkspace(store, getMainProjectDir(dir, nextManifest));
 		store.set(saveFileNameAtom, lyricFileName);
 		store.set(markLyricsSavedAtom, lyric);
 		options?.onSaved?.();
 
 		const lyricCleaned =
 			!lyricFileName ||
-			(await removeReplacedFile(dir, manifest?.lyricFile, lyricFileName));
+			(await removeReplacedFile(
+				dir,
+				manifest?.lyricFile,
+				lyricFileName,
+				keepOld,
+			));
 		const audioCleaned =
 			!audioFile ||
-			(await removeReplacedFile(dir, manifest?.audioFile, audioFileName));
+			(await removeReplacedFile(
+				dir,
+				manifest?.audioFile,
+				audioFileName,
+				keepOld,
+			));
 		if (!lyricCleaned || !audioCleaned) {
 			toast.warning(
 				t(
@@ -562,6 +605,7 @@ export async function saveLyricsOnly(
 			activeDir,
 			manifest.lyricFile,
 			lyricFileName,
+			store.get(projectKeepOldFilesAtom) === true,
 		);
 		if (!cleaned && !options?.silent) {
 			toast.warning(

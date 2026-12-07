@@ -194,6 +194,12 @@ export function isProjectManifest(value: unknown): value is ProjectManifest {
 	if (v.linked !== undefined && !isLinkedProjectFiles(v.linked)) {
 		return false;
 	}
+	if (
+		v.variant !== undefined &&
+		(typeof v.variant !== "string" || !isSafeProjectFileName(v.variant))
+	) {
+		return false;
+	}
 	if (v.song !== undefined) {
 		if (!v.song || typeof v.song !== "object") return false;
 		const s = v.song as Record<string, unknown>;

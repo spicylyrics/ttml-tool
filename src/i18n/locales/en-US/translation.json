@@ -450,6 +450,9 @@
     "openProject": {
       "title": "Select project folder"
     },
+    "replaceAudio": {
+      "title": "Choose the new audio file"
+    },
     "saveProject": {
       "title": "Select or create a project folder"
     },
@@ -505,7 +508,20 @@
     "audio": "Audio",
     "lyrics": "Lyrics",
     "lineCount": "{count, plural, one {# line} other {# lines}}",
-    "searchProjects": "Search projects"
+    "searchProjects": "Search projects",
+    "versions": "Versions",
+    "mainVersion": "Main version",
+    "versionOpen": "Open",
+    "openVersion": "Switch",
+    "versionName": "Version name",
+    "versionPlaceholder": "Version name, e.g. Censored",
+    "newVersion": "New version",
+    "versionHint": "Saves this project, then copies its lyrics and audio into a subfolder you can edit on its own",
+    "createVersion": "Create",
+    "replaceAudio": "Change audio",
+    "groupOptions": "Options",
+    "keepOldFiles": "Keep old files",
+    "keepOldFilesDesc": "When audio or lyrics are replaced, move the old file into the old folder, sorted by date and time"
   },
   "projectBrowser": {
     "fileMissing": "{file} (missing)",
@@ -1294,6 +1310,10 @@
     "folderProjectOpenFailed": "Failed to open project folder: {reason}",
     "ttmlGenerateFailed": "Failed to generate TTML",
     "folderProjectCleanupFailed": "Saved, but a previous project file could not be removed",
+    "projectVersionInvalidName": "Enter a version name that can be used as a folder name",
+    "projectVersionExists": "A file or folder named {name} already exists in this project",
+    "projectVersionCreateFailed": "Failed to create the version",
+    "projectKeepOldFailed": "Could not move the old file to old",
     "openFolderFailed": "Could not open the folder"
   },
   "success": {

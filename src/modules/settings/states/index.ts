@@ -79,6 +79,11 @@ export const folderProjectsAutosaveAtom = atomWithStorage(
 	"folderProjectsAutosave",
 	true,
 );
+/** Move replaced project files into `old/<date time>/` instead of deleting them. */
+export const projectKeepOldFilesAtom = atomWithStorage(
+	"projectKeepOldFiles",
+	true,
+);
 
 export const discordRichPresenceEnabledAtom = atomWithStorage(
 	"discordRichPresenceEnabled",

@@ -8,6 +8,7 @@ const atoms = vi.hoisted(() => ({
 	lyricLinesAtom: { name: "lyric" },
 	saveFileNameAtom: { name: "saveFileName" },
 	markLyricsSavedAtom: { name: "markSaved" },
+	projectKeepOldFilesAtom: { name: "keepOld" },
 }));
 const fs = vi.hoisted(() => ({
 	exists: vi.fn(async (_path: string) => true),
@@ -36,6 +37,7 @@ vi.mock("$/modules/project/logic/metadata-filename", () => ({
 vi.mock("$/modules/settings/states", () => ({
 	allowConsecutiveBackgroundLinesAtom: {},
 	lyricTextNormalizationOptionsAtom: {},
+	projectKeepOldFilesAtom: atoms.projectKeepOldFilesAtom,
 }));
 vi.mock("$/states/dialogs", () => ({ confirmDialogAtom: {} }));
 vi.mock("$/states/main", () => ({
@@ -56,6 +58,7 @@ const linkedProjects = vi.hoisted(() => ({
 vi.mock("./linked-projects", () => linkedProjects);
 vi.mock("./lyric-io", () => lyricIo);
 vi.mock("./project-folder-sync", () => ({
+	getMainProjectDir: (dir: string) => dir,
 	splitDirPath: (path: string) => ({
 		parent: path.slice(0, path.lastIndexOf("/")),
 		base: path.slice(path.lastIndexOf("/") + 1),
@@ -75,7 +78,11 @@ vi.mock("./workspace", () => ({
 	rememberProjectWorkspace: vi.fn(),
 }));
 
-import { saveLyricsOnly, saveProject } from "./project-save";
+import {
+	oldFilesFolderName,
+	saveLyricsOnly,
+	saveProject,
+} from "./project-save";
 
 const lyric = { lyricLines: [{ id: "l1" }], metadata: [] };
 
@@ -144,6 +151,24 @@ describe("folder project saves", () => {
 			removeOrder,
 		);
 		expect(store.set).toHaveBeenCalledWith(atoms.markLyricsSavedAtom, lyric);
+	});
+
+	it("moves the replaced lyric file into old/<date time>/ when keep old files is on", async () => {
+		const store = makeStore(baseManifest);
+		store.set(atoms.projectKeepOldFilesAtom, true);
+		await saveLyricsOnly(store as never, (k) => k);
+		expect(fs.remove).not.toHaveBeenCalled();
+		const [[from, to]] = fs.rename.mock.calls as unknown as [string, string][];
+		expect(from).toBe("C:/Music/Song/old.ttml");
+		expect(to).toMatch(
+			/^C:\/Music\/Song\/old\/\d{4}-\d{2}-\d{2} \d{2}-\d{2}-\d{2}\/old\.ttml$/,
+		);
+	});
+
+	it("names old folders so they sort by date and time", () => {
+		expect(oldFilesFolderName(new Date(2026, 11, 6, 9, 5, 3))).toBe(
+			"2026-12-06 09-05-03",
+		);
 	});
 
 	it("keeps the file on a case-only rename when the filesystem is case-insensitive", async () => {

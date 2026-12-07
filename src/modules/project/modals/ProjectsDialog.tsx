@@ -1,4 +1,8 @@
 import {
+	AddRegular,
+	Archive24Regular,
+	ArrowSwapRegular,
+	BranchFork24Regular,
 	ClockRegular,
 	DeleteRegular,
 	Dismiss24Regular,
@@ -23,6 +27,7 @@ import {
 	Grid,
 	Heading,
 	IconButton,
+	Switch,
 	Tabs,
 	Text,
 	TextField,
@@ -42,6 +47,12 @@ import {
 	removeLinkedProject,
 } from "$/modules/project/folder-project/linked-projects";
 import {
+	createProjectVersion,
+	listProjectVersions,
+	type ProjectVersionEntry,
+	replaceProjectAudio,
+} from "$/modules/project/folder-project/project-versions";
+import {
 	getRecentProjectFileStatus,
 	getRecentProjects,
 	type RecentProjectEntry,
@@ -57,8 +68,10 @@ import {
 	workspaceProjectsAtom,
 	workspaceScanningAtom,
 } from "$/modules/project/folder-project/state";
+import type { ProjectManifest } from "$/modules/project/folder-project/types";
 import { useFolderProject } from "$/modules/project/folder-project/useFolderProject";
 import layout from "$/modules/settings/modals/settings.module.css";
+import { projectKeepOldFilesAtom } from "$/modules/settings/states";
 import { confirmDialogAtom, projectsDialogAtom } from "$/states/dialogs";
 import { lyricLinesAtom } from "$/states/main";
 import { error as logError } from "$/utils/logging";
@@ -338,6 +351,8 @@ const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 	const projectAudioFile = useAtomValue(projectAudioFileAtom);
 	const { createProject, saveProject, renameProject, openProject } =
 		useFolderProject();
+	const store = useStore();
+	const [keepOldFiles, setKeepOldFiles] = useAtom(projectKeepOldFilesAtom);
 	const [projectName, setProjectName] = useState("");
 
 	useEffect(() => {
@@ -366,6 +381,13 @@ const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 		onClose();
 		await createProject();
 	}, [createProject, onClose]);
+
+	const handleReplaceAudio = useCallback(() => {
+		replaceProjectAudio(
+			store,
+			t as (key: string, fallback?: string) => string,
+		).catch((e) => logError("Failed to replace project audio", e));
+	}, [store, t]);
 
 	if (!activeDir) {
 		return (
@@ -443,7 +465,14 @@ const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 								? manifest?.audioFile || projectAudioFile?.name
 								: t("projectBrowser.noAudio", "No audio"))
 						}
-					/>
+					>
+						{!linked && (
+							<Button size="1" variant="soft" onClick={handleReplaceAudio}>
+								<ArrowSwapRegular />{" "}
+								{t("projectsDialog.replaceAudio", "Change audio")}
+							</Button>
+						)}
+					</SettingRow>
 					<SettingRow
 						icon={<Document24Regular />}
 						title={t("projectsDialog.lyrics", "Lyrics")}
@@ -464,7 +493,154 @@ const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 					</SettingRow>
 				</RowPair>
 			</SettingsGroup>
+
+			{!linked && manifest && (
+				<VersionsSection
+					activeDir={activeDir}
+					manifest={manifest}
+					onClose={onClose}
+				/>
+			)}
+
+			{!linked && (
+				<SettingsGroup title={t("projectsDialog.groupOptions", "Options")}>
+					<SettingRow
+						icon={<Archive24Regular />}
+						title={t("projectsDialog.keepOldFiles", "Keep old files")}
+						description={t(
+							"projectsDialog.keepOldFilesDesc",
+							"When audio or lyrics are replaced, move the old file into the old folder, sorted by date and time",
+						)}
+					>
+						<Switch
+							checked={keepOldFiles}
+							onCheckedChange={setKeepOldFiles}
+							aria-label={t("projectsDialog.keepOldFiles", "Keep old files")}
+						/>
+					</SettingRow>
+				</SettingsGroup>
+			)}
 		</>
+	);
+};
+
+const VersionsSection = ({
+	activeDir,
+	manifest,
+	onClose,
+}: {
+	activeDir: string;
+	manifest: ProjectManifest;
+	onClose: () => void;
+}) => {
+	const { t } = useTranslation();
+	const store = useStore();
+	const { openProjectFromDir } = useFolderProject();
+	const [versions, setVersions] = useState<ProjectVersionEntry[]>([]);
+	const [label, setLabel] = useState("");
+	const [creating, setCreating] = useState(false);
+
+	useEffect(() => {
+		let cancelled = false;
+		listProjectVersions(activeDir, manifest)
+			.then((list) => {
+				if (!cancelled) setVersions(list);
+			})
+			.catch((e) => logError("Failed to list project versions", e));
+		return () => {
+			cancelled = true;
+		};
+	}, [activeDir, manifest]);
+
+	const handleCreate = useCallback(async () => {
+		setCreating(true);
+		try {
+			const created = await createProjectVersion(
+				store,
+				t as (key: string, fallback?: string) => string,
+				label,
+			);
+			if (created) setLabel("");
+		} finally {
+			setCreating(false);
+		}
+	}, [store, t, label]);
+
+	const handleOpen = useCallback(
+		(dir: string) => {
+			onClose();
+			openProjectFromDir(dir);
+		},
+		[openProjectFromDir, onClose],
+	);
+
+	return (
+		<SettingsGroup title={t("projectsDialog.versions", "Versions")}>
+			<RowPair>
+				{versions.map((version) => {
+					const current = version.dir === activeDir;
+					return (
+						<SettingRow
+							key={version.dir}
+							icon={<BranchFork24Regular />}
+							title={
+								version.variant ??
+								t("projectsDialog.mainVersion", "Main version")
+							}
+							description={version.name}
+						>
+							{current ? (
+								<Badge variant="soft">
+									{t("projectsDialog.versionOpen", "Open")}
+								</Badge>
+							) : (
+								<Button
+									size="1"
+									variant="soft"
+									onClick={() => handleOpen(version.dir)}
+								>
+									{t("projectsDialog.openVersion", "Switch")}
+								</Button>
+							)}
+						</SettingRow>
+					);
+				})}
+			</RowPair>
+			<SettingRow
+				icon={<AddRegular fontSize={24} />}
+				title={t("projectsDialog.newVersion", "New version")}
+				description={t(
+					"projectsDialog.versionHint",
+					"Saves this project, then copies its lyrics and audio into a subfolder you can edit on its own",
+				)}
+			>
+				<Flex gap="2" align="center">
+					<TextField.Root
+						size="1"
+						value={label}
+						onChange={(e) => setLabel(e.target.value)}
+						onKeyDown={(e) => {
+							if (e.key === "Enter" && label.trim() && !creating)
+								handleCreate();
+						}}
+						placeholder={t(
+							"projectsDialog.versionPlaceholder",
+							"Version name, e.g. Censored",
+						)}
+						aria-label={t("projectsDialog.versionName", "Version name")}
+						style={{ width: 220 }}
+					/>
+					<Button
+						size="1"
+						variant="soft"
+						disabled={!label.trim() || creating}
+						onClick={handleCreate}
+					>
+						<AddRegular /> {t("projectsDialog.createVersion", "Create")}
+					</Button>
+				</Flex>
+			</SettingRow>
+		</SettingsGroup>
 	);
 };
 
