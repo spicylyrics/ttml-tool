@@ -253,7 +253,10 @@ export const showUnselectedLinesAtom = atomWithStorage(
 	"showUnselectedLines",
 	true,
 );
-export const showEndTimeAsDurationAtom = atom(false);
+export const showEndTimeAsDurationAtom = atomWithStorage(
+	"showEndTimeAsDuration",
+	false,
+);
 
 export interface EditingTimeFieldState {
 	isWord: boolean;
