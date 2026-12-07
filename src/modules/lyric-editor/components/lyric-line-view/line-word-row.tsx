@@ -84,17 +84,22 @@ export function LineWordRow({
 					<Fragment key={`word-${word.id}`}>
 						{enableInsert && (
 							<IconButton
+								data-lyric-line-interactive=""
 								size="1"
 								variant="soft"
 								onClick={(evt) => {
 									evt.preventDefault();
 									evt.stopPropagation();
 									editLyricLines((state) => {
-										state.lyricLines[lineIndex].words.splice(
-											wi,
-											0,
-											newLyricWord(),
-										);
+										const currentLine = state.lyricLines[lineIndex];
+										if (!currentLine) return;
+										const targetWord = currentLine.words[wi];
+										const newWord = newLyricWord();
+										if (targetWord) {
+											newWord.startTime = targetWord.startTime;
+											newWord.endTime = targetWord.startTime;
+										}
+										currentLine.words.splice(wi, 0, newWord);
 									});
 								}}
 							>
@@ -143,13 +148,22 @@ export function LineWordRow({
 			})}
 			{enableInsert && (
 				<IconButton
+					data-lyric-line-interactive=""
 					size="1"
 					variant="soft"
 					onClick={(evt) => {
 						evt.preventDefault();
 						evt.stopPropagation();
 						editLyricLines((state) => {
-							state.lyricLines[lineIndex].words.push(newLyricWord());
+							const currentLine = state.lyricLines[lineIndex];
+							if (!currentLine) return;
+							const newWord = newLyricWord();
+							const lastWord = currentLine.words[currentLine.words.length - 1];
+							if (lastWord) {
+								newWord.startTime = lastWord.endTime;
+								newWord.endTime = lastWord.endTime;
+							}
+							currentLine.words.push(newWord);
 						});
 					}}
 				>
@@ -158,6 +172,7 @@ export function LineWordRow({
 			)}
 			{toolMode === ToolMode.Edit && (
 				<TextField.Root
+					data-lyric-line-interactive=""
 					placeholder={t("lyricLineView.insertWord", "插入单词…")}
 					className={classNames(
 						styles.insertWordField,
@@ -174,11 +189,22 @@ export function LineWordRow({
 							const word = evt.currentTarget.value;
 							if (word === "") return;
 							editLyricLines((state) => {
+								const currentLine = state.lyricLines[lineIndex];
+								if (!currentLine) return;
 								const typed = splitTypedLine
 									? typedLineToWords(word, learnedRules)
 									: [word];
-								state.lyricLines[lineIndex].words.push(
-									...typed.map((text) => ({ ...newLyricWord(), word: text })),
+								const lastWord =
+									currentLine.words[currentLine.words.length - 1];
+								currentLine.words.push(
+									...typed.map((text) => {
+										const newWord = { ...newLyricWord(), word: text };
+										if (lastWord) {
+											newWord.startTime = lastWord.endTime;
+											newWord.endTime = lastWord.endTime;
+										}
+										return newWord;
+									}),
 								);
 							});
 							evt.currentTarget.value = "";
