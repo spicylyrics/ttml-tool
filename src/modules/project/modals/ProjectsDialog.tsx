@@ -1,30 +1,35 @@
 import {
 	ClockRegular,
 	DeleteRegular,
+	Dismiss24Regular,
+	Document24Regular,
 	DocumentRegular,
+	Folder24Regular,
 	FolderOpenRegular,
 	FolderSearchRegular,
 	LinkRegular,
 	MusicNote1Regular,
+	MusicNote224Regular,
+	Rename24Regular,
 	SaveRegular,
-	SearchRegular,
+	Search24Regular,
 } from "@fluentui/react-icons";
 import {
 	Badge,
-	Box,
 	Button,
 	Card,
 	Dialog,
 	Flex,
+	Grid,
+	Heading,
 	IconButton,
-	ScrollArea,
 	Tabs,
 	Text,
 	TextField,
 } from "@radix-ui/themes";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
-import { useCallback, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import {
@@ -53,10 +58,10 @@ import {
 	workspaceScanningAtom,
 } from "$/modules/project/folder-project/state";
 import { useFolderProject } from "$/modules/project/folder-project/useFolderProject";
+import layout from "$/modules/settings/modals/settings.module.css";
 import { confirmDialogAtom, projectsDialogAtom } from "$/states/dialogs";
 import { lyricLinesAtom } from "$/states/main";
 import { error as logError } from "$/utils/logging";
-import styles from "./ProjectsDialog.module.css";
 
 type Tab = "project" | "recent" | "linked" | "workspace";
 const RelativeTime = ({ timestamp }: { timestamp: number }) => {
@@ -105,16 +110,24 @@ const FileBadge = ({
 }) => {
 	const { t } = useTranslation();
 	const Icon = kind === "lyric" ? DocumentRegular : MusicNote1Regular;
+	const label = name
+		? missing
+			? t("projectBrowser.fileMissing", "{file} (missing)", { file: name })
+			: name
+		: kind === "lyric"
+			? t("projectBrowser.noLyric", "No lyrics")
+			: t("projectBrowser.noAudio", "No audio");
 	return (
-		<Badge variant="soft" color={missing ? "red" : undefined}>
-			<Icon fontSize={10} />{" "}
-			{name
-				? missing
-					? t("projectBrowser.fileMissing", "{file} (missing)", { file: name })
-					: name
-				: kind === "lyric"
-					? t("projectBrowser.noLyric", "No lyrics")
-					: t("projectBrowser.noAudio", "No audio")}
+		<Badge
+			variant="soft"
+			color={missing ? "red" : undefined}
+			title={label}
+			style={{ maxWidth: "100%" }}
+		>
+			<Icon fontSize={10} style={{ flexShrink: 0 }} />
+			<span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+				{label}
+			</span>
 		</Badge>
 	);
 };
@@ -135,73 +148,187 @@ export const ProjectsDialog = () => {
 	const [activeTab, setActiveTab] = useState<Tab>("project");
 	const [query, setQuery] = useState("");
 
+	const close = () => setIsOpen(false);
+	const pages: {
+		value: Tab;
+		label: string;
+		icon: ReactNode;
+		content: ReactNode;
+	}[] = [
+		{
+			value: "project",
+			label: t("projectsDialog.tabProject", "Project"),
+			icon: <DocumentRegular />,
+			content: <ProjectTab onClose={close} />,
+		},
+		{
+			value: "recent",
+			label: t("projectsDialog.tabRecent", "Recent"),
+			icon: <ClockRegular />,
+			content: <RecentTab query={query} onClose={close} />,
+		},
+		{
+			value: "linked",
+			label: t("projectsDialog.tabLinked", "Linked"),
+			icon: <LinkRegular />,
+			content: <LinkedTab query={query} onClose={close} />,
+		},
+		{
+			value: "workspace",
+			label: t("projectsDialog.tabWorkspace", "Workspace"),
+			icon: <FolderOpenRegular />,
+			content: <WorkspaceTab query={query} onClose={close} />,
+		},
+	];
+
 	return (
 		<Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
 			<Dialog.Content
-				style={{
-					width: 720,
-					maxWidth: "90vw",
-					maxHeight: "80vh",
-					display: "flex",
-					flexDirection: "column",
-				}}
+				maxWidth="1040px"
+				className={layout.dialogContent}
+				aria-describedby={undefined}
 			>
-				<Dialog.Title>{t("projectsDialog.title", "Projects")}</Dialog.Title>
-
 				<Tabs.Root
 					value={activeTab}
 					onValueChange={(v) => setActiveTab(v as Tab)}
+					orientation="vertical"
+					className={layout.settingsLayout}
 				>
-					<Tabs.List style={{ marginBottom: 16 }}>
-						<Tabs.Trigger value="project" className={styles.tabTrigger}>
-							{t("projectsDialog.tabProject", "Project")}
-						</Tabs.Trigger>
-						<Tabs.Trigger value="recent" className={styles.tabTrigger}>
-							{t("projectsDialog.tabRecent", "Recent")}
-						</Tabs.Trigger>
-						<Tabs.Trigger value="linked" className={styles.tabTrigger}>
-							{t("projectsDialog.tabLinked", "Linked")}
-						</Tabs.Trigger>
-						<Tabs.Trigger value="workspace" className={styles.tabTrigger}>
-							{t("projectsDialog.tabWorkspace", "Workspace")}
-						</Tabs.Trigger>
-					</Tabs.List>
-
-					{activeTab !== "project" && (
+					<aside className={layout.sidebar}>
+						<Dialog.Title className={layout.sidebarTitle}>
+							{t("projectsDialog.title", "Projects")}
+						</Dialog.Title>
 						<TextField.Root
+							className={layout.searchField}
 							value={query}
-							onChange={(e) => setQuery(e.target.value)}
+							onChange={(e) => {
+								setQuery(e.target.value);
+								// Search filters the project lists, so show one.
+								if (activeTab === "project") setActiveTab("recent");
+							}}
 							placeholder={t(
+								"projectsDialog.searchProjects",
+								"Search projects",
+							)}
+							aria-label={t(
 								"projectsDialog.searchPlaceholder",
 								"Search by name or location",
 							)}
-							mb="3"
 						>
 							<TextField.Slot>
-								<SearchRegular />
+								<Search24Regular width="18" height="18" />
 							</TextField.Slot>
 						</TextField.Root>
-					)}
+						<Tabs.List
+							className={layout.navigation}
+							aria-label={t("projectsDialog.title", "Projects")}
+						>
+							{pages.map((page) => (
+								<Tabs.Trigger
+									key={page.value}
+									value={page.value}
+									className={layout.navigationItem}
+								>
+									<span className={layout.navigationIcon} aria-hidden="true">
+										{page.icon}
+									</span>
+									<span className={layout.navigationLabel}>{page.label}</span>
+								</Tabs.Trigger>
+							))}
+						</Tabs.List>
+					</aside>
 
-					<Box style={{ flexGrow: 1, overflow: "hidden", minHeight: 420 }}>
-						<Tabs.Content value="project" className={styles.tabContent}>
-							<ProjectTab onClose={() => setIsOpen(false)} />
-						</Tabs.Content>
-						<Tabs.Content value="recent" className={styles.tabContent}>
-							<RecentTab query={query} onClose={() => setIsOpen(false)} />
-						</Tabs.Content>
-						<Tabs.Content value="linked" className={styles.tabContent}>
-							<LinkedTab query={query} onClose={() => setIsOpen(false)} />
-						</Tabs.Content>
-						<Tabs.Content value="workspace" className={styles.tabContent}>
-							<WorkspaceTab query={query} onClose={() => setIsOpen(false)} />
-						</Tabs.Content>
-					</Box>
+					<main className={layout.contentPane}>
+						<Dialog.Close>
+							<IconButton
+								variant="ghost"
+								color="gray"
+								className={layout.close}
+								aria-label={t("common.close", "Close")}
+							>
+								<Dismiss24Regular width="20" height="20" />
+							</IconButton>
+						</Dialog.Close>
+						{pages.map(({ value, label, content }) => (
+							<Tabs.Content
+								key={value}
+								value={value}
+								className={layout.tabContent}
+							>
+								<div className={layout.page}>
+									<Heading as="h2" size="7" className={layout.pageTitle}>
+										{label}
+									</Heading>
+									<div className={layout.pageBody}>{content}</div>
+								</div>
+							</Tabs.Content>
+						))}
+					</main>
 				</Tabs.Root>
 			</Dialog.Content>
 		</Dialog.Root>
 	);
 };
+
+/** A titled group of rows, laid out like the groups in Preferences. */
+const SettingsGroup = ({
+	title,
+	actions,
+	children,
+}: {
+	title: string;
+	actions?: ReactNode;
+	children: ReactNode;
+}) => (
+	<Flex direction="column" gap="2">
+		<Flex align="center" justify="between" gap="3">
+			<Heading size="4">{title}</Heading>
+			{actions && <Flex gap="2">{actions}</Flex>}
+		</Flex>
+		{children}
+	</Flex>
+);
+
+/** Two rows side by side, so a page fits without scrolling. */
+const RowPair = ({ children }: { children: ReactNode }) => (
+	<Grid columns="2" gap="2">
+		{children}
+	</Grid>
+);
+
+/**
+ * One Preferences-style row: icon, title, optional description, and a control
+ * on the right (or below the title with `stacked`).
+ */
+const SettingRow = ({
+	icon,
+	title,
+	description,
+	stacked = false,
+	children,
+}: {
+	icon: ReactNode;
+	title: string;
+	description?: string;
+	stacked?: boolean;
+	children?: ReactNode;
+}) => (
+	<Card>
+		<Flex gap="3" align="center">
+			<Flex flexShrink="0">{icon}</Flex>
+			<Flex direction="column" gap="1" flexGrow="1" style={{ minWidth: 0 }}>
+				<Text>{title}</Text>
+				{description && (
+					<Text size="1" color="gray" truncate title={description}>
+						{description}
+					</Text>
+				)}
+				{stacked && children}
+			</Flex>
+			{!stacked && children && <Flex flexShrink="0">{children}</Flex>}
+		</Flex>
+	</Card>
+);
 
 const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 	const { t } = useTranslation();
@@ -266,92 +393,78 @@ const ProjectTab = ({ onClose }: { onClose: () => void }) => {
 	}
 
 	return (
-		<Flex direction="column" gap="3">
-			<Flex gap="2" align="center">
-				<TextField.Root
-					value={projectName}
-					onChange={(e) => setProjectName(e.target.value)}
-					style={{ flexGrow: 1 }}
-				/>
-				<Badge
-					variant="soft"
-					style={{
-						backgroundColor: "var(--accent-4)",
-						color: "var(--accent-11)",
-					}}
-				>
-					v{manifest?.version || 1}
-				</Badge>
-			</Flex>
-			<Flex gap="2" align="center" wrap="wrap">
-				{linked ? (
-					<LinkedBadge />
-				) : (
-					<Badge variant="soft" color="gray">
-						<FolderOpenRegular fontSize={10} />{" "}
-						{t("projectsDialog.folderBadge", "Project folder")}
-					</Badge>
-				)}
-				<Text size="1" color="gray" truncate>
-					{activeDir}
-				</Text>
-			</Flex>
-			<Flex gap="2" wrap="wrap">
-				<Badge
-					variant="soft"
-					style={{
-						backgroundColor: hasAudio ? "var(--accent-4)" : "var(--gray-3)",
-						color: hasAudio ? "var(--accent-11)" : "var(--gray-11)",
-					}}
-				>
-					<MusicNote1Regular />{" "}
-					{hasAudio
-						? manifest?.audioFile || "Audio loaded"
-						: t("projectBrowser.noAudio", "No audio")}
-				</Badge>
-				<Badge variant="soft" color="gray">
-					<DocumentRegular />{" "}
-					{hasLyric
-						? `${lyricLines.lyricLines.length} lines`
-						: t("projectBrowser.noLyric", "No lyrics")}
-				</Badge>
-				{manifest?.lyricFile && (
-					<Badge
-						variant="soft"
-						style={{
-							backgroundColor: "var(--accent-4)",
-							color: "var(--accent-11)",
-						}}
+		<>
+			<SettingsGroup
+				title={t("projectsDialog.groupDetails", "Details")}
+				actions={
+					<>
+						<Button variant="soft" size="1" onClick={handleBrowse}>
+							<FolderOpenRegular /> {t("projectsDialog.browse", "Browse…")}
+						</Button>
+						<Button size="1" onClick={handleSave}>
+							<SaveRegular /> {t("projectsDialog.save", "Save")}
+						</Button>
+					</>
+				}
+			>
+				<RowPair>
+					<SettingRow
+						icon={<Rename24Regular />}
+						title={t("projectsDialog.name", "Name")}
+						stacked
 					>
-						<DocumentRegular /> {manifest.lyricFile}
-					</Badge>
-				)}
-			</Flex>
-			{linked && (
-				<Flex direction="column" gap="1">
-					<Text size="1" color="gray" truncate>
-						<DocumentRegular fontSize={10} /> {linked.lyricPath}
-					</Text>
-					<Text size="1" color="gray" truncate>
-						<MusicNote1Regular fontSize={10} /> {linked.audioPath}
-					</Text>
-				</Flex>
-			)}
-			<Flex justify="end" gap="2">
-				<Button variant="soft" onClick={handleBrowse}>
-					<FolderOpenRegular /> {t("projectsDialog.browse", "Browse…")}
-				</Button>
-				<Button
-					onClick={handleSave}
-					style={{
-						backgroundColor: "var(--accent-9)",
-						color: "var(--accent-9-contrast)",
-					}}
-				>
-					<SaveRegular /> {t("projectsDialog.save", "Save")}
-				</Button>
-			</Flex>
-		</Flex>
+						<TextField.Root
+							size="1"
+							value={projectName}
+							onChange={(e) => setProjectName(e.target.value)}
+							aria-label={t("projectsDialog.name", "Name")}
+						/>
+					</SettingRow>
+					<SettingRow
+						icon={<Folder24Regular />}
+						title={
+							linked
+								? t("projectsDialog.linkedBadge", "Linked files")
+								: t("projectsDialog.folderBadge", "Project folder")
+						}
+						description={activeDir}
+					/>
+				</RowPair>
+			</SettingsGroup>
+
+			<SettingsGroup title={t("projectsDialog.groupFiles", "Files")}>
+				<RowPair>
+					<SettingRow
+						icon={<MusicNote224Regular />}
+						title={t("projectsDialog.audio", "Audio")}
+						description={
+							linked?.audioPath ??
+							(hasAudio
+								? manifest?.audioFile || projectAudioFile?.name
+								: t("projectBrowser.noAudio", "No audio"))
+						}
+					/>
+					<SettingRow
+						icon={<Document24Regular />}
+						title={t("projectsDialog.lyrics", "Lyrics")}
+						description={
+							linked?.lyricPath ??
+							(manifest?.lyricFile || t("projectBrowser.noLyric", "No lyrics"))
+						}
+					>
+						{hasLyric && (
+							<Badge variant="soft" color="gray">
+								{t(
+									"projectsDialog.lineCount",
+									"{count, plural, one {# line} other {# lines}}",
+									{ count: lyricLines.lyricLines.length },
+								)}
+							</Badge>
+						)}
+					</SettingRow>
+				</RowPair>
+			</SettingsGroup>
+		</>
 	);
 };
 
@@ -453,112 +566,103 @@ const RecentTab = ({
 	);
 
 	return (
-		<ScrollArea
-			type="auto"
-			scrollbars="vertical"
-			className={styles.listScroll}
-			style={{ flexGrow: 1, maxHeight: "46vh" }}
-		>
-			<Flex direction="column" gap="2" pr="3">
-				{visible.length === 0 ? (
-					<Text size="2" color="gray" align="center" my="4" as="div">
-						{loading
-							? t("projectsDialog.loading", "Loading…")
-							: projects.length > 0
-								? t("projectsDialog.noMatches", "No projects match your search")
-								: t("projectsDialog.noRecent", "No recent projects")}
-					</Text>
-				) : (
-					visible.map((p) => {
-						const status = fileStatus[p.dir];
-						const lyricMissing = status ? !status.lyricFileExists : false;
-						const audioMissing = status ? !status.audioFileExists : false;
-						return (
-							<Card
-								key={p.dir}
-								variant="surface"
-								onClick={() => handleOpen(p.dir)}
-								style={{ cursor: "pointer" }}
-							>
-								<Flex justify="between" align="center" gap="3">
-									<Flex
-										direction="column"
-										gap="1"
-										style={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}
-									>
-										<Text weight="bold" truncate>
-											{p.name}
-										</Text>
-										<Text size="1" color="gray" truncate>
-											{p.linked?.lyricPath ?? p.dir}
-										</Text>
-										<Flex gap="2" mt="1" wrap="wrap">
-											{p.linked && <LinkedBadge />}
-											<FileBadge
-												kind="lyric"
-												name={p.lyricFile}
-												missing={lyricMissing}
-											/>
-											<FileBadge
-												kind="audio"
-												name={p.audioFile}
-												missing={audioMissing}
-											/>
-											<Flex gap="1" align="center">
-												<ClockRegular fontSize={10} />
-												<Text size="1" color="gray">
-													<RelativeTime
-														timestamp={p.updatedAt ?? p.lastOpened}
-													/>
-												</Text>
-											</Flex>
+		<Flex direction="column" gap="2">
+			{visible.length === 0 ? (
+				<Text size="2" color="gray" align="center" my="4" as="div">
+					{loading
+						? t("projectsDialog.loading", "Loading…")
+						: projects.length > 0
+							? t("projectsDialog.noMatches", "No projects match your search")
+							: t("projectsDialog.noRecent", "No recent projects")}
+				</Text>
+			) : (
+				visible.map((p) => {
+					const status = fileStatus[p.dir];
+					const lyricMissing = status ? !status.lyricFileExists : false;
+					const audioMissing = status ? !status.audioFileExists : false;
+					return (
+						<Card
+							key={p.dir}
+							variant="surface"
+							onClick={() => handleOpen(p.dir)}
+							style={{ cursor: "pointer" }}
+						>
+							<Flex justify="between" align="center" gap="3">
+								<Flex
+									direction="column"
+									gap="1"
+									style={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}
+								>
+									<Text weight="bold" truncate>
+										{p.name}
+									</Text>
+									<Text size="1" color="gray" truncate>
+										{p.linked?.lyricPath ?? p.dir}
+									</Text>
+									<Flex gap="2" mt="1" wrap="wrap">
+										{p.linked && <LinkedBadge />}
+										<FileBadge
+											kind="lyric"
+											name={p.lyricFile}
+											missing={lyricMissing}
+										/>
+										<FileBadge
+											kind="audio"
+											name={p.audioFile}
+											missing={audioMissing}
+										/>
+										<Flex gap="1" align="center">
+											<ClockRegular fontSize={10} />
+											<Text size="1" color="gray">
+												<RelativeTime timestamp={p.updatedAt ?? p.lastOpened} />
+											</Text>
 										</Flex>
 									</Flex>
-									<Flex gap="1" align="center" style={{ flexShrink: 0 }}>
-										{!p.linked && isTauri() && (
-											<IconButton
-												size="1"
-												variant="ghost"
-												color="gray"
-												disabled={busyDir !== null}
-												aria-label={t(
-													"projectsDialog.relocateProject",
-													"Relocate project folder",
-												)}
-												title={t(
-													"projectsDialog.relocateProject",
-													"Relocate project folder",
-												)}
-												onClick={(e) => handleRelocate(e, p.dir)}
-											>
-												<FolderSearchRegular />
-											</IconButton>
-										)}
+								</Flex>
+								<Flex gap="1" align="center" style={{ flexShrink: 0 }}>
+									{!p.linked && isTauri() && (
 										<IconButton
 											size="1"
 											variant="ghost"
-											color="red"
+											color="gray"
 											disabled={busyDir !== null}
 											aria-label={t(
-												"projectsDialog.removeRecent",
-												"Remove from recent projects",
+												"projectsDialog.relocateProject",
+												"Relocate project folder",
 											)}
 											title={t(
-												"projectsDialog.removeRecent",
-												"Remove from recent projects",
+												"projectsDialog.relocateProject",
+												"Relocate project folder",
 											)}
-											onClick={(e) => handleRemove(e, p)}
+											onClick={(e) => handleRelocate(e, p.dir)}
 										>
-											<DeleteRegular />
+											<FolderSearchRegular />
 										</IconButton>
-									</Flex>
+									)}
+									<IconButton
+										size="1"
+										variant="ghost"
+										color="red"
+										disabled={busyDir !== null}
+										aria-label={t(
+											"projectsDialog.removeRecent",
+											"Remove from recent projects",
+										)}
+										title={t(
+											"projectsDialog.removeRecent",
+											"Remove from recent projects",
+										)}
+										onClick={(e) => handleRemove(e, p)}
+									>
+										<DeleteRegular />
+									</IconButton>
 								</Flex>
-							</Card>
-						);
-					})
-				)}
-			</Flex>
-		</ScrollArea>
+							</Flex>
+						</Card>
+					);
+				})
+			)}
+		</Flex>
 	);
 };
 
@@ -697,115 +801,97 @@ const LinkedTab = ({
 					</Button>
 				)}
 			</Flex>
-			<Box flexGrow="1" style={{ minHeight: 0, overflow: "hidden" }}>
-				<ScrollArea
-					type="auto"
-					scrollbars="vertical"
-					className={styles.listScroll}
-					style={{ maxHeight: "46vh" }}
-				>
-					<Flex direction="column" gap="2" pr="3">
-						{visible.length === 0 ? (
-							<Text size="2" color="gray" align="center" my="4" as="div">
-								{loading
-									? t("projectsDialog.loading", "Loading…")
-									: projects.length > 0
-										? t(
-												"projectsDialog.noMatches",
-												"No projects match your search",
-											)
-										: t("projectsDialog.noLinked", "No linked projects yet")}
-							</Text>
-						) : (
-							visible.map((entry) => {
-								const { dir, manifest } = entry;
-								const status = fileStatus[dir];
-								const backup = backups[dir];
-								return (
-									<Card
-										key={dir}
-										variant="surface"
-										onClick={() => handleOpen(dir)}
-										style={{ cursor: "pointer" }}
+			<Flex direction="column" gap="2">
+				{visible.length === 0 ? (
+					<Text size="2" color="gray" align="center" my="4" as="div">
+						{loading
+							? t("projectsDialog.loading", "Loading…")
+							: projects.length > 0
+								? t("projectsDialog.noMatches", "No projects match your search")
+								: t("projectsDialog.noLinked", "No linked projects yet")}
+					</Text>
+				) : (
+					visible.map((entry) => {
+						const { dir, manifest } = entry;
+						const status = fileStatus[dir];
+						const backup = backups[dir];
+						return (
+							<Card
+								key={dir}
+								variant="surface"
+								onClick={() => handleOpen(dir)}
+								style={{ cursor: "pointer" }}
+							>
+								<Flex justify="between" align="center" gap="3">
+									<Flex
+										direction="column"
+										gap="1"
+										style={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}
 									>
-										<Flex justify="between" align="center" gap="3">
-											<Flex
-												direction="column"
-												gap="1"
-												style={{
-													flexGrow: 1,
-													minWidth: 0,
-													overflow: "hidden",
-												}}
-											>
-												<Text weight="bold" truncate>
-													{manifest.name}
-												</Text>
-												<Text size="1" color="gray" truncate>
-													{manifest.linked.lyricPath}
-												</Text>
-												<Text size="1" color="gray" truncate>
-													{manifest.linked.audioPath}
-												</Text>
-												<Flex gap="2" mt="1" wrap="wrap">
-													<FileBadge
-														kind="lyric"
-														name={manifest.lyricFile}
-														missing={status ? !status.lyricFileExists : false}
-													/>
-													<FileBadge
-														kind="audio"
-														name={manifest.audioFile}
-														missing={status ? !status.audioFileExists : false}
-													/>
-													{backup?.exists && backup.mtimeMs != null && (
-														<Button
-															size="1"
-															variant="soft"
-															color="iris"
-															onClick={(e) => handleOpenBackupDir(e, dir)}
-															title={t(
-																"projectsDialog.showBackup",
-																"Show backup location",
-															)}
-														>
-															<FolderOpenRegular fontSize={10} />
-															<Text size="1">
-																{new Date(backup.mtimeMs).toLocaleString()}
-															</Text>
-														</Button>
+										<Text weight="bold" truncate>
+											{manifest.name}
+										</Text>
+										<Text size="1" color="gray" truncate>
+											{manifest.linked.lyricPath}
+										</Text>
+										<Text size="1" color="gray" truncate>
+											{manifest.linked.audioPath}
+										</Text>
+										<Flex gap="2" mt="1" wrap="wrap">
+											<FileBadge
+												kind="lyric"
+												name={manifest.lyricFile}
+												missing={status ? !status.lyricFileExists : false}
+											/>
+											<FileBadge
+												kind="audio"
+												name={manifest.audioFile}
+												missing={status ? !status.audioFileExists : false}
+											/>
+											{backup?.exists && backup.mtimeMs != null && (
+												<Button
+													size="1"
+													variant="soft"
+													color="iris"
+													onClick={(e) => handleOpenBackupDir(e, dir)}
+													title={t(
+														"projectsDialog.showBackup",
+														"Show backup location",
 													)}
-													<Flex gap="1" align="center">
-														<ClockRegular fontSize={10} />
-														<Text size="1" color="gray">
-															<RelativeTime
-																timestamp={manifest.updatedAt ?? 0}
-															/>
-														</Text>
-													</Flex>
-												</Flex>
+												>
+													<FolderOpenRegular fontSize={10} />
+													<Text size="1">
+														{new Date(backup.mtimeMs).toLocaleString()}
+													</Text>
+												</Button>
+											)}
+											<Flex gap="1" align="center">
+												<ClockRegular fontSize={10} />
+												<Text size="1" color="gray">
+													<RelativeTime timestamp={manifest.updatedAt ?? 0} />
+												</Text>
 											</Flex>
-											<IconButton
-												size="1"
-												variant="ghost"
-												color="gray"
-												disabled={dir === activeDir}
-												aria-label={t(
-													"projectsDialog.removeLinkTitle",
-													"Remove linked project?",
-												)}
-												onClick={(e) => handleRemove(e, entry)}
-											>
-												<DeleteRegular />
-											</IconButton>
 										</Flex>
-									</Card>
-								);
-							})
-						)}
-					</Flex>
-				</ScrollArea>
-			</Box>
+									</Flex>
+									<IconButton
+										size="1"
+										variant="ghost"
+										color="gray"
+										disabled={dir === activeDir}
+										aria-label={t(
+											"projectsDialog.removeLinkTitle",
+											"Remove linked project?",
+										)}
+										onClick={(e) => handleRemove(e, entry)}
+									>
+										<DeleteRegular />
+									</IconButton>
+								</Flex>
+							</Card>
+						);
+					})
+				)}
+			</Flex>
 		</Flex>
 	);
 };
@@ -852,108 +938,89 @@ const WorkspaceTab = ({
 	);
 
 	return (
-		<Flex direction="column" gap="2" style={{ flexGrow: 1, minHeight: 0 }}>
-			{dir && (
-				<Text size="1" color="gray" as="div">
-					<Flex align="center" gap="1">
-						<FolderOpenRegular fontSize={12} />
-						{dir}
-					</Flex>
-				</Text>
-			)}
-			<Box flexGrow="1" style={{ minHeight: 0, overflow: "hidden" }}>
-				<ScrollArea
-					type="auto"
-					scrollbars="vertical"
-					className={styles.listScroll}
-					style={{ maxHeight: "46vh" }}
-				>
-					<Flex direction="column" gap="2" pr="3">
-						{visible.length === 0 ? (
-							<Text size="2" color="gray" align="center" my="4" as="div">
-								{scanning
-									? t("workspace.scanning", "Scanning…")
-									: projects.length > 0
-										? t(
-												"projectsDialog.noMatches",
-												"No projects match your search",
-											)
-										: t(
-												"workspace.empty",
-												"No projects found. Select a workspace folder to scan.",
-											)}
-							</Text>
-						) : (
-							visible.map((project) => (
-								<Card
-									key={project.dir}
-									variant="surface"
-									onClick={() => handleOpen(project.dir)}
-									style={{ cursor: "pointer" }}
-								>
-									<Flex
-										direction="column"
-										gap="1"
-										style={{ overflow: "hidden" }}
-									>
-										<Flex align="center" gap="2">
-											<Text weight="bold" size="2" truncate>
-												{project.name}
-											</Text>
-											{!project.hasManifest && (
-												<Badge variant="soft">
-													{t("workspace.importable", "Importable")}
-												</Badge>
-											)}
-										</Flex>
-										<Text size="1" color="gray" truncate>
-											{project.dir}
-										</Text>
-										<Flex gap="2" align="center" mt="1" wrap="wrap">
-											<Badge variant="soft">
-												<Flex align="center" gap="1">
-													<DocumentRegular fontSize={12} />
-													{project.lyricFile ||
-														t("projectBrowser.noLyric", "No lyrics")}
-												</Flex>
-											</Badge>
-											<Badge variant="soft">
-												<Flex align="center" gap="1">
-													<MusicNote1Regular fontSize={12} />
-													{project.audioFile ||
-														t("projectBrowser.noAudio", "No audio")}
-												</Flex>
-											</Badge>
-											<Flex gap="1" align="center">
-												<ClockRegular fontSize={12} />
-												<Text size="1" color="gray">
-													<RelativeTime timestamp={project.updatedAt} />
-												</Text>
-											</Flex>
-										</Flex>
-									</Flex>
-								</Card>
-							))
-						)}
-					</Flex>
-				</ScrollArea>
-			</Box>
-			<Flex justify="between" align="center">
-				<Text size="1" color="gray">
-					{projects.length > 0
-						? t(
-								"workspace.foundCount",
-								"{count, plural, one {# project found} other {# projects found}}",
-								{
-									count: projects.length,
-								},
-							)
+		<Flex direction="column" gap="2">
+			<Flex justify="between" align="center" gap="3">
+				<Text size="1" color="gray" truncate title={dir ?? undefined}>
+					{dir
+						? projects.length > 0
+							? `${dir} · ${t(
+									"workspace.foundCount",
+									"{count, plural, one {# project found} other {# projects found}}",
+									{ count: projects.length },
+								)}`
+							: dir
 						: ""}
 				</Text>
-				<Button variant="soft" onClick={handleScan}>
+				<Button
+					size="1"
+					variant="soft"
+					style={{ flexShrink: 0 }}
+					onClick={handleScan}
+				>
 					<FolderOpenRegular />
 					{t("workspace.selectFolder", "Select workspace folder…")}
 				</Button>
+			</Flex>
+			<Flex direction="column" gap="2">
+				{visible.length === 0 ? (
+					<Text size="2" color="gray" align="center" my="4" as="div">
+						{scanning
+							? t("workspace.scanning", "Scanning…")
+							: projects.length > 0
+								? t("projectsDialog.noMatches", "No projects match your search")
+								: t(
+										"workspace.empty",
+										"No projects found. Select a workspace folder to scan.",
+									)}
+					</Text>
+				) : (
+					visible.map((project) => (
+						<Card
+							key={project.dir}
+							variant="surface"
+							onClick={() => handleOpen(project.dir)}
+							style={{ cursor: "pointer" }}
+						>
+							<Flex direction="column" gap="1" style={{ overflow: "hidden" }}>
+								<Flex align="center" gap="2">
+									<Text weight="bold" size="2" truncate>
+										{project.name}
+									</Text>
+									{!project.hasManifest && (
+										<Badge variant="soft">
+											{t("workspace.importable", "Importable")}
+										</Badge>
+									)}
+								</Flex>
+								<Text size="1" color="gray" truncate>
+									{project.dir}
+								</Text>
+								<Flex gap="2" align="center" mt="1" wrap="wrap">
+									<Badge variant="soft">
+										<Flex align="center" gap="1">
+											<DocumentRegular fontSize={12} />
+											{project.lyricFile ||
+												t("projectBrowser.noLyric", "No lyrics")}
+										</Flex>
+									</Badge>
+									<Badge variant="soft">
+										<Flex align="center" gap="1">
+											<MusicNote1Regular fontSize={12} />
+											{project.audioFile ||
+												t("projectBrowser.noAudio", "No audio")}
+										</Flex>
+									</Badge>
+									<Flex gap="1" align="center">
+										<ClockRegular fontSize={12} />
+										<Text size="1" color="gray">
+											<RelativeTime timestamp={project.updatedAt} />
+										</Text>
+									</Flex>
+								</Flex>
+							</Flex>
+						</Card>
+					))
+				)}
 			</Flex>
 		</Flex>
 	);

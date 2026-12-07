@@ -498,7 +498,14 @@
     "relocateFailed": "Could not relocate the project",
     "removeRecent": "Remove from recent projects",
     "removeRecentTitle": "Remove recent project?",
-    "removeRecentDescription": "The project is removed from this list. Your TTML and audio files are not deleted."
+    "removeRecentDescription": "The project is removed from this list. Your TTML and audio files are not deleted.",
+    "groupDetails": "Details",
+    "name": "Name",
+    "groupFiles": "Files",
+    "audio": "Audio",
+    "lyrics": "Lyrics",
+    "lineCount": "{count, plural, one {# line} other {# lines}}",
+    "searchProjects": "Search projects"
   },
   "projectBrowser": {
     "fileMissing": "{file} (missing)",

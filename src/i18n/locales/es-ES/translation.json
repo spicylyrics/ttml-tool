@@ -498,7 +498,14 @@
     "relocateFailed": "No se pudo reubicar el proyecto",
     "removeRecent": "Quitar de proyectos recientes",
     "removeRecentTitle": "¿Quitar proyecto reciente?",
-    "removeRecentDescription": "El proyecto se quita de esta lista. Tus archivos TTML y de audio no se borran."
+    "removeRecentDescription": "El proyecto se quita de esta lista. Tus archivos TTML y de audio no se borran.",
+    "groupDetails": "Detalles",
+    "name": "Nombre",
+    "groupFiles": "Archivos",
+    "audio": "Audio",
+    "lyrics": "Letra",
+    "lineCount": "{count, plural, one {# línea} many {# líneas} other {# líneas}}",
+    "searchProjects": "Buscar proyectos"
   },
   "projectBrowser": {
     "fileMissing": "{file} (falta)",
