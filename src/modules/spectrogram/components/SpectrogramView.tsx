@@ -1,6 +1,8 @@
 import { MusicNote2Filled } from "@fluentui/react-icons";
 import { Button, Flex, Text, Theme } from "@radix-ui/themes";
+import { useRef } from "react";
 import type { useAudioSpectrogram } from "../hooks/useAudioSpectrogram";
+import { useScrollTransform } from "../hooks/useScrollTransform";
 import styles from "./AudioSpectrogram.module.css";
 import { HoverCursor, HoverTimeTooltip } from "./HoverIndicators.tsx";
 import { LyricTimelineOverlay } from "./LyricTimelineOverlay.tsx";
@@ -44,7 +46,7 @@ export function SpectrogramView({
 	handleDragOver,
 	handleDrop,
 	totalWidth,
-	transformX,
+	isZooming,
 	visibleTiles,
 	pendingCursorPosition,
 	auditionCursorPosition,
@@ -66,6 +68,9 @@ export function SpectrogramView({
 	dataHeight,
 	setDataHeight,
 }: ReturnType<typeof useAudioSpectrogram>) {
+	const contentRef = useRef<HTMLDivElement>(null);
+	useScrollTransform(contentRef, zoom, scrollLeft, isZooming, !!audioBuffer);
+
 	return (
 		<div
 			className={styles.spectrogramContainer}
@@ -140,10 +145,10 @@ export function SpectrogramView({
 								role="group"
 							>
 								<div
+									ref={contentRef}
 									className={styles.virtualScrollContent}
 									style={{
 										width: `${Math.ceil(totalWidth)}px`,
-										transform: `translate3d(${-transformX}px, 0, 0)`,
 									}}
 								>
 									{visibleTiles.map((tile) => (

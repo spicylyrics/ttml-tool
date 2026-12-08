@@ -21,6 +21,7 @@ import { useSpectrogramWorker } from "$/modules/spectrogram/hooks/useSpectrogram
 import { useTimelineEditing } from "$/modules/spectrogram/hooks/useTimelineEditing.ts";
 import {
 	currentPaletteAtom,
+	spectrogramAppliedScrollAtom,
 	spectrogramContainerWidthAtom,
 	spectrogramFftSizeAtom,
 	spectrogramFrequencyScaleAtom,
@@ -39,6 +40,7 @@ import type { TileComponentProps } from "../components/TileComponent.tsx";
 import type { TimelineRulerHandle } from "../components/TimelineRuler.tsx";
 
 import { updateVisibleSpectrogramTiles } from "../utils/visible-tiles";
+import { appliedScrollLeft } from "./useScrollTransform";
 import { useSpectrogramTransfers } from "./useSpectrogramTransfers";
 
 export function useAudioSpectrogram() {
@@ -173,9 +175,26 @@ export function useAudioSpectrogram() {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: a tile-cache notification must refresh bitmaps even when the viewport is unchanged.
 	useLayoutEffect(() => {
 		if (!audioBuffer) return;
-		rulerRef.current?.draw(scrollLeft);
+		rulerRef.current?.draw(appliedScrollLeft(store, zoom, scrollLeft));
 		updateVisibleTiles();
-	}, [scrollLeft, lastTileTimestamp, audioBuffer, updateVisibleTiles]);
+	}, [
+		scrollLeft,
+		lastTileTimestamp,
+		audioBuffer,
+		updateVisibleTiles,
+		store,
+		zoom,
+	]);
+
+	// The content scrolls ahead of React, so the ruler follows it directly.
+	useLayoutEffect(
+		() =>
+			store.sub(spectrogramAppliedScrollAtom, () => {
+				const applied = store.get(spectrogramAppliedScrollAtom);
+				if (applied?.zoom === zoom) rulerRef.current?.draw(applied.x);
+			}),
+		[store, zoom],
+	);
 
 	useEffect(() => {
 		const container = scrollContainerRef.current;
@@ -218,8 +237,6 @@ export function useAudioSpectrogram() {
 	const totalWidth = audioBuffer ? audioBuffer.duration * zoom : 0;
 	const auditionCursorPosition = auditionTime ? auditionTime * zoom : null;
 
-	const transformX = isZooming ? scrollLeft : Math.round(scrollLeft);
-
 	const minGain = 0.5;
 	const maxGain = 8;
 	const gainPercent = ((gain - minGain) / (maxGain - minGain)) * 100;
@@ -255,7 +272,7 @@ export function useAudioSpectrogram() {
 		handleDragOver,
 		handleDrop,
 		totalWidth,
-		transformX,
+		isZooming,
 		visibleTiles,
 		pendingCursorPosition,
 		auditionCursorPosition,

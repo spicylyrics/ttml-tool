@@ -61,8 +61,10 @@ export function useSpectrogramInteraction(
 				0,
 				Math.min((store.get(currentTimeAtom) / 1000) * z - anchor, maxScroll),
 			);
-			setScrollLeft(s);
+			// Zoom first: the content follows the scroll atom only while the
+			// zoom atom matches what is rendered (see useScrollTransform).
 			setZoom(z);
+			setScrollLeft(s);
 			targetScrollLeftRef.current = s;
 			if (done) {
 				playheadAnchorRef.current = null;
@@ -79,12 +81,12 @@ export function useSpectrogramInteraction(
 		const scrollDiff = Math.abs(nextScroll - targetScroll);
 
 		if (scrollDiff < 1 && zoomSettled) {
-			setScrollLeft(targetScroll);
 			setZoom(targetZoom);
+			setScrollLeft(targetScroll);
 			animationFrameRef.current = null;
 		} else {
-			setScrollLeft(nextScroll);
 			setZoom(nextZoom);
+			setScrollLeft(nextScroll);
 			animationFrameRef.current = requestAnimationFrame(animationLoop);
 		}
 	}, [setScrollLeft, setZoom, store]);
