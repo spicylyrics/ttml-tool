@@ -1,5 +1,21 @@
 [
 	{
+		"version": "0.26.0-2",
+		"summary": "Steadier follow",
+		"color": "iris",
+		"date": "2026-12-08",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Playhead stays steady while following at high zoom",
+				"body": "The playhead, its handle, the ruler and the hover line no longer jump around while the view scrolls with the song",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.26.0-1",
 		"summary": "Appearance rework",
 		"color": "blue",
