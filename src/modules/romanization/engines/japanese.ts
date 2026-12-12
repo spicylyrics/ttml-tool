@@ -6,8 +6,8 @@ import { kanaToRomaji as toRomaji } from "kuroshiro/lib/util";
  * (IPADIC) reads the whole line, so kanji get their reading in context and
  * words split into syllables keep it, and kuroshiro's Hepburn writes it out.
  * The spelling follows Genius romanized pages: long vowels as written
- * ("kyou", "koohii"), particles as said ("wa", "e", "wo"), and a gap between
- * words with endings kept on their word ("kimi no namae wo yonde ita").
+ * ("kyou", "koohii"), particles as said ("wa", "e", "o"), and a gap between
+ * words with endings kept on their word ("kimi no namae o yonde ita").
  *
  * The dictionary loads the first time it's needed.
  */
@@ -454,8 +454,7 @@ export function romanizeJapaneseLine(
 	let lastVowel = "";
 	pieces.forEach(({ syllable, piece, newWord }, index) => {
 		let text: string;
-		if (piece === "ヲ") text = "wo";
-		else if (!/[っッ]$/.test(piece)) text = kanaToRomaji(piece);
+		if (!/[っッ]$/.test(piece)) text = kanaToRomaji(piece);
 		else {
 			// A っ ending a syllable keeps the consonant it doubles
 			// (黙っ|て → damat|te); before a vowel, a pause or the line's end it

@@ -24,7 +24,7 @@ describe("Japanese romanization", () => {
 			"no ",
 			"na",
 			"mae ",
-			"wo ",
+			"o ",
 			"yo",
 			"n",
 			"de ",
@@ -32,7 +32,7 @@ describe("Japanese romanization", () => {
 			"ta",
 		]);
 		expect(romanize("君の名前を呼んでいた")).toEqual([
-			"kimi no namae wo yonde ita",
+			"kimi no namae o yonde ita",
 		]);
 	});
 
@@ -59,7 +59,7 @@ describe("Japanese romanization", () => {
 			"ni ",
 			"koo",
 			"hii ",
-			"wo",
+			"o",
 		]);
 		expect(romanize("東", "京", "は")).toEqual(["tou", "kyou ", "wa"]);
 		expect(romanize("友", "達", "さ", "ん", "へ")).toEqual([
