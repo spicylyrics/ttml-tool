@@ -3,6 +3,7 @@ import {
 	Archive24Regular,
 	ArrowSwapRegular,
 	BranchFork24Regular,
+	BranchForkRegular,
 	ClockRegular,
 	DeleteRegular,
 	Dismiss24Regular,
@@ -23,6 +24,7 @@ import {
 	Button,
 	Card,
 	Dialog,
+	DropdownMenu,
 	Flex,
 	Grid,
 	Heading,
@@ -37,6 +39,7 @@ import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
+import panelStyles from "$/components/Panel/index.module.css";
 import {
 	getLinkedBackupInfo,
 	type LinkedBackupInfo,
@@ -48,9 +51,13 @@ import {
 } from "$/modules/project/folder-project/linked-projects";
 import {
 	createProjectVersion,
+	groupByMainProject,
 	listProjectVersions,
+	listVersionsOfDir,
 	type ProjectVersionEntry,
 	replaceProjectAudio,
+	sameDir,
+	versionsOfAll,
 } from "$/modules/project/folder-project/project-versions";
 import {
 	getRecentProjectFileStatus,
@@ -318,15 +325,18 @@ const SettingRow = ({
 	title,
 	description,
 	stacked = false,
+	selected = false,
 	children,
 }: {
 	icon: ReactNode;
 	title: string;
 	description?: string;
 	stacked?: boolean;
+	/** Ring plus tint, as on other picked cards. Pair it with a visible mark. */
+	selected?: boolean;
 	children?: ReactNode;
 }) => (
-	<Card>
+	<Card className={selected ? panelStyles.selected : undefined}>
 		<Flex gap="3" align="center">
 			<Flex flexShrink="0">{icon}</Flex>
 			<Flex direction="column" gap="1" flexGrow="1" style={{ minWidth: 0 }}>
@@ -578,10 +588,11 @@ const VersionsSection = ({
 		<SettingsGroup title={t("projectsDialog.versions", "Versions")}>
 			<RowPair>
 				{versions.map((version) => {
-					const current = version.dir === activeDir;
+					const current = sameDir(version.dir, activeDir);
 					return (
 						<SettingRow
 							key={version.dir}
+							selected={current}
 							icon={<BranchFork24Regular />}
 							title={
 								version.variant ??
@@ -641,6 +652,93 @@ const VersionsSection = ({
 				</Flex>
 			</SettingRow>
 		</SettingsGroup>
+	);
+};
+
+/** Versions of each listed folder, read from disk; refreshed when the list changes. */
+/** Versions read last time, so reopening the list shows it grouped at once. */
+const versionsCache = new Map<string, ProjectVersionEntry[]>();
+
+/**
+ * Versions of every listed project, or null until they are read, so the list
+ * never shows each version as its own entry first and then folds them.
+ */
+const useVersionsByDir = (dirs: string[]) => {
+	const [, setReadCount] = useState(0);
+	const key = dirs.join("\n");
+	useEffect(() => {
+		let cancelled = false;
+		const list = key ? key.split("\n") : [];
+		Promise.all(list.map(listVersionsOfDir))
+			.then((versions) => {
+				for (const [i, dir] of list.entries())
+					versionsCache.set(dir, versions[i]);
+			})
+			.catch((e) => {
+				logError("Failed to list project versions", e);
+				for (const dir of list)
+					if (!versionsCache.has(dir)) versionsCache.set(dir, []);
+			})
+			.finally(() => {
+				if (!cancelled) setReadCount((n) => n + 1);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [key]);
+	return versionsOfAll(dirs, versionsCache);
+};
+
+/** "3 versions" with an arrow that lists them, to open one directly. */
+const VersionsMenu = ({
+	versions,
+	onOpen,
+}: {
+	versions: ProjectVersionEntry[];
+	onOpen: (dir: string) => void;
+}) => {
+	const { t } = useTranslation();
+	const activeDir = useAtomValue(activeProjectDirAtom);
+	if (versions.length < 2) return null;
+	return (
+		<DropdownMenu.Root>
+			<DropdownMenu.Trigger>
+				<Button
+					size="1"
+					variant="soft"
+					color="gray"
+					onClick={(e) => e.stopPropagation()}
+					title={t("projectsDialog.switchVersion", "Open a version")}
+				>
+					<BranchForkRegular fontSize={12} />
+					{t(
+						"projectsDialog.versionCount",
+						"{count, plural, one {# version} other {# versions}}",
+						{ count: versions.length },
+					)}
+					<DropdownMenu.TriggerIcon />
+				</Button>
+			</DropdownMenu.Trigger>
+			{/* The menu renders in a portal, but React still bubbles its clicks to the card. */}
+			<DropdownMenu.Content onClick={(e) => e.stopPropagation()}>
+				{versions.map((version) => {
+					const open = activeDir ? sameDir(version.dir, activeDir) : false;
+					return (
+						<DropdownMenu.Item
+							key={version.dir}
+							disabled={open}
+							shortcut={
+								open ? t("projectsDialog.versionOpen", "Open") : undefined
+							}
+							onSelect={() => onOpen(version.dir)}
+						>
+							{version.variant ??
+								t("projectsDialog.mainVersion", "Main version")}
+						</DropdownMenu.Item>
+					);
+				})}
+			</DropdownMenu.Content>
+		</DropdownMenu.Root>
 	);
 };
 
@@ -713,7 +811,7 @@ const RecentTab = ({
 	);
 
 	const handleRemove = useCallback(
-		(e: React.MouseEvent, entry: RecentProjectEntry) => {
+		(e: React.MouseEvent, entries: RecentProjectEntry[]) => {
 			e.stopPropagation();
 			setConfirmDialog({
 				open: true,
@@ -723,7 +821,8 @@ const RecentTab = ({
 					"The project is removed from this list. Your TTML and audio files are not deleted.",
 				),
 				onConfirm: async () => {
-					await removeRecentProject(entry.dir);
+					// One entry stands for every version of the song.
+					for (const entry of entries) await removeRecentProject(entry.dir);
 					await loadProjects();
 				},
 			});
@@ -740,19 +839,23 @@ const RecentTab = ({
 			p.linked?.audioPath,
 		),
 	);
+	const versionsByDir = useVersionsByDir(projects.map((p) => p.dir));
+	const groups = versionsByDir
+		? groupByMainProject(visible, versionsByDir)
+		: null;
 
 	return (
 		<Flex direction="column" gap="2">
-			{visible.length === 0 ? (
+			{visible.length === 0 || !groups ? (
 				<Text size="2" color="gray" align="center" my="4" as="div">
-					{loading
+					{loading || !groups
 						? t("projectsDialog.loading", "Loading…")
 						: projects.length > 0
 							? t("projectsDialog.noMatches", "No projects match your search")
 							: t("projectsDialog.noRecent", "No recent projects")}
 				</Text>
 			) : (
-				visible.map((p) => {
+				groups.map(({ entry: p, members, versions }) => {
 					const status = fileStatus[p.dir];
 					const lyricMissing = status ? !status.lyricFileExists : false;
 					const audioMissing = status ? !status.audioFileExists : false;
@@ -793,6 +896,7 @@ const RecentTab = ({
 												<RelativeTime timestamp={p.updatedAt ?? p.lastOpened} />
 											</Text>
 										</Flex>
+										<VersionsMenu versions={versions} onOpen={handleOpen} />
 									</Flex>
 								</Flex>
 								<Flex gap="1" align="center" style={{ flexShrink: 0 }}>
@@ -828,7 +932,7 @@ const RecentTab = ({
 											"projectsDialog.removeRecent",
 											"Remove from recent projects",
 										)}
-										onClick={(e) => handleRemove(e, p)}
+										onClick={(e) => handleRemove(e, members)}
 									>
 										<DeleteRegular />
 									</IconButton>
@@ -1112,6 +1216,10 @@ const WorkspaceTab = ({
 	const visible = projects.filter((project) =>
 		matchesQuery(query, project.name, project.dir),
 	);
+	const versionsByDir = useVersionsByDir(projects.map((p) => p.dir));
+	const groups = versionsByDir
+		? groupByMainProject(visible, versionsByDir)
+		: null;
 
 	return (
 		<Flex direction="column" gap="2">
@@ -1138,19 +1246,24 @@ const WorkspaceTab = ({
 				</Button>
 			</Flex>
 			<Flex direction="column" gap="2">
-				{visible.length === 0 ? (
+				{visible.length === 0 || !groups ? (
 					<Text size="2" color="gray" align="center" my="4" as="div">
 						{scanning
 							? t("workspace.scanning", "Scanning…")
-							: projects.length > 0
-								? t("projectsDialog.noMatches", "No projects match your search")
-								: t(
-										"workspace.empty",
-										"No projects found. Select a workspace folder to scan.",
-									)}
+							: !groups
+								? t("projectsDialog.loading", "Loading…")
+								: projects.length > 0
+									? t(
+											"projectsDialog.noMatches",
+											"No projects match your search",
+										)
+									: t(
+											"workspace.empty",
+											"No projects found. Select a workspace folder to scan.",
+										)}
 					</Text>
 				) : (
-					visible.map((project) => (
+					groups.map(({ entry: project, versions }) => (
 						<Card
 							key={project.dir}
 							variant="surface"
@@ -1192,6 +1305,7 @@ const WorkspaceTab = ({
 											<RelativeTime timestamp={project.updatedAt} />
 										</Text>
 									</Flex>
+									<VersionsMenu versions={versions} onOpen={handleOpen} />
 								</Flex>
 							</Flex>
 						</Card>

@@ -512,6 +512,8 @@
     "versions": "Versions",
     "mainVersion": "Main version",
     "versionOpen": "Open",
+    "versionCount": "{count, plural, one {# version} other {# versions}}",
+    "switchVersion": "Open a version",
     "openVersion": "Switch",
     "versionName": "Version name",
     "versionPlaceholder": "Version name, e.g. Censored",

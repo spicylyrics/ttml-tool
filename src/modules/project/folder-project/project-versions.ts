@@ -10,8 +10,12 @@ import { isDirtyAtom } from "$/states/main";
 import { lastFolder, rememberPick } from "$/utils/dialog-folders";
 import { log, error as logError } from "$/utils/logging";
 import { AUDIO_EXTS, readAudioFileAt } from "./audio-io";
-import { assertSafePath, isProjectManifest } from "./manifest";
-import { getMainProjectDir } from "./project-folder-sync";
+import {
+	assertSafePath,
+	getFileExtension,
+	isProjectManifest,
+} from "./manifest";
+import { getMainProjectDir, splitDirPath } from "./project-folder-sync";
 import { toSafeFolderName } from "./project-naming";
 import { moveToOldFolder, saveProject } from "./project-save";
 import {
@@ -82,6 +86,75 @@ export async function listProjectVersions(
 	}
 	alternates.sort((a, b) => (a.variant ?? "").localeCompare(b.variant ?? ""));
 	return [{ dir: mainDir, name: main.name }, ...alternates];
+}
+
+/** The versions of the project in `dir`, main first; [] when it has no project. */
+export async function listVersionsOfDir(
+	dir: string,
+): Promise<ProjectVersionEntry[]> {
+	const manifest = await readManifestAt(dir);
+	return manifest ? listProjectVersions(dir, manifest) : [];
+}
+
+const dirKey = (dir: string) => {
+	const { parent, base } = splitDirPath(dir);
+	return parent ? `${parent}/${base}` : base;
+};
+
+export const sameDir = (a: string, b: string) => dirKey(a) === dirKey(b);
+
+export interface ProjectGroup<T> {
+	/** The main project's entry when listed, else the song's first entry. */
+	entry: T;
+	/** Every listed entry of the song, in list order. */
+	members: T[];
+	versions: ProjectVersionEntry[];
+}
+
+/**
+ * Folds the versions of a song into one entry, placed where the song first
+ * appears. `versionsByDir` comes from `listVersionsOfDir` for each entry.
+ */
+export function groupByMainProject<T extends { dir: string }>(
+	entries: T[],
+	versionsByDir: Record<string, ProjectVersionEntry[]>,
+): ProjectGroup<T>[] {
+	const groups = new Map<string, ProjectGroup<T>>();
+	for (const entry of entries) {
+		const versions = versionsByDir[entry.dir] ?? [];
+		const key = dirKey(versions[0]?.dir ?? entry.dir);
+		const group = groups.get(key);
+		if (!group) {
+			groups.set(key, { entry, members: [entry], versions });
+			continue;
+		}
+		group.members.push(entry);
+		if (dirKey(entry.dir) === key) group.entry = entry;
+	}
+	return [...groups.values()];
+}
+
+/**
+ * Versions of every listed folder, or null while any is still unread, so a
+ * list is grouped only once it knows every song's versions.
+ */
+export function versionsOfAll(
+	dirs: string[],
+	read: Map<string, ProjectVersionEntry[]>,
+): Record<string, ProjectVersionEntry[]> | null {
+	if (!dirs.every((dir) => read.has(dir))) return null;
+	return Object.fromEntries(dirs.map((dir) => [dir, read.get(dir) ?? []]));
+}
+
+/** A version's audio is named like its TTML: "<project> (<label>).<ext>". */
+export function versionAudioFile(audio: File, name: string): File {
+	const ext = getFileExtension(audio.name);
+	const fileName = ext ? `${name}.${audio.name.slice(-ext.length)}` : name;
+	if (fileName === audio.name) return audio;
+	return new File([audio], fileName, {
+		type: audio.type,
+		lastModified: audio.lastModified,
+	});
 }
 
 /**
@@ -163,12 +236,16 @@ export async function createProjectVersion(
 		return false;
 	}
 
+	const audio = store.get(projectAudioFileAtom);
 	store.set(activeProjectDirAtom, dir);
 	store.set(activeProjectManifestAtom, next);
+	if (audio)
+		store.set(projectAudioFileAtom, versionAudioFile(audio, next.name));
 	const saved = await saveProject(store, t);
 	if (!saved) {
 		store.set(activeProjectDirAtom, activeDir);
 		store.set(activeProjectManifestAtom, manifest);
+		store.set(projectAudioFileAtom, audio);
 		return false;
 	}
 	log(`Created project version: ${next.name} (${dir})`);
@@ -229,13 +306,16 @@ export async function replaceProjectAudio(
 		return false;
 	}
 
-	store.set(projectAudioFileAtom, audio);
+	const next = manifest.variant
+		? versionAudioFile(audio, manifest.name)
+		: audio;
+	store.set(projectAudioFileAtom, next);
 	if (!(await saveProject(store, t))) return false;
 	try {
-		await audioEngine.loadMusic(audio);
+		await audioEngine.loadMusic(next);
 	} catch (e) {
 		logError("Failed to load the new audio", e);
 	}
-	log(`Replaced project audio with ${audio.name} (${dir})`);
+	log(`Replaced project audio with ${next.name} (${dir})`);
 	return true;
 }
