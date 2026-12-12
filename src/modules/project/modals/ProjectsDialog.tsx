@@ -954,6 +954,7 @@ const LinkedTab = ({
 	onClose: () => void;
 }) => {
 	const { t } = useTranslation();
+	const store = useStore();
 	const activeDir = useAtomValue(activeProjectDirAtom);
 	const setConfirmDialog = useSetAtom(confirmDialogAtom);
 	const [projects, setProjects] = useState<LinkedProjectEntry[]>([]);
@@ -1034,9 +1035,17 @@ const LinkedTab = ({
 					"projectsDialog.removeLinkDescription",
 					"The project entry is removed from the app. Your TTML and audio files are not deleted.",
 				),
-				onConfirm: async () => {
+				// Removing deletes the app's copy (manifest and original TTML backup).
+				checkbox: {
+					label: t(
+						"projectsDialog.removeLinkKeepFiles",
+						"Keep the project data and the original TTML backup in the old folder",
+					),
+					checked: store.get(projectKeepOldFilesAtom) === true,
+				},
+				onConfirm: async (keepFiles) => {
 					try {
-						await removeLinkedProject(entry.dir);
+						await removeLinkedProject(entry.dir, { keepFiles });
 					} catch (err) {
 						logError("Failed to remove linked project", err);
 					}
@@ -1044,7 +1053,7 @@ const LinkedTab = ({
 				},
 			});
 		},
-		[loadProjects, setConfirmDialog, t],
+		[loadProjects, setConfirmDialog, store, t],
 	);
 
 	const visible = projects.filter(({ manifest }) =>

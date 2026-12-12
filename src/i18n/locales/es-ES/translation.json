@@ -493,6 +493,7 @@
     "searchPlaceholder": "Buscar por nombre o ubicación",
     "removeLinkTitle": "¿Quitar proyecto vinculado?",
     "removeLinkDescription": "La entrada del proyecto se elimina de la app. Tus archivos TTML y de audio no se borran.",
+    "removeLinkKeepFiles": "Guardar los datos del proyecto y la copia del TTML original en la carpeta old",
     "showBackup": "Mostrar ubicación de la copia de seguridad",
     "relocateProject": "Reubicar carpeta del proyecto",
     "relocateSuccess": "Carpeta del proyecto actualizada",

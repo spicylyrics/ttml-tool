@@ -3,6 +3,7 @@ import { appDataDir, join } from "@tauri-apps/api/path";
 import { readDir, readTextFile, remove } from "@tauri-apps/plugin-fs";
 import { error as logError } from "$/utils/logging";
 import { assertSafePath, isProjectManifest } from "./manifest";
+import { moveToOldFolder, OLD_FILES_DIRNAME } from "./old-files";
 import { removeRecentProject } from "./recent-projects";
 import {
 	LINKED_PROJECTS_DIRNAME,
@@ -35,7 +36,7 @@ export async function listLinkedProjects(): Promise<LinkedProjectEntry[]> {
 	}
 	const results: LinkedProjectEntry[] = [];
 	for (const entry of entries) {
-		if (!entry.isDirectory) continue;
+		if (!entry.isDirectory || entry.name === OLD_FILES_DIRNAME) continue;
 		try {
 			const dir = assertSafePath(root, entry.name);
 			const parsed: unknown = JSON.parse(
@@ -71,10 +72,26 @@ export async function isLinkedProjectDir(dir: string): Promise<boolean> {
 	}
 }
 
-export async function removeLinkedProject(dir: string): Promise<void> {
+/**
+ * Drops a linked project from the app. Its app-data folder (manifest and the
+ * original TTML backup) is deleted, or with `keepFiles` moved into
+ * `projects/old/<date time>/`. The linked TTML and audio are never touched.
+ */
+export async function removeLinkedProject(
+	dir: string,
+	{ keepFiles = false }: { keepFiles?: boolean } = {},
+): Promise<void> {
 	if (!(await isLinkedProjectDir(dir))) {
 		throw new Error(`Not a linked project folder: ${dir}`);
 	}
-	await remove(normalizeDir(dir), { recursive: true });
+	const normalized = normalizeDir(dir);
+	if (keepFiles) {
+		await moveToOldFolder(
+			await getLinkedProjectsRoot(),
+			normalized.slice(normalized.lastIndexOf("/") + 1),
+		);
+	} else {
+		await remove(normalized, { recursive: true });
+	}
 	await removeRecentProject(dir);
 }

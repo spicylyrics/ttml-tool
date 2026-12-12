@@ -35,7 +35,9 @@ export const confirmDialogAtom = atom<{
 	cancelText?: string;
 	/** Red confirm button, for deletes and resets that can't be undone. */
 	destructive?: boolean;
-	onConfirm?: () => void;
+	/** An extra choice shown above the buttons; its value goes to onConfirm. */
+	checkbox?: { label: string; checked: boolean };
+	onConfirm?: (checked?: boolean) => void;
 	onCancel?: () => void;
 }>({
 	open: false,
