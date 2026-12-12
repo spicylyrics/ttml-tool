@@ -15,6 +15,7 @@ import type { ViewportListRef } from "react-viewport-list";
 import { currentTimeAtom } from "$/modules/audio/states";
 import {
 	editTabPositionAtom,
+	smoothAutoScrollAtom,
 	syncFocusMainLineAtom,
 	syncTabPositionAtom,
 } from "$/modules/settings/states/sync.ts";
@@ -25,7 +26,6 @@ import {
 	ToolMode,
 	toolModeAtom,
 } from "$/states/main.ts";
-import { prefersReducedMotion } from "$/utils/reduced-motion";
 import {
 	calculateScrollDuration,
 	createScrollGlide,
@@ -120,8 +120,8 @@ export function useLineListScrolling({
 			const distance = targetTop - startTop;
 			if (Math.abs(distance) < 2) return;
 
-			// With reduced motion the list jumps instead of gliding.
-			if (prefersReducedMotion()) {
+			// With smooth auto-scroll off the list jumps instead of gliding.
+			if (!store.get(smoothAutoScrollAtom)) {
 				isProgrammaticScrollRef.current = true;
 				lastProgrammaticScrollTimeRef.current = performance.now();
 				viewEl.scrollTop = targetTop;
@@ -159,7 +159,7 @@ export function useLineListScrolling({
 
 			scrollRafRef.current = requestAnimationFrame(step);
 		},
-		[cancelScrollAnimation, updateEditorAnchor],
+		[cancelScrollAnimation, store, updateEditorAnchor],
 	);
 
 	useEffect(() => {

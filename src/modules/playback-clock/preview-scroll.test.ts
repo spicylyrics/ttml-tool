@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { smoothAutoScrollAtom } from "$/modules/settings/states/sync";
+import { globalStore } from "$/states/store";
 import { createPreviewScroll, previewScrollTop } from "./preview-scroll";
 
 afterEach(() => {
@@ -68,11 +70,8 @@ describe("shared preview scroll", () => {
 			top: 640,
 			behavior: "auto",
 		});
-		// Reduced motion: line changes jump too.
-		vi.stubGlobal(
-			"matchMedia",
-			vi.fn(() => ({ matches: true })),
-		);
+		// Smooth auto-scroll off: line changes jump too.
+		globalStore.set(smoothAutoScrollAtom, false);
 		id = "c";
 		deferred = false;
 		scroll.follow();
@@ -80,6 +79,30 @@ describe("shared preview scroll", () => {
 			top: 640,
 			behavior: "auto",
 		});
+		globalStore.set(smoothAutoScrollAtom, true);
+		scroll.dispose();
+	});
+
+	it("glides itself when reduced motion would make the native scroll instant", () => {
+		const { viewport, scroll } = setup();
+		let top = 0;
+		Object.defineProperty(viewport, "scrollTop", {
+			get: () => top,
+			set: (v: number) => {
+				top = v;
+			},
+		});
+		vi.stubGlobal(
+			"matchMedia",
+			vi.fn(() => ({ matches: true })),
+		);
+		scroll.follow();
+		vi.advanceTimersByTime(50);
+		expect(top).toBeGreaterThan(0);
+		expect(top).toBeLessThan(440);
+		vi.advanceTimersByTime(2000);
+		expect(top).toBe(440);
+		expect(viewport.scrollTo).not.toHaveBeenCalled();
 		scroll.dispose();
 	});
 
@@ -105,6 +128,7 @@ describe("shared preview scroll", () => {
 			top: 440,
 			behavior: "auto",
 		});
+		globalStore.set(smoothAutoScrollAtom, true);
 		scroll.dispose();
 	});
 
@@ -152,6 +176,7 @@ describe("shared preview scroll", () => {
 			top: 440,
 			behavior: "auto",
 		});
+		globalStore.set(smoothAutoScrollAtom, true);
 		scroll.dispose();
 	});
 

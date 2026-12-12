@@ -2,6 +2,7 @@ import {
 	ArrowSortDownLines24Regular,
 	ArrowSync24Regular,
 	Highlight24Regular,
+	SlideTransition24Regular,
 	Target24Regular,
 	TextWrap24Regular,
 } from "@fluentui/react-icons";
@@ -16,11 +17,20 @@ import {
 import { ToolMode } from "$/states/main";
 import { SettingToggle } from "../../components/WorkflowControls";
 import type { CommonSettings } from "./useCommonSettings";
+
+/** Indents an option that only applies while the one above it is on. */
+const childCard = {
+	marginLeft: "var(--space-5)",
+	borderLeft: "3px solid var(--accent-9)",
+};
+
 export const PlaybackBehaviorSection = ({
 	syncWordWrap,
 	setSyncWordWrap,
 	syncFocusMainLine,
 	setSyncFocusMainLine,
+	smoothAutoScroll,
+	setSmoothAutoScroll,
 	playbackSettingsMode,
 	setPlaybackSettingsMode,
 	syncAutoScroll,
@@ -33,6 +43,8 @@ export const PlaybackBehaviorSection = ({
 	| "setSyncWordWrap"
 	| "syncFocusMainLine"
 	| "setSyncFocusMainLine"
+	| "smoothAutoScroll"
+	| "setSmoothAutoScroll"
 	| "playbackSettingsMode"
 	| "setPlaybackSettingsMode"
 	| "syncAutoScroll"
@@ -127,6 +139,47 @@ export const PlaybackBehaviorSection = ({
 		</Card>
 		<Card
 			style={{
+				...childCard,
+				opacity: syncAutoScroll ? 1 : 0.4,
+				transition: "opacity 0.2s ease",
+				pointerEvents: syncAutoScroll ? "auto" : "none",
+			}}
+		>
+			<Text as="label">
+				<Flex gap="3" align="center">
+					<SlideTransition24Regular
+						style={{ opacity: syncAutoScroll ? 1 : 0.5 }}
+					/>
+					<Box flexGrow="1">
+						<Flex gap="2" align="center" justify="between">
+							<Flex direction="column" gap="1">
+								<Text
+									style={{
+										color: syncAutoScroll ? undefined : "var(--gray-9)",
+									}}
+								>
+									{t("settings.common.smoothAutoScroll", "Smooth auto-scroll")}
+								</Text>
+								<Text size="1" color="gray">
+									{t(
+										"settings.common.smoothAutoScrollDesc",
+										"Glide to the active line instead of jumping, even with Windows animation effects off. When off, it always jumps.",
+									)}
+								</Text>
+							</Flex>
+							<Switch
+								disabled={!syncAutoScroll}
+								checked={syncAutoScroll && smoothAutoScroll}
+								onCheckedChange={setSmoothAutoScroll}
+							/>
+						</Flex>
+					</Box>
+				</Flex>
+			</Text>
+		</Card>
+		<Card
+			style={{
+				...childCard,
 				opacity: syncAutoScroll ? 1 : 0.4,
 				transition: "opacity 0.2s ease",
 				pointerEvents: syncAutoScroll ? "auto" : "none",

@@ -682,6 +682,8 @@
       "syncWordWrapDesc": "Distribuye las tarjetas de palabras en varias filas en Sincronización, en vez de desplazarlas horizontalmente.",
       "syncAutoScroll": "Desplazamiento automático a la línea activa durante la reproducción",
       "syncAutoScrollDesc": "Desplaza automáticamente la vista del editor para seguir la línea de letra actualmente activa durante la reproducción.",
+      "smoothAutoScroll": "Desplazamiento automático suave",
+      "smoothAutoScrollDesc": "Se desliza hasta la línea activa en vez de saltar, aunque los efectos de animación de Windows estén desactivados. Apagado, siempre salta.",
       "syncFocusMainLine": "Enfocar la línea principal durante la reproducción",
       "syncFocusMainLineDesc": "Al reproducir, se centra en las líneas principales activas e ignora las líneas de fondo a menos que no haya ninguna línea principal activa.",
       "highlightActiveLine": "Resaltar línea activa durante la reproducción"

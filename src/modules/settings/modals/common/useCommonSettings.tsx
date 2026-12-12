@@ -20,6 +20,7 @@ import {
 import {
 	editAutoScrollAtom,
 	editTabPositionAtom,
+	smoothAutoScrollAtom,
 	syncAutoScrollAtom,
 	syncFocusMainLineAtom,
 	syncTabPositionAtom,
@@ -60,6 +61,7 @@ export function useCommonSettings() {
 	const [syncFocusMainLine, setSyncFocusMainLine] = useAtom(
 		syncFocusMainLineAtom,
 	);
+	const [smoothAutoScroll, setSmoothAutoScroll] = useAtom(smoothAutoScrollAtom);
 	const toolMode = useAtomValue(toolModeAtom);
 	const [playbackSettingsMode, setPlaybackSettingsMode] = useState(
 		toolMode === ToolMode.Edit ? ToolMode.Edit : ToolMode.Sync,
@@ -112,6 +114,8 @@ export function useCommonSettings() {
 		setSyncWordWrap,
 		syncFocusMainLine,
 		setSyncFocusMainLine,
+		smoothAutoScroll,
+		setSmoothAutoScroll,
 		toolMode,
 		playbackSettingsMode,
 		setPlaybackSettingsMode,

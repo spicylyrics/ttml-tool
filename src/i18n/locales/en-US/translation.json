@@ -682,6 +682,8 @@
       "syncWordWrapDesc": "Wrap word cards onto the next line in Time mode instead of scrolling sideways.",
       "syncAutoScroll": "Auto-scroll to active line during playback",
       "syncAutoScrollDesc": "Scrolls the editor to follow the line that is playing.",
+      "smoothAutoScroll": "Smooth auto-scroll",
+      "smoothAutoScrollDesc": "Glide to the active line instead of jumping, even with Windows animation effects off. When off, it always jumps.",
       "syncFocusMainLine": "Focus main line during playback",
       "syncFocusMainLineDesc": "During playback, follow the main line and ignore background lines unless no main line is playing.",
       "highlightActiveLine": "Highlight active line during playback"

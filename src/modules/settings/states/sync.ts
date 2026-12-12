@@ -5,6 +5,7 @@ import {
 	clampNudgeStep,
 	DEFAULT_NUDGE_STEP_MS,
 } from "$/modules/lyric-editor/utils/nudge-timing";
+import { prefersReducedMotion } from "$/utils/reduced-motion";
 import { atomWithMigratedStorage } from "./migrated-storage";
 
 export const showTouchSyncPanelAtom = atomWithStorage("touchSyncPanel", false);
@@ -23,6 +24,13 @@ export const syncFocusMainLineAtom = atomWithStorage("syncFocusMainLine", true);
 export const syncAutoScrollAtom = atomWithStorage(
 	"syncAutoScroll",
 	true,
+	undefined,
+	{ getOnInit: true },
+);
+/** On, auto-scroll glides; off, it jumps. Starts from the OS motion setting. */
+export const smoothAutoScrollAtom = atomWithStorage(
+	"smoothAutoScroll",
+	!prefersReducedMotion(),
 	undefined,
 	{ getOnInit: true },
 );

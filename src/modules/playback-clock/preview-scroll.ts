@@ -1,3 +1,10 @@
+import {
+	calculateScrollDuration,
+	createScrollGlide,
+	scrollGlideOffset,
+} from "$/modules/lyric-editor/components/selection-scroll";
+import { smoothAutoScrollAtom } from "$/modules/settings/states/sync";
+import { globalStore } from "$/states/store";
 import { prefersReducedMotion } from "$/utils/reduced-motion";
 
 export interface PreviewScrollTarget {
@@ -55,6 +62,11 @@ export function createPreviewScroll(
 	let revealFrame: number | undefined;
 	let pendingId: string | undefined;
 	let disposed = false;
+	let glideFrame: number | undefined;
+	const stopGlide = () => {
+		if (glideFrame !== undefined) cancelAnimationFrame(glideFrame);
+		glideFrame = undefined;
+	};
 	const cancelReveal = () => {
 		if (revealFrame !== undefined) cancelAnimationFrame(revealFrame);
 		revealFrame = undefined;
@@ -68,11 +80,31 @@ export function createPreviewScroll(
 		}, 100);
 	};
 	const jumpTo = (top: number) => {
+		stopGlide();
 		// scroll-behavior CSS can otherwise animate even an "auto" scroll.
 		const behavior = viewport.style.scrollBehavior;
 		viewport.style.scrollBehavior = "auto";
 		viewport.scrollTo({ top, behavior: "auto" });
 		viewport.style.scrollBehavior = behavior;
+	};
+	// The browser makes a native smooth scroll instant when the OS asks for
+	// less motion, so smooth auto-scroll then uses the editor list's glide.
+	const glideTo = (top: number) => {
+		stopGlide();
+		const start = viewport.scrollTop;
+		const glide = createScrollGlide(
+			top - start,
+			0,
+			calculateScrollDuration(top - start),
+		);
+		const startTime = performance.now();
+		const step = () => {
+			const t = Math.min((performance.now() - startTime) / glide.duration, 1);
+			markProgrammatic();
+			viewport.scrollTop = start + scrollGlideOffset(glide, t);
+			glideFrame = t < 1 ? requestAnimationFrame(step) : undefined;
+		};
+		glideFrame = requestAnimationFrame(step);
 	};
 	const targetTop = (target: PreviewScrollTarget) => {
 		const anchor = options.anchor ?? 0.5;
@@ -96,7 +128,8 @@ export function createPreviewScroll(
 		const top = targetTop(target);
 		if (top === undefined) return false;
 		markProgrammatic();
-		if (seeked || prefersReducedMotion()) jumpTo(top);
+		if (seeked || !globalStore.get(smoothAutoScrollAtom)) jumpTo(top);
+		else if (prefersReducedMotion()) glideTo(top);
 		else viewport.scrollTo({ top, behavior: "smooth" });
 		lastId = target.id;
 		return true;
@@ -183,6 +216,7 @@ export function createPreviewScroll(
 		follow,
 		dispose: () => {
 			disposed = true;
+			stopGlide();
 			clearTimeout(resumeTimer);
 			clearTimeout(scrollIdleTimer);
 			cancelReveal();
