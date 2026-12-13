@@ -1,5 +1,56 @@
 [
 	{
+		"version": "0.26.0-3",
+		"summary": "Fonts and section fixes",
+		"color": "cyan",
+		"date": "2026-12-13",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "feature",
+				"title": "Start a section from Time mode",
+				"body": "Right-click a line and pick **Start section here** without switching back to Edit mode",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "change",
+				"title": "Japanese romanization writes を as o",
+				"body": "Auto-romanized lines now read the particle as it sounds, so you get \"nani o\" instead of \"nani wo\"",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "change",
+				"title": "Only verses are numbered",
+				"body": "New sections are named Chorus, Bridge and so on, while verses keep Verse 1, Verse 2",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "change",
+				"title": "Instrumental is no longer a section type",
+				"body": "An instrumental has no sung lines, so the type picker leaves it out; sections that have it keep it",
+				"highlight": false,
+				"impact": 1
+			},
+			{
+				"type": "fix",
+				"title": "Large fonts can be imported",
+				"body": "Fonts over about 4 MB, like SF Pro, now import instead of doing nothing, and stay after a restart",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Type a section name right after starting it",
+				"body": "The name box now takes focus when you open it from a right-click or section menu, so Enter saves it",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.26.0-2",
 		"summary": "Steadier follow",
 		"color": "iris",
