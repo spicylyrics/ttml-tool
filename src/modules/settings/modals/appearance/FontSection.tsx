@@ -61,8 +61,7 @@ export const FontSection = ({
 	appFontStyle,
 	setAppFontStyle,
 	customFontName,
-	setCustomFontName,
-	setCustomFontData,
+	setImportedFont,
 	spicyLyricsDesign,
 	t,
 }: Pick<
@@ -74,8 +73,7 @@ export const FontSection = ({
 	| "appFontStyle"
 	| "setAppFontStyle"
 	| "customFontName"
-	| "setCustomFontName"
-	| "setCustomFontData"
+	| "setImportedFont"
 	| "spicyLyricsDesign"
 	| "t"
 >) => {
@@ -127,11 +125,20 @@ export const FontSection = ({
 		event.target.value = "";
 		if (!file) return;
 		const reader = new FileReader();
-		reader.onload = () => {
+		const failed = () =>
+			toast.error(
+				t("settings.appearance.fontImportFailed", "Couldn't import that font"),
+			);
+		reader.onerror = failed;
+		reader.onload = async () => {
 			const fontName = getImportedFontName(file.name);
-			if (!fontName || typeof reader.result !== "string") return;
-			setCustomFontData(reader.result);
-			setCustomFontName(fontName);
+			if (typeof reader.result !== "string") return failed();
+			try {
+				await setImportedFont({ name: fontName, data: reader.result });
+			} catch {
+				failed();
+				return;
+			}
 			setAppFont(fontStack(fontName));
 			toast.success(
 				t("settings.appearance.fontImportSuccess", "Font imported"),
@@ -160,19 +167,11 @@ export const FontSection = ({
 				onSelect: () => {
 					if (appFont === fontStack(customFontName))
 						setAppFont(DEFAULT_APP_FONT);
-					setCustomFontData(null);
-					setCustomFontName(null);
+					setImportedFont(null);
 				},
 			});
 		return list;
-	}, [
-		t,
-		customFontName,
-		appFont,
-		setAppFont,
-		setCustomFontData,
-		setCustomFontName,
-	]);
+	}, [t, customFontName, appFont, setAppFont, setImportedFont]);
 
 	const customOption = useMemo(
 		() =>

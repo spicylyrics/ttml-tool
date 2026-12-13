@@ -15,7 +15,6 @@ const settings: PresetSnapshotInput = {
 	appFontWeight: "700",
 	appFontStyle: "italic",
 	customFontName: null,
-	customFontData: null,
 	customBackgroundOpacity: 0,
 	customBackgroundMask: 0.2,
 	customBackgroundBlur: 0,

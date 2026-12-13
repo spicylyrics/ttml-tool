@@ -843,6 +843,7 @@
         "audio": "Sterowanie dźwiękiem"
       },
       "fontImportSuccess": "Czcionka zaimportowana pomyślnie!",
+      "fontImportFailed": "Nie udało się zaimportować czcionki",
       "fontWeight": "Grubość czcionki",
       "weight": {
         "regular": "Zwykła",

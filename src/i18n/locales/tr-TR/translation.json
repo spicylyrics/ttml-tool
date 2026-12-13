@@ -843,6 +843,7 @@
         "audio": "Ses kontrolleri"
       },
       "fontImportSuccess": "Yazı tipi başarıyla içe aktarıldı!",
+      "fontImportFailed": "Bu yazı tipi içe aktarılamadı",
       "fontWeight": "Yazı tipi kalınlığı",
       "weight": {
         "regular": "Normal",

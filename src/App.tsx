@@ -20,6 +20,7 @@ import {
 } from "@radix-ui/themes";
 import SuspensePlaceHolder from "$/components/SuspensePlaceHolder";
 import { TouchSyncPanel } from "$/modules/lyric-editor/components/TouchSyncPanel/index.tsx";
+import { customFontInitAtom } from "$/modules/settings/fonts/importedFont";
 import { log } from "$/utils/logging.ts";
 import { translatedVersionLabel } from "$/utils/version-label.ts";
 // Installs second-key dispatch.
@@ -359,9 +360,11 @@ function App() {
 	const { t } = useTranslation();
 	const store = useStore();
 
+	const initCustomFont = useSetAtom(customFontInitAtom);
 	useEffect(() => {
 		initCustomBackgroundImage();
-	}, [initCustomBackgroundImage]);
+		initCustomFont();
+	}, [initCustomBackgroundImage, initCustomFont]);
 
 	useEffect(() => {
 		if (!import.meta.env.TAURI_ENV_PLATFORM) return;

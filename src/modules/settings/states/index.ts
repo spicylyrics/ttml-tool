@@ -243,10 +243,8 @@ export const appFontAtom = atomWithStorage<string>("appFont", DEFAULT_APP_FONT);
 export const SPICY_LYRICS_FONT_STACK =
 	'"Geist Variable", "MiSans", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Microsoft YaHei UI", "PingFang SC", "Malgun Gothic", sans-serif';
 
-export const customFontDataAtom = atomWithStorage<string | null>(
-	"customFontData",
-	null,
-);
+/** Loaded from IndexedDB at startup; see fonts/importedFont. */
+export const customFontDataAtom = atom<string | null>(null);
 export const customFontNameAtom = atomWithStorage<string | null>(
 	"customFontName",
 	null,
@@ -442,7 +440,8 @@ export interface AppearancePresetSettings {
 	appFontWeight: string;
 	appFontStyle: string;
 	customFontName: string | null;
-	customFontData: string | null;
+	/** Only in themes saved while font files lived in localStorage. */
+	customFontData?: string | null;
 	interfaceScale: number;
 	customBackgroundImageKey: string | null;
 	customBackgroundOpacity: number;

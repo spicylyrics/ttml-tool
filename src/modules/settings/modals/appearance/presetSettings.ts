@@ -18,7 +18,6 @@ const PRESET_FIELDS = [
 	"appFontWeight",
 	"appFontStyle",
 	"customFontName",
-	"customFontData",
 	"customBackgroundOpacity",
 	"customBackgroundMask",
 	"customBackgroundBlur",

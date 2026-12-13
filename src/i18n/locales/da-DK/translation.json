@@ -843,6 +843,7 @@
         "audio": "Lydkontrol"
       },
       "fontImportSuccess": "Skrifttype importeret",
+      "fontImportFailed": "Skrifttypen kunne ikke importeres",
       "fontWeight": "Skrifttykkelse",
       "weight": {
         "regular": "Normal",

@@ -843,6 +843,7 @@
         "audio": "Ovládání zvuku"
       },
       "fontImportSuccess": "Písmo bylo úspěšně importováno!",
+      "fontImportFailed": "Toto písmo se nepodařilo importovat",
       "fontWeight": "Tloušťka písma",
       "weight": {
         "regular": "Běžné",

@@ -34,13 +34,21 @@ export function createPresetActions(settings: AppearanceSettings) {
 					),
 				);
 		}
+		// Skipped for the same font, so nothing waits (as with the image).
+		if (
+			s.customFontName !== undefined &&
+			s.customFontName !== settings.customFontName
+		)
+			await settings.setImportedFont(
+				s.customFontName
+					? { name: s.customFontName, data: s.customFontData }
+					: null,
+			);
 		applyDefinedPresetSettings(s, {
 			appFont: settings.setAppFont,
 			interfaceScale: settings.setInterfaceScale,
 			appFontWeight: settings.setAppFontWeight,
 			appFontStyle: settings.setAppFontStyle,
-			customFontName: settings.setCustomFontName,
-			customFontData: settings.setCustomFontData,
 			customBackgroundOpacity: settings.setCustomBackgroundOpacity,
 			customBackgroundMask: settings.setCustomBackgroundMask,
 			customBackgroundBlur: settings.setCustomBackgroundBlur,

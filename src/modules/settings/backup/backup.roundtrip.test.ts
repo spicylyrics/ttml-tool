@@ -1,5 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const fonts = vi.hoisted(
+	() => new Map<string, { name: string; data: string }>(),
+);
+vi.mock("idb", () => ({
+	openDB: vi.fn(async () => ({
+		get: async (_store: string, name: string) => fonts.get(name),
+		put: async (_store: string, record: { name: string; data: string }) =>
+			fonts.set(record.name, record),
+	})),
+}));
 vi.mock("virtual:buildmeta", () => ({
 	BUILD_TIME: "2026-01-01T00:00:00.000Z",
 	GIT_COMMIT: "test",
@@ -50,6 +60,7 @@ const ALL: Set<BackupCategoryId> = new Set([
 const PRESETS = [{ id: "1", name: "Neon", settings: { accentColor: "pink" } }];
 
 beforeEach(() => {
+	fonts.clear();
 	vi.stubGlobal("localStorage", new MemoryStorage());
 	localStorage.setItem("accentColor", JSON.stringify("iris"));
 	localStorage.setItem("keybindings:play", "Space");
@@ -81,7 +92,10 @@ describe("backup export", () => {
 		expect(backup.categories.assets).toEqual({
 			backgroundImage: null,
 			appearancePresets: PRESETS,
-			customFont: { name: "Custom Sans", data: "data:font/woff2;base64,AAAA" },
+			customFont: {
+				name: JSON.stringify("Custom Sans"),
+				data: JSON.stringify("data:font/woff2;base64,AAAA"),
+			},
 		});
 		expect(JSON.stringify(backup)).not.toContain("secret-genius");
 		expect(JSON.stringify(backup)).not.toContain("secret-ai");
@@ -99,10 +113,12 @@ describe("backup export", () => {
 		expect(
 			JSON.parse(localStorage.getItem("appearancePresets") ?? "[]"),
 		).toEqual(PRESETS);
-		expect(localStorage.getItem("customFontName")).toBe("Custom Sans");
-		expect(localStorage.getItem("customFontData")).toBe(
-			"data:font/woff2;base64,AAAA",
+		expect(localStorage.getItem("customFontName")).toBe(
+			JSON.stringify("Custom Sans"),
 		);
+		// The font file goes to IndexedDB, however big it is.
+		expect(localStorage.getItem("customFontData")).toBeNull();
+		expect(fonts.get("Custom Sans")?.data).toBe("data:font/woff2;base64,AAAA");
 	});
 });
 

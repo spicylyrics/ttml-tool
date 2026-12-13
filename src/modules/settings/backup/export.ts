@@ -1,5 +1,6 @@
 import { BUILD_TIME, GIT_COMMIT } from "virtual:buildmeta";
 import { exportAllProjectsData } from "$/modules/project/autosave/autosave";
+import { readCurrentImportedFont } from "$/modules/settings/fonts/importedFont";
 import { readCustomBackgroundBlob } from "$/modules/settings/modals/customBackground";
 import { saveFile } from "$/utils/fileSystem";
 import { blobToBase64 } from "./binary";
@@ -121,12 +122,11 @@ export async function buildBackup(
 			}
 		} catch {}
 
-		let customFont: { name: string; data: string } | null = null;
-		const fontName = localStorage.getItem("customFontName");
-		const fontData = localStorage.getItem("customFontData");
-		if (fontName && fontData) {
-			customFont = { name: fontName, data: fontData };
-		}
+		// JSON strings, the form older versions write back to localStorage.
+		const font = await readCurrentImportedFont();
+		const customFont = font
+			? { name: JSON.stringify(font.name), data: JSON.stringify(font.data) }
+			: null;
 
 		backup.categories.assets = {
 			backgroundImage: blob

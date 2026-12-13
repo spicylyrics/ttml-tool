@@ -843,6 +843,7 @@
         "audio": "Ääniohjaimet"
       },
       "fontImportSuccess": "Fontti tuotu",
+      "fontImportFailed": "Fontin tuonti epäonnistui",
       "fontWeight": "Fontin paksuus",
       "weight": {
         "regular": "Tavallinen",
