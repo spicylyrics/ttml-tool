@@ -843,6 +843,7 @@
         "audio": "Audio controls"
       },
       "fontImportSuccess": "Font imported",
+      "fontImportFailed": "Couldn't import that font",
       "fontWeight": "Font weight",
       "weight": {
         "regular": "Regular",

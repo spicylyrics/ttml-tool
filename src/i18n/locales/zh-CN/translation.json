@@ -843,6 +843,7 @@
         "audio": "音频控制"
       },
       "fontImportSuccess": "字体已导入",
+      "fontImportFailed": "无法导入该字体",
       "fontWeight": "字重",
       "weight": {
         "regular": "标准",

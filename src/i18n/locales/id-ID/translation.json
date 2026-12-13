@@ -843,6 +843,7 @@
         "audio": "Kontrol audio"
       },
       "fontImportSuccess": "Font diimpor",
+      "fontImportFailed": "Font tidak bisa diimpor",
       "fontWeight": "Ketebalan font",
       "weight": {
         "regular": "Normal",

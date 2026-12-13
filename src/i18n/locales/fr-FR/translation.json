@@ -843,6 +843,7 @@
         "audio": "Commandes audio"
       },
       "fontImportSuccess": "Police importée avec succès !",
+      "fontImportFailed": "Impossible d'importer cette police",
       "fontWeight": "Graisse de la police",
       "weight": {
         "regular": "Normal",

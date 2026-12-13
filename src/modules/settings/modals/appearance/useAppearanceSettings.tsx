@@ -5,6 +5,7 @@ import {
 	logoColorCustomAtom,
 	logoColorPresetAtom,
 } from "$/modules/logo-color/states";
+import { setImportedFontAtom } from "$/modules/settings/fonts/importedFont";
 import { appearanceSlotValuesAtom } from "$/modules/settings/logic/appearance-slots";
 import {
 	accentColorAtom,
@@ -16,7 +17,6 @@ import {
 	appLayoutOrderAtom,
 	backgroundModeAtom,
 	customAccentColorAtom,
-	customFontDataAtom,
 	customFontNameAtom,
 	customGradientAngleAtom,
 	customGradientCenterAtom,
@@ -93,8 +93,8 @@ export function useAppearanceSettings() {
 	const [appFont, setAppFont] = useAtom(appFontAtom);
 	const [appFontWeight, setAppFontWeight] = useAtom(appFontWeightAtom);
 	const [appFontStyle, setAppFontStyle] = useAtom(appFontStyleAtom);
-	const [customFontName, setCustomFontName] = useAtom(customFontNameAtom);
-	const [customFontData, setCustomFontData] = useAtom(customFontDataAtom);
+	const customFontName = useAtomValue(customFontNameAtom);
+	const setImportedFont = useSetAtom(setImportedFontAtom);
 	const [customBackgroundOpacity, setCustomBackgroundOpacity] = useAtom(
 		customBackgroundOpacityAtom,
 	);
@@ -169,9 +169,7 @@ export function useAppearanceSettings() {
 		appFontStyle,
 		setAppFontStyle,
 		customFontName,
-		setCustomFontName,
-		customFontData,
-		setCustomFontData,
+		setImportedFont,
 		customBackgroundOpacity,
 		setCustomBackgroundOpacity,
 		customBackgroundMask,

@@ -843,6 +843,7 @@
         "audio": "Audiobediening"
       },
       "fontImportSuccess": "Lettertype geïmporteerd",
+      "fontImportFailed": "Dit lettertype kon niet worden geïmporteerd",
       "fontWeight": "Letterdikte",
       "weight": {
         "regular": "Normaal",

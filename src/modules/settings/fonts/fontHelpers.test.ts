@@ -30,7 +30,8 @@ describe("imported font family names", () => {
 		["My Font-Regular.woff2", "MyFontRegular"],
 		["Family.variant.ttf", "Family"],
 		["Café_123.otf", "Caf123"],
-		[".hidden.ttf", ""],
+		[".hidden.ttf", "ImportedFont"],
+		["源ノ角ゴシック.otf", "源ノ角ゴシック"],
 		["Font42", "Font42"],
 	])("keeps the existing sanitization for %s", (file, expected) => {
 		expect(getImportedFontName(file)).toBe(expected);

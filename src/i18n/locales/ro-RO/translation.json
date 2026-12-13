@@ -843,6 +843,7 @@
         "audio": "Comenzi audio"
       },
       "fontImportSuccess": "Font importat cu succes!",
+      "fontImportFailed": "Fontul nu a putut fi importat",
       "fontWeight": "Grosimea fontului",
       "weight": {
         "regular": "Normal",

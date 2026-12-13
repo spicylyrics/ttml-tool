@@ -214,16 +214,15 @@ export async function loadExportParts(
 			}
 		} catch {}
 
-		try {
-			const fontName = localStorage.getItem("customFontName");
-			const fontData = localStorage.getItem("customFontData");
-			if (fontName && fontData) {
-				parts.customFont = {
-					name: fontName,
-					bytes: fontData.length,
-				};
-			}
-		} catch {}
+		jobs.push(
+			import("$/modules/settings/fonts/importedFont").then(
+				async ({ readCurrentImportedFont }) => {
+					const font = await readCurrentImportedFont();
+					if (font)
+						parts.customFont = { name: font.name, bytes: font.data.length };
+				},
+			),
+		);
 
 		jobs.push(
 			import("$/modules/settings/modals/customBackground").then(
