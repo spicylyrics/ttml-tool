@@ -47,7 +47,14 @@ export const ProjectsSection = ({
 			</Text>
 		</Card>
 
-		<Card>
+		<Card
+			style={{
+				// Indented: it only applies while folder projects are on.
+				marginLeft: "var(--space-5)",
+				borderLeft: "3px solid var(--accent-9)",
+				opacity: isTauri() && folderProjectsEnabled ? 1 : 0.4,
+			}}
+		>
 			<Text as="label">
 				<Flex gap="3" align="center">
 					<Save24Regular />
