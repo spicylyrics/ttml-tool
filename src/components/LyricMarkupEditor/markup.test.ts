@@ -297,10 +297,11 @@ describe("section header side", () => {
 });
 
 describe("changing a header's category", () => {
-	it("keeps the number and vocalist", () => {
+	it("keeps the vocalist, and a number only on a verse", () => {
 		expect(headerWithCategory("[Verse 2: Singer]", "pre-chorus")).toBe(
-			"[Pre-Chorus 2: Singer]",
+			"[Pre-Chorus: Singer]",
 		);
+		expect(headerWithCategory("[Chorus 2]", "verse")).toBe("[Verse 2]");
 		expect(headerWithCategory("[Mystery thing]", "bridge")).toBe("[Bridge]");
 	});
 });

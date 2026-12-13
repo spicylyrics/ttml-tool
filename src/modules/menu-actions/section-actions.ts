@@ -81,7 +81,7 @@ export const SECTION_ACTIONS = {
 			"Section - Start section here",
 		],
 		{
-			modes: ["edit"],
+			modes: SELECTION_MODES,
 			enabledAtom: canStartSectionAtom,
 			run: ({ store }) => {
 				const target = store.get(selectedSectionAtom);

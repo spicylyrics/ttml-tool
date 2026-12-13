@@ -39,7 +39,11 @@ export function SectionCategorySelect({
 				aria-label={ariaLabel ?? t("sectionEditing.type", "Section type")}
 			/>
 			<Select.Content position="popper" onCloseAutoFocus={onCloseAutoFocus}>
-				{LYRIC_SECTION_CATEGORIES.map((category) => (
+				{/* An instrumental has no sung lines to label, so it isn't offered.
+				    A section that already has the type still shows it. */}
+				{LYRIC_SECTION_CATEGORIES.filter(
+					(category) => category !== "instrumental" || category === value,
+				).map((category) => (
 					<Select.Item key={category} value={category}>
 						{t(`sectionCategories.${category}`, category)}
 					</Select.Item>
