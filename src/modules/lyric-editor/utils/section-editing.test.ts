@@ -109,8 +109,8 @@ describe("relabelForCategory", () => {
 	it("follows the new category when the label only names the old one", () => {
 		expect(relabelForCategory(sections, sections[0], "chorus")).toMatchObject({
 			category: "chorus",
-			label: "[Chorus 2]",
-			ordinal: 2,
+			label: "[Chorus]",
+			ordinal: undefined,
 		});
 	});
 

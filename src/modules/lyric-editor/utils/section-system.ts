@@ -585,6 +585,15 @@ export const sectionCategoryLabel = (category: LyricSectionCategory) =>
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
 		.join("-");
 
+/** The header the app writes for a new section. Only verses are numbered. */
+export const generatedSectionHeader = (
+	category: LyricSectionCategory,
+	ordinal: number,
+) =>
+	category === "verse"
+		? { label: `[Verse ${ordinal}]`, ordinal }
+		: { label: `[${sectionCategoryLabel(category)}]`, ordinal: undefined };
+
 /**
  * Adds sections for each contiguous block of unassigned selected lines.
  * Returns no sections when the selection includes an existing section, so a
@@ -626,9 +635,8 @@ export function createSectionsFromSelectedLines(
 		ordinal++;
 		const section: LyricSection = {
 			id: uid(),
-			label: `[${sectionCategoryLabel(category)} ${ordinal}]`,
+			...generatedSectionHeader(category, ordinal),
 			category,
-			ordinal,
 			confidence: 1,
 		};
 		lyrics.sections.push(section);

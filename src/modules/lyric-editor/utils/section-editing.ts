@@ -8,10 +8,10 @@ import type {
 	TTMLLyric,
 } from "$/types/ttml.ts";
 import {
+	generatedSectionHeader,
 	getOrderedSections,
 	getSectionBoundsById,
 	normalizeSectionHeader,
-	sectionCategoryLabel,
 	sectionTextSimilarity,
 } from "./section-system.ts";
 
@@ -30,16 +30,12 @@ const nextOrdinal = (
 			.map((section) => section.ordinal ?? 0),
 	) + 1;
 
-/** The label a new section of `category` gets, e.g. `[Chorus 3]`. */
+/** The label a new section of `category` gets: `[Verse 3]`, `[Chorus]`. */
 export function defaultSectionLabel(
 	sections: readonly LyricSection[],
 	category: LyricSectionCategory,
 ) {
-	const ordinal = nextOrdinal(sections, category);
-	return {
-		label: `[${sectionCategoryLabel(category)} ${ordinal}]`,
-		ordinal,
-	};
+	return generatedSectionHeader(category, nextOrdinal(sections, category));
 }
 
 /**

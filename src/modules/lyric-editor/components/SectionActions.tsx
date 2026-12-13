@@ -8,9 +8,24 @@ import { startSectionAt } from "../utils/section-editing";
 import { getSectionBoundsById } from "../utils/section-system";
 
 /**
+ * For `onCloseAutoFocus` on a menu that can open the section name box. A menu
+ * hands focus back as it closes, which would leave the box open but not typed
+ * into, with keys still going to the editor.
+ */
+export function focusSectionNameOnClose(event: Event) {
+	const input = document.querySelector<HTMLInputElement>(
+		"input[data-section-name]",
+	);
+	if (!input) return;
+	event.preventDefault();
+	input.focus();
+}
+
+/**
  * Starts a section at this line, then opens its label for renaming. Inside a
  * section it splits it there and keeps its type; on unassigned lines it makes
- * a verse. Edit mode only: Time mode is for timing, not restructuring.
+ * a verse. In both Edit and Time mode, so a missed section doesn't mean
+ * switching back and forth.
  */
 export function StartSectionHereItem({ lineIndex }: { lineIndex: number }) {
 	const { t } = useTranslation();

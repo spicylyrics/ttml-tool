@@ -1,7 +1,7 @@
 import { uid } from "uid";
 import {
+	generatedSectionHeader,
 	normalizeSectionHeader,
-	sectionCategoryLabel,
 } from "$/modules/lyric-editor/utils/section-system.ts";
 import type { LyricSection, LyricSectionCategory } from "$/types/ttml.ts";
 
@@ -41,12 +41,10 @@ export function createSongPartReader() {
 		ordinals.set(category, ordinal);
 		const section: LyricSection = {
 			id: uid(),
-			label:
-				category === "other"
-					? `[${value}]`
-					: `[${sectionCategoryLabel(category)} ${ordinal}]`,
+			...(category === "other"
+				? { label: `[${value}]`, ordinal: undefined }
+				: generatedSectionHeader(category, ordinal)),
 			category,
-			ordinal: category === "other" ? undefined : ordinal,
 			confidence: category === "other" ? 0.35 : 1,
 		};
 		sections.push(section);

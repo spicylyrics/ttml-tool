@@ -29,15 +29,15 @@ const labels = (xml: string) => {
 };
 
 describe("itunes:song-part import", () => {
-	it("makes one section per div, numbered per category", () => {
+	it("makes one section per div, numbering only verses", () => {
 		expect(labels(apple)).toEqual([
 			"[Verse 1]",
 			"[Verse 1]",
-			"[Pre-Chorus 1]",
-			"[Chorus 1]",
+			"[Pre-Chorus]",
+			"[Chorus]",
 			"[Verse 2]",
-			"[Chorus 2]",
-			"[Chorus 3]",
+			"[Chorus]",
+			"[Chorus]",
 			"[Drop]",
 			undefined,
 		]);
@@ -55,7 +55,7 @@ describe("itunes:song-part import", () => {
 
 	it("merges same-valued runs set on <p>", () => {
 		const xml = `<tt ${NS}><head/><body><div>${p("a", 1, ' itunes:song-part="Hook"')}${p("b", 2, ' itunes:song-part="Hook"')}${p("c", 3, ' itunes:song-part="Outro"')}</div></body></tt>`;
-		expect(labels(xml)).toEqual(["[Hook 1]", "[Hook 1]", "[Outro 1]"]);
+		expect(labels(xml)).toEqual(["[Hook]", "[Hook]", "[Outro]"]);
 	});
 
 	it("adds no sections to a TTML without song-parts", () => {
