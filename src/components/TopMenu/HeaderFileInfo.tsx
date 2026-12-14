@@ -178,6 +178,7 @@ export const HeaderFileInfo = () => {
 	return (
 		<Flex align="center" gap="2" style={{ maxWidth: "100%" }}>
 			<Button
+				data-autosave
 				variant="soft"
 				onClick={() => setHistoryDialogOpen(true)}
 				title={autoSaveExpanded ? autoSavedLabel : undefined}

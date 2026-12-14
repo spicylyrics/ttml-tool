@@ -26,3 +26,22 @@
 	width: 0;
 	flex: 1;
 }
+
+/* Too narrow to keep the middle centred: shift it rather than cover the menus
+   and the file name. */
+@media (max-width: 1279px) {
+	.leftSide,
+	.rightSide {
+		width: auto;
+	}
+
+	.leftSide {
+		padding-right: var(--space-3);
+	}
+
+	/* The "autosaved at" text would shove the tabs aside for a few seconds, so
+	   here it stays in the button's tooltip. */
+	.leftSide :global([data-autosave]) {
+		max-width: 36px !important;
+	}
+}

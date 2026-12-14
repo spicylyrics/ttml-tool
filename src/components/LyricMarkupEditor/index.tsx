@@ -390,7 +390,7 @@ export function LyricMarkupEditor({
 					</Text>
 				)}
 				{tools && tools.length > 0 && (
-					<Flex gap="1" align="center" className={styles.tools}>
+					<Flex gap="3" align="center" className={styles.tools}>
 						{tools.map((tool) => (
 							<Button
 								key={tool.key}
