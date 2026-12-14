@@ -4,12 +4,13 @@ import {
 	CopyRegular,
 } from "@fluentui/react-icons";
 import { Badge, Button, Flex, Kbd, Text } from "@radix-ui/themes";
-import { atom, useAtomValue, useStore } from "jotai";
+import { atom, useAtomValue, useSetAtom, useStore } from "jotai";
 import {
 	type KeyboardEvent,
 	memo,
 	useCallback,
 	useDeferredValue,
+	useEffect,
 	useMemo,
 	useRef,
 	useState,
@@ -23,24 +24,37 @@ import {
 import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import { loadedAudioAtom, seekStepAtom } from "$/modules/audio/states";
+import { commandPaletteOpenAtom } from "$/modules/command-palette/states";
+import { keyBindingListAtom } from "$/modules/keyboard/binding-list";
+import {
+	cmdOpenCommandPalette,
+	cmdOpenCommandPaletteAlternate,
+	cmdTranscribeCopy,
+	cmdTranscribeFaster,
+	cmdTranscribePlayPause,
+	cmdTranscribePull,
+	cmdTranscribeResetSpeed,
+	cmdTranscribeSeekBackward,
+	cmdTranscribeSeekForward,
+	cmdTranscribeSlower,
+	cmdTranscribeVolumeDown,
+	cmdTranscribeVolumeUp,
+} from "$/modules/keyboard/commands";
+import { doublePressAtom } from "$/modules/keyboard/states";
+import type { KeyBindingCommand } from "$/modules/keyboard/types";
 import {
 	LYRICS_TEXT_STYLES,
 	lyricsToText,
 } from "$/modules/project/logic/lyrics-text";
 import { loadedAudioSongAtom } from "$/modules/project/song-metadata-state";
-import {
-	keyPlaybackRateDownAtom,
-	keyPlaybackRateResetAtom,
-	keyPlaybackRateUpAtom,
-	keyPlayPauseAtom,
-	keySeekBackwardAtom,
-	keySeekForwardAtom,
-	keyVolumeDownAtom,
-	keyVolumeUpAtom,
-} from "$/states/keybindings.ts";
 import { lyricLinesAtom } from "$/states/main";
-import { formatKeyBindingsAsArray } from "$/utils/keybindings";
+import {
+	DOUBLE_PRESS_WINDOW_MS,
+	formatKeyBindingsAsArray,
+	registerKeyBindingAtom,
+} from "$/utils/keybindings";
 import { error } from "$/utils/logging";
+import { hasLyricsToPullAtom, hasTranscriptTextAtom } from "../command-state";
 import {
 	findProblems,
 	fixProblem,
@@ -53,31 +67,51 @@ import {
 	transcriptSong,
 	writeText,
 } from "../logic/transcript-store";
-import {
-	type PlaybackAction,
-	typingBinding,
-	typingShortcut,
-} from "../logic/transcription-keys";
+import { typingShortcut } from "../logic/transcription-keys";
 import styles from "./TranscriptionWorkspace.module.css";
 
-const hasLyricsAtom = atom((get) =>
-	get(lyricLinesAtom).lyricLines.some((line) =>
-		line.words.some((word) => word.word.trim()),
-	),
-);
+/** Every shortcut the text box answers to, the command palette's included. */
+const TYPING_COMMANDS = [
+	cmdTranscribePlayPause,
+	cmdTranscribeSeekBackward,
+	cmdTranscribeSeekForward,
+	cmdTranscribeSlower,
+	cmdTranscribeFaster,
+	cmdTranscribeResetSpeed,
+	cmdTranscribeVolumeDown,
+	cmdTranscribeVolumeUp,
+	cmdTranscribePull,
+	cmdTranscribeCopy,
+	cmdOpenCommandPalette,
+	cmdOpenCommandPaletteAlternate,
+];
 
 const bindingsAtom = atom(
-	(get): Record<PlaybackAction, string[]> => ({
-		playPause: get(keyPlayPauseAtom),
-		seekBackward: get(keySeekBackwardAtom),
-		seekForward: get(keySeekForwardAtom),
-		volumeUp: get(keyVolumeUpAtom),
-		volumeDown: get(keyVolumeDownAtom),
-		slower: get(keyPlaybackRateDownAtom),
-		faster: get(keyPlaybackRateUpAtom),
-		resetSpeed: get(keyPlaybackRateResetAtom),
-	}),
+	(get) =>
+		new Map(
+			TYPING_COMMANDS.map((command) => [
+				command.id,
+				get(keyBindingListAtom(command)),
+			]),
+		),
 );
+
+type Run = (press: { repeat?: boolean; triggerTime: number }) => void;
+
+/** Lets the command palette run an action; no global key is bound. */
+function PaletteRunnable({
+	command,
+	run,
+}: {
+	command: KeyBindingCommand;
+	run: Run;
+}) {
+	useEffect(
+		() => registerKeyBindingAtom(command.atom, [], run),
+		[command, run],
+	);
+	return null;
+}
 
 /**
  * A plain-text document of its own, written while the song plays. It is saved
@@ -98,8 +132,11 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const { t } = useTranslation();
 	const store = useStore();
 	const audio = useAtomValue(loadedAudioAtom);
-	const hasLyrics = useAtomValue(hasLyricsAtom);
+	const hasLyrics = useAtomValue(hasLyricsToPullAtom);
 	const [text, setText] = useState(() => openText(localStorage, song?.id));
+	const hasText = !!text.trim();
+	const setHasText = useSetAtom(hasTranscriptTextAtom);
+	useEffect(() => setHasText(hasText), [hasText, setHasText]);
 	const [saveFailed, setSaveFailed] = useState(false);
 	const editorRef = useRef<HTMLDivElement>(null);
 
@@ -125,6 +162,24 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[change, text],
 	);
 
+	const pullText = useCallback(
+		() => lyricsToText(store.get(lyricLinesAtom), LYRICS_TEXT_STYLES.genius),
+		[store],
+	);
+	const copyText = useCallback(
+		(current: string) => {
+			navigator.clipboard.writeText(current).then(
+				() =>
+					toast.success(t("transcription.copied", "Copied to the clipboard.")),
+				(e) => {
+					error("Failed to copy the transcript", e);
+					toast.error(t("transcription.copyFailed", "Couldn't copy the text."));
+				},
+			);
+		},
+		[t],
+	);
+
 	const tools = useMemo<LyricMarkupTool[]>(
 		() => [
 			{
@@ -133,54 +188,79 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				label: t("transcription.pull", "Pull from lyrics"),
 				disabled: !hasLyrics,
 				// Replaces the whole text, selection or not. Ctrl+Z brings it back.
-				run: () =>
-					lyricsToText(store.get(lyricLinesAtom), LYRICS_TEXT_STYLES.genius),
+				run: pullText,
 			},
 			{
 				key: "copy",
 				icon: <CopyRegular />,
 				label: t("common.copy", "Copy"),
-				disabled: !text.trim(),
+				disabled: !hasText,
 				run: (current) => {
-					navigator.clipboard.writeText(current).then(
-						() =>
-							toast.success(
-								t("transcription.copied", "Copied to the clipboard."),
-							),
-						(e) => {
-							error("Failed to copy the transcript", e);
-							toast.error(
-								t("transcription.copyFailed", "Couldn't copy the text."),
-							);
-						},
-					);
+					copyText(current);
 					return current;
 				},
 			},
 		],
-		[hasLyrics, store, t, text],
+		[hasLyrics, hasText, pullText, copyText, t],
 	);
 
 	const actions = usePlaybackActions();
+	const openPalette = useSetAtom(commandPaletteOpenAtom);
+	// What each action does here. The palette and the text box share it.
+	const runs = useMemo(() => {
+		// Pull and Copy are no-ops when their buttons are greyed out.
+		const pull = () => {
+			if (store.get(hasLyricsToPullAtom)) change(pullText());
+		};
+		const copy = () => {
+			if (hasText) copyText(text);
+		};
+		return new Map<string, Run>([
+			[cmdTranscribePlayPause.id, actions.playPause],
+			[cmdTranscribeSeekBackward.id, actions.seekBackward],
+			[cmdTranscribeSeekForward.id, actions.seekForward],
+			[cmdTranscribeSlower.id, actions.slower],
+			[cmdTranscribeFaster.id, actions.faster],
+			[cmdTranscribeResetSpeed.id, actions.resetSpeed],
+			[cmdTranscribeVolumeDown.id, actions.volumeDown],
+			[cmdTranscribeVolumeUp.id, actions.volumeUp],
+			[cmdTranscribePull.id, pull],
+			[cmdTranscribeCopy.id, copy],
+		]);
+	}, [actions, change, copyText, hasText, pullText, store, text]);
+
 	const bindings = useAtomValue(bindingsAtom);
+	const lastPress = useRef({ id: "", time: 0 });
 	// Capture runs before the editor's own key handling.
 	const onKeyDownCapture = useCallback(
 		(event: KeyboardEvent<HTMLDivElement>) => {
 			// A menu or panel inside the editor keeps its own keys.
 			if (!(event.target as HTMLElement).closest?.(".cm-content")) return;
-			const action = typingShortcut(event.nativeEvent, bindings);
-			if (!action) return;
+			const id = typingShortcut(event.nativeEvent, bindings);
+			if (!id) return;
 			event.preventDefault();
 			event.stopPropagation();
-			const seeks = action === "seekBackward" || action === "seekForward";
 			// Only seeking repeats while its keys are held.
+			const seeks =
+				id === cmdTranscribeSeekBackward.id ||
+				id === cmdTranscribeSeekForward.id;
 			if (event.repeat && !seeks) return;
-			actions[action]({
-				repeat: event.repeat,
-				triggerTime: event.timeStamp,
-			});
+			if (store.get(doublePressAtom(id))) {
+				const last = lastPress.current;
+				const again =
+					last.id === id &&
+					event.timeStamp - last.time <= DOUBLE_PRESS_WINDOW_MS;
+				lastPress.current = again
+					? { id: "", time: 0 }
+					: { id, time: event.timeStamp };
+				if (!again || event.repeat) return;
+			}
+			const run = runs.get(id);
+			// The rest are the palette's own shortcuts, blocked while typing.
+			if (run) run({ repeat: event.repeat, triggerTime: event.timeStamp });
+			else openPalette(true);
 		},
-		[actions, bindings],
+		[bindings, runs, store, openPalette],
 	);
 
 	// Still reading a loaded file's tags: say nothing rather than "no audio".
@@ -195,6 +275,14 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 
 	return (
 		<Flex direction="column" gap="2" p="3" className={styles.workspace}>
+			{TYPING_COMMANDS.map((command) => {
+				const run = runs.get(command.id);
+				return (
+					run && (
+						<PaletteRunnable key={command.id} command={command} run={run} />
+					)
+				);
+			})}
 			<div className={styles.columns}>
 				{/* Forwards the playback keys from the editor inside. */}
 				<div
@@ -330,37 +418,35 @@ function Problems({
 function Shortcuts({
 	bindings,
 }: {
-	bindings: Record<PlaybackAction, string[]>;
+	bindings: ReadonlyMap<string, string[][]>;
 }) {
 	const { t } = useTranslation();
 	const step = useAtomValue(seekStepAtom);
-	const chord = (binding: string[]) =>
-		binding.length ? formatKeyBindingsAsArray(typingBinding(binding)) : [];
-	// Linux and Windows desktops keep Alt+Space for themselves, so don't
-	// advertise it there. It still works wherever it gets through.
-	const playPause = chord(bindings.playPause);
-	const taken =
-		playPause.join("+") === "Alt+Space" && !navigator.userAgent.includes("Mac");
+	// An action's first shortcut; nothing when it has none.
+	const chord = (command: KeyBindingCommand) => {
+		const keys = bindings.get(command.id)?.find((list) => list.length > 0);
+		return keys ? formatKeyBindingsAsArray(keys) : [];
+	};
 	const rows: [string, string[][]][] = [
 		[
 			t("transcription.keys.playPause", "Play or pause"),
-			[["Esc"], taken ? [] : playPause],
+			[chord(cmdTranscribePlayPause)],
 		],
 		[
 			t("transcription.keys.seek", "Seek {step}s", { step }),
-			[chord(bindings.seekBackward), chord(bindings.seekForward)],
+			[chord(cmdTranscribeSeekBackward), chord(cmdTranscribeSeekForward)],
 		],
 		[
 			t("transcription.keys.speed", "Speed"),
-			[chord(bindings.slower), chord(bindings.faster)],
+			[chord(cmdTranscribeSlower), chord(cmdTranscribeFaster)],
 		],
 		[
 			t("transcription.keys.resetSpeed", "Normal speed"),
-			[chord(bindings.resetSpeed)],
+			[chord(cmdTranscribeResetSpeed)],
 		],
 		[
 			t("transcription.keys.volume", "Volume"),
-			[chord(bindings.volumeDown), chord(bindings.volumeUp)],
+			[chord(cmdTranscribeVolumeDown), chord(cmdTranscribeVolumeUp)],
 		],
 	];
 	return (
@@ -374,21 +460,23 @@ function Shortcuts({
 			<ul
 				aria-label={t("transcription.keys.label", "Shortcuts in the text box")}
 			>
-				{rows.map(([label, chords]) => (
-					<li key={label}>
-						<Text size="1" color="gray">
-							{chords
-								.filter((keys) => keys.length > 0)
-								.map((keys, index) => (
-									<span key={keys.join("+")}>
-										{index > 0 && " / "}
-										<Kbd size="1">{keys.join("+")}</Kbd>
-									</span>
-								))}{" "}
-							{label}
-						</Text>
-					</li>
-				))}
+				{rows
+					.filter(([, chords]) => chords.some((keys) => keys.length > 0))
+					.map(([label, chords]) => (
+						<li key={label}>
+							<Text size="1" color="gray">
+								{chords
+									.filter((keys) => keys.length > 0)
+									.map((keys, index) => (
+										<span key={keys.join("+")}>
+											{index > 0 && " / "}
+											<Kbd size="1">{keys.join("+")}</Kbd>
+										</span>
+									))}{" "}
+								{label}
+							</Text>
+						</li>
+					))}
 			</ul>
 		</Flex>
 	);

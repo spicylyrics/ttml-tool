@@ -1175,6 +1175,9 @@
       "switchEditMode": "Modus - Naar Bewerken",
       "switchSyncMode": "Modus - Naar Timing",
       "switchPreviewMode": "Modus - Naar Voorbeeld",
+      "switchTranscribeMode": "Modus - Naar Transcriberen",
+      "transcribePull": "Transcriptie - Uit de songtekst halen",
+      "transcribeCopy": "Transcriptie - Tekst kopiëren",
       "locateActiveLine": "Beeld - Actieve regel zoeken",
       "interfaceScaleUp": "Desktop - Interface vergroten",
       "interfaceScaleUpAlternate": "Desktop - Interface vergroten (alternatieve sneltoets)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spectrogram",
         "Tools": "Hulpmiddelen",
         "Help": "Hulp",
-        "Preview": "Voorbeeld"
+        "Preview": "Voorbeeld",
+        "Transcribe": "Transcriptie"
       },
       "showAll": "Acties zonder toets tonen"
     },

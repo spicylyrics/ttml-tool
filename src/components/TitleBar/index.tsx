@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { ActionTooltip } from "$/components/ActionTooltip";
 import { BrandMark } from "$/components/BrandBand";
 import WindowControls from "$/components/WindowControls";
+import { cmdSwitchTranscribeMode } from "$/modules/keyboard/commands";
 import { transcriptionModeEnabledAtom } from "$/modules/transcription/states";
 import {
 	keySwitchEditModeAtom,
@@ -28,6 +29,12 @@ import styles from "./index.module.css";
 
 /** Betas say so in the top bar, so screenshots and screen shares show it. */
 const IS_BETA_BUILD = isBetaVersion(APP_VERSION);
+
+/** Mounted only while the tab is on, so its key is free otherwise. */
+function TranscribeModeShortcut({ run }: { run: () => void }) {
+	useKeyBindingAtom(cmdSwitchTranscribeMode.atom, run, [run]);
+	return null;
+}
 
 export const TitleBar: FC = () => {
 	const [toolMode, setToolMode] = useAtom(toolModeAtom);
@@ -57,6 +64,9 @@ export const TitleBar: FC = () => {
 	useKeyBindingAtom(keySwitchEditModeAtom, onSwitchEditMode);
 	useKeyBindingAtom(keySwitchSyncModeAtom, onSwitchSyncMode);
 	useKeyBindingAtom(keySwitchPreviewModeAtom, onSwitchPreviewMode);
+	const onSwitchTranscribeMode = useCallback(() => {
+		switchMode(ToolMode.Transcribe);
+	}, [switchMode]);
 
 	// Turning the flag off while transcribing would leave no tab selected.
 	const transcriptionEnabled = useAtomValue(transcriptionModeEnabledAtom);
@@ -118,6 +128,7 @@ export const TitleBar: FC = () => {
 					    the TTML. It takes no room, so the three above never move. */}
 					{transcriptionEnabled && (
 						<div className={styles.aside}>
+							<TranscribeModeShortcut run={onSwitchTranscribeMode} />
 							<SegmentedControl.Root
 								value={toolMode}
 								onValueChange={(v) => switchMode(v as ToolMode)}
@@ -129,6 +140,7 @@ export const TitleBar: FC = () => {
 											"transcription.modeBtnDesc",
 											"Type the lyrics as plain text while the song plays.",
 										)}
+										shortcut={cmdSwitchTranscribeMode.atom}
 									>
 										<span className={styles.asideLabel}>
 											{t("transcription.modeBtn", "Transcribe")}

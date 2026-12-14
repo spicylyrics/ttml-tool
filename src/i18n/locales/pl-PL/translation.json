@@ -1175,6 +1175,9 @@
       "switchEditMode": "Tryb – przełącz na Edycję",
       "switchSyncMode": "Tryb – przełącz na Synchronizację",
       "switchPreviewMode": "Tryb – przełącz na Podgląd",
+      "switchTranscribeMode": "Tryb – przełącz na Transkrypcję",
+      "transcribePull": "Transkrypcja – pobierz z tekstu utworu",
+      "transcribeCopy": "Transkrypcja – skopiuj tekst",
       "locateActiveLine": "Widok – znajdź aktywny wers",
       "interfaceScaleUp": "Pulpit – zwiększ skalę interfejsu",
       "interfaceScaleUpAlternate": "Pulpit – zwiększ skalę interfejsu (alternatywny skrót)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogram",
         "Tools": "Narzędzia",
         "Help": "Pomoc",
-        "Preview": "Podgląd"
+        "Preview": "Podgląd",
+        "Transcribe": "Transkrypcja"
       },
       "showAll": "Pokaż akcje bez klawisza"
     },

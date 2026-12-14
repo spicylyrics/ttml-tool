@@ -1175,6 +1175,9 @@
       "switchEditMode": "Tila - Siirry Muokkaukseen",
       "switchSyncMode": "Tila - Siirry Ajoitukseen",
       "switchPreviewMode": "Tila - Siirry Esikatseluun",
+      "switchTranscribeMode": "Tila - Siirry Litterointiin",
+      "transcribePull": "Litterointi - Hae sanoituksesta",
+      "transcribeCopy": "Litterointi - Kopioi teksti",
       "locateActiveLine": "Näkymä - Paikanna aktiivinen rivi",
       "interfaceScaleUp": "Työpöytä - Suurenna käyttöliittymää",
       "interfaceScaleUpAlternate": "Työpöytä - Suurenna käyttöliittymää (vaihtoehtoinen pikanäppäin)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogrammi",
         "Tools": "Työkalut",
         "Help": "Apua",
-        "Preview": "Esikatselu"
+        "Preview": "Esikatselu",
+        "Transcribe": "Litterointi"
       },
       "showAll": "Näytä toiminnot ilman näppäintä"
     },

@@ -1175,6 +1175,9 @@
       "switchEditMode": "Mod - Düzenle'ye geç",
       "switchSyncMode": "Mod - Zamanla'ya geç",
       "switchPreviewMode": "Mod - Önizleme'ye geç",
+      "switchTranscribeMode": "Mod - Döküm'e geç",
+      "transcribePull": "Döküm - Şarkı sözlerinden al",
+      "transcribeCopy": "Döküm - Metni kopyala",
       "locateActiveLine": "Görünüm - Etkin satırı bul",
       "interfaceScaleUp": "Masaüstü - Arayüz ölçeğini artır",
       "interfaceScaleUpAlternate": "Masaüstü - Arayüz ölçeğini artır (alternatif kısayol)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogram",
         "Tools": "Araçlar",
         "Help": "Yardım",
-        "Preview": "Önizleme"
+        "Preview": "Önizleme",
+        "Transcribe": "Döküm"
       },
       "showAll": "Tuşu olmayan eylemleri göster"
     },

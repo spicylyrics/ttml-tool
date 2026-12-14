@@ -1175,6 +1175,9 @@
       "switchEditMode": "Mode - Beralih ke Edit",
       "switchSyncMode": "Mode - Beralih ke Sinkronisasi",
       "switchPreviewMode": "Mode - Beralih ke Pratinjau",
+      "switchTranscribeMode": "Mode - Beralih ke Transkripsi",
+      "transcribePull": "Transkripsi - Ambil dari lirik",
+      "transcribeCopy": "Transkripsi - Salin teks",
       "locateActiveLine": "Tampilan - Temukan baris aktif",
       "interfaceScaleUp": "Desktop - Tingkatkan skala antarmuka",
       "interfaceScaleUpAlternate": "Desktop - Tingkatkan skala antarmuka (pintasan alternatif)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogram",
         "Tools": "Alat",
         "Help": "Bantuan",
-        "Preview": "Pratinjau"
+        "Preview": "Pratinjau",
+        "Transcribe": "Transkripsi"
       },
       "showAll": "Tampilkan aksi tanpa tombol"
     },

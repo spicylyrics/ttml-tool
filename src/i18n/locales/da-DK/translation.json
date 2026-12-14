@@ -1175,6 +1175,9 @@
       "switchEditMode": "Tilstand - Skift til Redigering",
       "switchSyncMode": "Tilstand - Skift til Timing",
       "switchPreviewMode": "Tilstand - Skift til Forhåndsvisning",
+      "switchTranscribeMode": "Tilstand - Skift til Transskriber",
+      "transcribePull": "Transskription - Hent fra sangteksten",
+      "transcribeCopy": "Transskription - Kopiér teksten",
       "locateActiveLine": "Vis - Find aktiv linje",
       "interfaceScaleUp": "Skrivebord - Forstør grænsefladen",
       "interfaceScaleUpAlternate": "Skrivebord - Forstør grænsefladen (alternativ genvej)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogram",
         "Tools": "Værktøjer",
         "Help": "Hjælp",
-        "Preview": "Forhåndsvisning"
+        "Preview": "Forhåndsvisning",
+        "Transcribe": "Transskription"
       },
       "showAll": "Vis handlinger uden tast"
     },

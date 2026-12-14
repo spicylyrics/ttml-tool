@@ -1175,6 +1175,9 @@
       "switchEditMode": "Režim – prepnúť na Úpravy",
       "switchSyncMode": "Režim – prepnúť na Časovanie",
       "switchPreviewMode": "Režim – prepnúť na Náhľad",
+      "switchTranscribeMode": "Režim – prepnúť na Prepis",
+      "transcribePull": "Prepis – načítať z textu piesne",
+      "transcribeCopy": "Prepis – kopírovať text",
       "locateActiveLine": "Zobrazenie – nájsť aktívny riadok",
       "interfaceScaleUp": "Desktop – zväčšiť mierku rozhrania",
       "interfaceScaleUpAlternate": "Desktop – zväčšiť mierku rozhrania (alternatívna skratka)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spektrogram",
         "Tools": "Nástroje",
         "Help": "Pomoc",
-        "Preview": "Náhľad"
+        "Preview": "Náhľad",
+        "Transcribe": "Prepis"
       },
       "showAll": "Zobraziť akcie bez klávesu"
     },

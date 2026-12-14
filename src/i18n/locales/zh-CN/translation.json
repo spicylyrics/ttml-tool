@@ -1175,6 +1175,9 @@
       "switchEditMode": "模式 - 切换到编辑",
       "switchSyncMode": "模式 - 切换到打轴",
       "switchPreviewMode": "模式 - 切换到预览",
+      "switchTranscribeMode": "模式 - 切换到听写",
+      "transcribePull": "听写 - 从歌词提取",
+      "transcribeCopy": "听写 - 复制文本",
       "locateActiveLine": "视图 - 定位当前行",
       "interfaceScaleUp": "桌面 - 放大界面",
       "interfaceScaleUpAlternate": "桌面 - 放大界面（备用快捷键）",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "频谱图",
         "Tools": "工具",
         "Help": "帮助",
-        "Preview": "预览"
+        "Preview": "预览",
+        "Transcribe": "听写"
       },
       "showAll": "显示没有按键的操作"
     },

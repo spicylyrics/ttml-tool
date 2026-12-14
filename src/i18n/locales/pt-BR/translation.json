@@ -1175,6 +1175,9 @@
       "switchEditMode": "Modo - Mudar para Edição",
       "switchSyncMode": "Modo - Mudar para Sincronização",
       "switchPreviewMode": "Modo - Mudar para Prévia",
+      "switchTranscribeMode": "Modo - Mudar para Transcrever",
+      "transcribePull": "Transcrição - Puxar da letra",
+      "transcribeCopy": "Transcrição - Copiar o texto",
       "locateActiveLine": "Ver - Localizar linha ativa",
       "interfaceScaleUp": "Desktop - Aumentar a escala da interface",
       "interfaceScaleUpAlternate": "Desktop - Aumentar a escala da interface (atalho alternativo)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Espectrograma",
         "Tools": "Ferramentas",
         "Help": "Ajuda",
-        "Preview": "Prévia"
+        "Preview": "Prévia",
+        "Transcribe": "Transcrição"
       },
       "showAll": "Mostrar ações sem tecla"
     },

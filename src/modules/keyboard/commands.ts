@@ -1,6 +1,8 @@
+import { transcriptionModeEnabledAtom } from "$/modules/transcription/states";
 import { migrateKeyBindingDefaults } from "./default-migrations";
 import { t } from "./i18n-helper";
 import { registerCommand } from "./registry";
+import type { I18nKey, KeyBindingMode, KeyBindingsConfig } from "./types";
 
 // Before any shortcut is read, so regulars keep defaults that changed.
 try {
@@ -126,6 +128,7 @@ export const cmdSwitchEditMode = registerCommand(
 	["Shift", "Digit1"],
 	t("settingsDialog.keybindings.switchEditMode"),
 	"View",
+	["edit", "sync", "preview", "transcribe"],
 );
 
 export const cmdSwitchSyncMode = registerCommand(
@@ -133,6 +136,7 @@ export const cmdSwitchSyncMode = registerCommand(
 	["Shift", "Digit2"],
 	t("settingsDialog.keybindings.switchSyncMode"),
 	"View",
+	["edit", "sync", "preview", "transcribe"],
 );
 
 export const cmdSwitchPreviewMode = registerCommand(
@@ -140,6 +144,7 @@ export const cmdSwitchPreviewMode = registerCommand(
 	["Shift", "Digit3"],
 	t("settingsDialog.keybindings.switchPreviewMode"),
 	"View",
+	["edit", "sync", "preview", "transcribe"],
 );
 
 export const cmdLocateActiveLine = registerCommand(
@@ -183,6 +188,7 @@ export const cmdOpenCommandPalette = registerCommand(
 	[CONTROL_KEY, "KeyK"],
 	t("commandPalette.shortcut"),
 	"View",
+	["edit", "sync", "preview", "transcribe"],
 );
 
 export const cmdOpenCommandPaletteAlternate = registerCommand(
@@ -190,6 +196,7 @@ export const cmdOpenCommandPaletteAlternate = registerCommand(
 	[CONTROL_KEY, "Shift", "KeyP"],
 	t("commandPalette.shortcutAlternate"),
 	"View",
+	["edit", "sync", "preview", "transcribe"],
 );
 
 // =========================================================================================
@@ -434,7 +441,101 @@ export const cmdToggleSpectrogramFollow = registerCommand(
 	"Spectrogram",
 );
 
+// =========================================================================================
+//  Transcribe
+// =========================================================================================
+
+/** Listed only while the Transcribe tab is switched on. */
+function transcribeCommand(
+	id: string,
+	defaultKeys: KeyBindingsConfig,
+	description: I18nKey,
+	// The text box's own keys, so they can't clash with the other modes.
+	modes: readonly KeyBindingMode[] = ["transcribe"],
+) {
+	const command = registerCommand(
+		id,
+		defaultKeys,
+		description,
+		"Transcribe",
+		modes,
+	);
+	command.visibleAtom = transcriptionModeEnabledAtom;
+	return command;
+}
+
+export const cmdSwitchTranscribeMode = transcribeCommand(
+	"switchTranscribeMode",
+	["Shift", "Digit4"],
+	t("settingsDialog.keybindings.switchTranscribeMode"),
+	["edit", "sync", "preview", "transcribe"],
+);
+
+// The text box handles these itself: plain keys type there, so none is a plain
+// key, and the global listener stays quiet while typing.
+export const cmdTranscribePlayPause = transcribeCommand(
+	"transcribePlayPause",
+	// Most desktops keep Alt+Space for the window menu.
+	["Escape"],
+	t("settingsDialog.keybindings.playPause"),
+);
+
+export const cmdTranscribeSeekBackward = transcribeCommand(
+	"transcribeSeekBackward",
+	["Alt", "ArrowLeft"],
+	t("settingsDialog.keybindings.seekBackward"),
+);
+
+export const cmdTranscribeSeekForward = transcribeCommand(
+	"transcribeSeekForward",
+	["Alt", "ArrowRight"],
+	t("settingsDialog.keybindings.seekForward"),
+);
+
+export const cmdTranscribeSlower = transcribeCommand(
+	"transcribeSlower",
+	["Alt", "BracketLeft"],
+	t("settingsDialog.keybindings.playbackRateDown"),
+);
+
+export const cmdTranscribeFaster = transcribeCommand(
+	"transcribeFaster",
+	["Alt", "BracketRight"],
+	t("settingsDialog.keybindings.playbackRateUp"),
+);
+
+export const cmdTranscribeResetSpeed = transcribeCommand(
+	"transcribeResetSpeed",
+	["Alt", "Quote"],
+	t("settingsDialog.keybindings.playbackRateReset"),
+);
+
+export const cmdTranscribeVolumeDown = transcribeCommand(
+	"transcribeVolumeDown",
+	["Alt", "ArrowDown"],
+	t("settingsDialog.keybindings.volumeDown"),
+);
+
+export const cmdTranscribeVolumeUp = transcribeCommand(
+	"transcribeVolumeUp",
+	["Alt", "ArrowUp"],
+	t("settingsDialog.keybindings.volumeUp"),
+);
+
+export const cmdTranscribePull = transcribeCommand(
+	"transcribePull",
+	[],
+	t("settingsDialog.keybindings.transcribePull"),
+);
+
+export const cmdTranscribeCopy = transcribeCommand(
+	"transcribeCopy",
+	[],
+	t("settingsDialog.keybindings.transcribeCopy"),
+);
+
 if (import.meta.env.DEV) {
+	t("settingsDialog.keybindings.category.Transcribe");
 	t("settingsDialog.keybindings.category.File");
 	t("settingsDialog.keybindings.category.Edit");
 	t("settingsDialog.keybindings.category.View");

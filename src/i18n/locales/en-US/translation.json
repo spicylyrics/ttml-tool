@@ -1175,6 +1175,9 @@
       "switchEditMode": "Mode - Switch to Edit",
       "switchSyncMode": "Mode - Switch to Time",
       "switchPreviewMode": "Mode - Switch to Preview",
+      "switchTranscribeMode": "Mode - Switch to Transcribe",
+      "transcribePull": "Transcribe - Pull from lyrics",
+      "transcribeCopy": "Transcribe - Copy the text",
       "locateActiveLine": "View - Locate active line",
       "interfaceScaleUp": "Desktop - Increase interface scale",
       "interfaceScaleUpAlternate": "Desktop - Increase interface scale (alternate shortcut)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spectrogram",
         "Tools": "Tools",
         "Help": "Help",
-        "Preview": "Preview"
+        "Preview": "Preview",
+        "Transcribe": "Transcribe"
       },
       "showAll": "Show actions without a key"
     },

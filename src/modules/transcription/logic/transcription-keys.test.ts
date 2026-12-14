@@ -1,23 +1,29 @@
+import { createStore } from "jotai";
 import { describe, expect, it, vi } from "vitest";
-import {
-	type PlaybackAction,
-	typingBinding,
-	typingShortcut,
-} from "./transcription-keys";
+import { paletteListsCommand } from "$/modules/command-palette/palette-commands";
+import { allKeyBindingListsAtom } from "$/modules/keyboard/binding-list";
+import * as commands from "$/modules/keyboard/commands";
+import { findKeyBindingListConflicts } from "$/modules/keyboard/conflicts";
+import { isCommandListed } from "$/modules/keyboard/registry";
+import { transcriptionModeEnabledAtom } from "../states";
+import { typingShortcut } from "./transcription-keys";
 
 // The keybinding registry listens on the window as soon as it's imported.
 vi.hoisted(() => vi.stubGlobal("window", new EventTarget()));
 
-const bindings: Record<PlaybackAction, string[]> = {
-	playPause: ["Space"],
-	seekBackward: ["ArrowLeft"],
-	seekForward: ["ArrowRight"],
-	volumeUp: ["ArrowUp"],
-	volumeDown: ["ArrowDown"],
-	slower: ["BracketLeft"],
-	faster: ["BracketRight"],
-	resetSpeed: ["Quote"],
-};
+const TYPING = [
+	commands.cmdTranscribePlayPause,
+	commands.cmdTranscribeSeekBackward,
+	commands.cmdTranscribeSeekForward,
+	commands.cmdTranscribeVolumeUp,
+	commands.cmdTranscribeVolumeDown,
+	commands.cmdTranscribeSlower,
+	commands.cmdTranscribeFaster,
+	commands.cmdTranscribeResetSpeed,
+];
+const bindings = new Map(
+	TYPING.map((command) => [command.id, [command.defaultKeys]]),
+);
 
 const press = (
 	code: string,
@@ -43,54 +49,46 @@ const press = (
 	...mods,
 });
 
-describe("typingBinding", () => {
-	it("adds Alt to keys that would type", () => {
-		expect(typingBinding(["Space"])).toEqual(["Alt", "Space"]);
-		expect(typingBinding(["Shift", "KeyK"])).toEqual(["Alt", "Shift", "KeyK"]);
-	});
-
-	it("keeps chords, function keys and unbound as they are", () => {
-		expect(typingBinding(["Control", "KeyK"])).toEqual(["Control", "KeyK"]);
-		expect(typingBinding(["Alt", "KeyK"])).toEqual(["Alt", "KeyK"]);
-		expect(typingBinding(["F8"])).toEqual(["F8"]);
-		expect(typingBinding([])).toEqual([]);
-	});
-});
-
 describe("typingShortcut", () => {
-	it("maps Alt and the playback keys", () => {
+	it("matches the default keys", () => {
 		const alt = { altKey: true };
-		expect(typingShortcut(press("Space", alt), bindings)).toBe("playPause");
-		expect(typingShortcut(press("ArrowLeft", alt), bindings)).toBe(
-			"seekBackward",
+		expect(typingShortcut(press("Escape"), bindings)).toBe(
+			"transcribePlayPause",
 		);
-		expect(typingShortcut(press("ArrowUp", alt), bindings)).toBe("volumeUp");
-		expect(typingShortcut(press("Quote", alt), bindings)).toBe("resetSpeed");
+		expect(typingShortcut(press("ArrowLeft", alt), bindings)).toBe(
+			"transcribeSeekBackward",
+		);
+		expect(typingShortcut(press("ArrowUp", alt), bindings)).toBe(
+			"transcribeVolumeUp",
+		);
 		// The key's place decides, whatever the layout types there.
 		expect(
 			typingShortcut(press("BracketRight", { key: "+", ...alt }), bindings),
-		).toBe("faster");
-	});
-
-	it("follows the user's own bindings", () => {
-		const custom = { ...bindings, playPause: ["Control", "KeyP"] };
-		expect(
-			typingShortcut(press("KeyP", { key: "p", ctrlKey: true }), custom),
-		).toBe("playPause");
-		expect(typingShortcut(press("Space", { altKey: true }), custom)).toBeNull();
-	});
-
-	it("plays and pauses on Esc", () => {
-		expect(typingShortcut(press("Escape"), bindings)).toBe("playPause");
+		).toBe("transcribeFaster");
 		expect(
 			typingShortcut(press("Escape", { shiftKey: true }), bindings),
 		).toBeNull();
 	});
 
-	it("leaves typing alone", () => {
-		expect(typingShortcut(press("Space"), bindings)).toBeNull();
+	it("matches a rebound key and an extra one", () => {
+		const custom = new Map([["play", [["Control", "KeyP"], ["F8"]]]]);
+		expect(
+			typingShortcut(press("KeyP", { key: "p", ctrlKey: true }), custom),
+		).toBe("play");
+		expect(typingShortcut(press("F8"), custom)).toBe("play");
+		expect(typingShortcut(press("Escape"), custom)).toBeNull();
+	});
+
+	it("leaves typing alone, even for a bound letter", () => {
+		const custom = new Map([
+			["play", [["KeyP"], ["Shift", "KeyP"], ["Space"]]],
+		]);
+		expect(typingShortcut(press("KeyP", { key: "p" }), custom)).toBeNull();
+		expect(
+			typingShortcut(press("KeyP", { key: "P", shiftKey: true }), custom),
+		).toBeNull();
+		expect(typingShortcut(press("Space", { key: " " }), custom)).toBeNull();
 		expect(typingShortcut(press("ArrowLeft"), bindings)).toBeNull();
-		expect(typingShortcut(press("BracketLeft"), bindings)).toBeNull();
 	});
 
 	it("leaves AltGr and input methods alone", () => {
@@ -110,5 +108,46 @@ describe("typingShortcut", () => {
 		expect(
 			typingShortcut(press("Escape", { isComposing: true }), bindings),
 		).toBeNull();
+	});
+});
+
+describe("Transcribe actions", () => {
+	const listed = (mode: string) =>
+		TYPING.filter((command) => paletteListsCommand(command, mode));
+
+	it("are in the palette only on the Transcribe tab", () => {
+		expect(listed("transcribe")).toHaveLength(TYPING.length);
+		for (const mode of ["edit", "sync", "preview"])
+			expect(listed(mode)).toHaveLength(0);
+	});
+
+	it("are listed nowhere while the tab is switched off", () => {
+		const store = createStore();
+		const inLists = () =>
+			store
+				.get(allKeyBindingListsAtom)
+				.filter(({ command }) => command.category === "Transcribe").length;
+
+		store.set(transcriptionModeEnabledAtom, false);
+		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
+			false,
+		);
+		expect(inLists()).toBe(0);
+
+		store.set(transcriptionModeEnabledAtom, true);
+		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
+			true,
+		);
+		expect(inLists()).toBe(11);
+	});
+
+	it("don't clash with any other default", () => {
+		const store = createStore();
+		store.set(transcriptionModeEnabledAtom, true);
+		const conflicts = findKeyBindingListConflicts(
+			store.get(allKeyBindingListsAtom),
+		);
+		const ids = [...conflicts.keys()].filter((id) => /transcri/i.test(id));
+		expect(ids).toEqual([]);
 	});
 });

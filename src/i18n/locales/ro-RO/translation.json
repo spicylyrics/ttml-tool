@@ -1175,6 +1175,9 @@
       "switchEditMode": "Mod - Treci la Editare",
       "switchSyncMode": "Mod - Treci la Sincronizare",
       "switchPreviewMode": "Mod - Treci la Previzualizare",
+      "switchTranscribeMode": "Mod - Treci la Transcriere",
+      "transcribePull": "Transcriere - Preia din versuri",
+      "transcribeCopy": "Transcriere - Copiază textul",
       "locateActiveLine": "Vizualizare - Localizează versul activ",
       "interfaceScaleUp": "Desktop - Mărește scara interfeței",
       "interfaceScaleUpAlternate": "Desktop - Mărește scara interfeței (scurtătură alternativă)",
@@ -1234,7 +1237,8 @@
         "Spectrogram": "Spectrogramă",
         "Tools": "Unelte",
         "Help": "Ajutor",
-        "Preview": "Previzualizare"
+        "Preview": "Previzualizare",
+        "Transcribe": "Transcriere"
       },
       "showAll": "Arată acțiunile fără tastă"
     },
