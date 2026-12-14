@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Tek kıta numaralanmaz",
       "tab": "Satır içinde sekme var"
     },
+    "singers": {
+      "title": "Şarkıcılar",
+      "add": "Şarkıcı ekle",
+      "empty": "Kimin söylediğini ekleyin; bölüm başlıkları ve biçimlendirme sizin için yazılsın.",
+      "give": "{name} söylüyor",
+      "also": "{name} de söylüyor",
+      "remove": "{name} adlı şarkıcıyı kaldır",
+      "name": "Ad",
+      "roman": "Latin harfleriyle ad (isteğe bağlı)",
+      "noHeader": "Önce bu satırların üstüne [Verse 1] gibi bir bölüm başlığı koyun.",
+      "tooMany": "Genius bir bölümde en fazla dört sesi ayırır, bu yüzden adlar yazılmadı."
+    },
     "keys": {
       "label": "Metin kutusundaki kısayollar",
       "bold": "Kalın",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Döküm - Sesi aç",
       "transcribeBold": "Döküm - Kalın",
       "transcribeItalic": "Döküm - İtalik",
+      "transcribeSinger1": "Döküm - Şarkıcı 1",
+      "transcribeSinger2": "Döküm - Şarkıcı 2",
+      "transcribeSinger3": "Döküm - Şarkıcı 3",
+      "transcribeSinger4": "Döküm - Şarkıcı 4",
       "locateActiveLine": "Görünüm - Etkin satırı bul",
       "interfaceScaleUp": "Masaüstü - Arayüz ölçeğini artır",
       "interfaceScaleUpAlternate": "Masaüstü - Arayüz ölçeğini artır (alternatif kısayol)",

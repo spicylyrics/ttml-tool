@@ -23,7 +23,14 @@
 	min-height: 0;
 }
 
-.problems {
+.side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	min-height: 0;
+}
+
+.panel {
 	display: flex;
 	flex-direction: column;
 	min-height: 0;
@@ -33,16 +40,81 @@
 	background-color: var(--color-panel-solid);
 }
 
-:global(:root[data-design="spicy-lyrics"]) .problems {
+:global(:root[data-design="spicy-lyrics"]) .panel {
 	border-color: var(--sl-border);
 	background-color: var(--sl-card);
 }
 
-.problemsHeader {
+/* The problems get what the singers leave. */
+.singers {
+	flex-shrink: 0;
+	max-height: 55%;
+}
+
+.problems {
+	flex: 1;
+}
+
+.panelHeader {
 	flex-shrink: 0;
 	min-height: 33px;
 	padding: var(--space-1) var(--space-3);
 	border-bottom: 1px solid var(--gray-a4);
+}
+
+.panelBody {
+	min-height: 0;
+	overflow-y: auto;
+}
+
+.hint {
+	padding: var(--space-2) var(--space-3);
+}
+
+.rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.singer {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-1) var(--space-3);
+}
+
+.singerName {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--space-2);
+	min-width: 0;
+	padding: var(--space-1) 0;
+	border: 0;
+	border-radius: var(--radius-2);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.singerName:hover {
+	color: var(--accent-11);
+}
+
+.singerName:focus-visible {
+	outline: 2px solid var(--focus-8);
+}
+
+.addSinger {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-3);
 }
 
 .problemList {
@@ -86,7 +158,7 @@
 }
 
 @media (prefers-contrast: more) {
-	.problems {
+	.panel {
 		border-color: var(--gray-a8);
 	}
 }

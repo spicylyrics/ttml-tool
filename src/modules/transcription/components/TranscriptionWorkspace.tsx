@@ -24,6 +24,7 @@ import {
 	type LyricMarkupTool,
 } from "$/components/LyricMarkupEditor";
 import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
+import { lineChanges } from "$/components/LyricMarkupEditor/text-changes";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import { loadedAudioAtom, seekStepAtom } from "$/modules/audio/states";
 import { commandPaletteOpenAtom } from "$/modules/command-palette/states";
@@ -40,6 +41,7 @@ import {
 	cmdTranscribeResetSpeed,
 	cmdTranscribeSeekBackward,
 	cmdTranscribeSeekForward,
+	cmdTranscribeSingers,
 	cmdTranscribeSlower,
 	cmdTranscribeVolumeDown,
 	cmdTranscribeVolumeUp,
@@ -58,7 +60,12 @@ import {
 	registerKeyBindingAtom,
 } from "$/utils/keybindings";
 import { error } from "$/utils/logging";
-import { hasLyricsToPullAtom, hasTranscriptTextAtom } from "../command-state";
+import {
+	hasLyricsToPullAtom,
+	hasTranscriptTextAtom,
+	singerCountAtom,
+} from "../command-state";
+import { assignSinger } from "../logic/singers";
 import {
 	findProblems,
 	fixProblem,
@@ -66,13 +73,16 @@ import {
 	type TranscriptProblem,
 } from "../logic/transcript-checks";
 import {
-	openText,
+	openDoc,
+	type Singer,
+	type TranscriptDoc,
 	type TranscriptSong,
 	transcriptSong,
-	writeText,
+	writeDoc,
 } from "../logic/transcript-store";
 import { typingShortcut } from "../logic/transcription-keys";
 import { BOLD, ITALIC, toggleVoice } from "../logic/voice-tags";
+import { Singers } from "./Singers";
 import styles from "./TranscriptionWorkspace.module.css";
 
 /** Every shortcut the text box answers to, the command palette's included. */
@@ -87,6 +97,7 @@ const TYPING_COMMANDS = [
 	cmdTranscribeVolumeUp,
 	cmdTranscribeBold,
 	cmdTranscribeItalic,
+	...cmdTranscribeSingers,
 	cmdTranscribePull,
 	cmdTranscribeCopy,
 	cmdOpenCommandPalette,
@@ -140,20 +151,32 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const store = useStore();
 	const audio = useAtomValue(loadedAudioAtom);
 	const hasLyrics = useAtomValue(hasLyricsToPullAtom);
-	const [text, setText] = useState(() => openText(localStorage, song?.id));
+	const [doc, setDoc] = useState(() => openDoc(localStorage, song?.id));
+	// Read by saves, which can come twice before the next render.
+	const docRef = useRef(doc);
+	const { singers } = doc;
+	const text = doc.original;
 	const hasText = !!text.trim();
 	const setHasText = useSetAtom(hasTranscriptTextAtom);
 	useEffect(() => setHasText(hasText), [hasText, setHasText]);
+	const setSingerCount = useSetAtom(singerCountAtom);
+	useEffect(
+		() => setSingerCount(singers.length),
+		[singers.length, setSingerCount],
+	);
 	const [saveFailed, setSaveFailed] = useState(false);
 	const editorRef = useRef<HTMLDivElement>(null);
 
-	const change = useCallback(
-		(next: string) => {
-			setText(next);
-			setSaveFailed(!writeText(localStorage, song?.id, next));
+	const save = useCallback(
+		(patch: Partial<TranscriptDoc>) => {
+			const next = { ...docRef.current, ...patch };
+			docRef.current = next;
+			setDoc(next);
+			setSaveFailed(!writeDoc(localStorage, song?.id, next));
 		},
 		[song?.id],
 	);
+	const change = useCallback((original: string) => save({ original }), [save]);
 
 	const deferredText = useDeferredValue(text);
 	const problems = useMemo(() => findProblems(deferredText), [deferredText]);
@@ -211,22 +234,66 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[hasLyrics, hasText, pullText, copyText, t],
 	);
 
-	// Italic or bold on the selection, or the cursor's row, as one undo step.
-	const format = useCallback((voice: typeof ITALIC | typeof BOLD) => {
+	const editorView = useCallback(() => {
 		const dom = editorRef.current?.querySelector<HTMLElement>(".cm-editor");
-		const view = dom && EditorView.findFromDOM(dom);
-		if (!view) return;
-		const { from, to } = view.state.selection.main;
-		const edit = toggleVoice(view.state.doc.toString(), from, to, voice);
-		if (!edit) return;
-		view.dispatch({
-			changes: { from: edit.from, to: edit.to, insert: edit.insert },
-			selection: { anchor: edit.anchor, head: edit.head },
-			annotations: isolateHistory.of("full"),
-			userEvent: "input.format",
-		});
-		view.focus();
+		return dom ? EditorView.findFromDOM(dom) : null;
 	}, []);
+
+	// The line, or the selection, sung by one of the singers.
+	const assign = useCallback(
+		(singer: Singer, add: boolean) => {
+			const view = editorView();
+			if (!view) return;
+			const before = view.state.doc.toString();
+			const { from, to } = view.state.selection.main;
+			const result = assignSinger(before, from, to, singer, {
+				add,
+				singers: docRef.current.singers,
+			});
+			if (result === "noHeader")
+				toast.info(
+					t(
+						"transcription.singers.noHeader",
+						"Put a section header like [Verse 1] above these lines first.",
+					),
+				);
+			if (typeof result === "string") return;
+			view.dispatch({
+				changes: lineChanges(before, result.text),
+				selection: { anchor: result.anchor, head: result.head },
+				annotations: isolateHistory.of("full"),
+				userEvent: "input.singer",
+			});
+			view.focus();
+			if (result.tooMany)
+				toast.info(
+					t(
+						"transcription.singers.tooMany",
+						"Genius shows at most four voices in a section, so its names were left out.",
+					),
+				);
+		},
+		[editorView, t],
+	);
+
+	// Italic or bold on the selection, or the cursor's row, as one undo step.
+	const format = useCallback(
+		(voice: typeof ITALIC | typeof BOLD) => {
+			const view = editorView();
+			if (!view) return;
+			const { from, to } = view.state.selection.main;
+			const edit = toggleVoice(view.state.doc.toString(), from, to, voice);
+			if (!edit) return;
+			view.dispatch({
+				changes: { from: edit.from, to: edit.to, insert: edit.insert },
+				selection: { anchor: edit.anchor, head: edit.head },
+				annotations: isolateHistory.of("full"),
+				userEvent: "input.format",
+			});
+			view.focus();
+		},
+		[editorView],
+	);
 
 	const actions = usePlaybackActions();
 	const openPalette = useSetAtom(commandPaletteOpenAtom);
@@ -252,8 +319,25 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[cmdTranscribeItalic.id, () => format(ITALIC)],
 			[cmdTranscribePull.id, pull],
 			[cmdTranscribeCopy.id, copy],
+			...cmdTranscribeSingers.map((command, index): [string, Run] => [
+				command.id,
+				() => {
+					const singer = docRef.current.singers[index];
+					if (singer) assign(singer, false);
+				},
+			]),
 		]);
-	}, [actions, change, copyText, format, hasText, pullText, store, text]);
+	}, [
+		actions,
+		assign,
+		change,
+		copyText,
+		format,
+		hasText,
+		pullText,
+		store,
+		text,
+	]);
 
 	const bindings = useAtomValue(bindingsAtom);
 	const lastPress = useRef({ id: "", time: 0 });
@@ -329,7 +413,20 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						textOnly
 					/>
 				</div>
-				<Problems problems={problems} onFix={fix} />
+				<div className={styles.side}>
+					<Singers
+						singers={singers}
+						keys={cmdTranscribeSingers.map((command) => {
+							const keys = bindings
+								.get(command.id)
+								?.find((list) => list.length > 0);
+							return keys ? formatKeyBindingsAsArray(keys).join("+") : "";
+						})}
+						onChange={(next) => save({ singers: next })}
+						onAssign={assign}
+					/>
+					<Problems problems={problems} onFix={fix} />
+				</div>
 			</div>
 			<Flex justify="between" align="start" gap="3" wrap="wrap">
 				<Text
@@ -386,10 +483,10 @@ function Problems({
 	};
 	return (
 		<section
-			className={styles.problems}
+			className={`${styles.panel} ${styles.problems}`}
 			aria-labelledby="transcription-problems"
 		>
-			<Flex align="center" gap="2" className={styles.problemsHeader}>
+			<Flex align="center" gap="2" className={styles.panelHeader}>
 				<Text id="transcription-problems" size="2" weight="medium">
 					{t("transcription.problems", "Problems")}
 				</Text>

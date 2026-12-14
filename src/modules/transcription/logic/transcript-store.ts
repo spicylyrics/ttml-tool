@@ -19,6 +19,23 @@ export interface TranscriptSong {
 	name: string;
 }
 
+/** Someone who sings, as written on the original and on a romanized page. */
+export interface Singer {
+	name: string;
+	/** Empty when the two are the same. */
+	roman: string;
+}
+
+/** Everything kept for one song. */
+export interface TranscriptDoc {
+	original: string;
+	singers: Singer[];
+}
+
+export const emptyDoc = (): TranscriptDoc => ({ original: "", singers: [] });
+
+const isEmpty = (doc: TranscriptDoc) => !doc.original && !doc.singers.length;
+
 /**
  * Which song a transcript belongs to: its tags, so another copy of the same
  * track finds it, and without them the file's name and size. Undefined with no
@@ -57,18 +74,43 @@ const readOrder = (storage: TextStorage): string[] => {
 	}
 };
 
-export const readText = (storage: TextStorage, id: string | undefined) =>
-	storage.getItem(keyOf(id)) ?? "";
+const isSinger = (value: unknown): value is Singer =>
+	typeof (value as Singer)?.name === "string" &&
+	typeof (value as Singer).roman === "string";
 
-/** Saves a text, or forgets it when empty. False if it couldn't be saved. */
-export function writeText(
+export function readDoc(
 	storage: TextStorage,
 	id: string | undefined,
-	text: string,
+): TranscriptDoc {
+	const saved = storage.getItem(keyOf(id));
+	if (saved === null) return emptyDoc();
+	try {
+		const doc = JSON.parse(saved);
+		if (typeof doc?.original === "string")
+			return {
+				original: doc.original,
+				singers: Array.isArray(doc.singers) ? doc.singers.filter(isSinger) : [],
+			};
+	} catch {}
+	// Saved before an entry held more than the text.
+	return { ...emptyDoc(), original: saved };
+}
+
+/** Parts with nothing in them are left out. */
+const write = (doc: TranscriptDoc) =>
+	JSON.stringify(doc, (_key, value) =>
+		Array.isArray(value) && !value.length ? undefined : value,
+	);
+
+/** Saves a song's entry, or forgets it when empty. False if it couldn't be. */
+export function writeDoc(
+	storage: TextStorage,
+	id: string | undefined,
+	doc: TranscriptDoc,
 ): boolean {
+	const kept = !isEmpty(doc);
 	const others = readOrder(storage).filter((other) => other !== id);
-	const order =
-		id === undefined ? others : text ? [id, ...others] : [...others];
+	const order = id !== undefined && kept ? [id, ...others] : others;
 	const dropOldest = () => {
 		const oldest = order.pop();
 		if (oldest !== undefined) storage.removeItem(keyOf(oldest));
@@ -77,7 +119,7 @@ export function writeText(
 
 	for (;;) {
 		try {
-			if (text) storage.setItem(keyOf(id), text);
+			if (kept) storage.setItem(keyOf(id), write(doc));
 			else storage.removeItem(keyOf(id));
 			if (id !== undefined) storage.setItem(ORDER_KEY, JSON.stringify(order));
 			return true;
@@ -91,13 +133,17 @@ export function writeText(
 }
 
 /**
- * The text to show for a song. Text typed before any audio was loaded moves to
- * the first song opened that has none of its own, so it doesn't disappear.
+ * What to show for a song. Text typed before any audio was loaded moves to the
+ * first song opened that has nothing of its own, so it doesn't disappear.
  */
-export function openText(storage: TextStorage, id: string | undefined): string {
-	const text = readText(storage, id);
-	if (text || id === undefined) return text;
-	const draft = readText(storage, undefined);
-	if (draft && writeText(storage, id, draft)) storage.removeItem(DRAFT_KEY);
+export function openDoc(
+	storage: TextStorage,
+	id: string | undefined,
+): TranscriptDoc {
+	const doc = readDoc(storage, id);
+	if (!isEmpty(doc) || id === undefined) return doc;
+	const draft = readDoc(storage, undefined);
+	if (!isEmpty(draft) && writeDoc(storage, id, draft))
+		storage.removeItem(DRAFT_KEY);
 	return draft;
 }

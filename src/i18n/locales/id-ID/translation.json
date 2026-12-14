@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Satu-satunya verse tidak diberi nomor",
       "tab": "Ada tab di dalam baris"
     },
+    "singers": {
+      "title": "Penyanyi",
+      "add": "Tambah penyanyi",
+      "empty": "Tambahkan siapa yang bernyanyi agar judul bagian dan format ditulis otomatis.",
+      "give": "{name} menyanyikan ini",
+      "also": "{name} juga menyanyikan ini",
+      "remove": "Hapus {name}",
+      "name": "Nama",
+      "roman": "Nama romanisasi (opsional)",
+      "noHeader": "Beri dulu judul bagian seperti [Verse 1] di atas baris ini.",
+      "tooMany": "Genius menampilkan paling banyak empat suara per bagian, jadi namanya tidak ditulis."
+    },
     "keys": {
       "label": "Pintasan di kotak teks",
       "bold": "Tebal",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transkripsi - Naikkan volume",
       "transcribeBold": "Transkripsi - Tebal",
       "transcribeItalic": "Transkripsi - Miring",
+      "transcribeSinger1": "Transkripsi - Penyanyi 1",
+      "transcribeSinger2": "Transkripsi - Penyanyi 2",
+      "transcribeSinger3": "Transkripsi - Penyanyi 3",
+      "transcribeSinger4": "Transkripsi - Penyanyi 4",
       "locateActiveLine": "Tampilan - Temukan baris aktif",
       "interfaceScaleUp": "Desktop - Tingkatkan skala antarmuka",
       "interfaceScaleUpAlternate": "Desktop - Tingkatkan skala antarmuka (pintasan alternatif)",

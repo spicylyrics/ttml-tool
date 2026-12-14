@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Un'unica strofa non si numera",
       "tab": "Tabulazione dentro la riga"
     },
+    "singers": {
+      "title": "Cantanti",
+      "add": "Aggiungi cantante",
+      "empty": "Aggiungi chi canta: titoli delle sezioni e formattazione si scrivono da soli.",
+      "give": "Canta {name}",
+      "also": "Canta anche {name}",
+      "remove": "Rimuovi {name}",
+      "name": "Nome",
+      "roman": "Nome romanizzato (facoltativo)",
+      "noHeader": "Metti prima un titolo di sezione come [Verse 1] sopra queste righe.",
+      "tooMany": "Genius distingue al massimo quattro voci per sezione, quindi i nomi sono stati tolti."
+    },
     "keys": {
       "label": "Scorciatoie nella casella di testo",
       "bold": "Grassetto",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Trascrizione - Alza volume",
       "transcribeBold": "Trascrizione - Grassetto",
       "transcribeItalic": "Trascrizione - Corsivo",
+      "transcribeSinger1": "Trascrizione - Cantante 1",
+      "transcribeSinger2": "Trascrizione - Cantante 2",
+      "transcribeSinger3": "Trascrizione - Cantante 3",
+      "transcribeSinger4": "Trascrizione - Cantante 4",
       "locateActiveLine": "Vista - Individua il verso attivo",
       "interfaceScaleUp": "Desktop: aumenta la scala dell'interfaccia",
       "interfaceScaleUpAlternate": "Desktop: aumenta la scala dell'interfaccia (scorciatoia alternativa)",

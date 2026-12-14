@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Ainoaa säkeistöä ei numeroida",
       "tab": "Sarkain rivin sisällä"
     },
+    "singers": {
+      "title": "Laulajat",
+      "add": "Lisää laulaja",
+      "empty": "Lisää laulajat, niin osien otsikot ja muotoilut kirjoitetaan puolestasi.",
+      "give": "{name} laulaa tämän",
+      "also": "Myös {name} laulaa tämän",
+      "remove": "Poista {name}",
+      "name": "Nimi",
+      "roman": "Nimi latinalaisin kirjaimin (valinnainen)",
+      "noHeader": "Lisää ensin näiden rivien yläpuolelle osan otsikko, esimerkiksi [Verse 1].",
+      "tooMany": "Genius erottaa osassa enintään neljä ääntä, joten nimet jätettiin pois."
+    },
     "keys": {
       "label": "Pikanäppäimet tekstikentässä",
       "bold": "Lihavointi",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Litterointi - Lisää äänenvoimakkuutta",
       "transcribeBold": "Litterointi - Lihavointi",
       "transcribeItalic": "Litterointi - Kursivointi",
+      "transcribeSinger1": "Litterointi - Laulaja 1",
+      "transcribeSinger2": "Litterointi - Laulaja 2",
+      "transcribeSinger3": "Litterointi - Laulaja 3",
+      "transcribeSinger4": "Litterointi - Laulaja 4",
       "locateActiveLine": "Näkymä - Paikanna aktiivinen rivi",
       "interfaceScaleUp": "Työpöytä - Suurenna käyttöliittymää",
       "interfaceScaleUpAlternate": "Työpöytä - Suurenna käyttöliittymää (vaihtoehtoinen pikanäppäin)",

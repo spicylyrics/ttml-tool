@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Un couplet unique n'est pas numéroté",
       "tab": "Tabulation dans la ligne"
     },
+    "singers": {
+      "title": "Interprètes",
+      "add": "Ajouter un interprète",
+      "empty": "Ajoutez qui chante : les titres de section et la mise en forme s'écrivent pour vous.",
+      "give": "{name} chante ceci",
+      "also": "{name} chante aussi ceci",
+      "remove": "Retirer {name}",
+      "name": "Nom",
+      "roman": "Nom romanisé (facultatif)",
+      "noHeader": "Placez d'abord un titre de section comme [Verse 1] au-dessus de ces lignes.",
+      "tooMany": "Genius distingue au plus quatre voix par section, les noms ont donc été retirés."
+    },
     "keys": {
       "label": "Raccourcis dans la zone de texte",
       "bold": "Gras",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transcription - Augmenter le volume",
       "transcribeBold": "Transcription - Gras",
       "transcribeItalic": "Transcription - Italique",
+      "transcribeSinger1": "Transcription - Interprète 1",
+      "transcribeSinger2": "Transcription - Interprète 2",
+      "transcribeSinger3": "Transcription - Interprète 3",
+      "transcribeSinger4": "Transcription - Interprète 4",
       "locateActiveLine": "Afficher - Localiser la ligne active",
       "interfaceScaleUp": "Bureau - Augmenter l'échelle de l'interface",
       "interfaceScaleUpAlternate": "Bureau - Augmenter l'échelle de l'interface (raccourci alternatif)",

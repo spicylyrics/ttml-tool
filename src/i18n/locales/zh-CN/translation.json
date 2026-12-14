@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "唯一的主歌不编号",
       "tab": "行内有制表符"
     },
+    "singers": {
+      "title": "歌手",
+      "add": "添加歌手",
+      "empty": "添加演唱者，段落标题和格式会自动写好。",
+      "give": "由{name}演唱",
+      "also": "{name}也演唱这里",
+      "remove": "移除{name}",
+      "name": "名字",
+      "roman": "罗马字名字（可选）",
+      "noHeader": "请先在这些行上方加上段落标题，例如 [Verse 1]。",
+      "tooMany": "Genius 在一个段落中最多区分四种声部，因此没有写出名字。"
+    },
     "keys": {
       "label": "文本框内的快捷键",
       "bold": "粗体",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "听写 - 增大音量",
       "transcribeBold": "听写 - 粗体",
       "transcribeItalic": "听写 - 斜体",
+      "transcribeSinger1": "听写 - 歌手 1",
+      "transcribeSinger2": "听写 - 歌手 2",
+      "transcribeSinger3": "听写 - 歌手 3",
+      "transcribeSinger4": "听写 - 歌手 4",
       "locateActiveLine": "视图 - 定位当前行",
       "interfaceScaleUp": "桌面 - 放大界面",
       "interfaceScaleUpAlternate": "桌面 - 放大界面（备用快捷键）",

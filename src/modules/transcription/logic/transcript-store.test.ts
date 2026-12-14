@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+	emptyDoc,
 	MAX_SONG_TEXTS,
-	openText,
-	readText,
+	openDoc,
+	readDoc,
 	transcriptSong,
-	writeText,
+	writeDoc,
 } from "./transcript-store";
 
 const memory = (limit = Number.POSITIVE_INFINITY) => {
@@ -27,6 +28,14 @@ const memory = (limit = Number.POSITIVE_INFINITY) => {
 		},
 	};
 };
+
+type Storage = ReturnType<typeof memory>;
+const writeText = (storage: Storage, id: string | undefined, text: string) =>
+	writeDoc(storage, id, { ...emptyDoc(), original: text });
+const readText = (storage: Storage, id: string | undefined) =>
+	readDoc(storage, id).original;
+const openText = (storage: Storage, id: string | undefined) =>
+	openDoc(storage, id).original;
 
 const file = new File(["audio"], "song.mp3");
 
@@ -75,6 +84,15 @@ describe("transcript storage", () => {
 		expect(openText(storage, "new")).toBe("Typed early");
 		expect(openText(storage, "new")).toBe("Typed early");
 		expect(readText(storage, undefined)).toBe("");
+	});
+
+	it("keeps a song's singers, and reads text saved without them", () => {
+		const storage = memory();
+		const doc = { original: "", singers: [{ name: "歌手", roman: "Kashu" }] };
+		writeDoc(storage, "a", doc);
+		expect(readDoc(storage, "a")).toEqual(doc);
+		storage.items.set("transcriptionMode.song:b", "[Chorus]\nHi");
+		expect(readText(storage, "b")).toBe("[Chorus]\nHi");
 	});
 
 	it("forgets an emptied text", () => {

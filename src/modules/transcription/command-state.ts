@@ -3,6 +3,7 @@ import { type Atom, atom } from "jotai";
 import {
 	cmdTranscribeCopy,
 	cmdTranscribePull,
+	cmdTranscribeSingers,
 } from "$/modules/keyboard/commands";
 import { lyricLinesAtom } from "$/states/main";
 
@@ -15,10 +16,17 @@ export const hasLyricsToPullAtom = atom((get) =>
 /** Written by the Transcribe tab, which holds the text. */
 export const hasTranscriptTextAtom = atom(false);
 
+/** Written by the Transcribe tab too. */
+export const singerCountAtom = atom(0);
+
 export const TRANSCRIBE_ENABLED_ATOMS: ReadonlyMap<
 	string,
 	Atom<boolean>
-> = new Map([
+> = new Map<string, Atom<boolean>>([
 	[cmdTranscribePull.id, hasLyricsToPullAtom],
 	[cmdTranscribeCopy.id, hasTranscriptTextAtom],
+	...cmdTranscribeSingers.map((command, index): [string, Atom<boolean>] => [
+		command.id,
+		atom((get) => get(singerCountAtom) > index),
+	]),
 ]);

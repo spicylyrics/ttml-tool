@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Jediná sloha sa nečísluje",
       "tab": "Tabulátor vnútri riadka"
     },
+    "singers": {
+      "title": "Speváci",
+      "add": "Pridať speváka",
+      "empty": "Pridajte, kto spieva, a nadpisy sekcií a formátovanie sa napíšu za vás.",
+      "give": "Spieva {name}",
+      "also": "Spieva aj {name}",
+      "remove": "Odstrániť: {name}",
+      "name": "Meno",
+      "roman": "Meno v latinke (nepovinné)",
+      "noHeader": "Najprv nad tieto riadky vložte nadpis sekcie, napríklad [Verse 1].",
+      "tooMany": "Genius v jednej sekcii rozlíši najviac štyri hlasy, preto boli mená vynechané."
+    },
     "keys": {
       "label": "Skratky v textovom poli",
       "bold": "Tučné",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Prepis – zvýšiť hlasitosť",
       "transcribeBold": "Prepis – tučné",
       "transcribeItalic": "Prepis – kurzíva",
+      "transcribeSinger1": "Prepis – spevák 1",
+      "transcribeSinger2": "Prepis – spevák 2",
+      "transcribeSinger3": "Prepis – spevák 3",
+      "transcribeSinger4": "Prepis – spevák 4",
       "locateActiveLine": "Zobrazenie – nájsť aktívny riadok",
       "interfaceScaleUp": "Desktop – zväčšiť mierku rozhrania",
       "interfaceScaleUpAlternate": "Desktop – zväčšiť mierku rozhrania (alternatívna skratka)",

@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Et enkelt vers nummereres ikke",
       "tab": "Tabulator inde i linjen"
     },
+    "singers": {
+      "title": "Sangere",
+      "add": "Tilføj sanger",
+      "empty": "Tilføj hvem der synger, så skrives sektionsoverskrifter og formatering for dig.",
+      "give": "{name} synger dette",
+      "also": "{name} synger også dette",
+      "remove": "Fjern {name}",
+      "name": "Navn",
+      "roman": "Navn med latinske bogstaver (valgfrit)",
+      "noHeader": "Sæt først en sektionsoverskrift som [Verse 1] over disse linjer.",
+      "tooMany": "Genius viser højst fire stemmer i en sektion, så navnene blev udeladt."
+    },
     "keys": {
       "label": "Genveje i tekstfeltet",
       "bold": "Fed",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transskription - Skru op",
       "transcribeBold": "Transskription - Fed",
       "transcribeItalic": "Transskription - Kursiv",
+      "transcribeSinger1": "Transskription - Sanger 1",
+      "transcribeSinger2": "Transskription - Sanger 2",
+      "transcribeSinger3": "Transskription - Sanger 3",
+      "transcribeSinger4": "Transskription - Sanger 4",
       "locateActiveLine": "Vis - Find aktiv linje",
       "interfaceScaleUp": "Skrivebord - Forstør grænsefladen",
       "interfaceScaleUpAlternate": "Skrivebord - Forstør grænsefladen (alternativ genvej)",

@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Het enige couplet krijgt geen nummer",
       "tab": "Tab midden in de regel"
     },
+    "singers": {
+      "title": "Zangers",
+      "add": "Zanger toevoegen",
+      "empty": "Voeg toe wie er zingt, dan worden sectiekoppen en opmaak voor je geschreven.",
+      "give": "{name} zingt dit",
+      "also": "{name} zingt dit ook",
+      "remove": "{name} verwijderen",
+      "name": "Naam",
+      "roman": "Naam in Latijns schrift (optioneel)",
+      "noHeader": "Zet eerst een sectiekop zoals [Verse 1] boven deze regels.",
+      "tooMany": "Genius toont hooguit vier stemmen per sectie, dus de namen zijn weggelaten."
+    },
     "keys": {
       "label": "Sneltoetsen in het tekstvak",
       "bold": "Vet",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transcriptie - Volume omhoog",
       "transcribeBold": "Transcriptie - Vet",
       "transcribeItalic": "Transcriptie - Cursief",
+      "transcribeSinger1": "Transcriptie - Zanger 1",
+      "transcribeSinger2": "Transcriptie - Zanger 2",
+      "transcribeSinger3": "Transcriptie - Zanger 3",
+      "transcribeSinger4": "Transcriptie - Zanger 4",
       "locateActiveLine": "Beeld - Actieve regel zoeken",
       "interfaceScaleUp": "Desktop - Interface vergroten",
       "interfaceScaleUpAlternate": "Desktop - Interface vergroten (alternatieve sneltoets)",

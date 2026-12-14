@@ -534,6 +534,30 @@ export const cmdTranscribeItalic = transcribeCommand(
 	t("settingsDialog.keybindings.transcribeItalic"),
 );
 
+/** Give the line to the first four singers of the song's list. */
+export const cmdTranscribeSingers = [
+	transcribeCommand(
+		"transcribeSinger1",
+		["Alt", "Digit1"],
+		t("settingsDialog.keybindings.transcribeSinger1"),
+	),
+	transcribeCommand(
+		"transcribeSinger2",
+		["Alt", "Digit2"],
+		t("settingsDialog.keybindings.transcribeSinger2"),
+	),
+	transcribeCommand(
+		"transcribeSinger3",
+		["Alt", "Digit3"],
+		t("settingsDialog.keybindings.transcribeSinger3"),
+	),
+	transcribeCommand(
+		"transcribeSinger4",
+		["Alt", "Digit4"],
+		t("settingsDialog.keybindings.transcribeSinger4"),
+	),
+];
+
 export const cmdTranscribePull = transcribeCommand(
 	"transcribePull",
 	[],

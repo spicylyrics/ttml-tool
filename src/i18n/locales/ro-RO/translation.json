@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "O singură strofă nu se numerotează",
       "tab": "Tabulator în interiorul rândului"
     },
+    "singers": {
+      "title": "Soliști",
+      "add": "Adaugă solist",
+      "empty": "Adaugă cine cântă, iar titlurile secțiunilor și formatarea se scriu singure.",
+      "give": "Cântă {name}",
+      "also": "Cântă și {name}",
+      "remove": "Elimină {name}",
+      "name": "Nume",
+      "roman": "Nume romanizat (opțional)",
+      "noHeader": "Pune mai întâi un titlu de secțiune, ca [Verse 1], deasupra acestor rânduri.",
+      "tooMany": "Genius deosebește cel mult patru voci într-o secțiune, așa că numele au fost omise."
+    },
     "keys": {
       "label": "Comenzi rapide în caseta de text",
       "bold": "Aldin",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transcriere - Mărește volumul",
       "transcribeBold": "Transcriere - Aldin",
       "transcribeItalic": "Transcriere - Cursiv",
+      "transcribeSinger1": "Transcriere - Solist 1",
+      "transcribeSinger2": "Transcriere - Solist 2",
+      "transcribeSinger3": "Transcriere - Solist 3",
+      "transcribeSinger4": "Transcriere - Solist 4",
       "locateActiveLine": "Vizualizare - Localizează versul activ",
       "interfaceScaleUp": "Desktop - Mărește scara interfeței",
       "interfaceScaleUpAlternate": "Desktop - Mărește scara interfeței (scurtătură alternativă)",

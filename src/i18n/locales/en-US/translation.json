@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "A single verse isn't numbered",
       "tab": "Tab inside the line"
     },
+    "singers": {
+      "title": "Singers",
+      "add": "Add singer",
+      "empty": "Add who sings to write section headers and formatting for you.",
+      "give": "{name} sings this",
+      "also": "{name} also sings this",
+      "remove": "Remove {name}",
+      "name": "Name",
+      "roman": "Romanized name (optional)",
+      "noHeader": "Put a section header like [Verse 1] above these lines first.",
+      "tooMany": "Genius shows at most four voices in a section, so its names were left out."
+    },
     "keys": {
       "label": "Shortcuts in the text box",
       "bold": "Bold",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transcribe - Volume up",
       "transcribeBold": "Transcribe - Bold",
       "transcribeItalic": "Transcribe - Italic",
+      "transcribeSinger1": "Transcribe - Singer 1",
+      "transcribeSinger2": "Transcribe - Singer 2",
+      "transcribeSinger3": "Transcribe - Singer 3",
+      "transcribeSinger4": "Transcribe - Singer 4",
       "locateActiveLine": "View - Locate active line",
       "interfaceScaleUp": "Desktop - Increase interface scale",
       "interfaceScaleUpAlternate": "Desktop - Increase interface scale (alternate shortcut)",

@@ -1090,6 +1090,18 @@
       "onlyVerseNumber": "Uma estrofe única não é numerada",
       "tab": "Tabulação dentro da linha"
     },
+    "singers": {
+      "title": "Cantores",
+      "add": "Adicionar cantor",
+      "empty": "Adicione quem canta e os cabeçalhos e a formatação são escritos para você.",
+      "give": "{name} canta isto",
+      "also": "{name} também canta isto",
+      "remove": "Remover {name}",
+      "name": "Nome",
+      "roman": "Nome romanizado (opcional)",
+      "noHeader": "Primeiro coloque um cabeçalho como [Verse 1] acima destas linhas.",
+      "tooMany": "O Genius distingue no máximo quatro vozes por seção, então os nomes foram omitidos."
+    },
     "keys": {
       "label": "Atalhos na caixa de texto",
       "bold": "Negrito",
@@ -1191,6 +1203,10 @@
       "transcribeVolumeUp": "Transcrição - Aumentar volume",
       "transcribeBold": "Transcrição - Negrito",
       "transcribeItalic": "Transcrição - Itálico",
+      "transcribeSinger1": "Transcrição - Cantor 1",
+      "transcribeSinger2": "Transcrição - Cantor 2",
+      "transcribeSinger3": "Transcrição - Cantor 3",
+      "transcribeSinger4": "Transcrição - Cantor 4",
       "locateActiveLine": "Ver - Localizar linha ativa",
       "interfaceScaleUp": "Desktop - Aumentar a escala da interface",
       "interfaceScaleUpAlternate": "Desktop - Aumentar a escala da interface (atalho alternativo)",
