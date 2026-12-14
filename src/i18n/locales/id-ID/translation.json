@@ -1087,10 +1087,13 @@
       "exclamations": "Lebih dari satu tanda seru",
       "hook": "Genius memakai [Chorus], bukan [Hook]",
       "headerNumber": "Hanya verse yang diberi nomor",
-      "onlyVerseNumber": "Satu-satunya verse tidak diberi nomor"
+      "onlyVerseNumber": "Satu-satunya verse tidak diberi nomor",
+      "tab": "Ada tab di dalam baris"
     },
     "keys": {
       "label": "Pintasan di kotak teks",
+      "bold": "Tebal",
+      "italic": "Miring",
       "playPause": "Putar atau jeda",
       "seek": "Lompat {step} dtk",
       "speed": "Kecepatan",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transkripsi - Setel ulang kecepatan",
       "transcribeVolumeDown": "Transkripsi - Turunkan volume",
       "transcribeVolumeUp": "Transkripsi - Naikkan volume",
+      "transcribeBold": "Transkripsi - Tebal",
+      "transcribeItalic": "Transkripsi - Miring",
       "locateActiveLine": "Tampilan - Temukan baris aktif",
       "interfaceScaleUp": "Desktop - Tingkatkan skala antarmuka",
       "interfaceScaleUpAlternate": "Desktop - Tingkatkan skala antarmuka (pintasan alternatif)",

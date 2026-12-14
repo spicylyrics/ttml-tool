@@ -1087,10 +1087,13 @@
       "exclamations": "感叹号多于一个",
       "hook": "Genius 使用 [Chorus]，不用 [Hook]",
       "headerNumber": "只有主歌需要编号",
-      "onlyVerseNumber": "唯一的主歌不编号"
+      "onlyVerseNumber": "唯一的主歌不编号",
+      "tab": "行内有制表符"
     },
     "keys": {
       "label": "文本框内的快捷键",
+      "bold": "粗体",
+      "italic": "斜体",
       "playPause": "播放或暂停",
       "seek": "跳转 {step} 秒",
       "speed": "速度",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "听写 - 重置速度",
       "transcribeVolumeDown": "听写 - 减小音量",
       "transcribeVolumeUp": "听写 - 增大音量",
+      "transcribeBold": "听写 - 粗体",
+      "transcribeItalic": "听写 - 斜体",
       "locateActiveLine": "视图 - 定位当前行",
       "interfaceScaleUp": "桌面 - 放大界面",
       "interfaceScaleUpAlternate": "桌面 - 放大界面（备用快捷键）",

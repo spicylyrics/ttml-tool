@@ -1087,10 +1087,13 @@
       "exclamations": "Más de un signo de exclamación",
       "hook": "Genius usa [Chorus], no [Hook]",
       "headerNumber": "Solo se numeran las estrofas",
-      "onlyVerseNumber": "La única estrofa no lleva número"
+      "onlyVerseNumber": "La única estrofa no lleva número",
+      "tab": "Tabulación dentro de la línea"
     },
     "keys": {
       "label": "Atajos en el cuadro de texto",
+      "bold": "Negrita",
+      "italic": "Cursiva",
       "playPause": "Reproducir o pausar",
       "seek": "Saltar {step} s",
       "speed": "Velocidad",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcripción - Restablecer velocidad",
       "transcribeVolumeDown": "Transcripción - Bajar volumen",
       "transcribeVolumeUp": "Transcripción - Subir volumen",
+      "transcribeBold": "Transcripción - Negrita",
+      "transcribeItalic": "Transcripción - Cursiva",
       "locateActiveLine": "Ver - Localizar línea activa",
       "interfaceScaleUp": "Escritorio: aumentar la escala de la interfaz",
       "interfaceScaleUpAlternate": "Escritorio: aumentar la escala de la interfaz (atajo alternativo)",

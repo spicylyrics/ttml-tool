@@ -1087,10 +1087,13 @@
       "exclamations": "Mais de um ponto de exclamação",
       "hook": "O Genius usa [Chorus], não [Hook]",
       "headerNumber": "Só as estrofes são numeradas",
-      "onlyVerseNumber": "Uma estrofe única não é numerada"
+      "onlyVerseNumber": "Uma estrofe única não é numerada",
+      "tab": "Tabulação dentro da linha"
     },
     "keys": {
       "label": "Atalhos na caixa de texto",
+      "bold": "Negrito",
+      "italic": "Itálico",
       "playPause": "Reproduzir ou pausar",
       "seek": "Pular {step} s",
       "speed": "Velocidade",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcrição - Redefinir velocidade",
       "transcribeVolumeDown": "Transcrição - Diminuir volume",
       "transcribeVolumeUp": "Transcrição - Aumentar volume",
+      "transcribeBold": "Transcrição - Negrito",
+      "transcribeItalic": "Transcrição - Itálico",
       "locateActiveLine": "Ver - Localizar linha ativa",
       "interfaceScaleUp": "Desktop - Aumentar a escala da interface",
       "interfaceScaleUpAlternate": "Desktop - Aumentar a escala da interface (atalho alternativo)",

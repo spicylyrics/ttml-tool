@@ -16,6 +16,11 @@ const fixAll = (text: string) => {
 };
 
 describe("findProblems", () => {
+	it("flags a tab left inside a line and turns it into one space", () => {
+		expect(kinds("One \t two")).toEqual(["tab"]);
+		expect(fixAll("\tOne\t\ttwo\t")).toBe("One two");
+	});
+
 	it("finds nothing in clean text", () => {
 		expect(
 			findProblems(

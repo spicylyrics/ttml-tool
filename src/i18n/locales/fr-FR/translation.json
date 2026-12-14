@@ -1087,10 +1087,13 @@
       "exclamations": "Plus d'un point d'exclamation",
       "hook": "Genius utilise [Chorus], pas [Hook]",
       "headerNumber": "Seuls les couplets sont numérotés",
-      "onlyVerseNumber": "Un couplet unique n'est pas numéroté"
+      "onlyVerseNumber": "Un couplet unique n'est pas numéroté",
+      "tab": "Tabulation dans la ligne"
     },
     "keys": {
       "label": "Raccourcis dans la zone de texte",
+      "bold": "Gras",
+      "italic": "Italique",
       "playPause": "Lire ou mettre en pause",
       "seek": "Sauter de {step} s",
       "speed": "Vitesse",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcription - Réinitialiser la vitesse",
       "transcribeVolumeDown": "Transcription - Diminuer le volume",
       "transcribeVolumeUp": "Transcription - Augmenter le volume",
+      "transcribeBold": "Transcription - Gras",
+      "transcribeItalic": "Transcription - Italique",
       "locateActiveLine": "Afficher - Localiser la ligne active",
       "interfaceScaleUp": "Bureau - Augmenter l'échelle de l'interface",
       "interfaceScaleUpAlternate": "Bureau - Augmenter l'échelle de l'interface (raccourci alternatif)",

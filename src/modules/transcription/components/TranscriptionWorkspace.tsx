@@ -1,3 +1,5 @@
+import { isolateHistory } from "@codemirror/commands";
+import { EditorView } from "@codemirror/view";
 import {
 	ArrowDownloadRegular,
 	CheckmarkCircleRegular,
@@ -29,8 +31,10 @@ import { keyBindingListAtom } from "$/modules/keyboard/binding-list";
 import {
 	cmdOpenCommandPalette,
 	cmdOpenCommandPaletteAlternate,
+	cmdTranscribeBold,
 	cmdTranscribeCopy,
 	cmdTranscribeFaster,
+	cmdTranscribeItalic,
 	cmdTranscribePlayPause,
 	cmdTranscribePull,
 	cmdTranscribeResetSpeed,
@@ -68,6 +72,7 @@ import {
 	writeText,
 } from "../logic/transcript-store";
 import { typingShortcut } from "../logic/transcription-keys";
+import { BOLD, ITALIC, toggleVoice } from "../logic/voice-tags";
 import styles from "./TranscriptionWorkspace.module.css";
 
 /** Every shortcut the text box answers to, the command palette's included. */
@@ -80,6 +85,8 @@ const TYPING_COMMANDS = [
 	cmdTranscribeResetSpeed,
 	cmdTranscribeVolumeDown,
 	cmdTranscribeVolumeUp,
+	cmdTranscribeBold,
+	cmdTranscribeItalic,
 	cmdTranscribePull,
 	cmdTranscribeCopy,
 	cmdOpenCommandPalette,
@@ -204,6 +211,23 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[hasLyrics, hasText, pullText, copyText, t],
 	);
 
+	// Italic or bold on the selection, or the cursor's row, as one undo step.
+	const format = useCallback((voice: typeof ITALIC | typeof BOLD) => {
+		const dom = editorRef.current?.querySelector<HTMLElement>(".cm-editor");
+		const view = dom && EditorView.findFromDOM(dom);
+		if (!view) return;
+		const { from, to } = view.state.selection.main;
+		const edit = toggleVoice(view.state.doc.toString(), from, to, voice);
+		if (!edit) return;
+		view.dispatch({
+			changes: { from: edit.from, to: edit.to, insert: edit.insert },
+			selection: { anchor: edit.anchor, head: edit.head },
+			annotations: isolateHistory.of("full"),
+			userEvent: "input.format",
+		});
+		view.focus();
+	}, []);
+
 	const actions = usePlaybackActions();
 	const openPalette = useSetAtom(commandPaletteOpenAtom);
 	// What each action does here. The palette and the text box share it.
@@ -224,10 +248,12 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[cmdTranscribeResetSpeed.id, actions.resetSpeed],
 			[cmdTranscribeVolumeDown.id, actions.volumeDown],
 			[cmdTranscribeVolumeUp.id, actions.volumeUp],
+			[cmdTranscribeBold.id, () => format(BOLD)],
+			[cmdTranscribeItalic.id, () => format(ITALIC)],
 			[cmdTranscribePull.id, pull],
 			[cmdTranscribeCopy.id, copy],
 		]);
-	}, [actions, change, copyText, hasText, pullText, store, text]);
+	}, [actions, change, copyText, format, hasText, pullText, store, text]);
 
 	const bindings = useAtomValue(bindingsAtom);
 	const lastPress = useRef({ id: "", time: 0 });
@@ -356,6 +382,7 @@ function Problems({
 			"transcription.problem.onlyVerseNumber",
 			"A single verse isn't numbered",
 		),
+		tab: t("transcription.problem.tab", "Tab inside the line"),
 	};
 	return (
 		<section
@@ -428,6 +455,8 @@ function Shortcuts({
 		return keys ? formatKeyBindingsAsArray(keys) : [];
 	};
 	const rows: [string, string[][]][] = [
+		[t("transcription.keys.bold", "Bold"), [chord(cmdTranscribeBold)]],
+		[t("transcription.keys.italic", "Italic"), [chord(cmdTranscribeItalic)]],
 		[
 			t("transcription.keys.playPause", "Play or pause"),
 			[chord(cmdTranscribePlayPause)],

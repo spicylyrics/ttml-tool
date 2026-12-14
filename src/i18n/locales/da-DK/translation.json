@@ -1087,10 +1087,13 @@
       "exclamations": "Mere end ét udråbstegn",
       "hook": "Genius bruger [Chorus], ikke [Hook]",
       "headerNumber": "Kun vers nummereres",
-      "onlyVerseNumber": "Et enkelt vers nummereres ikke"
+      "onlyVerseNumber": "Et enkelt vers nummereres ikke",
+      "tab": "Tabulator inde i linjen"
     },
     "keys": {
       "label": "Genveje i tekstfeltet",
+      "bold": "Fed",
+      "italic": "Kursiv",
       "playPause": "Afspil eller pause",
       "seek": "Spring {step} s",
       "speed": "Hastighed",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transskription - Nulstil hastighed",
       "transcribeVolumeDown": "Transskription - Skru ned",
       "transcribeVolumeUp": "Transskription - Skru op",
+      "transcribeBold": "Transskription - Fed",
+      "transcribeItalic": "Transskription - Kursiv",
       "locateActiveLine": "Vis - Find aktiv linje",
       "interfaceScaleUp": "Skrivebord - Forstør grænsefladen",
       "interfaceScaleUpAlternate": "Skrivebord - Forstør grænsefladen (alternativ genvej)",

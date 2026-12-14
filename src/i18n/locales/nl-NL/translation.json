@@ -1087,10 +1087,13 @@
       "exclamations": "Meer dan één uitroepteken",
       "hook": "Genius gebruikt [Chorus], niet [Hook]",
       "headerNumber": "Alleen coupletten krijgen een nummer",
-      "onlyVerseNumber": "Het enige couplet krijgt geen nummer"
+      "onlyVerseNumber": "Het enige couplet krijgt geen nummer",
+      "tab": "Tab midden in de regel"
     },
     "keys": {
       "label": "Sneltoetsen in het tekstvak",
+      "bold": "Vet",
+      "italic": "Cursief",
       "playPause": "Afspelen of pauzeren",
       "seek": "Spoel {step} s",
       "speed": "Snelheid",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcriptie - Snelheid herstellen",
       "transcribeVolumeDown": "Transcriptie - Volume omlaag",
       "transcribeVolumeUp": "Transcriptie - Volume omhoog",
+      "transcribeBold": "Transcriptie - Vet",
+      "transcribeItalic": "Transcriptie - Cursief",
       "locateActiveLine": "Beeld - Actieve regel zoeken",
       "interfaceScaleUp": "Desktop - Interface vergroten",
       "interfaceScaleUpAlternate": "Desktop - Interface vergroten (alternatieve sneltoets)",

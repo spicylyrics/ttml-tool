@@ -26,7 +26,9 @@ export type ProblemKind =
 	/** A number on a section that isn't a verse. */
 	| "headerNumber"
 	/** A number on the only verse. */
-	| "onlyVerseNumber";
+	| "onlyVerseNumber"
+	/** A stray tab, usually from pasting. */
+	| "tab";
 
 export interface TranscriptProblem {
 	kind: ProblemKind;
@@ -53,6 +55,10 @@ const lyricFixes: [ProblemKind, (row: string) => string][] = [
 	["adLib", capitalizeAdLibs],
 	["curlyQuotes", straightQuotes],
 	["exclamations", singleExclamation],
+	[
+		"tab",
+		(row) => (row.includes("\t") ? row.replace(/\s*\t\s*/g, " ").trim() : row),
+	],
 ];
 
 /** How many different verses there are; a repeated one counts once. */

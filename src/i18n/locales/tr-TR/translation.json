@@ -1087,10 +1087,13 @@
       "exclamations": "Birden fazla ünlem işareti",
       "hook": "Genius [Hook] değil [Chorus] kullanır",
       "headerNumber": "Yalnızca kıtalar numaralanır",
-      "onlyVerseNumber": "Tek kıta numaralanmaz"
+      "onlyVerseNumber": "Tek kıta numaralanmaz",
+      "tab": "Satır içinde sekme var"
     },
     "keys": {
       "label": "Metin kutusundaki kısayollar",
+      "bold": "Kalın",
+      "italic": "İtalik",
       "playPause": "Oynat veya duraklat",
       "seek": "{step} sn atla",
       "speed": "Hız",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Döküm - Hızı sıfırla",
       "transcribeVolumeDown": "Döküm - Sesi azalt",
       "transcribeVolumeUp": "Döküm - Sesi aç",
+      "transcribeBold": "Döküm - Kalın",
+      "transcribeItalic": "Döküm - İtalik",
       "locateActiveLine": "Görünüm - Etkin satırı bul",
       "interfaceScaleUp": "Masaüstü - Arayüz ölçeğini artır",
       "interfaceScaleUpAlternate": "Masaüstü - Arayüz ölçeğini artır (alternatif kısayol)",

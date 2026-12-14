@@ -1087,10 +1087,13 @@
       "exclamations": "Mai mult de un semn de exclamare",
       "hook": "Genius folosește [Chorus], nu [Hook]",
       "headerNumber": "Se numerotează doar strofele",
-      "onlyVerseNumber": "O singură strofă nu se numerotează"
+      "onlyVerseNumber": "O singură strofă nu se numerotează",
+      "tab": "Tabulator în interiorul rândului"
     },
     "keys": {
       "label": "Comenzi rapide în caseta de text",
+      "bold": "Aldin",
+      "italic": "Cursiv",
       "playPause": "Redă sau pune pe pauză",
       "seek": "Salt {step} s",
       "speed": "Viteză",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcriere - Resetează viteza",
       "transcribeVolumeDown": "Transcriere - Redu volumul",
       "transcribeVolumeUp": "Transcriere - Mărește volumul",
+      "transcribeBold": "Transcriere - Aldin",
+      "transcribeItalic": "Transcriere - Cursiv",
       "locateActiveLine": "Vizualizare - Localizează versul activ",
       "interfaceScaleUp": "Desktop - Mărește scara interfeței",
       "interfaceScaleUpAlternate": "Desktop - Mărește scara interfeței (scurtătură alternativă)",

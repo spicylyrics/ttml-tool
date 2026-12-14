@@ -1087,10 +1087,13 @@
       "exclamations": "Więcej niż jeden wykrzyknik",
       "hook": "Genius używa [Chorus], nie [Hook]",
       "headerNumber": "Numeruje się tylko zwrotki",
-      "onlyVerseNumber": "Jedynej zwrotki się nie numeruje"
+      "onlyVerseNumber": "Jedynej zwrotki się nie numeruje",
+      "tab": "Tabulator wewnątrz wiersza"
     },
     "keys": {
       "label": "Skróty w polu tekstowym",
+      "bold": "Pogrubienie",
+      "italic": "Kursywa",
       "playPause": "Odtwórz lub wstrzymaj",
       "seek": "Przewiń o {step} s",
       "speed": "Prędkość",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transkrypcja – przywróć prędkość",
       "transcribeVolumeDown": "Transkrypcja – zmniejsz głośność",
       "transcribeVolumeUp": "Transkrypcja – zwiększ głośność",
+      "transcribeBold": "Transkrypcja – pogrubienie",
+      "transcribeItalic": "Transkrypcja – kursywa",
       "locateActiveLine": "Widok – znajdź aktywny wers",
       "interfaceScaleUp": "Pulpit – zwiększ skalę interfejsu",
       "interfaceScaleUpAlternate": "Pulpit – zwiększ skalę interfejsu (alternatywny skrót)",

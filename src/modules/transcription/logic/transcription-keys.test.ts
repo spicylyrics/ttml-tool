@@ -16,6 +16,8 @@ const TYPING = [
 	commands.cmdTranscribeSeekBackward,
 	commands.cmdTranscribeSeekForward,
 	commands.cmdTranscribeVolumeUp,
+	commands.cmdTranscribeBold,
+	commands.cmdTranscribeItalic,
 	commands.cmdTranscribeVolumeDown,
 	commands.cmdTranscribeSlower,
 	commands.cmdTranscribeFaster,
@@ -138,7 +140,7 @@ describe("Transcribe actions", () => {
 		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
 			true,
 		);
-		expect(inLists()).toBe(11);
+		expect(inLists()).toBe(13);
 	});
 
 	it("don't clash with any other default", () => {

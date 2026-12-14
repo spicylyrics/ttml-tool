@@ -1087,10 +1087,13 @@
       "exclamations": "Più di un punto esclamativo",
       "hook": "Genius usa [Chorus], non [Hook]",
       "headerNumber": "Si numerano solo le strofe",
-      "onlyVerseNumber": "Un'unica strofa non si numera"
+      "onlyVerseNumber": "Un'unica strofa non si numera",
+      "tab": "Tabulazione dentro la riga"
     },
     "keys": {
       "label": "Scorciatoie nella casella di testo",
+      "bold": "Grassetto",
+      "italic": "Corsivo",
       "playPause": "Riproduci o metti in pausa",
       "seek": "Salta di {step} s",
       "speed": "Velocità",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Trascrizione - Ripristina velocità",
       "transcribeVolumeDown": "Trascrizione - Abbassa volume",
       "transcribeVolumeUp": "Trascrizione - Alza volume",
+      "transcribeBold": "Trascrizione - Grassetto",
+      "transcribeItalic": "Trascrizione - Corsivo",
       "locateActiveLine": "Vista - Individua il verso attivo",
       "interfaceScaleUp": "Desktop: aumenta la scala dell'interfaccia",
       "interfaceScaleUpAlternate": "Desktop: aumenta la scala dell'interfaccia (scorciatoia alternativa)",

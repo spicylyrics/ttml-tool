@@ -1087,10 +1087,13 @@
       "exclamations": "More than one exclamation mark",
       "hook": "Genius uses [Chorus], not [Hook]",
       "headerNumber": "Only verses are numbered",
-      "onlyVerseNumber": "A single verse isn't numbered"
+      "onlyVerseNumber": "A single verse isn't numbered",
+      "tab": "Tab inside the line"
     },
     "keys": {
       "label": "Shortcuts in the text box",
+      "bold": "Bold",
+      "italic": "Italic",
       "playPause": "Play or pause",
       "seek": "Seek {step}s",
       "speed": "Speed",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Transcribe - Reset speed",
       "transcribeVolumeDown": "Transcribe - Volume down",
       "transcribeVolumeUp": "Transcribe - Volume up",
+      "transcribeBold": "Transcribe - Bold",
+      "transcribeItalic": "Transcribe - Italic",
       "locateActiveLine": "View - Locate active line",
       "interfaceScaleUp": "Desktop - Increase interface scale",
       "interfaceScaleUpAlternate": "Desktop - Increase interface scale (alternate shortcut)",

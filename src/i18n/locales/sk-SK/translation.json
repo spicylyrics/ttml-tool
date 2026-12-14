@@ -1087,10 +1087,13 @@
       "exclamations": "Viac než jeden výkričník",
       "hook": "Genius používa [Chorus], nie [Hook]",
       "headerNumber": "Číslujú sa len slohy",
-      "onlyVerseNumber": "Jediná sloha sa nečísluje"
+      "onlyVerseNumber": "Jediná sloha sa nečísluje",
+      "tab": "Tabulátor vnútri riadka"
     },
     "keys": {
       "label": "Skratky v textovom poli",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
       "playPause": "Prehrať alebo pozastaviť",
       "seek": "Posun o {step} s",
       "speed": "Rýchlosť",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Prepis – obnoviť rýchlosť",
       "transcribeVolumeDown": "Prepis – znížiť hlasitosť",
       "transcribeVolumeUp": "Prepis – zvýšiť hlasitosť",
+      "transcribeBold": "Prepis – tučné",
+      "transcribeItalic": "Prepis – kurzíva",
       "locateActiveLine": "Zobrazenie – nájsť aktívny riadok",
       "interfaceScaleUp": "Desktop – zväčšiť mierku rozhrania",
       "interfaceScaleUpAlternate": "Desktop – zväčšiť mierku rozhrania (alternatívna skratka)",

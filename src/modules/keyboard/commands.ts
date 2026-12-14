@@ -522,6 +522,18 @@ export const cmdTranscribeVolumeUp = transcribeCommand(
 	t("settingsDialog.keybindings.transcribeVolumeUp"),
 );
 
+export const cmdTranscribeBold = transcribeCommand(
+	"transcribeBold",
+	["Control", "KeyB"],
+	t("settingsDialog.keybindings.transcribeBold"),
+);
+
+export const cmdTranscribeItalic = transcribeCommand(
+	"transcribeItalic",
+	["Control", "KeyG"],
+	t("settingsDialog.keybindings.transcribeItalic"),
+);
+
 export const cmdTranscribePull = transcribeCommand(
 	"transcribePull",
 	[],

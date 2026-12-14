@@ -31,8 +31,11 @@ export function viewCategoryOf(command: KeyBindingCommand): ViewCategory {
 	if (command.id.startsWith("move") || NAVIGATION_IDS.has(command.id))
 		return "navigation";
 	if (command.category === "Audio") return "playback";
-	// Its playback keys; Pull and Copy work on the text.
-	if (command.category === "Transcribe" && !/Pull|Copy/.test(command.id))
+	// Its playback keys; the rest work on the text.
+	if (
+		command.category === "Transcribe" &&
+		!/Pull|Copy|Bold|Italic/.test(command.id)
+	)
 		return "playback";
 	if (command.category === "Sync") return "sync";
 	return "edit";

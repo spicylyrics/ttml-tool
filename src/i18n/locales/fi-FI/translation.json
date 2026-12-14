@@ -1087,10 +1087,13 @@
       "exclamations": "Useampi kuin yksi huutomerkki",
       "hook": "Genius käyttää [Chorus], ei [Hook]",
       "headerNumber": "Vain säkeistöt numeroidaan",
-      "onlyVerseNumber": "Ainoaa säkeistöä ei numeroida"
+      "onlyVerseNumber": "Ainoaa säkeistöä ei numeroida",
+      "tab": "Sarkain rivin sisällä"
     },
     "keys": {
       "label": "Pikanäppäimet tekstikentässä",
+      "bold": "Lihavointi",
+      "italic": "Kursivointi",
       "playPause": "Toista tai keskeytä",
       "seek": "Siirry {step} s",
       "speed": "Nopeus",
@@ -1186,6 +1189,8 @@
       "transcribeResetSpeed": "Litterointi - Nollaa nopeus",
       "transcribeVolumeDown": "Litterointi - Vähennä äänenvoimakkuutta",
       "transcribeVolumeUp": "Litterointi - Lisää äänenvoimakkuutta",
+      "transcribeBold": "Litterointi - Lihavointi",
+      "transcribeItalic": "Litterointi - Kursivointi",
       "locateActiveLine": "Näkymä - Paikanna aktiivinen rivi",
       "interfaceScaleUp": "Työpöytä - Suurenna käyttöliittymää",
       "interfaceScaleUpAlternate": "Työpöytä - Suurenna käyttöliittymää (vaihtoehtoinen pikanäppäin)",
