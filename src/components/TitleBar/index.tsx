@@ -1,4 +1,5 @@
 import { APP_VERSION } from "virtual:buildmeta";
+import { DocumentTextRegular } from "@fluentui/react-icons";
 import { Badge, Flex, SegmentedControl, Text } from "@radix-ui/themes";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
@@ -129,7 +130,14 @@ export const TitleBar: FC = () => {
 											"Type the lyrics as plain text while the song plays.",
 										)}
 									>
-										{t("transcription.modeBtn", "Transcribe")}
+										<span className={styles.asideLabel}>
+											{t("transcription.modeBtn", "Transcribe")}
+										</span>
+										{/* Narrow windows only: the name stays for screen readers. */}
+										<DocumentTextRegular
+											aria-hidden
+											className={styles.asideIcon}
+										/>
 									</ActionTooltip>
 								</SegmentedControl.Item>
 							</SegmentedControl.Root>
