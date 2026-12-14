@@ -68,27 +68,7 @@ export const TitleBar: FC = () => {
 		<WindowControls
 			startChildren={<TopMenu />}
 			titleChildren={
-				<Flex align="center" gap="4">
-					{/* Its own control, set apart: the other three are views of the
-					    TTML and this is a separate text. */}
-					{transcriptionEnabled && (
-						<SegmentedControl.Root
-							value={toolMode}
-							onValueChange={(v) => switchMode(v as ToolMode)}
-						>
-							<SegmentedControl.Item value={ToolMode.Transcribe}>
-								<ActionTooltip
-									label={t("transcription.modeBtn", "Transcribe")}
-									description={t(
-										"transcription.modeBtnDesc",
-										"Type the lyrics as plain text while the song plays.",
-									)}
-								>
-									{t("transcription.modeBtn", "Transcribe")}
-								</ActionTooltip>
-							</SegmentedControl.Item>
-						</SegmentedControl.Root>
-					)}
+				<>
 					<SegmentedControl.Root
 						value={toolMode}
 						onValueChange={(v) => switchMode(v as ToolMode)}
@@ -133,7 +113,29 @@ export const TitleBar: FC = () => {
 							</ActionTooltip>
 						</SegmentedControl.Item>
 					</SegmentedControl.Root>
-				</Flex>
+					{/* Its own control, since it is a separate text, not a view of
+					    the TTML. It takes no room, so the three above never move. */}
+					{transcriptionEnabled && (
+						<div className={styles.aside}>
+							<SegmentedControl.Root
+								value={toolMode}
+								onValueChange={(v) => switchMode(v as ToolMode)}
+							>
+								<SegmentedControl.Item value={ToolMode.Transcribe}>
+									<ActionTooltip
+										label={t("transcription.modeBtn", "Transcribe")}
+										description={t(
+											"transcription.modeBtnDesc",
+											"Type the lyrics as plain text while the song plays.",
+										)}
+									>
+										{t("transcription.modeBtn", "Transcribe")}
+									</ActionTooltip>
+								</SegmentedControl.Item>
+							</SegmentedControl.Root>
+						</div>
+					)}
+				</>
 			}
 			endChildren={
 				(IS_BETA_BUILD || !import.meta.env.TAURI_ENV_PLATFORM) && (
