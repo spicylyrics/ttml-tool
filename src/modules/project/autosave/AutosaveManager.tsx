@@ -1,7 +1,14 @@
-import { useAtomValue, useSetAtom } from "jotai";
-import { useEffect } from "react";
-import { autoSaveProject } from "$/modules/project/autosave/autosave";
-import { activeProjectDirAtom } from "$/modules/project/folder-project/state";
+import { useAtomValue, useSetAtom, useStore } from "jotai";
+import { useEffect, useRef } from "react";
+import {
+	autoSaveProject,
+	markProjectSaved,
+} from "$/modules/project/autosave/autosave";
+import {
+	activeProjectDirAtom,
+	pendingAudioFileAtom,
+	pendingAudioPathAtom,
+} from "$/modules/project/folder-project/state";
 import { useFolderProject } from "$/modules/project/folder-project/useFolderProject";
 import {
 	autosaveEnabledAtom,
@@ -16,11 +23,15 @@ import {
 	lyricLinesAtom,
 	projectIdAtom,
 	SaveStatus,
+	savedLyricLinesAtom,
+	saveFileNameAtom,
 	saveStatusAtom,
 } from "$/states/main";
 import { log, error as logError } from "$/utils/logging";
 
 export const AutosaveManager = () => {
+	const store = useStore();
+	const writeQueue = useRef<Promise<void>>(Promise.resolve());
 	const lyricLines = useAtomValue(lyricLinesAtom);
 	const isDirty = useAtomValue(isDirtyAtom);
 	const enabled = useAtomValue(autosaveEnabledAtom);
@@ -30,6 +41,9 @@ export const AutosaveManager = () => {
 	const activeDir = useAtomValue(activeProjectDirAtom);
 	const folderProjectsEnabled = useAtomValue(folderProjectsEnabledAtom);
 	const folderProjectsAutosave = useAtomValue(folderProjectsAutosaveAtom);
+	const fileName = useAtomValue(saveFileNameAtom);
+	const audioPath = useAtomValue(pendingAudioPathAtom);
+	const audioName = useAtomValue(pendingAudioFileAtom)?.name;
 	const { saveLyricsOnly } = useFolderProject();
 
 	const setSaveStatus = useSetAtom(saveStatusAtom);
@@ -42,6 +56,14 @@ export const AutosaveManager = () => {
 
 		if (!isDirty) {
 			setSaveStatus(SaveStatus.Saved);
+			// Only a real save or open counts: a restored session has no baseline.
+			const baseline = store.get(savedLyricLinesAtom);
+			if (baseline !== null && baseline === lyricLines) {
+				writeQueue.current = writeQueue.current
+					.catch(() => {})
+					.then(() => markProjectSaved(projectId))
+					.catch((err) => logError("Failed to mark project saved", err));
+			}
 			return;
 		}
 
@@ -52,18 +74,29 @@ export const AutosaveManager = () => {
 
 		setSaveStatus(SaveStatus.Pending);
 
+		let cancelled = false;
+		const isCurrent = () =>
+			!cancelled &&
+			store.get(projectIdAtom) === projectId &&
+			store.get(lyricLinesAtom) === lyricLines &&
+			store.get(activeProjectDirAtom) === activeDir;
 		const timer = setTimeout(() => {
-			if (lyricLines.lyricLines.length > 0) {
-				setSaveStatus(SaveStatus.Saving);
-				log("Auto-saving project...", projectId);
+			writeQueue.current = writeQueue.current
+				.catch(() => {})
+				.then(async () => {
+					if (!isCurrent()) return;
+					setSaveStatus(SaveStatus.Saving);
+					log("Auto-saving project...", projectId);
 
-				autoSaveProject(
-					projectId,
-					lyricLines,
-					limit,
-					intervalMinutes * 60 * 1000,
-				)
-					.then(async () => {
+					try {
+						await autoSaveProject(
+							projectId,
+							lyricLines,
+							limit,
+							intervalMinutes * 60 * 1000,
+							{ fileName, audioPath, audioName },
+						);
+						if (!isCurrent()) return;
 						if (activeDir && writeProjectFile) {
 							try {
 								await saveLyricsOnly({ silent: true });
@@ -71,21 +104,23 @@ export const AutosaveManager = () => {
 								logError("Failed to write project file on auto save", err);
 							}
 						}
+						if (!isCurrent()) return;
 						setSaveStatus(SaveStatus.Saved);
 						setLastSavedTime(Date.now());
-					})
-					.catch((err) => {
+					} catch (err) {
 						logError("Failed to autosave project", err);
-						setSaveStatus(SaveStatus.Pending);
-					});
-			}
+						if (isCurrent()) setSaveStatus(SaveStatus.Pending);
+					}
+				});
 		}, 3000);
 
 		return () => {
+			cancelled = true;
 			clearTimeout(timer);
 		};
 	}, [
 		lyricLines,
+		store,
 		isDirty,
 		enabled,
 		limit,
@@ -96,6 +131,9 @@ export const AutosaveManager = () => {
 		activeDir,
 		writeProjectFile,
 		saveLyricsOnly,
+		fileName,
+		audioPath,
+		audioName,
 	]);
 
 	return null;

@@ -13,6 +13,7 @@ vi.mock("./workers/audio-worker-client", () => ({
 	AudioWorkerClient: class {
 		readMetadata = worker.readMetadata;
 		transcodeToWav = worker.transcodeToWav;
+		cancelPending = vi.fn();
 	},
 }));
 vi.mock("$/utils/logging", () => ({ log: vi.fn() }));
@@ -152,6 +153,20 @@ beforeEach(() => {
 	vi.stubGlobal("AudioContext", FakeContext);
 	vi.stubGlobal("AudioWorkletNode", FakeNode);
 	vi.stubGlobal(
+		"Worker",
+		class {
+			postMessage = vi.fn();
+			terminate = vi.fn();
+		},
+	);
+	vi.stubGlobal(
+		"MessageChannel",
+		class {
+			port1 = {};
+			port2 = {};
+		},
+	);
+	vi.stubGlobal(
 		"fetch",
 		vi.fn(async () => ({
 			ok: true,
@@ -175,6 +190,17 @@ const flush = async () => {
 };
 
 describe("PCM engine lifecycle", () => {
+	it("does not keep a redundant music update timer while playing", async () => {
+		await engine.loadMusic(new Blob());
+		const play = engine.play();
+		await flush();
+		FakeNode.nodes[0].report();
+		await play;
+		await vi.advanceTimersByTimeAsync(100);
+		expect(engine.musicPlaying).toBe(true);
+		expect(vi.getTimerCount()).toBe(0);
+	});
+
 	it("loads a suspended song and waits for initialization before starting playback", async () => {
 		context.state = "suspended";
 		FakeNode.autoReady = false;
@@ -297,6 +323,28 @@ describe("PCM engine lifecycle", () => {
 		await expect(engine.play()).rejects.toThrow("Autoplay blocked");
 		expect(engine.musicPlaying).toBe(false);
 	});
+	it("subtracts outputLatency when the output timestamp omits it (Firefox)", async () => {
+		const ctx = context as unknown as {
+			getOutputTimestamp: () => AudioTimestamp;
+		};
+		ctx.getOutputTimestamp = () => ({
+			contextTime: context.currentTime,
+			performanceTime: 1,
+		});
+		await engine.loadMusic(new Blob());
+		expect(engine.audibleContextTime).toBeCloseTo(10 - 0.03, 6);
+	});
+	it("keeps the timestamp when it already includes the latency (Chromium)", async () => {
+		const ctx = context as unknown as {
+			getOutputTimestamp: () => AudioTimestamp;
+		};
+		ctx.getOutputTimestamp = () => ({
+			contextTime: context.currentTime - 0.06,
+			performanceTime: 1,
+		});
+		await engine.loadMusic(new Blob());
+		expect(engine.audibleContextTime).toBeCloseTo(10 - 0.06, 6);
+	});
 	it("publishes final time after output latency and restarts from zero at EOF", async () => {
 		await engine.loadMusic(new Blob());
 		const play = engine.resumeOrSeekMusic(0.8);
@@ -315,5 +363,151 @@ describe("PCM engine lifecycle", () => {
 		expect(node.lastState.frame).toBe(0);
 		node.report();
 		await replay;
+	});
+});
+
+describe("scrubbing", () => {
+	/** Scrub commands without their timestamps, which must be present. */
+	const scrubCommands = (node: FakeNode) =>
+		node.commands.flatMap((command) => {
+			if (command.type !== "scrub") return [];
+			const { time, ...rest } = command.state;
+			expect(time).toEqual(expect.any(Number));
+			return [rest];
+		});
+
+	it("holds playback while dragging, follows the pointer, then resumes there", async () => {
+		await engine.loadMusic(new Blob());
+		const play = engine.play();
+		await flush();
+		const node = FakeNode.nodes[0];
+		node.report();
+		await play;
+		const seeked = vi.fn();
+		engine.addEventListener("music-seeked", seeked);
+
+		engine.beginScrub();
+		expect(node.lastState.playing).toBe(false);
+		engine.scrubTo(0.25);
+		engine.scrubTo(0.4);
+		expect(engine.musicCurrentTime).toBeCloseTo(0.4);
+		expect(seeked).toHaveBeenCalledTimes(2);
+		expect(scrubCommands(node)).toEqual([
+			{ active: true, frame: 250, preservesPitch: true },
+			{ active: true, frame: 400, preservesPitch: true },
+		]);
+
+		engine.endScrub();
+		expect(scrubCommands(node).slice(-1)[0]).toEqual({
+			active: false,
+			frame: 400,
+			preservesPitch: true,
+		});
+		expect(node.lastState).toMatchObject({ frame: 400, playing: true });
+		expect(engine.musicPlaying).toBe(true);
+	});
+
+	it("stays paused after a scrub that started paused", async () => {
+		await engine.loadMusic(new Blob());
+		const node = FakeNode.nodes[0];
+		engine.beginScrub();
+		engine.scrubTo(0.6);
+		engine.endScrub();
+		expect(node.lastState).toMatchObject({ frame: 600, playing: false });
+		expect(engine.musicCurrentTime).toBeCloseTo(0.6);
+	});
+
+	it("holds play pressed mid-drag until release, then starts there", async () => {
+		await engine.loadMusic(new Blob());
+		const node = FakeNode.nodes[0];
+		engine.beginScrub();
+		engine.scrubTo(0.3);
+		const voices = node.commands.filter((c) => c.type === "voice").length;
+		await engine.resumeOrSeekMusic();
+		expect(node.commands.filter((c) => c.type === "voice")).toHaveLength(
+			voices,
+		);
+		expect(engine.musicPlaying).toBe(true);
+		engine.scrubTo(0.6);
+		engine.endScrub();
+		await flush();
+		expect(node.lastState).toMatchObject({ frame: 600, playing: true });
+	});
+
+	it("cancels a held play when paused again mid-drag", async () => {
+		await engine.loadMusic(new Blob());
+		const node = FakeNode.nodes[0];
+		engine.beginScrub();
+		await engine.resumeOrSeekMusic();
+		engine.pauseMusic();
+		expect(engine.musicPlaying).toBe(false);
+		engine.scrubTo(0.6);
+		engine.endScrub();
+		await flush();
+		expect(node.lastState).toMatchObject({ frame: 600, playing: false });
+	});
+
+	it("drags silently when scrub audio is off and follows tape mode when pitch isn't kept", async () => {
+		await engine.loadMusic(new Blob());
+		const node = FakeNode.nodes[0];
+		engine.scrubAudio = false;
+		engine.beginScrub();
+		engine.scrubTo(0.3);
+		expect(scrubCommands(node)).toEqual([]);
+		engine.endScrub();
+		expect(node.lastState.frame).toBe(300);
+
+		engine.scrubAudio = true;
+		engine.preservesPitch = false;
+		engine.beginScrub();
+		engine.scrubTo(0.5);
+		expect(scrubCommands(node).slice(-1)[0]).toEqual({
+			active: true,
+			frame: 500,
+			preservesPitch: false,
+		});
+		engine.endScrub();
+	});
+
+	it("routes seeks during a drag to the scrub instead of restarting playback", async () => {
+		await engine.loadMusic(new Blob());
+		const node = FakeNode.nodes[0];
+		engine.beginScrub();
+		const voices = node.commands.filter((c) => c.type === "voice").length;
+		engine.seekMusic(0.7);
+		expect(node.commands.filter((c) => c.type === "voice")).toHaveLength(
+			voices,
+		);
+		expect(engine.musicCurrentTime).toBeCloseTo(0.7);
+		engine.endScrub();
+	});
+
+	it("shares the song with the worklet only when memory can be shared", async () => {
+		await engine.loadMusic(new Blob());
+		const copied = FakeNode.nodes[0].commands.find((c) => c.type === "init");
+		if (copied?.type !== "init" || !copied.scrub)
+			throw new Error("No scrub source");
+		expect(copied.scrub.channels[0].buffer).not.toBeInstanceOf(
+			SharedArrayBuffer,
+		);
+
+		vi.stubGlobal("crossOriginIsolated", true);
+		await engine.loadMusic(new Blob());
+		const init = FakeNode.nodes[1].commands.find((c) => c.type === "init");
+		if (init?.type !== "init" || !init.scrub)
+			throw new Error("No scrub source");
+		expect(init.scrub.channels[0].buffer).toBeInstanceOf(SharedArrayBuffer);
+		expect(init.scrub.sampleRate).toBe(1000);
+	});
+
+	it("scrubs its own copy when isolation is reported but SharedArrayBuffer is missing", async () => {
+		vi.stubGlobal("crossOriginIsolated", true);
+		vi.stubGlobal("SharedArrayBuffer", undefined);
+		await engine.loadMusic(new Blob());
+		const init = FakeNode.nodes[0].commands.find((c) => c.type === "init");
+		if (init?.type !== "init" || !init.scrub)
+			throw new Error("No scrub source");
+		expect(init.scrub.channels[0]).toBeInstanceOf(Float32Array);
+		expect(init.scrub.channels[0].length).toBeGreaterThan(0);
 	});
 });

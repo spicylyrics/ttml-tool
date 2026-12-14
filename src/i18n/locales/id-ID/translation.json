@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "Log perubahan & pembaruan",
     "viewCommits": "Lihat commit di GitHub"
+  },
+  "updatedToast": {
+    "message": "Diperbarui ke v{version}",
+    "seeChanges": "Lihat perubahan",
+    "setting": "Tampilkan perubahan setelah pembaruan",
+    "settingDesc": "Saat aplikasi pertama kali dibuka di versi baru, tampilkan pemberitahuan singkat dengan tautan ke log perubahan."
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "Perkecil jendela",
       "maximize": "Perbesar jendela",
+      "restore": "Pulihkan jendela",
       "close": "Tutup jendela"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, other {# baris belum diberi waktu}}",
     "jumpToUntimed": "Sinkronkan baris pertama yang belum diberi waktu"
+  },
+  "previewProblems": {
+    "count": "{count, plural, other {# kata punya masalah waktu}}",
+    "jump": "Pilih yang pertama",
+    "untimed": "Tanpa waktu di baris yang sudah diberi waktu",
+    "untimedLine": "Belum diberi waktu",
+    "endsBeforeStart": "Berakhir sebelum dimulai",
+    "startsBeforeLine": "Dimulai sebelum barisnya",
+    "endsAfterLine": "Berakhir setelah barisnya"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "Tambahkan penulis lagu",
-        "description": "Buka metadata dan pilih “Ambil penulis lagu dari Genius”, atau tambahkan satu nilai Penulis lagu untuk setiap nama asli. Panduan mendeteksi saat setidaknya satu tersimpan.",
-        "waiting": "Buka metadata dan tambahkan setidaknya satu nilai Penulis lagu yang tidak kosong."
+        "description": "Buka metadata dan pilih “Cari penulis lagu”, atau ketik nama asli setiap penulis lagu. Panduan mendeteksi saat setidaknya satu tersimpan.",
+        "waiting": "Buka metadata dan tambahkan setidaknya satu penulis lagu."
       },
       "export": {
         "title": "Ekspor TTML",
@@ -152,16 +167,21 @@
     "splitHint": "Menandai suku kata dengan pemisah kata, memakai pengaturan segmentasi dan pemisahan yang dipelajari. Perbaiki tanda di teks sebelum mengimpor.",
     "splitDone": "Suku kata ditandai. Periksa sebelum mengimpor.",
     "splitNothing": "Tidak ada yang perlu dipisahkan.",
+    "processNothing": "Tidak ada yang perlu diubah.",
+    "autoProcess": "Proses lirik saat ditempel atau dipilih",
+    "autoProcessed": "Lirik diproses.",
+    "undoProcess": "Urungkan",
     "restoreOriginal": "Pulihkan teks asli",
     "sectionsTitle": "Judul bagian",
     "sectionsFound": "{count, plural, other {# judul ditemukan}}",
     "makeSections": "Buat bagian",
-    "makeSectionsHint": "Setiap judul memulai bagian. Mengaktifkan Bagian Genius.",
+    "makeSectionsHint": "Setiap judul memulai bagian.",
     "removeHeaders": "Hapus",
     "removeHeadersHint": "Membuang baris judul dari lirik.",
+    "findSongwriters": "Tambahkan penulis lagu dari MusicBrainz dan Genius",
     "textFormat": "Format teks",
     "reviewSections": "Tinjau bagian",
-    "reviewHint": "Perbaiki kategori yang salah tebak. Warna, vokalis, dan catatan bisa diatur nanti dari menu bagian.",
+    "reviewHint": "Perbaiki jenis yang salah tebak. Anda bisa mengganti nama bagian nanti dengan mengklik namanya di editor.",
     "sectionLabel": "Label bagian",
     "sectionCategory": "Kategori bagian",
     "lowConfidence": "Kategori ditebak. Periksa kembali.",
@@ -181,8 +201,8 @@
       "emDashesHint": "Mengubah tanda hubung ganda dan yang berdiri sendiri menjadi tanda pisah panjang.",
       "splitHyphens": "Pisahkan kata bertanda hubung",
       "splitHyphensHint": "Memisahkan kata seperti mm-hmm setelah tanda hubung.",
-      "splitCjk": "Pisahkan karakter CJK",
-      "splitCjkHint": "Memisahkan teks Tionghoa, Jepang, dan Korea menjadi karakter dan di pergantian aksara.",
+      "splitCjk": "Pisahkan teks CJK",
+      "splitCjkHint": "Memisahkan bahasa Jepang per kata, Tionghoa dan Korea per karakter, dan teks saat aksaranya berganti.",
       "punctuationSpacing": "Rapikan tanda baca",
       "punctuationSpacingHint": "Satu spasi setelah koma, tanpa spasi sebelum tanda baca, dan tanda kutip tetap menempel pada katanya.",
       "collapseSpaces": "Gabungkan spasi",
@@ -210,7 +230,92 @@
       "dropped": "Tidak diimpor",
       "missingTranslation": "Terjemahan kosong",
       "missingRomanization": "Romanisasi kosong"
+    },
+    "search": {
+      "label": "Cari dan ganti",
+      "find": "Cari",
+      "replace": "Ganti dengan",
+      "matchCase": "Cocokkan huruf besar/kecil",
+      "wholeWord": "Seluruh kata",
+      "regex": "Gunakan pola (regex)",
+      "inSelection": "Hanya di pilihan",
+      "showList": "Tampilkan semua hasil",
+      "listLabel": "Hasil",
+      "rows": "Baris yang dicari",
+      "rowsAll": "Semua baris",
+      "rowsLyrics": "Hanya lirik",
+      "rowsTranslations": "Terjemahan dan romanisasi",
+      "previous": "Hasil sebelumnya",
+      "next": "Hasil berikutnya",
+      "toggleReplace": "Tampilkan ganti",
+      "close": "Tutup pencarian",
+      "replaceOne": "Ganti",
+      "replaceAll": "Ganti semua",
+      "replaceThis": "Ganti hasil ini",
+      "count": "{count, plural, other {# hasil}}",
+      "position": "{current} dari {count}",
+      "noMatches": "Tidak ada hasil",
+      "replaced": "{count, plural, other {# hasil diganti}}",
+      "invalid": "Pola tidak valid"
     }
+  },
+  "copyAsText": {
+    "menu": "Salin sebagai teks...",
+    "title": "Salin sebagai teks",
+    "description": "Salin lirik sebagai teks biasa, diatur sesuai tempat kamu menempelkannya.",
+    "textLabel": "Teks yang disalin",
+    "editHint": "Edit teksnya di sini sebelum menyalin jika perlu.",
+    "editedHint": "Mengubah pengaturan akan membuat ulang teks dan membuang editanmu.",
+    "style": "Gaya",
+    "styles": {
+      "plain": "Teks biasa",
+      "genius": "Genius",
+      "custom": "Kustom"
+    },
+    "headers": "Judul bagian",
+    "sectionGaps": "Baris kosong di antara bagian",
+    "voiceTags": "Miring dan tebal untuk penyanyi lain",
+    "background": "Vokal latar",
+    "backgroundOptions": {
+      "inline": "Setelah barisnya",
+      "inlineHint": "Dalam tanda kurung di akhir baris yang diiringinya",
+      "ownLine": "Di baris sendiri",
+      "ownLineHint": "Dalam tanda kurung di baris tersendiri",
+      "omit": "Jangan sertakan"
+    },
+    "lines": "Baris",
+    "linesOptions": {
+      "original": "Asli",
+      "translation": "Terjemahan",
+      "romanization": "Romanisasi"
+    },
+    "linesHint": "Setiap baris diganti, seperti halaman terjemahan Genius. Baris yang tidak punya tetap seperti semula.",
+    "keepOriginal": "Baris asli di atas setiap baris",
+    "copied": "Lirik disalin",
+    "copyFailed": "Tidak dapat menyalin lirik"
+  },
+  "editAsText": {
+    "menuItem": "Edit sebagai teks...",
+    "title": "Edit sebagai teks",
+    "description": "Edit seluruh lirik sebagai teks biasa. Kata yang tidak Anda ubah tetap mempertahankan timing-nya.",
+    "textLabel": "Teks lirik",
+    "toolsHint": "Proses lirik dan Pisahkan suku kata bekerja pada baris yang dipilih, atau pada semuanya jika tidak ada yang dipilih.",
+    "nothingToProcess": "Tidak ada yang perlu diubah.",
+    "summaryTitle": "Perubahan",
+    "unchanged": "{count, plural, other {# baris tidak berubah}}",
+    "edited": "{count, plural, other {# baris diedit}}",
+    "editedHint": "Timing dipertahankan jika katanya cocok.",
+    "moved": "{count, plural, other {# baris dipindah}}",
+    "added": "{count, plural, other {# baris ditambahkan}}",
+    "removed": "{count, plural, other {# baris dihapus}}",
+    "noChanges": "Belum ada perubahan.",
+    "droppedTimings": "{count, plural, other {# kata bertiming kehilangan timing-nya}}",
+    "lineNumber": "Baris {line}",
+    "more": "{count, plural, other {dan # lainnya}}",
+    "help": "Kata baru masuk tanpa timing. Baris yang hanya dipindah tetap mempertahankan timing-nya. Terapkan adalah satu langkah urungkan.",
+    "apply": "Terapkan",
+    "applied": "Teks diterapkan. Urungkan mengembalikannya dalam satu langkah.",
+    "failed": "Teks tidak dapat diterapkan. Periksa lalu coba lagi."
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Batal",
     "confirm": "Konfirmasi",
+    "delete": {
+      "title": "Hapus \"{name}\"?",
+      "description": "Tindakan ini tidak dapat dibatalkan.",
+      "confirm": "Hapus"
+    },
     "useMetadataName": {
       "title": "Gunakan nama dari metadata?",
       "description": "Gunakan \"{name}\" sebagai nama file?"
     },
     "newFile": {
       "title": "Mulai lirik baru?",
-      "description": "File saat ini memiliki perubahan yang belum disimpan. Jika dilanjutkan, perubahan ini akan hilang. Anda yakin ingin membuat file baru?"
+      "description": "File saat ini memiliki perubahan yang belum disimpan. Jika dilanjutkan, perubahan ini akan hilang. Anda yakin ingin membuat file baru?",
+      "descriptionLoaded": "Lirik yang terbuka akan ditutup. Mulai lirik baru?"
     },
     "untimedLyrics": {
       "title": "Lirik belum diberi waktu",
@@ -257,6 +368,12 @@
       "title": "Impor lirik baru?",
       "description": "File saat ini memiliki perubahan yang belum disimpan. Jika dilanjutkan, perubahan ini akan hilang. Anda yakin ingin mengimpor lirik?"
     },
+    "discardTextEdits": {
+      "title": "Buang perubahan Anda?",
+      "description": "Teks memiliki perubahan yang belum diterapkan. Jika ditutup sekarang, perubahan itu hilang.",
+      "discard": "Buang",
+      "keepEditing": "Lanjut mengedit"
+    },
     "noSongwriter": {
       "description": "Lagu ini belum memiliki penulis lagu. Tetap simpan?"
     },
@@ -265,31 +382,39 @@
       "description": "Ada perubahan yang belum disimpan. Jika Anda melanjutkan, perubahan ini akan hilang. Yakin ingin membuat proyek baru?"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "Judul bagian Genius ditemukan",
-      "dialogDesc": "Lirik Anda memiliki judul bagian seperti [Verse] dan [Chorus]. Aktifkan fitur eksperimental Bagian Genius untuk menggunakannya?",
-      "usageInfo": "Judul bagian akan tampil dengan gaya tersendiri di editor. Klik judul untuk memakai alat seperti Salin waktu sebelumnya dan Paskan ke penunjuk putar.",
-      "maybeLater": "Mungkin nanti",
-      "enableNow": "Aktifkan sekarang",
-      "title": "Bagian Genius",
-      "snapToPlayhead": "Paskan ke penunjuk putar",
-      "noPreviousFound": "Tidak ditemukan bagian sebelumnya yang cocok dan sudah diberi waktu.",
-      "noMatchingLines": "Tidak ada baris di bagian ini yang cocok dengan bagian sebelumnya, jadi tidak ada yang disalin.",
-      "copyPrevious": "Salin waktu sebelumnya"
+  "logoColor": {
+    "title": "Warna logo",
+    "description": "Pilih warna logo di bilah judul dan di layar sambutan panduan.",
+    "descriptionDesktop": "Pilih warna ikon jendela dan bilah tugas aplikasi, dan di Windows juga pintasan di desktop dan menu Start.",
+    "colorLabel": "Warna",
+    "customLabel": "Warna logo kustom",
+    "designNote": "Logo hanya tampil saat desain Spicy Lyrics aktif.",
+    "presets": {
+      "default": "Bawaan",
+      "defaultDesc": "Warna bawaan desain",
+      "lilac": "Lila",
+      "lilacDesc": "Dari logo v3",
+      "purple": "Ungu",
+      "purpleDesc": "Dari logo multiwarna",
+      "red": "Merah",
+      "redDesc": "Dari logo v0.9",
+      "gold": "Emas",
+      "green": "Hijau",
+      "blue": "Biru",
+      "white": "Putih",
+      "custom": "Kustom",
+      "customDesc": "Pilih warna apa saja"
     }
   },
   "common": {
     "close": "Tutup",
     "autoDetect": "Deteksi otomatis",
     "about": "Tentang",
-    "resultsFound": "{count, plural, other {Ditemukan # hasil}}",
     "cancel": "Batal",
     "save": "Simpan",
     "search": "Cari",
     "success": "Berhasil dipulihkan",
     "error": "Data rusak atau hilang",
-    "edit": "Edit",
     "apply": "Terapkan",
     "confirm": "Konfirmasi",
     "back": "Kembali",
@@ -297,7 +422,6 @@
     "time": "Waktu",
     "restore": "Pulihkan",
     "loading": "Memuat...",
-    "sync": "Sinkronkan",
     "remove": "Hapus",
     "clickToSet": "Klik untuk mengatur",
     "move": "Pindah",
@@ -306,6 +430,7 @@
     "preview": "Pratinjau"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik dan satu file audio sekaligus.",
     "createProjectPrompt": {
       "title": "Buat proyek?",
       "description": "Simpan audio dan lirik bersama-sama dalam folder proyek.",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "Pilih folder ruang kerja yang berisi proyek"
     }
+  },
+  "commandPalette": {
+    "title": "Palet perintah",
+    "placeholder": "Cari perintah dan pengaturan",
+    "noResults": "Tidak ada perintah atau pengaturan yang cocok",
+    "settingTag": "Preferensi",
+    "hint": "Tombol panah untuk berpindah, Enter untuk menjalankan, Esc untuk menutup",
+    "notRunnable": "Perintah tidak dapat dijalankan. Beri pintasan di Preferensi, lalu coba lagi.",
+    "menu": "Palet perintah...",
+    "shortcut": "Tampilan - Buka palet perintah",
+    "shortcutAlternate": "Tampilan - Buka palet perintah (pintasan alternatif)"
   },
   "projectsDialog": {
     "title": "Proyek",
@@ -378,10 +514,7 @@
       "newLyricLine": "Menambahkan baris kosong di akhir lirik.",
       "bgLyric": "Menandai baris yang dipilih sebagai vokal latar.",
       "duetLyric": "Menandai baris yang dipilih sebagai dinyanyikan oleh penyanyi kedua.",
-      "ignoreSync": "Tombol sinkronisasi melompati baris yang dipilih, jadi baris itu tidak diberi waktu.",
-      "romanizationLanguage": "Bahasa romanisasi",
-      "romanizationLanguageDesc": "Bahasa lirik yang dipilih. Deteksi otomatis cocok untuk sebagian besar lagu.",
-      "romanize": "Mengisi romanisasi untuk baris atau kata yang dipilih."
+      "ignoreSync": "Tombol sinkronisasi melompati baris yang dipilih, jadi baris itu tidak diberi waktu."
     },
     "editMode": {
       "multipleValues": "Beberapa nilai…",
@@ -389,23 +522,12 @@
       "showTranslation": "Tampilkan baris terjemahan",
       "showRomanization": "Tampilkan baris romanisasi",
       "showWordRomanizationInput": "Tampilkan romanisasi per kata",
-      "phonetic": {
-        "noSelection": "Silakan pilih baris atau kata terlebih dahulu",
-        "success": "Pelafalan berhasil diambil",
-        "error": "Gagal mengambil pelafalan"
-      },
       "romanization": {
         "section": "Romanisasi",
-        "info": {
-          "title": "Tentang romanisasi",
-          "canDo": "✓ Mendukung romaji Jepang, pinyin Mandarin, jyutping Kanton, dan romanisasi Korea, termasuk kanji.",
-          "cannotDo": "✗ Tidak menjamin kanji langka atau nama selalu benar. Hanya bahasa Tionghoa, Jepang, dan Korea; kesalahan kecil mungkin terjadi."
-        },
         "ja": "Jepang (romaji)",
         "zh": "Mandarin (pinyin)",
         "yue": "Kanton (jyutping)",
-        "ko": "Korea (romanisasi revisi)",
-        "autoFetch": "Romanisasikan"
+        "ko": "Korea (romanisasi revisi)"
       },
       "new": "Baru",
       "lyricLine": "Baris lirik",
@@ -433,9 +555,8 @@
       "mode": "Modus",
       "standard": "Standard",
       "timing": "Sinkronisasi",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "Mode lirik sederhana",
-      "forceLineRendering": "Tampilkan sinkronisasi per baris",
       "background": "Latar belakang",
       "backgroundAnimated": "Animasi",
       "backgroundColor": "Warna",
@@ -452,34 +573,22 @@
       "syncAdjustment": "Offset",
       "timeOffset": "Offset sinkronisasi",
       "commitOffset": "Offset tombol Berikutnya",
-      "syncLevel": "Sinkronkan per",
-      "syncLevelWord": "Kata",
-      "syncLevelLine": "Baris",
       "assistSettings": "Bantuan sinkronisasi",
-      "showTimestampUpdate": "Tampilkan perubahan penanda waktu",
       "touchSyncPanel": "Panel sinkronisasi sentuh",
       "bgLyricSync": "Baris vokal latar",
       "bgSyncInline": "Bersama baris utama",
       "bgSyncInlineDesc": "Sinkronkan setiap baris vokal latar tepat setelah baris utamanya.",
       "bgSyncSeparate": "Lewati saat sinkronisasi",
       "bgSyncSeparateDesc": "G dan H tetap di baris utama. Klik baris vokal latar untuk menyinkronkannya secara terpisah.",
-      "quickFixes": "Perbaikan cepat",
-      "manualTimestampEdit": "Edit penanda waktu manual",
       "doubleClickEdit": "Edit kata dengan klik dua kali",
       "displayOptions": "Opsi tampilan",
       "showTimestamps": "Tampilkan penanda waktu",
       "highlightActiveWord": "Sorot kata aktif",
-      "enableGlowAnimation": "Aktifkan animasi cahaya",
       "highlightErrors": "Sorot kesalahan",
       "showPerWordRomanization": "Tampilkan romanisasi per kata",
       "startSync": "Mulai",
       "continuousSync": "Berikutnya",
       "endSync": "Akhiri",
-      "manageQuickFixExclusions": {
-        "title": "Kelola pengecualian perbaikan cepat",
-        "description": "Tambahkan kata-kata untuk diabaikan dalam perbaikan cepat.",
-        "placeholder": "Masukkan kata untuk diabaikan"
-      },
       "playbackTracking": "Pelacakan",
       "autoScroll": "Gulir otomatis",
       "highlightActiveLine": "Sorot baris",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "Pertahankan pemutaran dan pusatkan baris aktif saat beralih antara tab Edit, Sinkronisasi, dan Pratinjau.",
       "volume": "Volume musik",
       "playbackRate": "Kecepatan putar",
+      "scrubAudio": "Dengar audio saat menyeret",
+      "scrubAudioDesc": "Memutar lagu di bawah playhead saat kamu menyeretnya di bilah audio atau spektrogram. Mengikuti Pertahankan nada.",
       "autosave": {
         "enable": "Aktifkan simpan otomatis",
         "enableDesc": "Menyimpan lirik beberapa detik setelah setiap perubahan dan menyimpan snapshot yang bisa dipulihkan lewat menu File.",
         "interval": "Simpan setiap (menit)",
         "intervalDesc": "Jeda minimum antar-snapshot. Perubahan terbaru tetap disimpan setelah setiap edit.",
         "limit": "Jumlah snapshot yang disimpan",
-        "limitDesc": "Jumlah snapshot yang disimpan untuk setiap lagu. Yang paling lama dihapus lebih dulu."
+        "limitDesc": "Jumlah snapshot yang disimpan untuk setiap lagu. Yang paling lama dihapus lebih dulu.",
+        "restoreAutomatically": "Pulihkan pekerjaan yang belum disimpan secara otomatis",
+        "restoreAutomaticallyDesc": "Lewati pertanyaan saat peluncuran dan buka kembali apa yang Anda miliki saat terakhir menutup dengan perubahan yang belum disimpan."
       },
-      "customBackground": "Latar belakang kustom",
       "customBackgroundDesc": "Pilih gambar sebagai latar belakang.",
       "customBackgroundPick": "Pilih gambar",
       "customBackgroundClear": "Hapus",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "Radius pemburaman",
       "customBackgroundBrightness": "Kecerahan",
       "customBackgroundEnabled": "Latar belakang telah diatur",
-      "customBackgroundManage": "Pengaturan",
       "discordRichPresence": "Discord Rich Presence",
       "discordRichPresenceDesc": "Bagikan detail proyek dan pemutaran yang dapat disesuaikan ke aplikasi desktop Discord.",
       "discordCustomize": "Sesuaikan status dan ketidakaktifan",
@@ -578,10 +689,22 @@
     "about": {
       "update": "Pembaruan",
       "newVersion": "Versi baru",
+      "checkForUpdates": "Periksa pembaruan",
+      "checking": "Memeriksa pembaruan...",
+      "upToDate": "Anda memiliki versi terbaru",
+      "checkFailed": "Tidak dapat memeriksa pembaruan. Periksa koneksi Anda dan coba lagi",
       "updateNow": "Perbarui sekarang",
       "downloading": "Mengunduh pembaruan...",
       "ready": "Pembaruan telah siap, mulai ulang aplikasi untuk menerapkan.",
       "restart": "Mulai ulang",
+      "betaUpdates": "Pembaruan beta",
+      "betaUpdatesDescription": "Dapatkan versi baru beberapa hari lebih awal untuk mencobanya dan melaporkan masalah. Jika dimatikan, versi Anda tetap sampai versi stabil berikutnya lebih baru.",
+      "downloadUpdateHint": "Salinan ini tidak bisa memperbarui dirinya sendiri. Unduh versi baru untuk sistem Anda dari halaman rilis.",
+      "openDownloadPage": "Buka halaman unduhan",
+      "aurUpdateHint": "Salinan ini dibangun dari AUR, jadi perbarui dengan AUR helper Anda.",
+      "readOnlyUpdateHint": "macOS menjalankan salinan ini dari lokasi hanya-baca, seperti image disk, sehingga tidak bisa memperbarui dirinya sendiri. Di Finder, pindahkan aplikasi ke folder Aplikasi dan buka dari sana.",
+      "installFailed": "Gagal memasang pembaruan. Coba lagi, atau unduh dari halaman rilis.",
+      "retryUpdate": "Coba lagi",
       "websiteUpdate": "Pembaruan situs web",
       "websiteUpdateDescription": "Muat ulang situs web untuk mendapatkan versi terbaru.",
       "forceRefresh": "Paksa penyegaran",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "Editor tampilan",
-        "labelDesc": "Sederhana berisi tema, latar, skala, dan font. Lanjutan mengatur setiap warna, jarak, dan urutan panel.",
-        "basic": "Tata letak sederhana",
-        "advanced": "Tata letak lanjutan",
         "none": "Tidak ada",
         "image": "Gambar",
         "gradient": "Gradien"
       },
       "design": {
-        "title": "Desain Spicy Lyrics",
-        "description": "Tampilan gelap bernuansa lavender dan huruf Geist dari bagian lain Spicy Lyrics. Selalu gelap, jadi matikan untuk mengikuti mode terang atau gelap sistem.",
-        "accentNote": "Desain Spicy Lyrics punya warna aksen lavender sendiri. Aktifkan warna aksen kustom untuk memakai warna lain.",
-        "legacyDarkThemeNote": "Tidak berpengaruh selama desain Spicy Lyrics aktif.",
-        "fontNote": "Geist, dari desain Spicy Lyrics"
+        "legacyDarkThemeNote": "Tidak berpengaruh selama desain Spicy Lyrics aktif."
+      },
+      "effects": {
+        "title": "Efek visual",
+        "description": "Ringan menghapus blur, cahaya, animasi dialog, dan latar pratinjau yang bergerak, agar aplikasi tetap mulus di tempat efek tersebut lambat digambar. Ini juga mematikan blur kaca.",
+        "auto": "Otomatis",
+        "full": "Penuh",
+        "lite": "Ringan",
+        "autoLite": "Memakai Ringan, karena Linux menggambar efek ini dengan lambat.",
+        "autoFull": "Memakai Penuh."
       },
       "presets": {
         "missingBackground": "Gambar latar preset ini tidak tersedia di perangkat ini. Gambar saat ini dipertahankan.",
-        "title": "Preset tampilan",
-        "namePlaceholder": "Nama tema…",
         "save": "Simpan saat ini",
-        "empty": "Belum ada preset yang disimpan.",
-        "active": "Aktif",
-        "load": "Terapkan preset",
         "delete": "Hapus preset"
       },
-      "theme": "Tema",
       "useCustomAccent": "Warna aksen kustom",
-      "useCustomAccentDesc": "Pilih warna aksen Anda sendiri.",
-      "glass": "Efek kaca",
+      "useSystemAccent": "Ikuti warna aksen sistem",
       "glassBlur": "Intensitas efek kaca",
       "glassBlurDesc": "Sesuaikan pemburaman latar belakang elemen berefek kaca.",
+      "glassNeedsBackground": "Perlu latar belakang kustom",
+      "glassLite": "Mati saat efek visual diatur ke Ringan",
+      "groups": {
+        "look": "Tampilan",
+        "fineTune": "Penyesuaian halus",
+        "fineTuneDesc": "Warna dan ukuran untuk setiap bagian aplikasi",
+        "text": "Teks",
+        "editor": "Editor",
+        "playback": "Pemutaran",
+        "window": "Jendela",
+        "resetFineTune": "Atur ulang penyesuaian halus",
+        "accent": "Warna aksen",
+        "more": "Lainnya"
+      },
+      "swatch": {
+        "default": "Bawaan",
+        "hex": "Warna hex"
+      },
+      "fontPicker": {
+        "default": "Bawaan",
+        "sans": "Sans sistem",
+        "serif": "Serif sistem",
+        "mono": "Mono sistem",
+        "search": "Cari atau ketik nama font...",
+        "empty": "Tidak ada font yang cocok",
+        "useTyped": "Gunakan \"{name}\"",
+        "removeImport": "Hapus font yang diimpor"
+      },
+      "looks": {
+        "classic": "Klasik",
+        "followsSystem": "Mengikuti sistem",
+        "custom": "Kustom",
+        "yours": "Milik Anda",
+        "namePlaceholder": "Nama",
+        "options": "Opsi untuk {name}",
+        "applied": "{name} diterapkan"
+      },
+      "accentNames": {
+        "red": "Merah",
+        "orange": "Oranye",
+        "amber": "Kuning amber",
+        "grass": "Hijau",
+        "teal": "Hijau toska",
+        "blue": "Biru",
+        "indigo": "Nila",
+        "violet": "Ungu",
+        "pink": "Merah muda",
+        "gray": "Abu-abu"
+      },
       "background": "Latar belakang",
-      "backgroundDesc": "Tampilkan gambar atau gradien di belakang aplikasi.",
-      "useCustomGradient": "Warna gradien kustom",
-      "useCustomGradientDesc": "Hasilkan gradien dari satu warna.",
-      "syncGradientToAccent": "Sinkronkan warna pertama dengan aksen",
       "addGradientColor": "Tambahkan warna",
+      "gradientPresets": "Preset",
+      "gradientColors": "Warna",
+      "gradientColor": "Warna {n}",
       "gradientType": "Jenis gradien",
       "type": {
         "linear": "Linier",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "Opasitas gradien",
       "gradientSize": "Skala gradien",
-      "gradientPositionSettings": "Pusat & sudut",
       "gradientCenterX": "Pusat X (horizontal)",
       "gradientCenterY": "Pusat Y (vertikal)",
       "gradientAngle": "Sudut",
       "font": "Font aplikasi",
-      "currentFont": "Font saat ini",
-      "changeFont": "Ubah font…",
       "advanced": {
         "resetToDefault": "Setel ulang ke bawaan",
-        "projectColors": "Warna proyek",
         "primaryText": "Warna teks utama",
-        "primaryTextDesc": "Ganti warna teks utama di seluruh aplikasi.",
         "secondaryText": "Warna teks tambahan",
-        "workspace": "Tema ruang kerja",
         "titlebarBackground": "Latar bilah judul",
-        "sidebarBackground": "Latar bilah sisi",
-        "activeItemHighlight": "Sorotan item aktif",
-        "menuHoverColor": "Warna menu saat ditunjuk",
-        "editor": "Tata letak editor",
         "editorCanvas": "Area editor",
         "activeLineHighlight": "Sorotan baris aktif",
         "lineHoverEffect": "Efek baris saat ditunjuk",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "Ruang dalam kartu kata (H)",
         "legacySpaceLabels": "Label spasi lama",
         "legacySpaceLabelsDesc": "Tampilkan “Space ×N” alih-alih sel spasi kosong yang ringkas.",
-        "audioVisuals": "Pemutaran & visual",
         "audioBarColor": "Warna bilah audio",
         "audioBarText": "Teks bilah audio",
         "waveformInactive": "Gelombang belum diputar",
         "waveformProgress": "Gelombang sudah diputar",
-        "global": "Sistem desain global",
         "legacyDarkTheme": "Tema gelap klasik",
         "legacyDarkThemeDesc": "Gunakan palet gelap yang lebih terang dari sebelum desain ulang Intonated Black.",
-        "masterResetNote": "Setel ulang semua penyesuaian lanjutan di halaman ini.",
-        "resetMaster": "Atur ulang semua pengaturan lanjutan",
         "scrollbarThumb": "Pegangan bilah gulir",
-        "dialogBackground": "Latar dialog",
-        "dialogBorder": "Garis tepi dialog",
         "globalBorderRadius": "Radius sudut global",
         "globalBorderWidth": "Ketebalan garis tepi global",
         "shadowIntensity": "Intensitas bayangan",
@@ -685,10 +834,8 @@
         "translationText": "Teks terjemahan",
         "geniusHeaderColor": "Warna judul bagian Genius"
       },
-      "secondaryDesc": "Terjemahan dan metadata.",
       "layout": {
         "title": "Tata letak aplikasi",
-        "order": "Urutan elemen",
         "orderDesc": "Seret untuk mengurutkan ulang elemen. Beberapa posisi mungkin dibatasi.",
         "titlebar": "Bilah judul",
         "ribbonbar": "Bilah alat (pita)",
@@ -696,7 +843,7 @@
         "audio": "Kontrol audio"
       },
       "fontImportSuccess": "Font diimpor",
-      "fontLibrary": "Pustaka font",
+      "fontImportFailed": "Font tidak bisa diimpor",
       "fontWeight": "Ketebalan font",
       "weight": {
         "regular": "Normal",
@@ -712,7 +859,6 @@
       "defaultFonts": "Susunan font standar",
       "systemFonts": "Font sistem",
       "googleFonts": "Pustaka Google Fonts",
-      "fontDialogDescription": "Pilih font standar, font sistem, atau dari pustaka Google Fonts.",
       "interfaceScale": "Skala antarmuka",
       "interfaceScaleDesc": "Pilih skala, lalu terapkan. Anda juga bisa memakai Ctrl/Cmd +, -, atau 0.",
       "resetTitle": "Setel ulang tema",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, other {# nilai tersimpan}}",
         "keybindings": "{count, plural, other {# pintasan}}",
-        "assetsSet": "Gambar latar kustom diatur",
         "assetsNone": "Tidak ada aset kustom",
         "presetsCount": "{count, plural, other {# preset}}",
         "backgroundSet": "Latar belakang kustom",
@@ -783,9 +928,7 @@
       "exportTitle": "Ekspor",
       "exportDesc": "Simpan pengaturan dan data Anda ke file yang dapat Anda pulihkan nanti atau pindahkan ke perangkat lain.",
       "exportButton": "Ekspor cadangan",
-      "previewToggle": "Pratinjau konten",
       "previewLoading": "Memuat pratinjau…",
-      "previewEmpty": "Tidak ada yang dipilih untuk dipratinjau",
       "previewCategoryEmpty": "Tidak ada yang bisa diekspor dalam kategori ini",
       "previewMore": "+{count} lagi",
       "previewTotal": "Perkiraan ukuran keseluruhan",
@@ -806,7 +949,8 @@
       "palette": "Palet warna",
       "paletteCustom": "Kustom",
       "gradientEditorDesc": "Posisi 0.0 menunjukkan bagian paling pelan, dan 1.0 paling keras. Warna lebih cerah di posisi lebih tinggi biasanya paling jelas.",
-      "addStop": "Tambah titik warna"
+      "addStop": "Tambah titik warna",
+      "stopPosition": "Posisi titik warna"
     },
     "preview": {
       "vsync": "Pratinjau mulus (setiap frame)"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "Tampilkan kolom romanisasi pada setiap kata.",
       "showTimestampsDesc": "Tampilkan waktu mulai dan akhir pada setiap kata.",
       "highlightActiveWordDesc": "Sorot kata yang sedang diputar.",
-      "enableGlowAnimationDesc": "Isi setiap kata dengan cahaya saat diputar.",
       "showPerWordRomanizationDesc": "Tampilkan romanisasi setiap kata di bawahnya.",
       "previewPanelDesc": "Tampilkan pratinjau lirik langsung di samping daftar kata.",
       "bgLyricSyncDesc": "Cara G dan H menangani baris vokal latar saat sinkronisasi.",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "Tampilkan baris terjemahan di pratinjau.",
       "previewShowRomanDesc": "Tampilkan romanisasi di pratinjau.",
       "simpleLyricsDesc": "Tiru mode Simple Lyrics di Spicy Lyrics, dengan animasi kata yang lebih tenang.",
-      "forceLineRenderingDesc": "Tampilkan setiap baris di pratinjau Spicy sebagai sinkron per baris, tanpa waktu per kata.",
       "instantFadeDesc": "Hapus sorotan kata segera setelah selesai, bukan memudarkannya perlahan.",
       "timingOverviewAutoScrollDesc": "Jaga ikhtisar waktu tetap tergulir ke posisi pemutaran.",
       "vsyncDesc": "Perbarui pratinjau Standard dan Toxi setiap frame, bukan sekitar 30 kali per detik. Lebih mulus, tetapi memakai lebih banyak CPU.",
       "showFpsDesc": "Tampilkan penghitung frame rate di pratinjau.",
-      "syncLevelDesc": "Kata: beri waktu setiap kata. Baris: beri waktu seluruh baris dan sebarkan kata secara merata sebagai waktu awal yang bisa disempurnakan di spektrogram.",
       "previewModeDesc": "Pilih pratinjau yang ditampilkan tab Pratinjau.",
       "spicyBackgroundDesc": "Apa yang tampil di belakang pratinjau Spicy.",
-      "fadeWidthDesc": "Seberapa lembut tepi sorotan saat kata terisi di pratinjau Standard dan Toxi."
+      "fadeWidthDesc": "Seberapa lembut tepi sorotan saat kata terisi di pratinjau Standard dan Toxi.",
+      "spicyPreviewOffset": "Offset pratinjau Spicy",
+      "spicyPreviewOffsetDesc": "Milidetik pratinjau Spicy berjalan lebih cepat dari suara. Ekstensi Spicy Lyrics berjalan sekitar 100 ms lebih cepat, jadi 100 membuat pratinjau terlihat sama."
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "Kronologis",
     "orderTextual": "Urutan teks"
   },
+  "joinSplitWords": {
+    "label": "Gabungkan kata terpisah",
+    "description": "Tampilkan kata yang dinyanyikan per bagian sebagai satu kata jika bagian-bagiannya selaras, seperti pengaturan Join Split Words di Spicy Lyrics."
+  },
   "topBar": {
     "modeBtns": {
       "edit": "Edit",
@@ -869,6 +1016,7 @@
       "previewDesc": "Putar lirik seperti yang akan dilihat pendengar."
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "Urungkan",
       "redo": "Ulangi",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "Salin TTML ke clipboard",
       "file": "File",
       "helpDoc": "Panduan TTML",
+      "reportProblem": "Laporkan masalah...",
+      "suggestSomething": "Sarankan sesuatu...",
       "help": "Bantuan",
       "segmentationTools": "Segmentasi",
       "autoSegment": "Segmentasi otomatis…",
       "advancedSegment": "Segmentasi lanjutan…",
       "learnedSplits": "Pemisahan yang dipelajari…",
       "syncLineTimestamps": "Sesuaikan baris dengan waktu katanya",
-      "ttmlChecklist": "Daftar periksa TTML",
+      "ttmlChecklist": "Lagu untuk disinkronkan",
       "tool": "Alat",
       "importLyric": {
         "import": "Impor lirik..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "Sinkronkan di posisi mouse",
       "changelog": "Log perubahan & pembaruan",
-      "projects": "Proyek"
+      "projects": "Proyek",
+      "keyboardShortcuts": "Pintasan keyboard"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "{count, plural, other {Hapus # kata}}",
     "bgLyric": "Baris vokal latar",
     "duetLyric": "Baris duet",
+    "lineRole": "Peran baris",
     "moveLineToPlayhead": "Pindahkan baris ke penunjuk putar",
     "copyTimingsTo": "Salin waktu ke…",
     "cancelCopyTimings": "Batalkan penyalinan waktu",
@@ -977,8 +1129,7 @@
     "splitWord": "Pisahkan kata…",
     "autoSegmentWords": "{count, plural, other {Segmentasi otomatis # kata}}",
     "autoSegmentWordsNothing": "Tidak ada yang bisa dipisahkan pada kata terpilih.",
-    "noSyllablesFound": "Tidak ada suku kata untuk dipisahkan.",
-    "splitIntoSyllables": "Pisahkan menjadi suku kata (romanisasi)",
+    "replace": "Ganti",
     "replaceWord": "Ganti kata…",
     "replaceRomanization": "Ganti romanisasi…",
     "combineWords": "Gabungkan kata",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "Cari pengaturan",
     "clearSearch": "Hapus pencarian",
-    "noSearchResults": "Tidak ada kategori yang cocok",
+    "matchCount": "Pengaturan yang cocok: {count}",
+    "noResults": "Tidak ada pengaturan yang cocok dengan \"{query}\"",
+    "noResultsDesc": "Coba kata lain, atau hapus pencarian.",
     "title": "Preferensi",
     "common": {
       "latencyTest": "Tes latensi audio/input"
     },
     "keybindings": {
+      "clearWordTiming": "Pengaturan waktu - Hapus stempel waktu kata/suku kata",
+      "sectionRename": "Bagian - Ganti nama",
+      "sectionStartHere": "Bagian - Mulai bagian di sini",
+      "sectionApplyTimings": "Bagian - Terapkan pewaktuan dari...",
+      "sectionSnapToPlayhead": "Bagian - Paskan ke penunjuk putar",
+      "sectionMergePrevious": "Bagian - Gabungkan dengan sebelumnya",
+      "sectionRemove": "Bagian - Hapus judul (pertahankan lirik)",
       "newFile": "File baru",
       "openFile": "Buka file",
       "saveFile": "Simpan file",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "Ulangi (pintasan alternatif)",
       "selectAll": "Pilih semua",
       "unselectAll": "Batalkan semua pilihan",
+      "findInLyrics": "Cari di lirik",
+      "replaceInLyrics": "Ganti di lirik",
       "deleteSelection": "Hapus pilihan",
       "autoSegment": "Segmentasi otomatis cepat",
       "autoSegmentDialog": "Segmentasi otomatis…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "Sinkronisasi - Pindah ke kata sebelumnya dan putar",
       "moveNextWordAndPlay": "Sinkronisasi - Pindah ke kata berikutnya dan putar",
       "syncStart": "Sinkronisasi - Mulai",
-      "syncNext": "Sinkronisasi - Berikutnya",
+      "syncNext": "Sinkronisasi - Akhiri kata dan mulai berikutnya",
       "syncEnd": "Sinkronisasi - Akhiri",
       "toggleWordHighlight": "Sinkronisasi - Alihkan sorotan kata aktif",
       "urbanDictionary": "Edit - Cari di Urban Dictionary",
       "urbanDictionarySync": "Sinkronisasi - Cari di Urban Dictionary",
       "moveFirstWordAndPlay": "Sinkronisasi - Pindah ke kata pertama dan putar",
       "moveLastWordAndPlay": "Sinkronisasi - Pindah ke kata terakhir dan putar",
+      "nudgeEarlier": "Sinkronisasi - Geser awal lebih awal",
+      "nudgeLater": "Sinkronisasi - Geser awal lebih lambat",
+      "nudgeEndEarlier": "Sinkronisasi - Geser akhir lebih awal",
+      "nudgeEndLater": "Sinkronisasi - Geser akhir lebih lambat",
       "playPause": "Pemutaran - Putar/jeda",
-      "seekForward": "Pemutaran - Maju 5 detik",
-      "seekBackward": "Pemutaran - Mundur 5 detik",
+      "seekForward": "Pemutaran - Maju",
+      "seekBackward": "Pemutaran - Mundur",
       "volumeUp": "Pemutaran - Naikkan volume",
       "volumeDown": "Pemutaran - Turunkan volume",
       "playbackRateUp": "Pemutaran - Tingkatkan kecepatan",
       "playbackRateDown": "Pemutaran - Kurangi kecepatan",
       "playbackRateReset": "Pemutaran - Setel ulang kecepatan",
       "duplicatePaste": "Edit - Gandakan di penunjuk putar",
-      "auditionSelectionBefore": "Spektrogram - Putar pilihan (+0,5 dtk sebelum)",
-      "auditionSelection": "Spektrogram - Putar pilihan",
-      "auditionSelectionAfter": "Spektrogram - Putar pilihan (+0,5 dtk sesudah)",
+      "auditionSelectionBefore": "Putar pilihan (+0,5 dtk sebelum)",
+      "auditionSelection": "Putar pilihan",
+      "auditionSelectionAfter": "Putar pilihan (+0,5 dtk sesudah)",
       "cancelTimelineEditing": "Spektrogram - Batalkan pengeditan linimasa",
+      "exportTtml": "Ekspor lirik: TTML",
+      "exportLrc": "Ekspor lirik: LRC",
+      "exportEslrc": "Ekspor lirik: ESLRC",
+      "exportQrc": "Ekspor lirik: QRC",
+      "exportYrc": "Ekspor lirik: YRC",
+      "exportLys": "Ekspor lirik: Lyricify Syllable",
+      "exportAss": "Ekspor lirik: Subtitle ASS",
+      "newLyricLine": "Baris lirik baru",
+      "advancedRibbonControls": "Kontrol pita lanjutan",
       "resetDefault": "Setel ulang ke bawaan",
       "clear": "Hapus",
       "unbound": "Belum diatur",
@@ -1051,33 +1226,69 @@
         "View": "Tampilan",
         "Sync": "Sinkronisasi",
         "Audio": "Audio",
-        "Spectrogram": "Spektrogram"
+        "Spectrogram": "Spektrogram",
+        "Tools": "Alat",
+        "Help": "Bantuan",
+        "Preview": "Pratinjau"
       },
-      "autoSegmentOptions": "Segmentasi otomatis",
-      "autoSegmentDoublePress": "Perlu tekan dua kali",
-      "autoSegmentDoublePressDesc": "Jalankan segmentasi otomatis cepat hanya saat pintasannya ditekan dua kali dengan cepat."
+      "showAll": "Tampilkan aksi tanpa tombol"
     },
     "tab": {
       "common": "Umum",
       "appearance": "Penampilan",
-      "audio": "Audio",
-      "keybindings": "Pintasan",
-      "spectrogram": "Spektrogram",
+      "editing": "Pengeditan",
+      "syncing": "Sinkronisasi",
+      "preview": "Pratinjau",
+      "audioSpectrogram": "Audio & spektrogram",
+      "importFiles": "Impor & file",
       "backup": "Cadangan",
-      "editor": "Editor & sinkronisasi",
-      "files": "File & penyimpanan"
-    },
-    "page": {
-      "generalDesc": "Bahasa, privasi, dan perilaku seluruh aplikasi.",
-      "editorDesc": "Input waktu, perilaku sinkronisasi, dan petunjuk visual.",
-      "filesDesc": "Pembersihan impor, riwayat simpan otomatis, dan cadangan portabel.",
-      "audioDesc": "Pemutaran, ekualiser, dan tampilan spektrogram."
+      "keybindings": "Pintasan",
+      "changelog": "Log perubahan"
     }
+  },
+  "keyboardView": {
+    "title": "Keyboard",
+    "search": "Cari aksi",
+    "searchResults": "{count, plural, =0 {Tidak ada aksi yang cocok} other {# aksi cocok}}",
+    "layout": "Tata letak keyboard",
+    "layoutAuto": "Otomatis",
+    "layoutDetected": "Terdeteksi: {layout}",
+    "layoutUnavailable": "Tata letak tidak dapat dideteksi di sini, jadi QWERTY ditampilkan",
+    "layerHint": "Klik tombol pengubah, seperti Shift, untuk melihat pintasan yang memakainya.",
+    "category": {
+      "sync": "Sinkronisasi",
+      "edit": "Edit",
+      "playback": "Pemutaran",
+      "navigation": "Navigasi"
+    },
+    "free": "Kosong",
+    "keyFree": "{key}: kosong",
+    "keyActions": "{key}: {actions}",
+    "modifierLayer": "Tampilkan pintasan dengan {key}",
+    "freeKey": "Belum ada yang memakai {key}.",
+    "assignLabel": "Aksi",
+    "assignPlaceholder": "Pilih aksi...",
+    "assign": "Tambahkan ke {key}",
+    "changeKey": "Ganti tombol",
+    "addKey": "Tambah tombol kedua",
+    "removeKey": "Hapus {key}",
+    "duplicateKey": "Tombol itu sudah dipakai untuk aksi ini.",
+    "doublePress": "Tekan dua kali untuk menjalankan",
+    "doublePressDesc": "Hanya berjalan saat tombolnya ditekan dua kali dengan cepat.",
+    "seekStep": "Lompat sejauh",
+    "seekStepDesc": "Seberapa jauh setiap tekanan melompat. Tahan tombol untuk terus melompat.",
+    "seekStepUnit": "dtk",
+    "nudgeStep": "Geser sebesar",
+    "nudgeStepDesc": "Seberapa jauh setiap tekanan menggeser awal atau akhir kata yang dipilih, atau baris yang dipilih di mode Edit. Shift menggeser 10 kali lebih jauh, Alt 1 md.",
+    "nudgeStepUnit": "md",
+    "otherLayers": "Juga di tombol ini",
+    "closePanel": "Tutup"
   },
   "autoSegmentApplied": "Disegmentasi otomatis dengan {engine}",
   "error": {
     "unsupportedFileFormat": "Format file tidak didukung: {ext}",
     "openFileFailed": "Gagal membuka file",
+    "noLyricsInFile": "Tidak ada lirik di {name}",
     "linkedProjectInvalidPath": "File yang dipilih tidak dapat ditautkan. Pilih file .ttml dan file audio di drive lokal. Berbagi jaringan tidak didukung.",
     "linkedProjectBackupFailed": "Tidak dapat mencadangkan file TTML asli, sehingga tidak ditimpa",
     "linkedProjectNoBackup": "Tidak ada cadangan yang ditemukan untuk proyek ini",
@@ -1130,11 +1341,23 @@
     "volume": "Volume",
     "playbackRate": "Kecepatan putar",
     "preservesPitch": "Pertahankan nada",
-    "clickToLoadMusic": "Klik ikon musik untuk memuat audio",
+    "audioMenu": "Audio dan pemutaran",
+    "loadedAudio": "Audio dimuat",
+    "replaceAudio": "Ganti",
+    "resetSpeed": "Kembalikan ke 1×",
     "playPause": "Putar / jeda musik",
     "expandSpectrogram": "Perluas / ciutkan spektrogram"
   },
   "latencyTestDialog": {
+    "invalidOffset": "Masukkan offset dalam milidetik bulat",
+    "precision": "Rata-rata kesalahan absolut: {error} ms ({count} ketukan)",
+    "recommendationProgress": "Ketuk setidaknya 20 kali untuk rekomendasi ({count}/20)",
+    "recommendedOffset": "Offset sinkronisasi yang disarankan: {offset} ms",
+    "tryRecommendation": "Coba offset yang disarankan",
+    "trialOffsetHint": "Perubahan tetap di dialog ini sampai Anda menyimpan offset",
+    "saveOffset": "Simpan offset",
+    "useOffset": "Gunakan offset sinkronisasi",
+    "offsetNotice": "Hasil mencakup offset sinkronisasi Anda sebesar {offset} ms.",
     "title": "Tes latensi",
     "latencyDisplay": {
       "fastest": "Tercepat",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "Gagal mengambil penulis lagu",
-      "noSongwriters": "Tidak ada informasi penulis lagu untuk lagu ini",
-      "findingRealName": "Menemukan nama asli untuk {name} ({current}/{total})...",
-      "success": "Penulis lagu berhasil diambil dari Genius",
       "setupTitle": "Token akses Genius",
       "setupDesc": "Untuk mengambil penulis lagu, tambahkan token akses Genius Anda (disebut Client Access Token oleh Genius). Anda dapat membuatnya di portal pengembang ",
       "setupDescEnd": ".",
       "keyPlaceholder": "Tempel token akses Genius Anda",
-      "button": "Ambil penulis lagu dari Genius",
-      "tryFindRealNames": "Cari nama asli (resmi)",
       "searchError": "Pencarian gagal: {error}",
       "fetchError": "Tidak dapat mengambil lirik: {error}",
       "noLyricsError": "Tidak ada lirik untuk diimpor.",
       "howToGetKey": "Cara mendapatkan token akses Genius"
     },
-    "openLink": "Buka tautan",
-    "duplicateMsg": "Ada nilai metadata yang duplikat",
-    "addValue": "Tambah",
     "builtinOptions": {
       "musicName": "Judul lagu",
       "artists": "Artis",
-      "artistsInvalidMsg": "Tambahkan satu entri per artis, jangan pisahkan nama dengan koma atau garis miring. Abaikan jika tanda tersebut memang bagian dari nama artis.",
-      "songwriter": "Penulis lagu",
-      "songwriterInvalidMsg": "Tambahkan satu entri per penulis lagu, jangan pisahkan nama dengan koma atau garis miring.",
       "album": "Album",
       "coverArt": "URL gambar sampul"
     },
-    "title": "Metadata",
-    "key": "Kunci",
-    "value": "Nilai",
-    "empty": "Tidak ada metadata",
+    "title": "Edit metadata",
+    "description": "Detail lagu yang disimpan di file TTML.",
+    "songwriters": "Penulis lagu",
+    "songwritersReady": "Siap untuk Spicy Lyrics",
+    "songwritersNeeded": "Diperlukan untuk Spicy Lyrics",
+    "addName": "Tambahkan nama...",
+    "artistsHint": "Sesuai kredit di layanan streaming. Satu nama per artis.",
+    "songDetails": "Detail lagu (opsional)",
+    "songDetailsHint": "Dipakai untuk nama file, daftar proyek, dan status Discord. Spicy Lyrics tidak memerlukannya.",
+    "otherFields": "{count, plural, =0 {Kolom kustom} other {Kolom kustom (#)}}",
+    "otherFieldsHint": "Nilai tambahan yang disimpan di file. Spicy Lyrics tidak memakainya, jadi kebanyakan lagu tidak memerlukannya.",
+    "addValue": "Tambahkan nilai...",
+    "removeField": "Hapus {key}",
     "addKeyValue": "Tambah kolom",
-    "customKey": "Kolom kustom",
-    "addPresets": "Tambah semua kolom standar",
-    "clear": "Kosongkan"
+    "customKey": "Nama kolom",
+    "clear": "Hapus semua...",
+    "clearTitle": "Hapus semua metadata?",
+    "clearDescription": "Ini mengosongkan semua kolom, termasuk penulis lagu dan kolom lain.",
+    "clearConfirm": "Hapus semua",
+    "done": "Selesai"
+  },
+  "nameList": {
+    "editName": "Edit {name}",
+    "removeName": "Hapus {name}",
+    "looksLikeSeveral": "{count, plural, other {Ini tampak seperti # nama dalam satu.}}",
+    "split": "{count, plural, other {Pisahkan jadi # nama}}"
+  },
+  "songwriterFinder": {
+    "open": "Cari penulis lagu",
+    "title": "Cari penulis lagu",
+    "description": "Mencari kredit penulisan lagu di Genius dan MusicBrainz.",
+    "tokenWhy": "Dengan token, pencarian juga memeriksa Genius. MusicBrainz bisa tanpa token.",
+    "addToken": "Tambahkan token Genius",
+    "songTitle": "Judul lagu",
+    "artist": "Artis",
+    "pickSong": "Pilih lagu yang sedang kamu sinkronkan.",
+    "startTitle": "Cari lagunya",
+    "startHint": "Masukkan judul dan artis untuk melihat siapa penulisnya.",
+    "noSongs": "Tidak ada lagu ditemukan",
+    "noSongsHint": "Periksa ejaan, atau cari dengan judul saja.",
+    "notThisSong": "Bukan lagu ini?",
+    "lookingUp": "Mencari penulis lagu...",
+    "foundOn": "Ditemukan di {sources}.",
+    "and": " dan ",
+    "sourceEmpty": "{source} tidak punya kredit untuk lagu ini.",
+    "sourceFailed": "{source} tidak merespons.",
+    "checkNames": "Periksa nama-nama sebelum menambahkannya.",
+    "noCredits": "Tidak ada penulis lagu ditemukan",
+    "manualGuide": "Cari secara manual",
+    "alreadyAdded": "Sudah ditambahkan",
+    "creditedAs": "Dikreditkan sebagai {name}.",
+    "legalName": "Nama asli: {name}.",
+    "useCredited": "Pakai nama kredit",
+    "useLegal": "Pakai nama asli",
+    "oneSource": "Hanya satu sumber yang mencantumkan nama ini.",
+    "add": "{count, plural, =0 {Tambahkan penulis lagu} other {Tambahkan # penulis lagu}}",
+    "added": "{count, plural, other {# penulis lagu ditambahkan}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "Buka panduan penulis lagu"
   },
   "lrclib": {
     "placeholder": "Judul lagu dan artis…",
-    "notFound": "Hasil tidak ditemukan, silakan coba ganti kata kunci",
-    "noResult": "Ketik lagu atau artis untuk mencari",
     "matchesAudio": "Cocok dengan audio Anda"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "Terapkan {applied} dari {total} set waktu dari sini",
     "timingsApplied": "{count, plural, other {Waktu diterapkan ke # baris.}}",
     "partialTimingCopy": "Hanya {applied} dari {total} waktu sumber yang muat sebelum akhir lirik.",
+    "timingCopyOriginalTimes": "Tidak ada baris bertiming di atasnya, jadi baris yang disalin mempertahankan waktu aslinya.",
     "wordTimingMismatch": "{count, plural, other {# baris memiliki jumlah kata berbeda; hanya posisi kata yang cocok yang disalin.}}",
     "insertLine": "Sisipkan baris baru di sini",
     "insertWord": "Sisipkan kata di sini…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "Pecah baris yang diketik menjadi kata",
+    "splitTypedLinesDesc": "Teks yang diketik di baris dipecah menjadi kata di spasi dan tanda hubung, serta sesuai pemisahan yang telah dipelajari.",
+    "scrollMemoryTitle": "Ingat posisi mode Edit",
+    "scrollMemoryDesc": "Buka setiap proyek di baris terakhir Anda dalam mode Edit.",
+    "swapDuetAll": "Tukar baris utama dan duet",
+    "swapDuetSelected": "Tukar utama dan duet"
+  },
   "lyricWordView": {
     "empty": "Kosong",
-    "spaceCount": "Spasi ×{count}",
-    "removeWord": "Hapus kata duplikat",
-    "editingWordTitle": "Pengeditan kata",
-    "editingWordDesc": "Edit kata atau terapkan perbaikan cepat yang disarankan.",
-    "correctedWordPlaceholder": "Ketikkan kata yang dikoreksi",
-    "noSuggestions": "Tidak ada saran"
+    "spaceCount": "Spasi ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "{count, plural, other {Kategorikan # baris terpilih}}",
-    "categorizeTitle": "Kategorikan baris yang dipilih",
-    "categorize": "Kategorikan",
     "expand": "Perluas bagian",
     "collapse": "Ciutkan bagian",
-    "editTitle": "Edit bagian",
-    "vocalist": "Vokalis / peran",
-    "notes": "Catatan",
-    "manage": "Kelola bagian",
-    "goPrevious": "Buka bagian sebelumnya",
-    "goNext": "Lanjutkan ke bagian berikutnya",
-    "editMetadata": "Edit metadata",
-    "split": "Pisahkan pada baris yang dipilih",
     "mergePrevious": "Gabungkan dengan sebelumnya",
-    "mergeNext": "Gabungkan dengan berikutnya",
-    "moveUp": "Pindahkan ke atas",
-    "moveDown": "Pindah ke bawah",
-    "linkPrevious": "Tautkan ke {category} sebelumnya",
-    "unlinkRepeat": "Lepas tautan pengulangan",
-    "removeHeader": "Hapus judul (pertahankan lirik)",
-    "addToPrevious": "Tambahkan baris yang belum ditetapkan ke bagian sebelumnya",
-    "addToNext": "Tambahkan baris yang belum ditetapkan ke bagian berikutnya",
-    "section": "Bagian"
+    "removeHeader": "Hapus judul (pertahankan lirik)"
+  },
+  "sectionEditing": {
+    "menu": "Aksi bagian",
+    "startHere": "Mulai bagian di sini",
+    "noSection": "Tanpa bagian",
+    "rename": "Ganti nama",
+    "renameHint": "Ganti nama atau ubah jenis",
+    "label": "Nama bagian",
+    "type": "Jenis bagian",
+    "snapToPlayhead": "Paskan ke penunjuk putar",
+    "applyTimings": "Terapkan pewaktuan dari...",
+    "applyTitle": "Terapkan pewaktuan ke {name}",
+    "applyDesc": "Kata yang cocok mendapat pewaktuan dari bagian yang Anda pilih. Sisanya tetap seperti semula.",
+    "source": "Salin dari",
+    "similarity": "{percent}% cocok",
+    "showMore": "{count, plural, other {Tampilkan # bagian lagi}}",
+    "noSources": "Belum ada bagian lain yang punya pewaktuan. Sinkronkan satu bagian dahulu.",
+    "anchor": "Mulai dari",
+    "anchorSection": "Awal bagian ({time})",
+    "anchorPlayhead": "Penunjuk putar ({time})",
+    "anchorPlayheadOnly": "Dimulai dari penunjuk putar ({time}). Bagian ini belum punya pewaktuan.",
+    "refineNote": "Pewaktuan yang disalin hanyalah titik awal. Putar bagian ini dan perbaiki yang kurang pas.",
+    "apply": "Terapkan",
+    "applied": "Pewaktuan disalin ke {copied} dari {total} baris. {untimed, plural, =0 {Semua kata sudah punya pewaktuan.} other {# kata dibiarkan tanpa pewaktuan.}}",
+    "nothingMatched": "Tidak ada baris di bagian ini yang cocok dengan bagian itu, jadi tidak ada yang disalin."
+  },
+  "sectionCategories": {
+    "intro": "Intro",
+    "verse": "Bait",
+    "pre-chorus": "Pra-reff",
+    "chorus": "Reff",
+    "post-chorus": "Pasca-reff",
+    "refrain": "Refrain",
+    "hook": "Hook",
+    "bridge": "Bridge",
+    "break": "Jeda",
+    "interlude": "Interlude",
+    "instrumental": "Instrumental",
+    "solo": "Solo",
+    "spoken": "Ucapan",
+    "skit": "Skit",
+    "sample": "Sampel",
+    "outro": "Outro",
+    "other": "Lainnya"
   },
   "touchSyncPanel": {
     "prevWord": "Kata sebelumnya",
@@ -1265,12 +1555,63 @@
     "applyToAll": "Ganti semua kata yang sama",
     "caseSensitive": "Cocokkan huruf besar/kecil"
   },
+  "replaceWordCombinationDialog": {
+    "title": "Ganti kombinasi kata",
+    "description": "Klik kata untuk mengedit teksnya. Waktu tetap sama.",
+    "word": "Kata {index}",
+    "reorderWord": "Pindahkan kata {index}",
+    "reorderHint": "Seret pegangan untuk mengubah urutan, atau fokuskan kata dan tekan Alt+Kiri/Kanan.",
+    "position": "Posisi {index} dari {count}",
+    "applyToAll": "Ganti semua kombinasi yang cocok",
+    "adjacentOnly": "Pilih kata atau suku kata yang bersebelahan dalam satu baris untuk mengganti kombinasi."
+  },
   "replaceRomanizationDialog": {
     "title": "Ganti romanisasi",
     "description": "Romanisasi baru:",
     "placeholder": "Romanisasi baru",
     "applyToAll": "Terapkan ke semua kata yang sama",
     "caseSensitive": "Cocokkan huruf besar/kecil"
+  },
+  "romanizationPanel": {
+    "title": "Romanisasi",
+    "description": "Saat romanisasi aktif, Spicy Lyrics menampilkan romanisasi setiap kata sebagai ganti liriknya.",
+    "open": "Romanisasi...",
+    "ribbonButton": "Romanisasi...",
+    "tooltip": "Isi romanisasi untuk seluruh lagu atau baris yang dipilih, secara otomatis atau dari halaman lirik yang diromanisasi.",
+    "coverage": "{romanized} dari {total} baris sudah diromanisasi",
+    "coverageLabel": "Baris yang diromanisasi",
+    "empty": "Tidak ada yang perlu diromanisasi. Romanisasi berfungsi untuk lirik bahasa Jepang, Tionghoa, Kanton, Korea, aksara Kiril, dan Yunani.",
+    "source": "Sumber",
+    "sourceAuto": "Otomatis",
+    "sourceAutoDetail": "Di perangkat ini",
+    "sourcePaste": "Dari halaman lirik",
+    "sourcePasteDetail": "Genius atau halaman romanisasi lain",
+    "language": "Bahasa",
+    "languageCyrillic": "Kiril (Rusia, Ukraina, dan lainnya)",
+    "languageGreek": "Yunani",
+    "detected": "Terdeteksi: {language}. Baris dengan aksara lain tetap memakai aksaranya sendiri.",
+    "options": "Opsi",
+    "optionsSummary": "{language}, {lines}",
+    "scope": "Baris",
+    "scopeSong": "Seluruh lagu",
+    "scopeSelection": "{count, plural, other {# baris dipilih}}",
+    "pastePlaceholder": "Atau tempel halaman lirik romanisasi. Barisnya tidak harus terpotong di tempat yang sama dengan milik Anda, judul [bagian] membantu menyelaraskan, dan (tanda kurung) masuk ke baris latar.",
+    "pasteLabel": "Halaman lirik yang diromanisasi",
+    "geniusTitle": "Judul lagu",
+    "geniusFind": "Cari di Genius",
+    "geniusNone": "Halaman romanisasi tidak ditemukan. Coba judul seperti yang ditulis Genius.",
+    "geniusFailed": "Genius tidak menjawab: {message}",
+    "existing": "{count, plural, other {# kata sudah punya romanisasi}}",
+    "keepExisting": "Pertahankan",
+    "replace": "Ganti semua",
+    "pageMismatch": "Halaman ini tidak cocok dengan liriknya. Pastikan ini lagu yang sama.",
+    "check": "Beberapa kata hanya perkiraan. Periksa baris {lines}.",
+    "run": "{count, plural, other {Romanisasi # baris}}",
+    "runPaste": "Romanisasi dari halaman",
+    "loadingDictionary": "Memuat kamus bahasa Jepang. Pertama kali butuh sebentar.",
+    "done": "{count, plural, other {# baris diromanisasi.}}",
+    "nothingChanged": "Tidak ada yang berubah: baris itu sudah punya romanisasi.",
+    "failed": "Romanisasi gagal dimuat. Periksa koneksi lalu coba lagi."
   },
   "timeShiftDialog": {
     "title": "Geser waktu",
@@ -1324,7 +1665,9 @@
     "notFound": "Tidak ada hasil yang ditemukan. Coba kata kunci yang berbeda.",
     "noResult": "Masukkan nama lagu atau artis untuk memulai.",
     "howToGetKey": "Cara mendapatkan token akses Genius",
-    "changeKey": "Ubah token akses"
+    "changeKey": "Ubah token akses",
+    "lyricsBlocked": "Genius memblokir permintaan lirik ini, kemungkinan karena pemeriksaan Cloudflare. Coba lagi sebentar lagi atau salin lirik dari halaman lagu.",
+    "openOnGenius": "Buka di Genius"
   },
   "textImportDialog": {
     "processLyrics": "Proses lirik",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "Prefiks baris vokal latar",
     "duetLyricPrefix": "Prefiks baris duet"
   },
+  "joinedBackground": {
+    "title": "Periksa ad-lib yang digabung",
+    "description": "{count, plural, other {# baris punya ad-lib di antara kata-katanya.}} Ad-lib itu digabung menjadi satu baris latar, dan setiap bagian setelah yang pertama ditulis dengan huruf kecil. Perbaiki nama, huruf kapital, dan koma yang berlebih. Tanda kurung di akhir menjadi baris latar.",
+    "keep": "Biarkan seperti hasil proses",
+    "apply": "Terapkan suntingan"
+  },
   "sectionImportReview": {
     "title": "Tinjau bagian yang terdeteksi",
     "lineCount": "{count, plural, other {# baris lirik}}"
   },
   "globalDragOverlay": {
     "title": "Lepaskan di sini untuk memuat"
+  },
+  "sessionRestore": {
+    "title": "Lanjutkan dari terakhir?",
+    "note": "Lirik tersimpan otomatis terakhir Anda masih ada: {name}.",
+    "restore": "Pulihkan",
+    "dismiss": "Mulai baru",
+    "always": "Selalu pulihkan otomatis",
+    "audioNamed": "Lirik Anda sudah kembali. Muat {name} lagi untuk melanjutkan sinkronisasi.",
+    "audio": "Lirik Anda sudah kembali. Muat audio lagi untuk melanjutkan sinkronisasi.",
+    "chooseAudio": "Pilih audio",
+    "later": "Nanti",
+    "auto": "Pekerjaan Anda yang belum disimpan dari terakhir kali telah dipulihkan."
   },
   "historyRestoreDialog": {
     "loadError": "Gagal memuat riwayat",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "Snapshot lama",
     "untitledProjectName": "Proyek tanpa nama"
+  },
+  "didYouKnow": {
+    "title": "Tahukah kamu?",
+    "repeatedSection": "Baris yang berulang bisa memakai ulang timing sebelumnya. Pilih baris sebelumnya, taruh penunjuk putar di awal pengulangan, lalu gunakan Gandakan di penunjuk putar.",
+    "splitInTimeMode": "Kamu bisa memecah kata tanpa keluar dari mode Sinkronisasi: tahan {modifier} lalu klik dua kali kata itu.",
+    "turnOff": "Jangan tampilkan tips",
+    "setting": "Tampilkan tips",
+    "settingDesc": "Saat kamu mengerjakan sesuatu secara manual yang punya cara lebih cepat, tampilkan tips singkat. Setiap tips hanya muncul sekali."
   },
   "time": {
     "daysAgo": "{count, plural, other {# hari yang lalu}}",
@@ -1466,12 +1835,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "Daftar periksa TTML",
+    "title": "Lagu untuk disinkronkan",
     "description": "Lacak lagu dan ide yang ingin Anda sinkronkan nanti.",
     "songPlaceholder": "Judul lagu *",
     "artistPlaceholder": "Artis (opsional)",
     "notesPlaceholder": "Catatan, versi, sumber, atau ide waktu (opsional)",
-    "add": "Tambahkan ke daftar periksa",
+    "add": "Tambahkan lagu",
     "save": "Simpan",
     "cancel": "Batal",
     "empty": "Belum ada rencana TTML. Tambahkan lagu berikutnya sebelum idenya terlupakan.",
@@ -1480,14 +1849,19 @@
     "hideCompleted": "Sembunyikan yang selesai",
     "markDone": "Selesai",
     "reopen": "Buka kembali",
-    "edit": "Edit item daftar periksa",
-    "delete": "Hapus item daftar periksa"
+    "edit": "Edit lagu",
+    "delete": "Hapus lagu"
   },
   "autoSegmentDialog": {
     "title": "Segmentasi otomatis",
     "description": "Pilih mesin pemisah suku kata untuk semua baris lirik.",
     "suggested": "Disarankan dari lirik:",
-    "applyAll": "Terapkan ke semua baris"
+    "applyAll": "Terapkan ke semua baris",
+    "japanese": "Jepang",
+    "japaneseSound": "Per bunyi",
+    "japaneseWords": "Per kata",
+    "japaneseSoundDesc": "Satu bagian per bunyi, seperti dinyanyikan: koo|hii, is|sho.",
+    "japaneseWordsDesc": "Kata utuh, seperti Proses lirik: 君|の|名前|を. Pisahkan per bunyi nanti."
   },
   "suggestedSplits": {
     "title": "Pemisahan yang disarankan",
@@ -1495,18 +1869,44 @@
     "apply": "Terapkan saran",
     "noSuggestions": "Tidak ada saran pemisahan otomatis yang tersedia untuk konten ini."
   },
+  "changelogScreen": {
+    "viewLabel": "Tampilkan",
+    "viewAll": "Semua",
+    "viewHighlights": "Sorotan",
+    "highlights": "Sorotan",
+    "latest": "Terbaru",
+    "sectionNew": "Baru",
+    "sectionChanged": "Diubah",
+    "sectionFixed": "Diperbaiki",
+    "empty": "Tidak ada rilis untuk ditampilkan.",
+    "versions": "Versi",
+    "earlier": "Sebelumnya"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "Editor TTML dan alat sinkronisasi lirik per kata bergaya Apple Music",
+    "description": "Tulis dan sinkronkan lirik kata demi kata untuk Spicy Lyrics",
     "maintainers": "Pengelola & kontributor",
-    "maintainersDesc": "Proyek ini dikelola dan dikembangkan oleh:",
     "forkMaintainer": "Pengelola & kontributor",
     "visitWebsite": "Kunjungi situs web",
     "credits": "Kredit & pemberitahuan pihak ketiga",
+    "creditsShow": "Tampilkan detail",
+    "creditsHide": "Sembunyikan detail",
     "creditsIntro": "Proyek ini mencakup pekerjaan yang diadaptasi dari proyek sumber terbuka berikut.",
+    "creditRoles": {
+      "spicyLyrics": "Perender lirik dan font, oleh Spikerko dan kontributor",
+      "fork": "Editor yang menjadi asal fork alat ini",
+      "prosodic": "Mesin dan kamus pemenggalan suku kata",
+      "spring": "Perhitungan animasi pegas, oleh Fraktality",
+      "kuromoji": "Membaca teks Jepang untuk romanisasi",
+      "ipadic": "Kamus Jepang yang dipakai kuromoji",
+      "kuroshiro": "Aturan menulis bahasa Jepang dengan huruf Latin",
+      "jyutping": "Romanisasi bahasa Kanton"
+    },
     "community": "Komunitas & kontribusi",
     "communityDesc": "Bantu kami menjadikan alat ini lebih baik dengan menyumbangkan kode, melaporkan masalah, atau menyediakan terjemahan.",
     "github": "Beri bintang di GitHub",
+    "buildDetails": "Detail build",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "Tanggal build: {date}",
     "gitCommit": "Commit Git: {commit}",
     "platform": "Platform: {platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "Buka profil GitHub {name}",
     "unknown": "Tidak diketahui"
   },
+  "reportDialog": {
+    "problemTitle": "Laporkan masalah",
+    "suggestionTitle": "Sarankan sesuatu",
+    "kind": "Yang dikirim",
+    "problem": "Masalah",
+    "suggestion": "Saran",
+    "problemIntro": "Membuka laporan bug di GitHub dengan detail ini sudah terisi. Jelaskan di sana apa yang Anda lakukan dan apa yang salah.",
+    "suggestionIntro": "Membuka permintaan fitur di GitHub dengan detail ini sudah terisi. Jelaskan di sana apa yang Anda inginkan.",
+    "details": "Detail dari aplikasi",
+    "collecting": "Mengumpulkan detail...",
+    "hidden": "Kunci, token, detail tautan, dan nama folder pengguna Anda disembunyikan.",
+    "discordHint": "Tidak punya akun GitHub? Salin detailnya dan kirim di forum #ttml-tool di Discord Spicy Lyrics.",
+    "openForum": "Buka forum",
+    "copy": "Salin detail",
+    "copied": "Disalin",
+    "copyFailed": "Tidak bisa menyalin. Pilih detailnya dan salin sendiri.",
+    "tooLong": "Error terbaru tidak muat di tautan, jadi semua detail ada di papan klip Anda. Tempelkan ke laporan.",
+    "openGitHub": "Buka di GitHub"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "Jalur terpisah",
+    "settingDesc": "Tampilkan baris vokal latar di jalurnya sendiri di bawah baris utama. Jalur hanya untuk tampilan: ubah peran baris di mode edit.",
+    "menu": "Jalur",
+    "visibleLanes": "Tampilkan jalur",
+    "duetLane": "Jalur duet terpisah",
+    "lane": {
+      "main": "Utama",
+      "duet": "Duet",
+      "bg": "Latar"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "Akhir baris dan kata terakhir. Seret dengan Alt untuk menggeser salah satunya saja.",
+    "wordEndHandle": "Akhir kata terakhir",
+    "lineEndHandle": "Akhir baris"
+  },
   "spectrogram": {
     "invalidEndTime": "Tidak dapat memilih waktu akhir ini",
     "noAudioLoaded": "Muat file audio untuk menampilkan spektrogram",
@@ -1525,13 +1961,29 @@
     "settings": "Pengaturan spektrogram",
     "fftSize": "Ukuran FFT",
     "resolution": "Resolusi FFT",
-    "fftSizeOption": {
-      "512": "512 (tercepat)",
-      "1024": "1024 (seimbang)",
-      "2048": "2048 (detail frekuensi lebih tinggi)",
-      "4096": "4096 (detail terbanyak)"
+    "height": "Tinggi tampilan",
+    "frequencyScale": "Skala frekuensi",
+    "scale": {
+      "linear": "Linear",
+      "log": "Log",
+      "mel": "Mel"
     },
-    "height": "Tinggi tampilan"
+    "topFrequency": "Frekuensi atas",
+    "top": {
+      "full": "Penuh",
+      "voice": "Vokal"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "Ikuti playhead",
+    "shortcut": "Spektrogram - Aktifkan/nonaktifkan ikuti playhead",
+    "setting": "Ikuti playhead",
+    "settingDesc": "Menggulir spektrogram agar playhead tetap terlihat. Menggulir atau menyeret menjedanya sampai Anda menekan putar atau membiarkannya sebentar.",
+    "style": "Cara mengikuti",
+    "page": "Per halaman",
+    "pageDesc": "Melompat maju saat playhead keluar dari tampilan.",
+    "continuous": "Terus-menerus",
+    "continuousDesc": "Menggulir bersama playhead dan menjaganya di tengah."
   },
   "export": {
     "recoveryUntimed": "Ekspor pemulihan ini berisi lirik yang belum diberi waktu. Periksa waktunya sebelum mengirim.",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "TTML Tool punya alamat baru",
-      "description": "Pindahkan proyek dan pengaturanmu ke sana sekarang. Alamat ini akan segera dialihkan, dan data browser tidak ikut terbawa saat dialihkan.",
-      "counts": "Ditemukan {projects, plural, other {# proyek}} dan {settings, plural, other {# pengaturan}} di alamat ini.",
       "backup": "Unduh cadangan",
-      "later": "Nanti",
-      "move": "Pindahkan dataku"
+      "later": "Nanti"
+    },
+    "transfer": {
+      "counts": "{projects, plural, other {# proyek}}, {settings, plural, other {# pengaturan}}, {shortcuts, plural, other {# pintasan}}",
+      "includesToken": "Termasuk token Genius Anda",
+      "includesAppearance": "Termasuk latar belakang, preset, dan font Anda",
+      "ready": "Siap menyalin data Anda.",
+      "readFailed": "Tidak bisa membaca data di situs ini.",
+      "popupBlocked": "Browser Anda memblokir jendela baru. Izinkan popup dan coba lagi, atau unduh cadangan.",
+      "waiting": "Menunggu situs lain terbuka...",
+      "preparing": "Menyiapkan data Anda...",
+      "finishThere": "Periksa dan selesaikan di jendela baru.",
+      "done": "Tersalin. Data Anda di situs ini tidak berubah.",
+      "timedOut": "Situs lain tidak menjawab tepat waktu. Data Anda di situs ini tidak berubah. Coba lagi.",
+      "stopped": "Jendela lain tertutup sebelum penyalinan selesai. Data Anda di situs ini tidak berubah.",
+      "failed": "Penyalinan gagal. Data Anda di situs ini tidak berubah.",
+      "sendTitle": "Salin data Anda ke {address}",
+      "checking": "Memeriksa data Anda...",
+      "copyNote": "Ini salinan satu kali, bukan sinkronisasi. Perubahan yang Anda buat setelahnya tetap di situs tempat Anda membuatnya.",
+      "private": "Data Anda berpindah langsung antara dua jendela browser dan tidak pernah diunggah.",
+      "copy": "Salin data saya",
+      "connecting": "Menghubungkan ke situs lain...",
+      "copyName": "{name} (salinan)",
+      "opening": "Tersalin. Membuka TTML Tool...",
+      "applyFailed": "Tidak bisa menyimpan data salinan di sini. Data di situs lain tidak berubah.",
+      "invalidLink": "Halaman ini hanya berfungsi jika dibuka oleh situs yang menyimpan data Anda. Mulai dari situs tersebut.",
+      "receiving": "Menerima data Anda...",
+      "receiveFailed": "Data tidak tiba dengan lengkap. Coba lagi dari situs yang menyimpan data Anda.",
+      "review": "Sebagian data ini sudah ada di sini. Pilih yang ingin disimpan.",
+      "receiveTitle": "Terima data Anda",
+      "projectsKept": "Proyek yang sudah ada di sini tidak pernah ditimpa. Jika situs lain punya versi lebih baru, versi itu ditambahkan di samping milik Anda sebagai salinan.",
+      "useSettings": "Gunakan nilai dari situs lain untuk pengaturan yang berbeda",
+      "useShortcuts": "Gunakan pintasan dari situs lain jika berbeda",
+      "useToken": "Gunakan token Genius dari situs lain",
+      "useAppearance": "Gunakan latar belakang, preset, dan font dari situs lain",
+      "finish": "Selesaikan penyalinan",
+      "downloadReceived": "Unduh data yang diterima",
+      "invalidTitle": "Halaman ini tidak tersedia di sini",
+      "invalidBody": "Data hanya bisa disalin antar situs resmi TTML Tool."
+    },
+    "beta": {
+      "offerTitle": "Punya proyek di situs stabil?",
+      "note": "Anda bisa membawa salinannya ke sini. Ini salinan satu kali, bukan sinkronisasi, jadi kedua situs akan berbeda setelahnya.",
+      "bring": "Bawa data saya dari versi stabil",
+      "copied": "Data Anda telah disalin ke sini",
+      "reload": "Muat ulang untuk melihatnya",
+      "sectionTitle": "Data dari situs stabil",
+      "again": "Anda bisa menyalin lagi nanti. Tidak ada yang sudah ada di sini yang ditimpa kecuali Anda memilihnya."
     }
   }
 }

@@ -6,18 +6,14 @@
 	position: absolute;
 	box-sizing: border-box;
 	pointer-events: auto;
-	transition:
-		filter 0.05s ease-in-out,
-		background-color 0.05s ease-in-out,
-		border-color 0.05s ease-in-out;
 }
 
 .desaturated {
-	background-color: var(--accent-a0);
+	background-color: transparent;
 }
 
 .lineMode:hover {
-	border-color: var(--accent-13);
+	border-color: var(--accent-8);
 }
 
 .ghost {
@@ -36,4 +32,25 @@
 .touchingEnd {
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
+}
+
+/* Zoomed out, the bar shows its line number in place of its words, on a
+   solid chip so it stays readable over a busy spectrogram. */
+.lineNumber {
+	position: absolute;
+	top: 4px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 1px 3px;
+	/* May spill past a narrow bar; stay above the neighbouring bar. */
+	z-index: 1;
+	border-radius: var(--radius-2);
+	background-color: var(--color-panel-solid);
+	pointer-events: none;
+	color: var(--accent-11);
+	font-size: var(--font-size-1);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+	white-space: nowrap;
 }

@@ -14,10 +14,14 @@ const engineForLanguage: Record<string, SegmentationEngineId> = {
 	rus: "syllabify",
 };
 
+// A word carries its own trailing space, so joining without a separator
+// rebuilds whole words even in a song that is already split into syllables.
+// Joining with spaces would turn "ne" + "ver " into "ne ver", which reads less
+// like English.
 const extractLyricsText = (lyricLines: LyricLine[]) =>
 	lyricLines
-		.flatMap((line) => line.words.map(({ word }) => word))
-		.join(" ")
+		.map((line) => line.words.map(({ word }) => word).join(""))
+		.join("\n")
 		.trim();
 
 /** Suggests the best available engine without changing the saved preference. */

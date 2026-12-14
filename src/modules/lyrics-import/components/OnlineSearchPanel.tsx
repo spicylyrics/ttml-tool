@@ -1,6 +1,7 @@
 import { DismissRegular, Search16Regular } from "@fluentui/react-icons";
 import {
 	Badge,
+	Box,
 	Button,
 	Flex,
 	IconButton,
@@ -11,6 +12,7 @@ import {
 import { useAtom } from "jotai";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { GeniusBlockedMessage } from "$/modules/genius/components/GeniusBlockedMessage";
 import { getBetterGeniusCoverArt } from "$/modules/genius/utils/image";
 import { geniusApiKeyAtom } from "$/modules/settings/states/index.ts";
 import { getGeniusKeyGuideUrl } from "$/utils/genius-guide";
@@ -86,7 +88,10 @@ export function OnlineSearchBar({
 				aria-label={t("common.search", "Search")}
 				value={query}
 				onChange={(event) => onQueryChange(event.target.value)}
-				onKeyDown={(event) => event.key === "Enter" && onSearch()}
+				onKeyDown={(event) => {
+					if (event.nativeEvent.isComposing) return;
+					if (event.key === "Enter" && !searching && query.trim()) onSearch();
+				}}
 			>
 				<TextField.Slot>
 					<Search16Regular />
@@ -112,15 +117,19 @@ export function OnlineResults({
 	results,
 	searching,
 	hasSearched,
+	searchError,
 	audioDuration,
 	loadingId,
+	blockedSongUrl,
 	onPick,
 }: {
 	results: ImportTrack[];
 	searching: boolean;
 	hasSearched: boolean;
+	searchError: string | null;
 	audioDuration: number;
 	loadingId: ImportTrack["id"] | null;
+	blockedSongUrl: string | null;
 	onPick: (track: ImportTrack) => void;
 }) {
 	const { t } = useTranslation();
@@ -128,6 +137,18 @@ export function OnlineResults({
 		return (
 			<Flex align="center" justify="center" className={styles.empty}>
 				<Spinner size="3" />
+			</Flex>
+		);
+	if (searchError !== null)
+		return (
+			<Flex align="center" justify="center" className={styles.empty}>
+				<Text size="2" color="red" role="alert">
+					{t(
+						"metadataDialog.fetchSongwriters.searchError",
+						"Search failed: {error}",
+						{ error: searchError },
+					)}
+				</Text>
 			</Flex>
 		);
 	if (results.length === 0)
@@ -142,6 +163,11 @@ export function OnlineResults({
 		);
 	return (
 		<div className={styles.results}>
+			{blockedSongUrl && (
+				<Box p="2" flexShrink="0">
+					<GeniusBlockedMessage songUrl={blockedSongUrl} />
+				</Box>
+			)}
 			{results.map((track) => (
 				<button
 					type="button"

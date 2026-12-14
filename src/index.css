@@ -78,7 +78,7 @@
 	--editor-selected-line-border: var(--accent-a5);
 	--editor-selected-line-hover-border: var(--accent-a6);
 	--editor-selected-line-shadow: none;
-	--selected-line-rail-width: 3px;
+	--editor-selected-line-bg: var(--accent-a3);
 	--ribbon-label-color: var(--gray-10);
 }
 
@@ -111,14 +111,21 @@
 }
 
 .radix-themes:is(.dark, .dark-theme):not([data-legacy-dark-theme="true"])
-	.rt-BaseMenuItem {
+	.rt-BaseMenuItem:not([data-disabled]) {
 	color: var(--gray-12) !important;
 }
 
 .radix-themes:is(.dark, .dark-theme):not([data-legacy-dark-theme="true"])
-	.rt-BaseMenuItem[data-highlighted] {
+	.rt-BaseMenuItem[data-highlighted]:not([data-disabled]) {
 	background-color: var(--accent-9) !important;
 	color: var(--accent-contrast) !important;
+}
+
+.radix-themes:is(.rt-ContextMenuContent, .rt-ContextMenuSubContent)
+	.rt-BaseMenuItem[data-disabled] {
+	color: var(--gray-11);
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 /* Tooltips match menus in dark themes instead of Radix's inverted light bubble.
@@ -235,6 +242,8 @@
 .Toastify__toast-container {
 	/* Radix modals disable pointer events on body; toast controls remain usable. */
 	pointer-events: auto;
+	/* Below the 49px title bar, so toasts don't cover the window controls. */
+	--toastify-toast-top: max(57px, env(safe-area-inset-top));
 }
 
 .Toastify__toast {
@@ -244,18 +253,18 @@
 	box-shadow:
 		0 14px 40px rgba(0, 0, 0, 0.5),
 		0 2px 8px rgba(0, 0, 0, 0.25) !important;
-	backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%) !important;
-	-webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%) !important;
 	overflow: hidden !important;
 }
 
+/* Solid: toasts are small and sit over busy content, so translucency only
+   costs legibility. */
 .Toastify__toast-theme--dark {
-	background-color: rgba(18, 24, 30, 0.75) !important;
+	background-color: var(--color-panel-solid, #18191b) !important;
 	color: var(--gray-12, #ffffff) !important;
 }
 
 .Toastify__toast-theme--light {
-	background-color: rgba(255, 255, 255, 0.8) !important;
+	background-color: var(--color-panel-solid, #ffffff) !important;
 	color: var(--gray-12, #111827) !important;
 }
 
@@ -318,4 +327,15 @@
 
 .Toastify__close-button--light:hover {
 	color: var(--gray-12, #1c2024) !important;
+}
+
+/* No tooltips while a menu or select list is open. A ribbon control's
+   tooltip would otherwise stay up, or pop up from a label the pointer
+   crosses, on top of the choices the menu is showing. */
+body:has(
+	.rt-BaseMenuContent[data-state="open"],
+	.rt-SelectContent[data-state="open"]
+)
+.rt-TooltipContent {
+	display: none;
 }

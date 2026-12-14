@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "Seznam změn a aktualizace",
     "viewCommits": "Zobrazit commity na GitHubu"
+  },
+  "updatedToast": {
+    "message": "Aktualizováno na v{version}",
+    "seeChanges": "Co se změnilo",
+    "setting": "Po aktualizaci ukázat, co se změnilo",
+    "settingDesc": "Při prvním spuštění nové verze zobrazí krátké oznámení s odkazem na seznam změn."
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "Minimalizovat okno",
       "maximize": "Maximalizovat okno",
+      "restore": "Obnovit okno",
       "close": "Zavřít okno"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, one {# řádek zatím nemá časování} few {# řádky zatím nemají časování} many {# řádku zatím nemá časování} other {# řádků zatím nemá časování}}",
     "jumpToUntimed": "Nastavit časy prvního řádku bez časování"
+  },
+  "previewProblems": {
+    "count": "{count, plural, one {# slovo má problém s časováním} few {# slova mají problém s časováním} many {# slova má problém s časováním} other {# slov má problém s časováním}}",
+    "jump": "Vybrat první",
+    "untimed": "Nemá časování v časovaném řádku",
+    "untimedLine": "Zatím bez časování",
+    "endsBeforeStart": "Končí dřív, než začne",
+    "startsBeforeLine": "Začíná před svým řádkem",
+    "endsAfterLine": "Končí po svém řádku"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "Přidejte autory skladby",
-        "description": "Otevřete metadata a použijte „Načíst autory z Genius“ nebo přidejte pro každé skutečné jméno jednu hodnotu „Autor skladby“. Průvodce rozpozná uložení alespoň jednoho autora.",
-        "waiting": "Otevřete metadata a přidejte alespoň jednu neprázdnou hodnotu „Autor skladby“."
+        "description": "Otevřete metadata a použijte „Najít autory“, nebo zadejte skutečné jméno každého autora. Průvodce rozpozná uložení alespoň jednoho autora.",
+        "waiting": "Otevřete metadata a přidejte alespoň jednoho autora."
       },
       "export": {
         "title": "Exportujte TTML",
@@ -152,16 +167,21 @@
     "splitHint": "Označí slabiky oddělovačem slov podle vašeho nastavení dělení a naučených dělení. Před importem opravte značky přímo v textu.",
     "splitDone": "Slabiky označeny. Před importem je zkontrolujte.",
     "splitNothing": "Není co rozdělit.",
+    "processNothing": "Není co měnit.",
+    "autoProcess": "Zpracovat text po vložení nebo výběru",
+    "autoProcessed": "Text zpracován.",
+    "undoProcess": "Zpět",
     "restoreOriginal": "Obnovit původní text",
     "sectionsTitle": "Záhlaví sekcí",
     "sectionsFound": "{count, plural, one {Nalezeno # záhlaví} few {Nalezena # záhlaví} many {Nalezeno # záhlaví} other {Nalezeno # záhlaví}}",
     "makeSections": "Vytvořit sekce",
-    "makeSectionsHint": "Každé záhlaví začne sekci. Zapne Sekce Genius.",
+    "makeSectionsHint": "Každé záhlaví začne sekci.",
     "removeHeaders": "Odebrat",
     "removeHeadersHint": "Odstraní řádky se záhlavím z textu.",
+    "findSongwriters": "Přidat autory z MusicBrainz a Genius",
     "textFormat": "Formát textu",
     "reviewSections": "Zkontrolovat sekce",
-    "reviewHint": "Opravte kategorie, které byly odhadnuty špatně. Barvy, zpěváky a poznámky můžete nastavit později v nabídce sekce.",
+    "reviewHint": "Opravte typy, které byly odhadnuty špatně. Sekce můžete později přejmenovat kliknutím na jejich název v editoru.",
     "sectionLabel": "Název sekce",
     "sectionCategory": "Kategorie sekce",
     "lowConfidence": "Kategorie je odhad. Zkontrolujte ji.",
@@ -181,8 +201,8 @@
       "emDashesHint": "Převede dvojité a osamocené spojovníky na dlouhé pomlčky.",
       "splitHyphens": "Dělit slova se spojovníkem",
       "splitHyphensHint": "Rozdělí slova jako mm-hmm za spojovníkem.",
-      "splitCjk": "Dělit znaky CJK",
-      "splitCjkHint": "Rozdělí čínský, japonský a korejský text na znaky a na změnách písma.",
+      "splitCjk": "Dělit text CJK",
+      "splitCjkHint": "Rozdělí japonštinu na slova, čínštinu a korejštinu na znaky a text při změně písma.",
       "punctuationSpacing": "Upravit interpunkci",
       "punctuationSpacingHint": "Jedna mezera za čárkou, žádná před interpunkcí a uvozovky zůstanou u slova.",
       "collapseSpaces": "Sloučit mezery",
@@ -210,7 +230,92 @@
       "dropped": "Neimportuje se",
       "missingTranslation": "Chybí překlad",
       "missingRomanization": "Chybí romanizace"
+    },
+    "search": {
+      "label": "Najít a nahradit",
+      "find": "Najít",
+      "replace": "Nahradit za",
+      "matchCase": "Rozlišovat velikost písmen",
+      "wholeWord": "Celá slova",
+      "regex": "Použít vzor (regex)",
+      "inSelection": "Jen ve výběru",
+      "showList": "Vypsat všechny shody",
+      "listLabel": "Shody",
+      "rows": "Prohledávané řádky",
+      "rowsAll": "Všechny řádky",
+      "rowsLyrics": "Jen text písně",
+      "rowsTranslations": "Překlady a romanizace",
+      "previous": "Předchozí shoda",
+      "next": "Další shoda",
+      "toggleReplace": "Zobrazit nahrazení",
+      "close": "Zavřít hledání",
+      "replaceOne": "Nahradit",
+      "replaceAll": "Nahradit vše",
+      "replaceThis": "Nahradit tuto shodu",
+      "count": "{count, plural, one {# shoda} few {# shody} many {# shody} other {# shod}}",
+      "position": "{current} z {count}",
+      "noMatches": "Žádné shody",
+      "replaced": "{count, plural, one {Nahrazena # shoda} few {Nahrazeny # shody} many {Nahrazeno # shody} other {Nahrazeno # shod}}",
+      "invalid": "Vzor není platný"
     }
+  },
+  "copyAsText": {
+    "menu": "Kopírovat jako text...",
+    "title": "Kopírovat jako text",
+    "description": "Zkopírujte text písně jako prostý text upravený pro místo, kam ho vložíte.",
+    "textLabel": "Text ke zkopírování",
+    "editHint": "Před zkopírováním můžete text tady upravit.",
+    "editedHint": "Změna nastavení text znovu vytvoří a vaše úpravy zahodí.",
+    "style": "Styl",
+    "styles": {
+      "plain": "Prostý text",
+      "genius": "Genius",
+      "custom": "Vlastní"
+    },
+    "headers": "Záhlaví sekcí",
+    "sectionGaps": "Prázdný řádek mezi sekcemi",
+    "voiceTags": "Kurzíva a tučné písmo pro další zpěváky",
+    "background": "Doprovodné vokály",
+    "backgroundOptions": {
+      "inline": "Za svým řádkem",
+      "inlineHint": "V závorkách na konci řádku, ke kterému patří",
+      "ownLine": "Na vlastním řádku",
+      "ownLineHint": "V závorkách na samostatném řádku",
+      "omit": "Vynechat"
+    },
+    "lines": "Řádky",
+    "linesOptions": {
+      "original": "Původní",
+      "translation": "Překlad",
+      "romanization": "Romanizace"
+    },
+    "linesHint": "Každý řádek se nahradí, jako na stránce s překladem na Genius. Řádky bez něj zůstanou beze změny.",
+    "keepOriginal": "Původní řádek nad každým",
+    "copied": "Text zkopírován",
+    "copyFailed": "Text se nepodařilo zkopírovat"
+  },
+  "editAsText": {
+    "menuItem": "Upravit jako text...",
+    "title": "Upravit jako text",
+    "description": "Upravte celý text písně jako prostý text. Slova, která nezměníte, si ponechají časování.",
+    "textLabel": "Text písně",
+    "toolsHint": "Zpracovat text a Rozdělit slabiky pracují s vybranými řádky, nebo se vším, když není nic vybráno.",
+    "nothingToProcess": "Není co měnit.",
+    "summaryTitle": "Změny",
+    "unchanged": "{count, plural, one {# řádek beze změny} few {# řádky beze změny} many {# řádku beze změny} other {# řádků beze změny}}",
+    "edited": "{count, plural, one {# upravený řádek} few {# upravené řádky} many {# upraveného řádku} other {# upravených řádků}}",
+    "editedHint": "Časování zůstane tam, kde se slova shodují.",
+    "moved": "{count, plural, one {# přesunutý řádek} few {# přesunuté řádky} many {# přesunutého řádku} other {# přesunutých řádků}}",
+    "added": "{count, plural, one {# přidaný řádek} few {# přidané řádky} many {# přidaného řádku} other {# přidaných řádků}}",
+    "removed": "{count, plural, one {# odebraný řádek} few {# odebrané řádky} many {# odebraného řádku} other {# odebraných řádků}}",
+    "noChanges": "Zatím žádné změny.",
+    "droppedTimings": "{count, plural, one {# načasované slovo přijde o časování} few {# načasovaná slova přijdou o časování} many {# načasovaného slova přijde o časování} other {# načasovaných slov přijde o časování}}",
+    "lineNumber": "Řádek {line}",
+    "more": "{count, plural, one {a # další} few {a # další} many {a # dalšího} other {a # dalších}}",
+    "help": "Nová slova přijdou bez časování. Řádky, které se jen přesunuly, si časování ponechají. Použití vrátíte jedním krokem zpět.",
+    "apply": "Použít",
+    "applied": "Text byl použit. Jedním krokem zpět ho vrátíte.",
+    "failed": "Text se nepodařilo použít. Zkontrolujte ho a zkuste to znovu."
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Zrušit",
     "confirm": "Potvrdit",
+    "delete": {
+      "title": "Smazat „{name}“?",
+      "description": "Tuto akci nelze vrátit zpět.",
+      "confirm": "Smazat"
+    },
     "useMetadataName": {
       "title": "Použít název z metadat?",
       "description": "Použít jako název souboru \"{name}\"?"
     },
     "newFile": {
       "title": "Začít nový text písně?",
-      "description": "Máte neuložené změny. Pokud budete pokračovat, tyto změny budou ztraceny. Opravdu chcete vytvořit nový soubor?"
+      "description": "Máte neuložené změny. Pokud budete pokračovat, tyto změny budou ztraceny. Opravdu chcete vytvořit nový soubor?",
+      "descriptionLoaded": "Otevřené texty se zavřou. Začít nové texty?"
     },
     "untimedLyrics": {
       "title": "Chybějící časování",
@@ -257,6 +368,12 @@
       "title": "Importovat nový text písně?",
       "description": "Máte neuložené změny. Pokud budete pokračovat, budou ztraceny. Opravdu chcete importovat nový text písně?"
     },
+    "discardTextEdits": {
+      "title": "Zahodit úpravy?",
+      "description": "Text obsahuje změny, které jste nepoužili. Zavřením je ztratíte.",
+      "discard": "Zahodit",
+      "keepEditing": "Pokračovat v úpravách"
+    },
     "noSongwriter": {
       "description": "Skladba nemá uvedené autory. Přesto uložit?"
     },
@@ -265,31 +382,39 @@
       "description": "Máte neuložené změny. Pokud budete pokračovat, budou ztraceny. Opravdu chcete vytvořit nový projekt?"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "Nalezena záhlaví sekcí Genius",
-      "dialogDesc": "Text obsahuje záhlaví sekcí jako [Verse] a [Chorus]. Zapnout experimentální funkci Sekce Genius pro jejich zpracování?",
-      "usageInfo": "Záhlaví sekcí pak budou mít vlastní styl. Kliknutím na záhlaví otevřete nástroje jako „Kopírovat předchozí časování“ a „Zarovnat na pozici přehrávání“.",
-      "maybeLater": "Možná později",
-      "enableNow": "Povolit nyní",
-      "title": "Sekce Genius",
-      "snapToPlayhead": "Zarovnat na pozici přehrávání",
-      "noPreviousFound": "Nenalezena dřívější odpovídající sekce s časováním.",
-      "noMatchingLines": "Žádné řádky v této sekci neodpovídají té dřívější, nic se nezkopírovalo.",
-      "copyPrevious": "Kopírovat předchozí časování"
+  "logoColor": {
+    "title": "Barva loga",
+    "description": "Vyberte barvu loga v záhlaví okna a na úvodní obrazovce průvodce.",
+    "descriptionDesktop": "Vyberte barvu ikony okna a hlavního panelu a ve Windows také zástupců na ploše a v nabídce Start.",
+    "colorLabel": "Barva",
+    "customLabel": "Vlastní barva loga",
+    "designNote": "Logo se zobrazuje jen se zapnutým designem Spicy Lyrics.",
+    "presets": {
+      "default": "Výchozí",
+      "defaultDesc": "Vlastní barva designu",
+      "lilac": "Šeříková",
+      "lilacDesc": "Z loga v3",
+      "purple": "Fialová",
+      "purpleDesc": "Z vícebarevného loga",
+      "red": "Červená",
+      "redDesc": "Z loga v0.9",
+      "gold": "Zlatá",
+      "green": "Zelená",
+      "blue": "Modrá",
+      "white": "Bílá",
+      "custom": "Vlastní",
+      "customDesc": "Vyberte libovolnou barvu"
     }
   },
   "common": {
     "close": "Zavřít",
     "autoDetect": "Automatická detekce",
     "about": "O aplikaci",
-    "resultsFound": "{count, plural, one {Nalezen # výsledek} few {Nalezeny # výsledky} many {Nalezeno # výsledku} other {Nalezeno # výsledků}}",
     "cancel": "Zrušit",
     "save": "Uložit",
     "search": "Hledat",
     "success": "Obnovení úspěšné",
     "error": "Data poškozena nebo ztracena",
-    "edit": "Upravit",
     "apply": "Použít",
     "confirm": "Potvrdit",
     "back": "Zpět",
@@ -297,7 +422,6 @@
     "time": "Čas",
     "restore": "Obnovit",
     "loading": "Načítání...",
-    "sync": "Synchronizovat",
     "remove": "Odstranit",
     "clickToSet": "Kliknutím nastavit ",
     "move": "Přesunout",
@@ -306,6 +430,7 @@
     "preview": "Náhled"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, one {# soubor byl vynechán} few {# soubory byly vynechány} many {# souboru bylo vynecháno} other {# souborů bylo vynecháno}}: otevřete najednou jeden soubor s textem a jeden zvukový soubor.",
     "createProjectPrompt": {
       "title": "Vytvořit projekt?",
       "description": "Uchovávejte zvuk a texty společně ve složce projektu.",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "Vyberte složku pracovního prostoru s projekty"
     }
+  },
+  "commandPalette": {
+    "title": "Paleta příkazů",
+    "placeholder": "Hledat příkazy a nastavení",
+    "noResults": "Žádné odpovídající příkazy ani nastavení",
+    "settingTag": "Předvolby",
+    "hint": "Šipkami se posunete, Enter spustí, Esc zavře",
+    "notRunnable": "Příkaz se nepodařilo spustit. Přiřaďte mu zkratku v Předvolbách a zkuste to znovu.",
+    "menu": "Paleta příkazů...",
+    "shortcut": "Zobrazení – otevřít paletu příkazů",
+    "shortcutAlternate": "Zobrazení – otevřít paletu příkazů (alternativní zkratka)"
   },
   "projectsDialog": {
     "title": "Projekty",
@@ -378,10 +514,7 @@
       "newLyricLine": "Přidá prázdný řádek na konec textu.",
       "bgLyric": "Označí vybrané řádky jako doprovodný vokál.",
       "duetLyric": "Označí vybrané řádky jako zpívané druhým zpěvákem.",
-      "ignoreSync": "Klávesy synchronizace vybrané řádky přeskočí, takže je nečasujete.",
-      "romanizationLanguage": "Jazyk přepisu",
-      "romanizationLanguageDesc": "Jazyk vybraného textu. Automatická detekce funguje u většiny skladeb.",
-      "romanize": "Doplní přepis do latinky pro vybrané řádky nebo slova."
+      "ignoreSync": "Klávesy synchronizace vybrané řádky přeskočí, takže je nečasujete."
     },
     "editMode": {
       "multipleValues": "Více hodnot…",
@@ -389,23 +522,12 @@
       "showTranslation": "Zobrazit řádek překladu",
       "showRomanization": "Zobrazit řádek přepisu do latinky",
       "showWordRomanizationInput": "Zobrazit přepis slov do latinky",
-      "phonetic": {
-        "noSelection": "Nejprve vyberte řádky nebo slova",
-        "success": "Fonetický přepis načten",
-        "error": "Nepodařilo se načíst fonetický přepis"
-      },
       "romanization": {
         "section": "Přepis do latinky",
-        "info": {
-          "title": "O přepisu do latinky",
-          "canDo": "✓ Umí: japonské rómadži, mandarínský pchin-jin, kantonský jyutping a korejský přepis, včetně kandži.",
-          "cannotDo": "✗ Nezaručuje správný přepis vzácných kandži a jmen. Pouze CJK, proto počítejte s drobnými chybami."
-        },
         "ja": "Japonština (rómadži)",
         "zh": "Čínština (pchin-jin)",
         "yue": "Kantonština (jyutping)",
-        "ko": "Korejština (revidovaný přepis)",
-        "autoFetch": "Přepsat do latinky"
+        "ko": "Korejština (revidovaný přepis)"
       },
       "new": "Nový",
       "lyricLine": "Řádek textu",
@@ -433,9 +555,8 @@
       "mode": "Režim",
       "standard": "Standard",
       "timing": "Časování",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "Jednoduché texty",
-      "forceLineRendering": "Zobrazit časování po řádcích",
       "background": "Pozadí",
       "backgroundAnimated": "Animované",
       "backgroundColor": "Barva",
@@ -452,34 +573,22 @@
       "syncAdjustment": "Posuny",
       "timeOffset": "Posun synchronizace",
       "commitOffset": "Posun klávesy Další",
-      "syncLevel": "Synchronizovat po",
-      "syncLevelWord": "Slovech",
-      "syncLevelLine": "Řádcích",
       "assistSettings": "Pomůcky synchronizace",
-      "showTimestampUpdate": "Zobrazit aktualizace časových značek",
       "touchSyncPanel": "Dotykový panel synchronizace",
       "bgLyricSync": "Doprovodné řádky",
       "bgSyncInline": "S hlavním řádkem",
       "bgSyncInlineDesc": "Každý doprovodný řádek synchronizujte hned po jeho hlavním řádku.",
       "bgSyncSeparate": "Přeskočit při synchronizaci",
       "bgSyncSeparateDesc": "G a H zůstávají na hlavních řádcích. Kliknutím na doprovodný řádek je synchronizujete samostatně.",
-      "quickFixes": "Rychlé opravy",
-      "manualTimestampEdit": "Ruční úprava časových značek",
       "doubleClickEdit": "Úprava slov dvojklikem",
       "displayOptions": "Možnosti zobrazení",
       "showTimestamps": "Zobrazit časové značky",
       "highlightActiveWord": "Zvýraznit aktivní slovo",
-      "enableGlowAnimation": "Povolit animaci záře",
       "highlightErrors": "Zvýraznit chyby",
       "showPerWordRomanization": "Zobrazit přepis slov do latinky",
       "startSync": "Začátek",
       "continuousSync": "Další",
       "endSync": "Konec",
-      "manageQuickFixExclusions": {
-        "title": "Správa výjimek rychlých oprav",
-        "description": "Přidejte slova k ignorování v rychlých opravách.",
-        "placeholder": "Zadejte slovo, které chcete ignorovat"
-      },
       "playbackTracking": "Sledování",
       "autoScroll": "Automatické posouvání",
       "highlightActiveLine": "Zvýraznit řádek",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "Zachová přehrávání a vycentruje aktivní řádek při přepínání mezi kartami Úpravy, Časování a Náhled.",
       "volume": "Hlasitost hudby",
       "playbackRate": "Rychlost přehrávání",
+      "scrubAudio": "Přehrávat zvuk při přetahování",
+      "scrubAudioDesc": "Při přetahování přehrávací hlavy v zvukové liště nebo spektrogramu přehrává skladbu pod ní. Řídí se volbou Zachovat výšku tónu.",
       "autosave": {
         "enable": "Povolit automatické ukládání",
         "enableDesc": "Uloží text pár sekund po každé změně a uchovává snímky, které obnovíte z nabídky Soubor.",
         "interval": "Ukládat každých (minuty)",
         "intervalDesc": "Nejkratší doba mezi snímky. Poslední změny se i tak ukládají po každé úpravě.",
         "limit": "Počet snímků k uchování",
-        "limitDesc": "Kolik snímků uchovat pro každou skladbu. Nejstarší se mažou jako první."
+        "limitDesc": "Kolik snímků uchovat pro každou skladbu. Nejstarší se mažou jako první.",
+        "restoreAutomatically": "Obnovit neuloženou práci automaticky",
+        "restoreAutomaticallyDesc": "Přeskočí dotaz při spuštění a znovu otevře, co jste měli při posledním zavření s neuloženými změnami."
       },
-      "customBackground": "Vlastní pozadí",
       "customBackgroundDesc": "Vyberte obrázek, který chcete použít jako pozadí.",
       "customBackgroundPick": "Vybrat obrázek",
       "customBackgroundClear": "Vymazat",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "Poloměr rozostření",
       "customBackgroundBrightness": "Jas",
       "customBackgroundEnabled": "Pozadí nastaveno",
-      "customBackgroundManage": "Nastavení",
       "discordRichPresence": "Discord Rich Presence",
       "discordRichPresenceDesc": "Sdílet přizpůsobitelné údaje o projektu a přehrávání s desktopovou aplikací Discord.",
       "discordCustomize": "Přizpůsobit stav a nečinnost",
@@ -578,10 +689,22 @@
     "about": {
       "update": "Aktualizace",
       "newVersion": "Nová verze",
+      "checkForUpdates": "Zkontrolovat aktualizace",
+      "checking": "Hledání aktualizací...",
+      "upToDate": "Máte nejnovější verzi",
+      "checkFailed": "Aktualizace se nepodařilo zkontrolovat. Zkontrolujte připojení a zkuste to znovu",
       "updateNow": "Aktualizovat nyní",
       "downloading": "Stahování aktualizace...",
       "ready": "Aktualizace je připravena. Restartujte aplikaci, aby se projevila.",
       "restart": "Restartovat",
+      "betaUpdates": "Beta aktualizace",
+      "betaUpdatesDescription": "Získávejte nové verze o pár dní dřív, vyzkoušejte je a nahlaste problémy. Po vypnutí si ponecháte svou verzi, dokud nevyjde novější stabilní.",
+      "downloadUpdateHint": "Tato kopie se nemůže aktualizovat sama. Stáhněte novou verzi pro svůj systém ze stránky vydání.",
+      "openDownloadPage": "Otevřít stránku ke stažení",
+      "aurUpdateHint": "Tato kopie byla sestavena z AUR, aktualizujte ji svým pomocníkem pro AUR.",
+      "readOnlyUpdateHint": "macOS spouští tuto kopii z místa jen pro čtení, například z obrazu disku, takže se nemůže sama aktualizovat. Ve Finderu přesuňte aplikaci do složky Aplikace a otevřete ji odtud.",
+      "installFailed": "Aktualizaci se nepodařilo nainstalovat. Zkuste to znovu nebo ji stáhněte ze stránky vydání.",
+      "retryUpdate": "Zkusit znovu",
       "websiteUpdate": "Aktualizace webu",
       "websiteUpdateDescription": "Znovu načtěte web a získejte nejnovější verzi.",
       "forceRefresh": "Vynutit obnovení",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "Editor vzhledu",
-        "labelDesc": "Jednoduché obsahuje motiv, pozadí, měřítko a písmo. Pokročilé nastavuje jednotlivé barvy, rozestupy a pořadí panelů.",
-        "basic": "Jednoduché rozložení",
-        "advanced": "Pokročilé rozložení",
         "none": "Žádný",
         "image": "Obrázek",
         "gradient": "Přechod"
       },
       "design": {
-        "title": "Design Spicy Lyrics",
-        "description": "Tmavý levandulový vzhled a písmo Geist ze zbytku Spicy Lyrics. Je vždy tmavý, takže ho vypněte, pokud chcete světlý nebo tmavý režim podle systému.",
-        "accentNote": "Design Spicy Lyrics má vlastní levandulový akcent. Chcete-li jiný, zapněte vlastní barvu akcentu.",
-        "legacyDarkThemeNote": "Nemá vliv, dokud je zapnutý design Spicy Lyrics.",
-        "fontNote": "Geist, z designu Spicy Lyrics"
+        "legacyDarkThemeNote": "Nemá vliv, dokud je zapnutý design Spicy Lyrics."
+      },
+      "effects": {
+        "title": "Vizuální efekty",
+        "description": "Lehčí vypne rozostření, záře, animace dialogů a pohyblivé pozadí náhledu, aby aplikace zůstala plynulá tam, kde se vykreslují pomalu. Vypne také rozostření skla.",
+        "auto": "Automaticky",
+        "full": "Plné",
+        "lite": "Lehčí",
+        "autoLite": "Používá se Lehčí, protože Linux tyto efekty vykresluje pomalu.",
+        "autoFull": "Používá se Plné."
       },
       "presets": {
         "missingBackground": "Obrázek na pozadí této předvolby není na tomto zařízení k dispozici. Aktuální obrázek byl zachován.",
-        "title": "Předvolby vzhledu",
-        "namePlaceholder": "Název motivu...",
         "save": "Uložit aktuální vzhled",
-        "empty": "Zatím žádné uložené předvolby.",
-        "active": "Aktivní",
-        "load": "Použít předvolbu",
         "delete": "Smazat předvolbu"
       },
-      "theme": "Motiv",
       "useCustomAccent": "Vlastní barva zvýraznění",
-      "useCustomAccentDesc": "Vyberte vlastní barvu zvýraznění.",
-      "glass": "Efekt skla",
+      "useSystemAccent": "Řídit se systémovou barvou zvýraznění",
       "glassBlur": "Intenzita efektu skla",
       "glassBlurDesc": "Upravte rozostření pozadí prvků s efektem skla.",
+      "glassNeedsBackground": "Vyžaduje vlastní pozadí",
+      "glassLite": "Vypnuto, když jsou vizuální efekty Lehčí",
+      "groups": {
+        "look": "Vzhled",
+        "fineTune": "Jemné doladění",
+        "fineTuneDesc": "Barvy a velikosti pro každou část aplikace",
+        "text": "Text",
+        "editor": "Editor",
+        "playback": "Přehrávání",
+        "window": "Okno",
+        "resetFineTune": "Obnovit jemné doladění",
+        "accent": "Barva zvýraznění",
+        "more": "Další"
+      },
+      "swatch": {
+        "default": "Výchozí",
+        "hex": "Hex barva"
+      },
+      "fontPicker": {
+        "default": "Výchozí",
+        "sans": "Systémové bezpatkové",
+        "serif": "Systémové patkové",
+        "mono": "Systémové neproporcionální",
+        "search": "Hledejte nebo napište název písma...",
+        "empty": "Žádné písmo neodpovídá",
+        "useTyped": "Použít „{name}“",
+        "removeImport": "Odebrat importované písmo"
+      },
+      "looks": {
+        "classic": "Klasický",
+        "followsSystem": "Podle systému",
+        "custom": "Vlastní",
+        "yours": "Vaše",
+        "namePlaceholder": "Název",
+        "options": "Možnosti pro {name}",
+        "applied": "Použito: {name}"
+      },
+      "accentNames": {
+        "red": "Červená",
+        "orange": "Oranžová",
+        "amber": "Jantarová",
+        "grass": "Zelená",
+        "teal": "Modrozelená",
+        "blue": "Modrá",
+        "indigo": "Indigová",
+        "violet": "Fialová",
+        "pink": "Růžová",
+        "gray": "Šedá"
+      },
       "background": "Pozadí",
-      "backgroundDesc": "Zobrazí za aplikací obrázek nebo přechod.",
-      "useCustomGradient": "Vlastní barva přechodu",
-      "useCustomGradientDesc": "Vygenerujte přechod z jedné barvy.",
-      "syncGradientToAccent": "Sladit první barvu se zvýrazněním",
       "addGradientColor": "Přidat barvu",
+      "gradientPresets": "Předvolby",
+      "gradientColors": "Barvy",
+      "gradientColor": "Barva {n}",
       "gradientType": "Typ přechodu",
       "type": {
         "linear": "Lineární",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "Neprůhlednost přechodu",
       "gradientSize": "Měřítko přechodu",
-      "gradientPositionSettings": "Střed a úhel",
       "gradientCenterX": "Střed X (vodorovně)",
       "gradientCenterY": "Střed Y (svisle)",
       "gradientAngle": "Úhel",
       "font": "Písmo aplikace",
-      "currentFont": "Aktuální písmo",
-      "changeFont": "Změnit písmo...",
       "advanced": {
         "resetToDefault": "Obnovit výchozí",
-        "projectColors": "Barvy projektu",
         "primaryText": "Primární barva textu",
-        "primaryTextDesc": "Změní hlavní barvu textu v celé aplikaci.",
         "secondaryText": "Sekundární barva textu",
-        "workspace": "Motiv pracovního prostoru",
         "titlebarBackground": "Pozadí záhlaví",
-        "sidebarBackground": "Pozadí postranního panelu",
-        "activeItemHighlight": "Zvýraznění aktivní položky",
-        "menuHoverColor": "Barva nabídky pod kurzorem",
-        "editor": "Rozložení editoru",
         "editorCanvas": "Plocha editoru",
         "activeLineHighlight": "Zvýraznění aktivního řádku",
         "lineHoverEffect": "Efekt řádku pod kurzorem",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "Vnitřní okraj karet (vodorovně)",
         "legacySpaceLabels": "Starší popisky mezer",
         "legacySpaceLabelsDesc": "Zobrazit „Mezera ×N“ místo kompaktních prázdných polí.",
-        "audioVisuals": "Přehrávání a vizualizace",
         "audioBarColor": "Barva zvukové lišty",
         "audioBarText": "Text zvukové lišty",
         "waveformInactive": "Nepřehraná část vlny",
         "waveformProgress": "Přehraná část vlny",
-        "global": "Celkový vzhled aplikace",
         "legacyDarkTheme": "Klasický tmavý motiv",
         "legacyDarkThemeDesc": "Použijte světlejší tmavou paletu z doby před redesignem Intonated Black.",
-        "masterResetNote": "Obnoví všechna pokročilá nastavení na této stránce.",
-        "resetMaster": "Obnovit všechna pokročilá nastavení",
         "scrollbarThumb": "Jezdec posuvníku",
-        "dialogBackground": "Pozadí dialogů",
-        "dialogBorder": "Okraj dialogů",
         "globalBorderRadius": "Globální zaoblení rohů",
         "globalBorderWidth": "Globální šířka okrajů",
         "shadowIntensity": "Intenzita stínů",
@@ -685,10 +834,8 @@
         "translationText": "Text překladu",
         "geniusHeaderColor": "Barva záhlaví Genius"
       },
-      "secondaryDesc": "Překlady a metadata.",
       "layout": {
         "title": "Rozložení aplikace",
-        "order": "Pořadí prvků",
         "orderDesc": "Přetažením změníte pořadí prvků. Některá umístění nejsou povolena.",
         "titlebar": "Záhlaví okna",
         "ribbonbar": "Panel nástrojů (pás karet)",
@@ -696,7 +843,7 @@
         "audio": "Ovládání zvuku"
       },
       "fontImportSuccess": "Písmo bylo úspěšně importováno!",
-      "fontLibrary": "Knihovna písem",
+      "fontImportFailed": "Toto písmo se nepodařilo importovat",
       "fontWeight": "Tloušťka písma",
       "weight": {
         "regular": "Běžné",
@@ -712,7 +859,6 @@
       "defaultFonts": "Standardní sady písem",
       "systemFonts": "Systémová písma",
       "googleFonts": "Knihovna Google Fonts",
-      "fontDialogDescription": "Vyberte standardní písmo, systémové písmo nebo písmo z Google Fonts.",
       "interfaceScale": "Měřítko rozhraní",
       "interfaceScaleDesc": "Vyberte měřítko a použijte ho. Můžete také použít Ctrl/Cmd +, - nebo 0.",
       "resetTitle": "Obnovit motiv",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, one {# uložená hodnota} few {# uložené hodnoty} many {# uložené hodnoty} other {# uložených hodnot}}",
         "keybindings": "{count, plural, one {# klávesová zkratka} few {# klávesové zkratky} many {# klávesové zkratky} other {# klávesových zkratek}}",
-        "assetsSet": "Vlastní obrázek pozadí nastaven",
         "assetsNone": "Žádné vlastní soubory vzhledu",
         "presetsCount": "{count, plural, one {# předvolba} few {# předvolby} many {# předvolby} other {# předvoleb}}",
         "backgroundSet": "Vlastní pozadí",
@@ -783,9 +928,7 @@
       "exportTitle": "Export",
       "exportDesc": "Uložte svá nastavení a data do souboru, který můžete později obnovit nebo přesunout na jiné zařízení.",
       "exportButton": "Exportovat zálohu",
-      "previewToggle": "Náhled obsahu",
       "previewLoading": "Načítání náhledu…",
-      "previewEmpty": "Nebylo vybráno nic k náhledu",
       "previewCategoryEmpty": "V této kategorii není nic k exportu",
       "previewMore": "+{count} další",
       "previewTotal": "Odhadovaná celková velikost",
@@ -806,7 +949,8 @@
       "palette": "Barevná paleta",
       "paletteCustom": "Vlastní",
       "gradientEditorDesc": "Pozice 0.0 odpovídá nejtišší části a 1.0 nejhlasitější. U vyšších hodnot bývají nejčitelnější jasnější barvy.",
-      "addStop": "Přidat barevný bod"
+      "addStop": "Přidat barevný bod",
+      "stopPosition": "Pozice zarážky"
     },
     "preview": {
       "vsync": "Plynulý náhled (každý snímek)"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "Zobrazit pole přepisu do latinky u každého slova.",
       "showTimestampsDesc": "Zobrazit u každého slova čas začátku a konce.",
       "highlightActiveWordDesc": "Zvýraznit slovo, které právě hraje.",
-      "enableGlowAnimationDesc": "Během přehrávání postupně rozzářit každé slovo.",
       "showPerWordRomanizationDesc": "Zobrazit pod každým slovem jeho přepis do latinky.",
       "previewPanelDesc": "Zobrazit živý náhled textu vedle seznamu slov.",
       "bgLyricSyncDesc": "Jak G a H zacházejí s doprovodnými řádky při synchronizaci.",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "Zobrazit v náhledu řádky překladu.",
       "previewShowRomanDesc": "Zobrazit v náhledu přepis do latinky.",
       "simpleLyricsDesc": "Napodobit režim Simple Lyrics ve Spicy Lyrics s klidnějšími animacemi slov.",
-      "forceLineRenderingDesc": "Zobrazit v náhledu Spicy všechny řádky jako synchronizované po řádcích, bez časování slov.",
       "instantFadeDesc": "Zrušit zvýraznění slova hned po jeho skončení místo pomalého vyblednutí.",
       "timingOverviewAutoScrollDesc": "Udržovat přehled časování posunutý na pozici přehrávání.",
       "vsyncDesc": "Aktualizovat náhledy Standard a Toxi v každém snímku místo zhruba 30krát za sekundu. Plynulejší, ale náročnější na CPU.",
       "showFpsDesc": "Zobrazit v náhledu počítadlo snímků za sekundu.",
-      "syncLevelDesc": "Slova: časovat každé slovo zvlášť. Řádky: časovat celé řádky a rovnoměrně rozložit jejich slova. Hrubé časování pak doladíte ve spektrogramu.",
       "previewModeDesc": "Vyberte, který náhled se zobrazí na kartě Náhled.",
       "spicyBackgroundDesc": "Co se zobrazuje za náhledem Spicy.",
-      "fadeWidthDesc": "Jak měkký je okraj zvýraznění při vyplňování slova v náhledech Standard a Toxi."
+      "fadeWidthDesc": "Jak měkký je okraj zvýraznění při vyplňování slova v náhledech Standard a Toxi.",
+      "spicyPreviewOffset": "Posun náhledu Spicy",
+      "spicyPreviewOffsetDesc": "Počet milisekund, o které náhled Spicy předbíhá zvuk. Rozšíření Spicy Lyrics předbíhá asi o 100 ms, takže hodnota 100 náhled přiblíží jeho vzhledu."
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "Podle času",
     "orderTextual": "Podle textu"
   },
+  "joinSplitWords": {
+    "label": "Spojit rozdělená slova",
+    "description": "Zobrazit slovo zpívané po částech jako jedno slovo, když jsou části rovnoměrně načasované, jako nastavení Join Split Words ve Spicy Lyrics."
+  },
   "topBar": {
     "modeBtns": {
       "edit": "Úpravy",
@@ -869,6 +1016,7 @@
       "previewDesc": "Přehraje text tak, jak ho uvidí posluchači."
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "Zpět",
       "redo": "Znovu",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "Kopírovat TTML do schránky",
       "file": "Soubor",
       "helpDoc": "Návody k TTML",
+      "reportProblem": "Nahlásit problém...",
+      "suggestSomething": "Navrhnout něco...",
       "help": "Nápověda",
       "segmentationTools": "Nástroje dělení",
       "autoSegment": "Automatické dělení…",
       "advancedSegment": "Pokročilé dělení…",
       "learnedSplits": "Naučená dělení…",
       "syncLineTimestamps": "Přizpůsobit řádky jejich slovům",
-      "ttmlChecklist": "Seznam plánovaných TTML",
+      "ttmlChecklist": "Skladby k časování",
       "tool": "Nástroje",
       "importLyric": {
         "import": "Importovat text písně..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "Synchronizovat na pozici myši",
       "changelog": "Seznam změn a aktualizace",
-      "projects": "Projekty"
+      "projects": "Projekty",
+      "keyboardShortcuts": "Klávesové zkratky"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "Smazat {count, plural, one {# slovo} few {# slova} many {# slova} other {# slov}}",
     "bgLyric": "Doprovodný řádek",
     "duetLyric": "Duetový řádek",
+    "lineRole": "Role řádku",
     "moveLineToPlayhead": "Přesunout řádek na pozici přehrávání",
     "copyTimingsTo": "Kopírovat časování do…",
     "cancelCopyTimings": "Zrušit kopírování časování",
@@ -977,8 +1129,7 @@
     "splitWord": "Rozdělit slovo…",
     "autoSegmentWords": "{count, plural, one {Automaticky rozdělit slovo} few {Automaticky rozdělit # slova} many {Automaticky rozdělit # slova} other {Automaticky rozdělit # slov}}",
     "autoSegmentWordsNothing": "Ve vybraných slovech není co rozdělit.",
-    "noSyllablesFound": "Nenalezeny slabiky k rozdělení.",
-    "splitIntoSyllables": "Rozdělit na slabiky (přepis do latinky)",
+    "replace": "Nahradit",
     "replaceWord": "Nahradit slovo…",
     "replaceRomanization": "Nahradit přepis do latinky…",
     "combineWords": "Sloučit slova",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "Hledat v nastavení",
     "clearSearch": "Vymazat vyhledávání",
-    "noSearchResults": "Žádné odpovídající kategorie",
+    "matchCount": "Odpovídající nastavení: {count}",
+    "noResults": "Žádné nastavení neodpovídá „{query}“",
+    "noResultsDesc": "Zkuste jiné slovo nebo vymažte hledání.",
     "title": "Předvolby",
     "common": {
       "latencyTest": "Test latence zvuku/vstupu"
     },
     "keybindings": {
+      "clearWordTiming": "Časování - Vymazat časové značky slova/slabiky",
+      "sectionRename": "Sekce - Přejmenovat",
+      "sectionStartHere": "Sekce - Začít sekci zde",
+      "sectionApplyTimings": "Sekce - Použít časování z...",
+      "sectionSnapToPlayhead": "Sekce - Zarovnat na pozici přehrávání",
+      "sectionMergePrevious": "Sekce - Sloučit s předchozí",
+      "sectionRemove": "Sekce - Odebrat záhlaví (zachovat texty)",
       "newFile": "Nový soubor",
       "openFile": "Otevřít soubor",
       "saveFile": "Uložit soubor",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "Znovu (alternativní zkratka)",
       "selectAll": "Vybrat vše",
       "unselectAll": "Zrušit celý výběr",
+      "findInLyrics": "Najít v textu",
+      "replaceInLyrics": "Nahradit v textu",
       "deleteSelection": "Smazat výběr",
       "autoSegment": "Rychlé automatické dělení",
       "autoSegmentDialog": "Automatické dělení…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "Časování – přejít na předchozí slovo a přehrát",
       "moveNextWordAndPlay": "Časování – přejít na další slovo a přehrát",
       "syncStart": "Časování – Začátek",
-      "syncNext": "Časování – Další",
+      "syncNext": "Časování – Ukončit slovo a začít další",
       "syncEnd": "Časování – Konec",
       "toggleWordHighlight": "Časování – přepnout zvýraznění aktivního slova",
       "urbanDictionary": "Úpravy – vyhledat v Urban Dictionary",
       "urbanDictionarySync": "Časování – vyhledat v Urban Dictionary",
       "moveFirstWordAndPlay": "Časování – přejít na první slovo a přehrát",
       "moveLastWordAndPlay": "Časování – přejít na poslední slovo a přehrát",
+      "nudgeEarlier": "Časování – posunout začátek dřív",
+      "nudgeLater": "Časování – posunout začátek později",
+      "nudgeEndEarlier": "Časování – posunout konec dřív",
+      "nudgeEndLater": "Časování – posunout konec později",
       "playPause": "Přehrávání – přehrát/pozastavit",
-      "seekForward": "Přehrávání – přetočit vpřed o 5 s",
-      "seekBackward": "Přehrávání – přetočit zpět o 5 s",
+      "seekForward": "Přehrávání – přetočit vpřed",
+      "seekBackward": "Přehrávání – přetočit zpět",
       "volumeUp": "Přehrávání – zvýšit hlasitost",
       "volumeDown": "Přehrávání – snížit hlasitost",
       "playbackRateUp": "Přehrávání – zvýšit rychlost",
       "playbackRateDown": "Přehrávání – snížit rychlost",
       "playbackRateReset": "Přehrávání – obnovit rychlost",
       "duplicatePaste": "Úpravy – duplikovat na pozici přehrávání",
-      "auditionSelectionBefore": "Spektrogram – přehrát výběr (+0,5 s před)",
-      "auditionSelection": "Spektrogram – přehrát výběr",
-      "auditionSelectionAfter": "Spektrogram – přehrát výběr (+0,5 s po)",
+      "auditionSelectionBefore": "Přehrát výběr (+0,5 s před)",
+      "auditionSelection": "Přehrát výběr",
+      "auditionSelectionAfter": "Přehrát výběr (+0,5 s po)",
       "cancelTimelineEditing": "Spektrogram – zrušit úpravu časové osy",
+      "exportTtml": "Exportovat text písně: TTML",
+      "exportLrc": "Exportovat text písně: LRC",
+      "exportEslrc": "Exportovat text písně: ESLRC",
+      "exportQrc": "Exportovat text písně: QRC",
+      "exportYrc": "Exportovat text písně: YRC",
+      "exportLys": "Exportovat text písně: Lyricify Syllable",
+      "exportAss": "Exportovat text písně: Titulky ASS",
+      "newLyricLine": "Nový řádek textu",
+      "advancedRibbonControls": "Pokročilé ovládací prvky pásu karet",
       "resetDefault": "Obnovit výchozí",
       "clear": "Vymazat",
       "unbound": "Nenastaveno",
@@ -1051,33 +1226,69 @@
         "View": "Zobrazení",
         "Sync": "Časování",
         "Audio": "Zvuk",
-        "Spectrogram": "Spektrogram"
+        "Spectrogram": "Spektrogram",
+        "Tools": "Nástroje",
+        "Help": "Nápověda",
+        "Preview": "Náhled"
       },
-      "autoSegmentOptions": "Automatické dělení",
-      "autoSegmentDoublePress": "Vyžadovat dvojí stisk",
-      "autoSegmentDoublePressDesc": "Spustit rychlé automatické dělení jen po dvojím rychlém stisku jeho zkratky."
+      "showAll": "Zobrazit akce bez klávesy"
     },
     "tab": {
       "common": "Obecné",
       "appearance": "Vzhled",
-      "audio": "Zvuk",
-      "keybindings": "Klávesové zkratky",
-      "spectrogram": "Spektrogram",
+      "editing": "Úpravy",
+      "syncing": "Synchronizace",
+      "preview": "Náhled",
+      "audioSpectrogram": "Zvuk a spektrogram",
+      "importFiles": "Import a soubory",
       "backup": "Zálohování",
-      "editor": "Editor a synchronizace",
-      "files": "Soubory a úložiště"
-    },
-    "page": {
-      "generalDesc": "Jazyk, soukromí a chování celé aplikace.",
-      "editorDesc": "Zadávání časů, chování synchronizace a vizuální podněty.",
-      "filesDesc": "Čištění při importu, historie automatického ukládání a přenosné zálohy.",
-      "audioDesc": "Přehrávání, ekvalizér a zobrazení spektrogramu."
+      "keybindings": "Klávesové zkratky",
+      "changelog": "Seznam změn"
     }
+  },
+  "keyboardView": {
+    "title": "Klávesnice",
+    "search": "Hledat akce",
+    "searchResults": "{count, plural, =0 {Žádná akce neodpovídá} one {Odpovídá # akce} few {Odpovídají # akce} many {Odpovídá # akce} other {Odpovídá # akcí}}",
+    "layout": "Rozložení klávesnice",
+    "layoutAuto": "Automaticky",
+    "layoutDetected": "Zjištěno: {layout}",
+    "layoutUnavailable": "Rozložení zde nelze zjistit, zobrazuje se QWERTY",
+    "layerHint": "Klikněte na modifikační klávesu, například Shift, a uvidíte zkratky, které ji používají.",
+    "category": {
+      "sync": "Časování",
+      "edit": "Úpravy",
+      "playback": "Přehrávání",
+      "navigation": "Navigace"
+    },
+    "free": "Volná",
+    "keyFree": "{key}: volná",
+    "keyActions": "{key}: {actions}",
+    "modifierLayer": "Zobrazit zkratky s {key}",
+    "freeKey": "{key} zatím nic nepoužívá.",
+    "assignLabel": "Akce",
+    "assignPlaceholder": "Vyberte akci...",
+    "assign": "Přidat na {key}",
+    "changeKey": "Změnit klávesu",
+    "addKey": "Přidat druhou klávesu",
+    "removeKey": "Odebrat {key}",
+    "duplicateKey": "Tato klávesa je už pro tuto akci nastavena.",
+    "doublePress": "Spustit dvojím stiskem",
+    "doublePressDesc": "Spustí se jen po dvojím rychlém stisku klávesy.",
+    "seekStep": "Přetáčet o",
+    "seekStepDesc": "Jak daleko skočí jedno stisknutí. Podržením klávesy přetáčíte dál.",
+    "seekStepUnit": "s",
+    "nudgeStep": "Posunout o",
+    "nudgeStepDesc": "O kolik každé stisknutí posune začátek nebo konec vybraného slova, v režimu úprav vybrané řádky. Shift posune 10× dál, Alt o 1 ms.",
+    "nudgeStepUnit": "ms",
+    "otherLayers": "Také na této klávese",
+    "closePanel": "Zavřít"
   },
   "autoSegmentApplied": "Automaticky rozděleno pomocí {engine}",
   "error": {
     "unsupportedFileFormat": "Nepodporovaný formát souboru: {ext}",
     "openFileFailed": "Nepodařilo se otevřít soubor",
+    "noLyricsInFile": "V souboru {name} nebyly nalezeny žádné texty",
     "linkedProjectInvalidPath": "Vybrané soubory nelze propojit. Vyberte soubor .ttml a zvukový soubor na místním disku. Síťové sdílené položky nejsou podporovány.",
     "linkedProjectBackupFailed": "Původní soubor TTML se nepodařilo zálohovat, takže nebyl přepsán",
     "linkedProjectNoBackup": "Pro tento projekt nebyla nalezena žádná záloha",
@@ -1130,11 +1341,23 @@
     "volume": "Hlasitost",
     "playbackRate": "Rychlost přehrávání",
     "preservesPitch": "Zachovat výšku tónu",
-    "clickToLoadMusic": "Kliknutím na ikonu hudby načtěte zvuk",
+    "audioMenu": "Zvuk a přehrávání",
+    "loadedAudio": "Načtený zvuk",
+    "replaceAudio": "Nahradit",
+    "resetSpeed": "Obnovit na 1×",
     "playPause": "Přehrát / pozastavit hudbu",
     "expandSpectrogram": "Rozbalit / sbalit spektrogram"
   },
   "latencyTestDialog": {
+    "invalidOffset": "Zadejte posun v celých milisekundách",
+    "precision": "Průměrná absolutní chyba: {error} ms ({count} stisků)",
+    "recommendationProgress": "Pro doporučení stiskněte alespoň 20krát ({count}/20)",
+    "recommendedOffset": "Doporučený posun synchronizace: {offset} ms",
+    "tryRecommendation": "Vyzkoušet doporučený posun",
+    "trialOffsetHint": "Změny se uloží až po kliknutí na Uložit posun",
+    "saveOffset": "Uložit posun",
+    "useOffset": "Použít posun synchronizace",
+    "offsetNotice": "Výsledky zahrnují posun synchronizace {offset} ms.",
     "title": "Test latence",
     "latencyDisplay": {
       "fastest": "Nejrychlejší",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "Nepodařilo se načíst autory skladby",
-      "noSongwriters": "U této skladby nejsou uvedeni autoři",
-      "findingRealName": "Hledání skutečného jména pro {name} ({current}/{total})...",
-      "success": "Autoři skladby načteni z Genius",
       "setupTitle": "Přístupový token Genius",
       "setupDesc": "Pro načtení autorů přidejte přístupový token Genius (Client Access Token). Vytvoříte ho na vývojářském portálu ",
       "setupDescEnd": ".",
       "keyPlaceholder": "Vložte přístupový token Genius",
-      "button": "Načíst autory z Genius",
-      "tryFindRealNames": "Vyhledat skutečná jména (z dokladů)",
       "searchError": "Vyhledávání se nezdařilo: {error}",
       "fetchError": "Nelze načíst text: {error}",
       "noLyricsError": "Žádné texty k importu.",
       "howToGetKey": "Jak získat přístupový token Genius"
     },
-    "openLink": "Otevřít odkaz",
-    "duplicateMsg": "Nalezeny duplicitní hodnoty metadat",
-    "addValue": "Přidat",
     "builtinOptions": {
       "musicName": "Název skladby",
       "artists": "Interpreti",
-      "artistsInvalidMsg": "Přidejte samostatnou položku pro každého interpreta místo oddělování jmen čárkami či lomítky. Pokud je takový znak součástí jména, tuto zprávu ignorujte.",
-      "songwriter": "Autor skladby",
-      "songwriterInvalidMsg": "Přidejte samostatnou položku pro každého autora místo oddělování jmen čárkami či lomítky.",
       "album": "Album",
       "coverArt": "URL obrázku obalu"
     },
-    "title": "Metadata",
-    "key": "Klíč",
-    "value": "Hodnota",
-    "empty": "Žádná metadata",
+    "title": "Upravit metadata",
+    "description": "Údaje o skladbě uložené v souboru TTML.",
+    "songwriters": "Autoři",
+    "songwritersReady": "Připraveno pro Spicy Lyrics",
+    "songwritersNeeded": "Vyžadováno pro Spicy Lyrics",
+    "addName": "Přidat jméno...",
+    "artistsHint": "Tak, jak jsou uvedeni na streamovacích službách. Jedno jméno na interpreta.",
+    "songDetails": "Údaje o skladbě (nepovinné)",
+    "songDetailsHint": "Slouží pro název souboru, seznam projektů a stav na Discordu. Spicy Lyrics je nepotřebuje.",
+    "otherFields": "{count, plural, =0 {Vlastní pole} one {Vlastní pole (#)} few {Vlastní pole (#)} many {Vlastní pole (#)} other {Vlastní pole (#)}}",
+    "otherFieldsHint": "Další hodnoty uložené v souboru. Spicy Lyrics je nepoužívá, takže je většina skladeb nepotřebuje.",
+    "addValue": "Přidat hodnotu...",
+    "removeField": "Odebrat {key}",
     "addKeyValue": "Přidat pole",
-    "customKey": "Vlastní pole",
-    "addPresets": "Přidat všechna standardní pole",
-    "clear": "Vymazat"
+    "customKey": "Název pole",
+    "clear": "Vymazat vše...",
+    "clearTitle": "Vymazat všechna metadata?",
+    "clearDescription": "Vyprázdní všechna pole včetně autorů a dalších polí.",
+    "clearConfirm": "Vymazat vše",
+    "done": "Hotovo"
+  },
+  "nameList": {
+    "editName": "Upravit {name}",
+    "removeName": "Odebrat {name}",
+    "looksLikeSeveral": "{count, plural, one {Vypadá to jako # jméno.} few {Vypadá to jako # jména v jednom.} many {Vypadá to jako # jména v jednom.} other {Vypadá to jako # jmen v jednom.}}",
+    "split": "{count, plural, one {Rozdělit na # jméno} few {Rozdělit na # jména} many {Rozdělit na # jména} other {Rozdělit na # jmen}}"
+  },
+  "songwriterFinder": {
+    "open": "Najít autory",
+    "title": "Najít autory",
+    "description": "Hledá autorské údaje skladby na Genius a MusicBrainz.",
+    "tokenWhy": "S tokenem hledání prohledá i Genius. MusicBrainz funguje bez něj.",
+    "addToken": "Přidat token Genius",
+    "songTitle": "Název skladby",
+    "artist": "Interpret",
+    "pickSong": "Vyberte skladbu, kterou synchronizujete.",
+    "startTitle": "Vyhledejte skladbu",
+    "startHint": "Zadejte název a interpreta a zjistěte, kdo skladbu napsal.",
+    "noSongs": "Žádné skladby nenalezeny",
+    "noSongsHint": "Zkontrolujte pravopis, nebo hledejte jen podle názvu.",
+    "notThisSong": "Není to tahle skladba?",
+    "lookingUp": "Hledání autorů...",
+    "foundOn": "Nalezeno na {sources}.",
+    "and": " a ",
+    "sourceEmpty": "{source} pro ni nemá žádné údaje.",
+    "sourceFailed": "{source} neodpověděl.",
+    "checkNames": "Před přidáním jména zkontrolujte.",
+    "noCredits": "Žádní autoři nenalezeni",
+    "manualGuide": "Najít je ručně",
+    "alreadyAdded": "Již přidáno",
+    "creditedAs": "Uveden jako {name}.",
+    "legalName": "Skutečné jméno: {name}.",
+    "useCredited": "Použít uvedené jméno",
+    "useLegal": "Použít skutečné jméno",
+    "oneSource": "Toto jméno uvádí jen jeden zdroj.",
+    "add": "{count, plural, =0 {Přidat autory} one {Přidat # autora} few {Přidat # autory} many {Přidat # autora} other {Přidat # autorů}}",
+    "added": "{count, plural, one {Přidán # autor} few {Přidáni # autoři} many {Přidáno # autora} other {Přidáno # autorů}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "Otevřít průvodce k autorům"
   },
   "lrclib": {
     "placeholder": "Název skladby a interpret…",
-    "notFound": "Žádné výsledky, zkuste jiná klíčová slova",
-    "noResult": "Zadejte skladbu nebo interpreta pro vyhledávání",
     "matchesAudio": "Odpovídá vaší nahrávce"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "Odtud použít {applied} z {total} časování",
     "timingsApplied": "Časování použito na {count, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}.",
     "partialTimingCopy": "Před konec textu se vejde jen {applied} z {total} zdrojových časování.",
+    "timingCopyOriginalTimes": "Nad tímto nic nemá čas, proto zkopírované řádky zachovaly původní časy.",
     "wordTimingMismatch": "{count, plural, one {# řádek měl} few {# řádky měly} many {# řádku mělo} other {# řádků mělo}} jiný počet slov. Zkopírovány byly jen odpovídající pozice slov.",
     "insertLine": "Vložit nový řádek zde",
     "insertWord": "Vložit slovo zde…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "Rozdělit napsané řádky na slova",
+    "splitTypedLinesDesc": "Text napsaný do řádku se rozdělí na slova u mezer a spojovníků a podle naučených dělení.",
+    "scrollMemoryTitle": "Pamatovat si pozici v režimu úprav",
+    "scrollMemoryDesc": "Otevře každý projekt na řádku, kde jste byli v režimu úprav.",
+    "swapDuetAll": "Prohodit hlavní a duetové řádky",
+    "swapDuetSelected": "Prohodit hlavní a duet"
+  },
   "lyricWordView": {
     "empty": "Prázdné",
-    "spaceCount": "Mezera ×{count}",
-    "removeWord": "Odebrat duplicitní slovo",
-    "editingWordTitle": "Úprava slova",
-    "editingWordDesc": "Upravte slovo nebo použijte navržené rychlé opravy.",
-    "correctedWordPlaceholder": "Zadejte opravené slovo",
-    "noSuggestions": "Žádné návrhy"
+    "spaceCount": "Mezera ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "Zařadit {count, plural, one {# vybraný řádek} few {# vybrané řádky} many {# vybraného řádku} other {# vybraných řádků}}",
-    "categorizeTitle": "Zařadit vybrané řádky",
-    "categorize": "Zařadit",
     "expand": "Rozbalit sekci",
     "collapse": "Sbalit sekci",
-    "editTitle": "Upravit sekci",
-    "vocalist": "Zpěvák / role",
-    "notes": "Poznámky",
-    "manage": "Spravovat sekce",
-    "goPrevious": "Přejít na předchozí sekci",
-    "goNext": "Přejít na další sekci",
-    "editMetadata": "Upravit metadata",
-    "split": "Rozdělit na vybraném řádku",
     "mergePrevious": "Sloučit s předchozí",
-    "mergeNext": "Sloučit s další",
-    "moveUp": "Posunout nahoru",
-    "moveDown": "Posunout dolů",
-    "linkPrevious": "Propojit s předchozí sekcí: {category}",
-    "unlinkRepeat": "Odpojit opakování",
-    "removeHeader": "Odebrat záhlaví (zachovat texty)",
-    "addToPrevious": "Přidat nezařazené řádky do předchozí sekce",
-    "addToNext": "Přidat nezařazené řádky do další sekce",
-    "section": "Sekce"
+    "removeHeader": "Odebrat záhlaví (zachovat texty)"
+  },
+  "sectionEditing": {
+    "menu": "Akce sekce",
+    "startHere": "Začít sekci zde",
+    "noSection": "Bez sekce",
+    "rename": "Přejmenovat",
+    "renameHint": "Přejmenovat nebo změnit typ",
+    "label": "Název sekce",
+    "type": "Typ sekce",
+    "snapToPlayhead": "Zarovnat na pozici přehrávání",
+    "applyTimings": "Použít časování z...",
+    "applyTitle": "Použít časování na {name}",
+    "applyDesc": "Shodná slova převezmou časování ze sekce, kterou vyberete. Ostatní si ponechají své.",
+    "source": "Kopírovat z",
+    "similarity": "Shoda {percent} %",
+    "showMore": "{count, plural, one {Zobrazit # další sekci} few {Zobrazit # další sekce} many {Zobrazit # dalších sekcí} other {Zobrazit # dalších sekcí}}",
+    "noSources": "Zatím žádná jiná sekce nemá časování. Nejdřív nějakou synchronizujte.",
+    "anchor": "Začít u",
+    "anchorSection": "Začátek sekce ({time})",
+    "anchorPlayhead": "Pozice přehrávání ({time})",
+    "anchorPlayheadOnly": "Začne na pozici přehrávání ({time}). Tato sekce zatím nemá časování.",
+    "refineNote": "Zkopírované časování je jen výchozí bod. Sekci přehrajte a opravte, co nesedí.",
+    "apply": "Použít",
+    "applied": "Časování zkopírováno u {copied} z {total} řádků. {untimed, plural, =0 {Všechna slova mají časování.} one {# slovo zůstalo bez časování.} few {# slova zůstala bez časování.} many {# slova zůstalo bez časování.} other {# slov zůstalo bez časování.}}",
+    "nothingMatched": "Žádný řádek v této sekci neodpovídá té druhé, takže se nic nezkopírovalo."
+  },
+  "sectionCategories": {
+    "intro": "Intro",
+    "verse": "Sloka",
+    "pre-chorus": "Předrefrén",
+    "chorus": "Refrén",
+    "post-chorus": "Dohra refrénu",
+    "refrain": "Refrain",
+    "hook": "Hook",
+    "bridge": "Most",
+    "break": "Přestávka",
+    "interlude": "Mezihra",
+    "instrumental": "Instrumentální část",
+    "solo": "Sólo",
+    "spoken": "Mluvené slovo",
+    "skit": "Scénka",
+    "sample": "Sampl",
+    "outro": "Outro",
+    "other": "Jiné"
   },
   "touchSyncPanel": {
     "prevWord": "Předchozí slovo",
@@ -1265,12 +1555,63 @@
     "applyToAll": "Nahradit všechna stejná slova",
     "caseSensitive": "Rozlišovat velká a malá písmena"
   },
+  "replaceWordCombinationDialog": {
+    "title": "Nahradit kombinaci slov",
+    "description": "Kliknutím na slovo upravíte jeho text. Časování zůstane stejné.",
+    "word": "Slovo {index}",
+    "reorderWord": "Přesunout slovo {index}",
+    "reorderHint": "Pořadí změníte přetažením úchytu nebo zaměřením slova a stisknutím Alt+šipka vlevo/vpravo.",
+    "position": "Pozice {index} z {count}",
+    "applyToAll": "Nahradit všechny odpovídající kombinace",
+    "adjacentOnly": "Chcete-li nahradit kombinaci, vyberte sousedící slova nebo slabiky na jednom řádku."
+  },
   "replaceRomanizationDialog": {
     "title": "Nahradit přepis do latinky",
     "description": "Nový přepis do latinky:",
     "placeholder": "Nový přepis do latinky",
     "applyToAll": "Použít na všechna stejná slova",
     "caseSensitive": "Rozlišovat velká a malá písmena"
+  },
+  "romanizationPanel": {
+    "title": "Romanizace",
+    "description": "Se zapnutou romanizací Spicy Lyrics zobrazuje místo textu romanizaci každého slova.",
+    "open": "Romanizace...",
+    "ribbonButton": "Romanizovat...",
+    "tooltip": "Vyplní romanizaci pro celou píseň nebo vybrané řádky, automaticky nebo z romanizované stránky s textem.",
+    "coverage": "Romanizováno {romanized} z {total} řádků",
+    "coverageLabel": "Romanizované řádky",
+    "empty": "Není co romanizovat. Romanizace funguje pro japonské, čínské, kantonské, korejské, cyrilské a řecké texty.",
+    "source": "Zdroj",
+    "sourceAuto": "Automaticky",
+    "sourceAutoDetail": "V tomto zařízení",
+    "sourcePaste": "Ze stránky s textem",
+    "sourcePasteDetail": "Genius nebo jiná romanizovaná stránka",
+    "language": "Jazyk",
+    "languageCyrillic": "Cyrilice (ruština, ukrajinština a další)",
+    "languageGreek": "Řečtina",
+    "detected": "Rozpoznáno: {language}. Řádky v jiném písmu používají to své.",
+    "options": "Možnosti",
+    "optionsSummary": "{language}, {lines}",
+    "scope": "Řádky",
+    "scopeSong": "Celá píseň",
+    "scopeSelection": "{count, plural, one {# vybraný řádek} few {# vybrané řádky} many {# vybraného řádku} other {# vybraných řádků}}",
+    "pastePlaceholder": "Nebo vložte stránku s romanizovaným textem. Její řádky se nemusí lámat tam, kde vaše, nadpisy [sekcí] pomáhají se srovnáním a (závorky) patří do řádků v pozadí.",
+    "pasteLabel": "Romanizovaná stránka s textem",
+    "geniusTitle": "Název skladby",
+    "geniusFind": "Najít na Genius",
+    "geniusNone": "Romanizovaná stránka nebyla nalezena. Zkuste název tak, jak ho píše Genius.",
+    "geniusFailed": "Genius neodpověděl: {message}",
+    "existing": "{count, plural, one {# slovo už má romanizaci} few {# slova už mají romanizaci} many {# slova už má romanizaci} other {# slov už má romanizaci}}",
+    "keepExisting": "Ponechat",
+    "replace": "Nahradit vše",
+    "pageMismatch": "Tato stránka neodpovídá textu. Zkontrolujte, že jde o stejnou skladbu.",
+    "check": "Některá slova byla odhadnuta. Zkontrolujte řádky {lines}.",
+    "run": "{count, plural, one {Romanizovat # řádek} few {Romanizovat # řádky} many {Romanizovat # řádku} other {Romanizovat # řádků}}",
+    "runPaste": "Romanizovat ze stránky",
+    "loadingDictionary": "Načítá se japonský slovník. Poprvé to chvíli trvá.",
+    "done": "{count, plural, one {Romanizován # řádek.} few {Romanizovány # řádky.} many {Romanizováno # řádku.} other {Romanizováno # řádků.}}",
+    "nothingChanged": "Nic se nezměnilo: tyto řádky už romanizaci mají.",
+    "failed": "Romanizaci se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu."
   },
   "timeShiftDialog": {
     "title": "Časový posun",
@@ -1324,7 +1665,9 @@
     "notFound": "Nebyly nalezeny žádné výsledky. Zkuste jiná klíčová slova.",
     "noResult": "Začněte zadáním názvu skladby nebo interpreta.",
     "howToGetKey": "Jak získat přístupový token Genius",
-    "changeKey": "Změnit přístupový token"
+    "changeKey": "Změnit přístupový token",
+    "lyricsBlocked": "Genius zablokoval tento požadavek na text, pravděpodobně kontrolou Cloudflare. Zkuste to za chvíli znovu nebo zkopírujte text ze stránky skladby.",
+    "openOnGenius": "Otevřít na Genius"
   },
   "textImportDialog": {
     "processLyrics": "Zpracovat text",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "Předpona doprovodného řádku",
     "duetLyricPrefix": "Předpona duetového řádku"
   },
+  "joinedBackground": {
+    "title": "Zkontrolujte spojené ad-liby",
+    "description": "{count, plural, one {# řádek měl ad-liby mezi slovy.} few {# řádky měly ad-liby mezi slovy.} many {# řádku mělo ad-liby mezi slovy.} other {# řádků mělo ad-liby mezi slovy.}} Byly spojeny do jednoho řádku v pozadí a každá část po první začíná malým písmenem. Opravte jména, velká písmena a nadbytečné čárky. Závorky na konci se stanou řádkem v pozadí.",
+    "keep": "Ponechat zpracované",
+    "apply": "Použít úpravy"
+  },
   "sectionImportReview": {
     "title": "Kontrola nalezených sekcí",
     "lineCount": "{count, plural, one {# řádek textu} few {# řádky textu} many {# řádku textu} other {# řádků textu}}"
   },
   "globalDragOverlay": {
     "title": "Uvolněte pro načtení"
+  },
+  "sessionRestore": {
+    "title": "Navázat, kde jste skončili?",
+    "note": "Vaše poslední automaticky uložené texty jsou stále tady: {name}.",
+    "restore": "Obnovit",
+    "dismiss": "Začít od nuly",
+    "always": "Vždy obnovit automaticky",
+    "audioNamed": "Texty jsou zpět. Načtěte {name} znovu a pokračujte v synchronizaci.",
+    "audio": "Texty jsou zpět. Načtěte zvuk znovu a pokračujte v synchronizaci.",
+    "chooseAudio": "Vybrat zvuk",
+    "later": "Později",
+    "auto": "Neuložená práce z minula byla obnovena."
   },
   "historyRestoreDialog": {
     "loadError": "Nepodařilo se načíst historii",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "Starší snímky",
     "untitledProjectName": "Projekt bez názvu"
+  },
+  "didYouKnow": {
+    "title": "Věděli jste?",
+    "repeatedSection": "Opakované řádky mohou převzít dřívější časování. Vyberte dřívější řádky, umístěte pozici přehrávání na začátek opakování a použijte Duplikovat na pozici přehrávání.",
+    "splitInTimeMode": "Slovo můžete rozdělit i bez opuštění režimu Časování: podržte {modifier} a dvakrát na něj klikněte.",
+    "turnOff": "Nezobrazovat tipy",
+    "setting": "Zobrazovat tipy",
+    "settingDesc": "Když něco uděláte ručně a existuje rychlejší způsob, zobrazí se krátký tip. Každý tip se zobrazí jen jednou."
   },
   "time": {
     "daysAgo": "{count, plural, one {Před # dnem} few {Před # dny} many {Před # dne} other {Před # dny}}",
@@ -1466,7 +1835,7 @@
     }
   },
   "ttmlChecklist": {
-    "title": "Seznam plánovaných TTML",
+    "title": "Skladby k časování",
     "description": "Sledujte skladby a nápady, které chcete později synchronizovat.",
     "songPlaceholder": "Název písně *",
     "artistPlaceholder": "Interpret (volitelné)",
@@ -1487,7 +1856,12 @@
     "title": "Automatické dělení",
     "description": "Vyberte nástroj pro dělení na slabiky pro všechny řádky textu.",
     "suggested": "Doporučeno podle textu:",
-    "applyAll": "Použít na všechny řádky"
+    "applyAll": "Použít na všechny řádky",
+    "japanese": "Japonština",
+    "japaneseSound": "Podle zvuku",
+    "japaneseWords": "Na slova",
+    "japaneseSoundDesc": "Jedna část na zvuk, jak se zpívá: koo|hii, is|sho.",
+    "japaneseWordsDesc": "Celá slova, jako Zpracovat text: 君|の|名前|を. Podle zvuku je rozdělte později."
   },
   "suggestedSplits": {
     "title": "Navržená dělení",
@@ -1495,18 +1869,44 @@
     "apply": "Použít návrh",
     "noSuggestions": "Pro tento obsah nejsou k dispozici žádné automatické návrhy rozdělení."
   },
+  "changelogScreen": {
+    "viewLabel": "Zobrazit",
+    "viewAll": "Vše",
+    "viewHighlights": "Hlavní novinky",
+    "highlights": "Hlavní novinky",
+    "latest": "Nejnovější",
+    "sectionNew": "Nové",
+    "sectionChanged": "Změněno",
+    "sectionFixed": "Opraveno",
+    "empty": "Žádná vydání k zobrazení.",
+    "versions": "Verze",
+    "earlier": "Starší"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "Editor TTML a nástroj pro časování textů po slovech ve stylu Apple Music",
+    "description": "Pište a synchronizujte texty slovo po slovu pro Spicy Lyrics",
     "maintainers": "Správci a přispěvatelé",
-    "maintainersDesc": "Projekt spravují a vyvíjejí:",
     "forkMaintainer": "Správce a přispěvatel",
     "visitWebsite": "Navštívit web",
     "credits": "Poděkování a informace třetích stran",
+    "creditsShow": "Zobrazit podrobnosti",
+    "creditsHide": "Skrýt podrobnosti",
     "creditsIntro": "Tento projekt zahrnuje práci upravenou z následujících open-source projektů.",
+    "creditRoles": {
+      "spicyLyrics": "Vykreslování textů a písmo, od Spikerka a přispěvatelů",
+      "fork": "Editor, ze kterého tento nástroj vychází",
+      "prosodic": "Nástroj a slovník pro dělení slabik",
+      "spring": "Výpočty pružinových animací, od Fraktality",
+      "kuromoji": "Čte japonský text pro romanizaci",
+      "ipadic": "Japonský slovník, se kterým kuromoji pracuje",
+      "kuroshiro": "Pravidla pro zápis japonštiny latinkou",
+      "jyutping": "Romanizace kantonštiny"
+    },
     "community": "Komunita a spolupráce",
     "communityDesc": "Pomozte nám vylepšit nástroj tím, že přispějete kódem, nahlásíte problémy nebo poskytnete překlady.",
     "github": "Dát hvězdu na GitHubu",
+    "buildDetails": "Podrobnosti o sestavení",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "Datum sestavení: {date}",
     "gitCommit": "Git commit: {commit}",
     "platform": "Platforma: {platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "Otevřít GitHub profil uživatele {name}",
     "unknown": "Neznámý"
   },
+  "reportDialog": {
+    "problemTitle": "Nahlásit problém",
+    "suggestionTitle": "Navrhnout něco",
+    "kind": "Co odeslat",
+    "problem": "Problém",
+    "suggestion": "Návrh",
+    "problemIntro": "Otevře hlášení chyby na GitHubu s již vyplněnými údaji. Tam popište, co jste dělali a co se pokazilo.",
+    "suggestionIntro": "Otevře návrh funkce na GitHubu s již vyplněnými údaji. Tam popište, co byste chtěli.",
+    "details": "Údaje z aplikace",
+    "collecting": "Shromažďování údajů...",
+    "hidden": "Klíče, tokeny, části odkazů a jméno ve vaší uživatelské složce jsou skryté.",
+    "discordHint": "Nemáte účet na GitHubu? Zkopírujte údaje a vložte je do fóra #ttml-tool na Discordu Spicy Lyrics.",
+    "openForum": "Otevřít fórum",
+    "copy": "Kopírovat údaje",
+    "copied": "Zkopírováno",
+    "copyFailed": "Kopírování se nezdařilo. Označte údaje a zkopírujte je sami.",
+    "tooLong": "Nedávné chyby se do odkazu nevešly, proto jsou všechny údaje ve schránce. Vložte je do hlášení.",
+    "openGitHub": "Otevřít na GitHubu"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "Oddělené stopy",
+    "settingDesc": "Zobrazí doprovodné řádky ve vlastní stopě pod hlavními řádky. Stopy slouží jen k zobrazení: roli řádku změníte v režimu úprav.",
+    "menu": "Stopy",
+    "visibleLanes": "Zobrazit stopy",
+    "duetLane": "Samostatná stopa pro duet",
+    "lane": {
+      "main": "Hlavní",
+      "duet": "Duet",
+      "bg": "Doprovod"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "Konec řádku a posledního slova. Tažením s Alt posunete jen jedno.",
+    "wordEndHandle": "Konec posledního slova",
+    "lineEndHandle": "Konec řádku"
+  },
   "spectrogram": {
     "invalidEndTime": "Nelze vybrat tento čas konce",
     "noAudioLoaded": "Načtěte zvukový soubor pro zobrazení spektrogramu",
@@ -1525,13 +1961,29 @@
     "settings": "Nastavení spektrogramu",
     "fftSize": "Velikost FFT",
     "resolution": "Rozlišení FFT",
-    "fftSizeOption": {
-      "512": "512 (nejrychlejší)",
-      "1024": "1024 (vyvážené)",
-      "2048": "2048 (více detailů frekvencí)",
-      "4096": "4096 (nejvíce detailů)"
+    "height": "Výška zobrazení",
+    "frequencyScale": "Frekvenční osa",
+    "scale": {
+      "linear": "Lineární",
+      "log": "Log",
+      "mel": "Mel"
     },
-    "height": "Výška zobrazení"
+    "topFrequency": "Horní frekvence",
+    "top": {
+      "full": "Plná",
+      "voice": "Hlas"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "Sledovat přehrávací hlavu",
+    "shortcut": "Spektrogram – zapnout/vypnout sledování přehrávací hlavy",
+    "setting": "Sledovat přehrávací hlavu",
+    "settingDesc": "Posouvá spektrogram tak, aby přehrávací hlava zůstala vidět. Posouvání nebo tažení sledování pozastaví, dokud nespustíte přehrávání nebo chvíli nečekáte.",
+    "style": "Způsob sledování",
+    "page": "Po stránkách",
+    "pageDesc": "Skočí dopředu, když přehrávací hlava opustí zobrazení.",
+    "continuous": "Plynule",
+    "continuousDesc": "Posouvá se s přehrávací hlavou a drží ji uprostřed."
   },
   "export": {
     "recoveryUntimed": "Tento obnovený export obsahuje nečasované texty. Před odesláním zkontrolujte časování.",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "TTML Tool má novou adresu",
-      "description": "Přesuňte tam své projekty a nastavení hned teď. Tato adresa brzy začne přesměrovávat a data prohlížeče přesměrování nenásledují.",
-      "counts": "Na této adrese: {projects, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektů}} a {settings, plural, one {# nastavení} few {# nastavení} many {# nastavení} other {# nastavení}}.",
       "backup": "Stáhnout zálohu",
-      "later": "Později",
-      "move": "Přesunout moje data"
+      "later": "Později"
+    },
+    "transfer": {
+      "counts": "{projects, plural, one {# projekt} few {# projekty} many {# projektu} other {# projektů}}, {settings, plural, one {# nastavení} few {# nastavení} many {# nastavení} other {# nastavení}}, {shortcuts, plural, one {# zkratka} few {# zkratky} many {# zkratky} other {# zkratek}}",
+      "includesToken": "Včetně vašeho tokenu Genius",
+      "includesAppearance": "Včetně pozadí, předvoleb a písma",
+      "ready": "Vše je připraveno ke zkopírování dat.",
+      "readFailed": "Data na tomto webu se nepodařilo přečíst.",
+      "popupBlocked": "Prohlížeč zablokoval nové okno. Povolte vyskakovací okna a zkuste to znovu, nebo si stáhněte zálohu.",
+      "waiting": "Čekání na otevření druhého webu...",
+      "preparing": "Příprava dat...",
+      "finishThere": "Zkontrolujte a dokončete to v novém okně.",
+      "done": "Zkopírováno. Data na tomto webu se nezměnila.",
+      "timedOut": "Druhý web neodpověděl včas. Data na tomto webu se nezměnila. Zkuste to znovu.",
+      "stopped": "Druhé okno se zavřelo před dokončením kopírování. Data na tomto webu se nezměnila.",
+      "failed": "Kopírování se nezdařilo. Data na tomto webu se nezměnila.",
+      "sendTitle": "Zkopírovat data na {address}",
+      "checking": "Kontrola dat...",
+      "copyNote": "Jde o jednorázovou kopii, ne o synchronizaci. Pozdější změny zůstanou na webu, kde je provedete.",
+      "private": "Data putují přímo mezi dvěma okny prohlížeče a nikam se nenahrávají.",
+      "copy": "Zkopírovat moje data",
+      "connecting": "Připojování k druhému webu...",
+      "copyName": "{name} (kopie)",
+      "opening": "Zkopírováno. Otevírání TTML Tool...",
+      "applyFailed": "Zkopírovaná data se zde nepodařilo uložit. Data na druhém webu se nezměnila.",
+      "invalidLink": "Tato stránka funguje, jen když ji otevře web s vašimi daty. Začněte na tomto webu.",
+      "receiving": "Přijímání dat...",
+      "receiveFailed": "Data nedorazila celá. Zkuste to znovu z webu s vašimi daty.",
+      "review": "Část těchto dat už tu je. Vyberte, co ponechat.",
+      "receiveTitle": "Přijmout data",
+      "projectsKept": "Projekty, které tu už jsou, se nikdy nepřepíší. Pokud má druhý web novější verzi, přidá se vedle té vaší jako kopie.",
+      "useSettings": "Použít hodnoty z druhého webu u nastavení, která se liší",
+      "useShortcuts": "Použít zkratky z druhého webu tam, kde se liší",
+      "useToken": "Použít token Genius z druhého webu",
+      "useAppearance": "Použít pozadí, předvolby a písmo z druhého webu",
+      "finish": "Dokončit kopírování",
+      "downloadReceived": "Stáhnout přijatá data",
+      "invalidTitle": "Tato stránka tu není dostupná",
+      "invalidBody": "Data lze kopírovat jen mezi oficiálními weby TTML Tool."
+    },
+    "beta": {
+      "offerTitle": "Máte projekty na stabilním webu?",
+      "note": "Můžete si sem přinést kopii. Jde o jednorázovou kopii, ne o synchronizaci, takže se oba weby budou dál lišit.",
+      "bring": "Přenést moje data ze stabilní verze",
+      "copied": "Vaše data byla zkopírována sem",
+      "reload": "Znovu načíst a zobrazit",
+      "sectionTitle": "Data ze stabilního webu",
+      "again": "Později můžete kopírovat znovu. Nic, co tu už je, se nepřepíše, pokud to sami nezvolíte."
     }
   }
 }

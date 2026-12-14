@@ -23,6 +23,7 @@ import type {
 	ImportLineSeparatorMode,
 } from "../logic/import-text";
 import {
+	autoProcessImportAtom,
 	bgLyricPrefixAtom,
 	duetLyricPrefixAtom,
 	enableSpecialPrefixAtom,
@@ -118,7 +119,7 @@ export function ImportOptionsPanel({
 	headerCount,
 	makeSections,
 	onMakeSectionsChange,
-	hasText,
+	canProcess,
 	canRestore,
 	canSplit,
 	showSongwriters,
@@ -129,7 +130,8 @@ export function ImportOptionsPanel({
 	headerCount: number;
 	makeSections: boolean;
 	onMakeSectionsChange: (makeSections: boolean) => void;
-	hasText: boolean;
+	/** Off with no text, or while the Japanese dictionary loads. */
+	canProcess: boolean;
 	canRestore: boolean;
 	canSplit: boolean;
 	showSongwriters: boolean;
@@ -141,6 +143,7 @@ export function ImportOptionsPanel({
 	const [fetchSongwriters, setFetchSongwriters] = useAtom(
 		fetchImportedSongwritersAtom,
 	);
+	const [autoProcess, setAutoProcess] = useAtom(autoProcessImportAtom);
 	const [formatOpen, setFormatOpen] = useState(false);
 
 	return (
@@ -164,10 +167,22 @@ export function ImportOptionsPanel({
 							"importLyrics.processHint",
 							"Splits words, tidies punctuation and spacing, and moves parenthesized vocals to background lines.",
 						)}
-						disabled={!hasText}
+						disabled={!canProcess}
 						onClick={onProcess}
 					/>
 					<ProcessSteps />
+					<Text as="label" size="2" className={styles.autoProcess}>
+						<Flex gap="2" align="center">
+							<Checkbox
+								checked={autoProcess}
+								onCheckedChange={(checked) => setAutoProcess(checked === true)}
+							/>
+							{t(
+								"importLyrics.autoProcess",
+								"Process lyrics when you paste or pick them",
+							)}
+						</Flex>
+					</Text>
 					<ToolButton
 						icon={<TextWordCountRegular />}
 						label={t("importLyrics.splitSyllables", "Split syllables")}
@@ -208,7 +223,7 @@ export function ImportOptionsPanel({
 								label: t("importLyrics.makeSections", "Make sections"),
 								description: t(
 									"importLyrics.makeSectionsHint",
-									"Each header starts a section. Turns on Genius sections.",
+									"Each header starts a section.",
 								),
 							},
 							{
@@ -225,7 +240,7 @@ export function ImportOptionsPanel({
 						{makeSections
 							? t(
 									"importLyrics.makeSectionsHint",
-									"Each header starts a section. Turns on Genius sections.",
+									"Each header starts a section.",
 								)
 							: t(
 									"importLyrics.removeHeadersHint",
@@ -245,8 +260,8 @@ export function ImportOptionsPanel({
 							}
 						/>
 						{t(
-							"metadataDialog.fetchSongwriters.button",
-							"Fetch songwriters from Genius",
+							"importLyrics.findSongwriters",
+							"Add songwriters from MusicBrainz and Genius",
 						)}
 					</Flex>
 				</Text>
@@ -298,8 +313,8 @@ const PROCESS_STEPS: [keyof LyricPrepOptions, string, string][] = [
 	],
 	[
 		"splitCjk",
-		"Split CJK characters",
-		"Splits Chinese, Japanese and Korean text into characters and at script changes.",
+		"Split CJK text",
+		"Splits Japanese into words, Chinese and Korean into characters, and text at script changes.",
 	],
 	[
 		"punctuationSpacing",

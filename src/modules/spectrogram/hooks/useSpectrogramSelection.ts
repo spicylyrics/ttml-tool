@@ -2,16 +2,21 @@ import { useAtom, useAtomValue } from "jotai";
 import { useCallback, useEffect, useState } from "react";
 import { editingTimeFieldAtom } from "$/states/main.ts";
 import {
+	idleHoverTimeMsAtom,
 	spectrogramHoverTimeMsAtom,
 	spectrogramSelectionAtom,
 } from "../states";
 
 export function useSpectrogramSelection(scrollLeft: number, zoom: number) {
 	const [selection, setSelection] = useAtom(spectrogramSelectionAtom);
-	const hoverTimeMs = useAtomValue(spectrogramHoverTimeMsAtom);
 	const editingTimeField = useAtomValue(editingTimeFieldAtom);
 
 	const [isSelecting, setIsSelecting] = useState(false);
+	// Only follow the pointer while dragging a selection; otherwise every mouse
+	// move would re-render the whole spectrogram panel.
+	const hoverTimeMs = useAtomValue(
+		isSelecting ? spectrogramHoverTimeMsAtom : idleHoverTimeMsAtom,
+	);
 	const [selectionStartMs, setSelectionStartMs] = useState<number | null>(null);
 
 	const handleSelectionMouseDown = useCallback(
@@ -66,7 +71,7 @@ export function useSpectrogramSelection(scrollLeft: number, zoom: number) {
 		selectionStyle = {
 			left: `${startPx}px`,
 			width: `${width}px`,
-			backgroundColor: "rgba(50, 150, 255, 0.3)",
+			backgroundColor: "var(--accent-a5)",
 			position: "absolute",
 			top: 0,
 			height: "100%",
@@ -80,7 +85,7 @@ export function useSpectrogramSelection(scrollLeft: number, zoom: number) {
 		selectionStyle = {
 			left: `${startPx}px`,
 			width: `${width}px`,
-			backgroundColor: "rgba(50, 150, 255, 0.4)",
+			backgroundColor: "var(--accent-a6)",
 			position: "absolute",
 			top: 0,
 			height: "100%",

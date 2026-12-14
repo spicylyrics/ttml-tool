@@ -9,9 +9,25 @@ export interface VoiceState {
 	preservesPitch: boolean;
 }
 
+export interface ScrubState {
+	active: boolean;
+	frame: number;
+	preservesPitch: boolean;
+	/** performance.now() when the pointer was there, to measure its speed. */
+	time: number;
+}
+
+/** The decoded song for the scrubber: shared memory where available, else its own copy. */
+export interface ScrubSource {
+	channels: Float32Array[];
+	sampleRate: number;
+	signalsmithWasm: ArrayBuffer;
+}
+
 export type PlayerCommand =
-	| { type: "init"; channels: Float32Array[]; wasm: ArrayBuffer }
+	| { type: "init"; port: MessagePort; scrub: ScrubSource | null }
 	| { type: "voice"; voice: VoiceId; state: VoiceState }
+	| { type: "scrub"; state: ScrubState }
 	| { type: "destroy" };
 
 export interface RenderReport {
@@ -27,3 +43,30 @@ export type PlayerEvent =
 	| { type: "ready" }
 	| { type: "error"; message: string }
 	| { type: "render"; voice: VoiceId; report: RenderReport };
+
+export interface PcmPacket {
+	type: "pcm";
+	voice: VoiceId;
+	channels: Float32Array[];
+	report: RenderReport;
+}
+
+export type RendererCommand =
+	| {
+			type: "init";
+			channels: Float32Array[];
+			wasm: ArrayBuffer;
+			sampleRate: number;
+			port: MessagePort;
+	  }
+	| Extract<PlayerCommand, { type: "voice" }>
+	| {
+			type: "recycle";
+			voice: VoiceId;
+			generation: number;
+			channels: Float32Array[];
+	  };
+
+export type RendererEvent =
+	| PcmPacket
+	| Extract<PlayerEvent, { type: "ready" | "error" }>;

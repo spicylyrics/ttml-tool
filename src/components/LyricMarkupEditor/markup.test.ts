@@ -248,6 +248,37 @@ describe("section header side", () => {
 		).toBeUndefined();
 	});
 
+	it("keeps a background duet line and a duet line's subs on the duet side", () => {
+		const lines = parseMarkup(
+			"<>Both\nBoth trans\n><Both again\nTrans\n>Duet\nDuet trans\n<Bg\nBg trans\nMain\nMain trans",
+			{ ...FORMAT, mode: "lyric-trans" },
+		);
+		expect(lines.map(({ kind, duetSide }) => [kind, !!duetSide])).toEqual([
+			["background", true],
+			["translation", true],
+			["background", true],
+			["translation", true],
+			["duet", false],
+			["translation", true],
+			["background", false],
+			["translation", false],
+			["lyric", false],
+			["translation", false],
+		]);
+		const specs = buildDecorationSpecs(
+			parseMarkup("<>Both", FORMAT),
+			[0],
+			new Set(),
+			[0],
+			(from, to) => "<>Both".slice(from, to),
+		);
+		expect(specs[0]).toEqual({
+			type: "line",
+			from: 0,
+			className: "lm-background lm-duet",
+		});
+	});
+
 	it("puts the header line on the duet side", () => {
 		const text = "[Verse]\n>Hi";
 		const specs = buildDecorationSpecs(
@@ -266,10 +297,11 @@ describe("section header side", () => {
 });
 
 describe("changing a header's category", () => {
-	it("keeps the number and vocalist", () => {
+	it("keeps the vocalist, and a number only on a verse", () => {
 		expect(headerWithCategory("[Verse 2: Singer]", "pre-chorus")).toBe(
-			"[Pre-Chorus 2: Singer]",
+			"[Pre-Chorus: Singer]",
 		);
+		expect(headerWithCategory("[Chorus 2]", "verse")).toBe("[Verse 2]");
 		expect(headerWithCategory("[Mystery thing]", "bridge")).toBe("[Bridge]");
 	});
 });

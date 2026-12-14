@@ -1,16 +1,20 @@
 import { MusicNote2Filled } from "@fluentui/react-icons";
 import { Button, Flex, Text, Theme } from "@radix-ui/themes";
+import { useRef } from "react";
 import type { useAudioSpectrogram } from "../hooks/useAudioSpectrogram";
+import { useScrollTransform } from "../hooks/useScrollTransform";
 import styles from "./AudioSpectrogram.module.css";
+import { HoverCursor, HoverTimeTooltip } from "./HoverIndicators.tsx";
 import { LyricTimelineOverlay } from "./LyricTimelineOverlay.tsx";
 import { PlayheadCursor, ScrubHandle } from "./Playhead";
 import { SpectrogramContext } from "./SpectrogramContext.ts";
+import { SpectrogramLaneLabels } from "./SpectrogramLaneLabels.tsx";
 import {
 	SpectrogramGainSidebar,
 	SpectrogramSettingsSidebar,
 } from "./SpectrogramSidebars";
 import { TileComponent } from "./TileComponent.tsx";
-import { RULER_HEIGHT, TimelineRuler } from "./TimelineRuler.tsx";
+import { TimelineRuler } from "./TimelineRuler.tsx";
 import { TimeShiftToolbar } from "./TimeShiftToolbar.tsx";
 
 export function SpectrogramView({
@@ -30,10 +34,9 @@ export function SpectrogramView({
 	containerWidth,
 	handleRulerScrubStart,
 	isDragging,
-	hoverPx,
 	isHovering,
-	tooltipBgColor,
-	hoverTimeFormatted,
+	isInvalidEndTime,
+	editingTimeField,
 	scrollContainerRef,
 	scrollLeft,
 	handleMouseEnter,
@@ -43,7 +46,7 @@ export function SpectrogramView({
 	handleDragOver,
 	handleDrop,
 	totalWidth,
-	transformX,
+	isZooming,
 	visibleTiles,
 	pendingCursorPosition,
 	auditionCursorPosition,
@@ -52,17 +55,22 @@ export function SpectrogramView({
 	selectionStyle,
 	contextValue,
 	selectedLines,
-	hoverX,
-	hoverLineColor,
 	showUnselectedLines,
 	setShowUnselectedLines,
 	setPreviewActive,
 	fftSize,
 	setFftSize,
+	frequencyScale,
+	setFrequencyScale,
+	topFrequency,
+	setTopFrequency,
 	dynamicMaxHeight,
 	dataHeight,
 	setDataHeight,
 }: ReturnType<typeof useAudioSpectrogram>) {
+	const contentRef = useRef<HTMLDivElement>(null);
+	useScrollTransform(contentRef, zoom, scrollLeft, isZooming, !!audioBuffer);
+
 	return (
 		<div
 			className={styles.spectrogramContainer}
@@ -110,36 +118,11 @@ export function SpectrogramView({
 							/>
 
 							{!isDragging && (
-								<>
-									<div
-										className={styles.hoverTimeTooltip}
-										style={{
-											left: `${hoverPx}px`,
-											opacity: isHovering ? 1 : 0,
-											backgroundColor: tooltipBgColor,
-										}}
-									>
-										{hoverTimeFormatted}
-									</div>
-
-									<div
-										className={`${styles.rulerHoverFade} ${styles.rulerHoverFadeLeft}`}
-										style={{
-											width: `${hoverPx}px`,
-											height: `${RULER_HEIGHT}px`,
-											opacity: isHovering ? 1 : 0,
-										}}
-									/>
-
-									<div
-										className={`${styles.rulerHoverFade} ${styles.rulerHoverFadeRight}`}
-										style={{
-											left: `${hoverPx}px`,
-											height: `${RULER_HEIGHT}px`,
-											opacity: isHovering ? 1 : 0,
-										}}
-									/>
-								</>
+								<HoverTimeTooltip
+									isHovering={isHovering}
+									isInvalidEndTime={isInvalidEndTime}
+									editingTimeField={editingTimeField}
+								/>
 							)}
 
 							<ScrubHandle
@@ -162,10 +145,10 @@ export function SpectrogramView({
 								role="group"
 							>
 								<div
+									ref={contentRef}
 									className={styles.virtualScrollContent}
 									style={{
 										width: `${Math.ceil(totalWidth)}px`,
-										transform: `translate3d(${-transformX}px, 0, 0)`,
 									}}
 								>
 									{visibleTiles.map((tile) => (
@@ -208,22 +191,17 @@ export function SpectrogramView({
 												hiddenLineIds={showRangePreview ? selectedLines : null}
 											/>
 											{!isDragging && (
-												<div
-													className={styles.hoverCursorContainer}
-													style={{
-														left: `${hoverX}px`,
-														opacity: isHovering ? 1 : 0,
-													}}
-												>
-													<div
-														className={styles.hoverCursorLine}
-														style={{ backgroundColor: hoverLineColor }}
-													/>
-												</div>
+												<HoverCursor
+													isHovering={isHovering}
+													isInvalidEndTime={isInvalidEndTime}
+												/>
 											)}
 										</Theme>
 									</SpectrogramContext.Provider>
 								</div>
+								<Theme appearance="dark">
+									<SpectrogramLaneLabels />
+								</Theme>
 							</div>
 							<TimeShiftToolbar />
 						</>
@@ -237,6 +215,10 @@ export function SpectrogramView({
 					setPreviewActive={setPreviewActive}
 					fftSize={fftSize}
 					setFftSize={setFftSize}
+					frequencyScale={frequencyScale}
+					setFrequencyScale={setFrequencyScale}
+					topFrequency={topFrequency}
+					setTopFrequency={setTopFrequency}
 					dynamicMaxHeight={dynamicMaxHeight}
 					dataHeight={dataHeight}
 					setDataHeight={setDataHeight}

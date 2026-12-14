@@ -2,19 +2,10 @@ import { type DBSchema, type IDBPDatabase, openDB } from "idb";
 import { normalizeDocumentWords } from "$/modules/project/logic/normalize-document";
 import { identifyProject } from "$/modules/project/logic/project-info";
 import type { TTMLLyric } from "$/types/ttml";
+import { requestPersistentStorage } from "$/utils/persistent-storage";
 
 const DB_NAME = "amll-autosave-db";
 const DB_VERSION = 2;
-
-/**
- * @description 旧版快照结构，仅用于数据迁移
- * @internal
- */
-interface LegacySnapshot {
-	id?: number;
-	timestamp: number;
-	lyrics: TTMLLyric;
-}
 
 /**
  * @description 项目基本信息，用于快速恢复最新版本
@@ -40,6 +31,31 @@ export interface ProjectInfo {
 	 * @description 项目的最新版本
 	 */
 	latestState: TTMLLyric;
+	/**
+	 * @description Whether `latestState` holds edits that were never saved to a
+	 * file. Missing on records from before this flag existed.
+	 */
+	unsaved?: boolean;
+	/**
+	 * @description Save-as name shown in the header, so a restore keeps it.
+	 */
+	fileName?: string;
+	/**
+	 * @description Absolute audio path from a native dialog (desktop only).
+	 */
+	audioPath?: string;
+	/**
+	 * @description Name of the loaded audio, to ask for it again when the file
+	 * can't be reopened (web, or the file moved).
+	 */
+	audioName?: string;
+}
+
+/** What autosave remembers about the session besides the lyrics. */
+export interface SessionExtras {
+	fileName?: string;
+	audioPath?: string | null;
+	audioName?: string;
 }
 
 /**
@@ -104,7 +120,7 @@ let dbPromise: Promise<IDBPDatabase<AutosaveDBSchema>> | null = null;
 function getDB() {
 	if (!dbPromise) {
 		dbPromise = openDB<AutosaveDBSchema>(DB_NAME, DB_VERSION, {
-			async upgrade(db, oldVersion, _newVersion, transaction) {
+			upgrade(db, oldVersion) {
 				if (!db.objectStoreNames.contains("projects")) {
 					const projectStore = db.createObjectStore("projects", {
 						keyPath: "id",
@@ -124,37 +140,14 @@ function getDB() {
 					]);
 				}
 
+				// Version 1 (before 2025-12) kept flat snapshots. They are no
+				// longer imported; drop the store.
 				if (
 					oldVersion < 2 &&
-					// biome-ignore lint/suspicious/noExplicitAny: 旧版本的快照
+					// biome-ignore lint/suspicious/noExplicitAny: not in the current schema
 					db.objectStoreNames.contains("snapshots" as any)
 				) {
-					const legacyProjectId = "legacy_autosave_archive";
-					// biome-ignore lint/suspicious/noExplicitAny: 旧版本的快照，应该存在
-					const oldStore = transaction.objectStore("snapshots" as any);
-					const oldSnapshots = (await oldStore.getAll()) as LegacySnapshot[];
-
-					if (oldSnapshots && oldSnapshots.length > 0) {
-						oldSnapshots.sort((a, b) => a.timestamp - b.timestamp);
-						const latestSnapshot = oldSnapshots[oldSnapshots.length - 1];
-						const projectStore = transaction.objectStore("projects");
-						await projectStore.put({
-							id: legacyProjectId,
-							name: "Legacy Snapshots Archive",
-							lastModified: latestSnapshot.timestamp,
-							latestState: latestSnapshot.lyrics,
-							preview: "(来自旧版自动保存的历史数据)",
-						});
-						const versionStore = transaction.objectStore("versions");
-						for (const snap of oldSnapshots) {
-							await versionStore.add({
-								projectId: legacyProjectId,
-								timestamp: snap.timestamp,
-								data: snap.lyrics,
-							});
-						}
-					}
-					// biome-ignore lint/suspicious/noExplicitAny: 旧版本的快照，应该存在
+					// biome-ignore lint/suspicious/noExplicitAny: not in the current schema
 					db.deleteObjectStore("snapshots" as any);
 				}
 			},
@@ -169,14 +162,17 @@ function getDB() {
  * @param lyrics 当前编辑器中的歌词数据
  * @param limit 每个项目保留的历史版本数量上限
  * @param saveInterval 创建历史版本的时间间隔阈值 (毫秒)
+ * @param extras file name and audio of the session
  */
 export async function autoSaveProject(
 	projectId: string,
 	lyrics: TTMLLyric,
 	limit: number,
 	saveInterval: number,
+	extras: SessionExtras = {},
 ) {
 	lyrics = normalizeDocumentWords(lyrics);
+	void requestPersistentStorage();
 	const db = await getDB();
 
 	const identity = identifyProject(lyrics);
@@ -191,6 +187,10 @@ export async function autoSaveProject(
 		name: identity.displayName,
 		lastModified: now,
 		latestState: lyrics,
+		unsaved: true,
+		fileName: extras.fileName,
+		audioPath: extras.audioPath ?? undefined,
+		audioName: extras.audioName,
 		preview: lyrics.lyricLines[0]?.words.map((w) => w.word).join("") || "",
 	});
 
@@ -220,6 +220,20 @@ export async function autoSaveProject(
 		}
 	}
 
+	await tx.done;
+}
+
+/**
+ * @description Records that the project's latest state is safely in a saved file
+ * (or was deliberately discarded), so the next launch has nothing to offer.
+ */
+export async function markProjectSaved(projectId: string): Promise<void> {
+	const db = await getDB();
+	const tx = db.transaction("projects", "readwrite");
+	const project = await tx.store.get(projectId);
+	if (project && project.unsaved !== false) {
+		await tx.store.put({ ...project, unsaved: false });
+	}
 	await tx.done;
 }
 

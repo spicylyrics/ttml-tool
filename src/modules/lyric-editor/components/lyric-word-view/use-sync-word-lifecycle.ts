@@ -15,6 +15,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { currentTimeAtom } from "$/modules/audio/states/index.ts";
 import type { LyricLine, TTMLLyric } from "$/types/ttml.ts";
 import styles from "../index.module.css";
+import { useFlashOnChange } from "../use-flash-on-change";
 import { useSyncWordEditing } from "./use-sync-word-editing";
 
 export const useSyncWordLifecycle = ({
@@ -22,7 +23,6 @@ export const useSyncWordLifecycle = ({
 	startTime,
 	endTime,
 	highlightActiveWord,
-	enableSyncGlowAnimation,
 	visualizeTimestampUpdate,
 	editLyricLines,
 	line,
@@ -32,7 +32,6 @@ export const useSyncWordLifecycle = ({
 	startTime: number;
 	endTime: number;
 	highlightActiveWord: boolean;
-	enableSyncGlowAnimation: boolean;
 	visualizeTimestampUpdate: boolean;
 	editLyricLines: (recipe: (state: Draft<TTMLLyric>) => void) => void;
 	line: LyricLine;
@@ -45,40 +44,31 @@ export const useSyncWordLifecycle = ({
 
 	// Keep mutable refs for active-highlight settings to avoid re-subscribing on every settings change
 	const highlightActiveWordRef = useRef(highlightActiveWord);
-	const enableSyncGlowAnimationRef = useRef(enableSyncGlowAnimation);
 
-	const updateActive = useCallback(() => {
-		const el = wordContainerRef.current;
-		if (!el) return;
-		const currentTime = store.get(currentTimeAtom);
-		const isActive = currentTime >= startTime && currentTime < endTime;
-		if (isActive && highlightActiveWordRef.current) {
-			el.classList.add(styles.active);
-			if (enableSyncGlowAnimationRef.current) {
-				el.classList.add(styles.animated);
-			} else {
-				el.classList.remove(styles.animated);
-			}
-		} else {
-			el.classList.remove(styles.active);
-			el.classList.remove(styles.animated);
-		}
-	}, [store, startTime, endTime]);
+	const activeStateRef = useRef({ active: false });
+	const updateActive = useCallback(
+		(force = false) => {
+			const el = wordContainerRef.current;
+			if (!el) return;
+			const time = store.get(currentTimeAtom);
+			const active =
+				highlightActiveWordRef.current && time >= startTime && time < endTime;
+			if (force || active !== activeStateRef.current.active)
+				el.classList.toggle(styles.active, active);
+			activeStateRef.current = { active };
+		},
+		[store, startTime, endTime],
+	);
 
 	useEffect(() => {
 		highlightActiveWordRef.current = highlightActiveWord;
 		updateActive();
 	}, [highlightActiveWord, updateActive]);
 
-	useEffect(() => {
-		enableSyncGlowAnimationRef.current = enableSyncGlowAnimation;
-		updateActive();
-	}, [enableSyncGlowAnimation, updateActive]);
-
-	// Re-apply active/animated classes synchronously on every React reconciliation
+	// Re-apply the active class synchronously on every React reconciliation
 	// pass so React updating className on the DOM element does not wipe out imperative classes.
 	useLayoutEffect(() => {
-		updateActive();
+		updateActive(true);
 	});
 
 	// Drive the active/animated classes imperatively via store.sub
@@ -86,8 +76,9 @@ export const useSyncWordLifecycle = ({
 	// re-renders of every visible word).
 	useEffect(() => {
 		updateActive();
+		if (!highlightActiveWord) return;
 		return store.sub(currentTimeAtom, updateActive);
-	}, [store, updateActive]);
+	}, [store, updateActive, highlightActiveWord]);
 
 	// Keep editing hooks between active highlighting and timestamp effects, as in the original component.
 	const editing = useSyncWordEditing({
@@ -96,49 +87,9 @@ export const useSyncWordLifecycle = ({
 		wordIndex,
 	});
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: 用于呈现时间戳更新效果
-	useEffect(() => {
-		if (!visualizeTimestampUpdate) return;
-		const animation = startTimeRef.current?.animate(
-			[
-				{
-					backgroundColor: "var(--accent-a8)",
-				},
-				{
-					backgroundColor: "var(--accent-a4)",
-				},
-			],
-			{
-				duration: 500,
-			},
-		);
+	useFlashOnChange(startTimeRef, startTime, visualizeTimestampUpdate);
 
-		return () => {
-			animation?.cancel();
-		};
-	}, [startTime, visualizeTimestampUpdate]);
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: 用于呈现时间戳更新效果
-	useEffect(() => {
-		if (!visualizeTimestampUpdate) return;
-		const animation = endTimeRef.current?.animate(
-			[
-				{
-					backgroundColor: "var(--accent-a8)",
-				},
-				{
-					backgroundColor: "var(--accent-a4)",
-				},
-			],
-			{
-				duration: 500,
-			},
-		);
-
-		return () => {
-			animation?.cancel();
-		};
-	}, [endTime, visualizeTimestampUpdate]);
+	useFlashOnChange(endTimeRef, endTime, visualizeTimestampUpdate);
 	return {
 		startTimeRef,
 		endTimeRef,

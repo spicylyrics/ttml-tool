@@ -1,7 +1,6 @@
 import { useStore } from "jotai";
 import { type FC, useCallback } from "react";
 import { audioEngine } from "$/modules/audio/audio-engine";
-import { distributeLineTime } from "$/modules/lyric-editor/utils/distribute-time";
 import {
 	findNextWord,
 	getCurrentLineLocation,
@@ -11,7 +10,6 @@ import {
 	getSynchronizableUnits,
 	isInSyncLane,
 	isSynchronizableLine,
-	type SyncLane,
 } from "$/modules/lyric-editor/utils/lyric-states";
 import { calculateSyncTime } from "$/modules/lyric-editor/utils/sync-timing";
 import {
@@ -23,7 +21,6 @@ import { backgroundSyncLaneAtom } from "$/modules/settings/states/background-syn
 import {
 	spectrogramHoverSyncEnabledAtom,
 	syncCommitOffsetAtom,
-	syncLevelModeAtom,
 	syncTimeOffsetAtom,
 } from "$/modules/settings/states/sync";
 import {
@@ -57,23 +54,20 @@ import {
 
 const getUnitStartTime = (unit: { word: LyricWord }) => unit.word.startTime;
 
-type LyricsState = TTMLLyric;
+/**
+ * Plays from a word's start. A word with no time yet (start and end both 0)
+ * would seek to the beginning of the song, so the playhead stays where it is.
+ */
+const playFromUnit = (unit: { word: LyricWord }) => {
+	const { startTime, endTime } = unit.word;
+	if (startTime > 0 || endTime > 0) {
+		void audioEngine.resumeOrSeekMusic(getUnitStartTime(unit) / 1000);
+	} else if (!audioEngine.musicPlaying) {
+		void audioEngine.resumeOrSeekMusic();
+	}
+};
 
-/** Index of the next line after `lineIndex` that keyboard sync can land on, or -1. */
-function findNextSyncLineIndex(
-	lines: LyricLine[],
-	lineIndex: number,
-	lane: SyncLane,
-) {
-	const from = lines[lineIndex];
-	return lines.findIndex(
-		(line, index) =>
-			index > lineIndex &&
-			isSynchronizableLine(line) &&
-			(!from || isInSyncLane(from, line, lane)) &&
-			getSynchronizableUnits(line).length > 0,
-	);
-}
+type LyricsState = TTMLLyric;
 
 function cloneLineWithWords(line: LyricLine): LyricLine {
 	return { ...line, words: line.words.slice() };
@@ -149,10 +143,7 @@ export const SyncKeyBinding: FC = () => {
 			if (!nextWord) return false;
 			store.set(selectedWordsAtom, new Set([nextWord.unit.id]));
 			store.set(selectedLinesAtom, new Set([nextWord.line.id]));
-			if (play)
-				void audioEngine.resumeOrSeekMusic(
-					getUnitStartTime(nextWord.unit) / 1000,
-				);
+			if (play) playFromUnit(nextWord.unit);
 			return true;
 		},
 		[store],
@@ -194,18 +185,14 @@ export const SyncKeyBinding: FC = () => {
 					store.set(selectedWordsAtom, new Set());
 				} else {
 					store.set(selectedWordsAtom, new Set([lastUnit.id]));
-					if (play)
-						void audioEngine.resumeOrSeekMusic(
-							getUnitStartTime(lastUnit) / 1000,
-						);
+					if (play) playFromUnit(lastUnit);
 				}
 			} else {
 				const lineUnits = getSynchronizableUnits(location.line);
 				const prevUnit = lineUnits[location.syncIndex - 1];
 				if (!prevUnit) return false;
 				store.set(selectedWordsAtom, new Set([prevUnit.id]));
-				if (play)
-					void audioEngine.resumeOrSeekMusic(getUnitStartTime(prevUnit) / 1000);
+				if (play) playFromUnit(prevUnit);
 			}
 			return true;
 		},
@@ -267,7 +254,7 @@ export const SyncKeyBinding: FC = () => {
 		if (!lastUnit) return;
 		store.set(selectedWordsAtom, new Set([lastUnit.id]));
 		store.set(selectedLinesAtom, new Set([location.line.id]));
-		void audioEngine.resumeOrSeekMusic(getUnitStartTime(lastUnit) / 1000);
+		playFromUnit(lastUnit);
 	}, [store]);
 
 	useKeyBindingAtom(keyMoveFirstWordAndPlayAtom, () => {
@@ -277,7 +264,7 @@ export const SyncKeyBinding: FC = () => {
 		if (!firstUnit) return;
 		store.set(selectedWordsAtom, new Set([firstUnit.id]));
 		store.set(selectedLinesAtom, new Set([location.line.id]));
-		void audioEngine.resumeOrSeekMusic(getUnitStartTime(firstUnit) / 1000);
+		playFromUnit(firstUnit);
 	}, [store]);
 
 	// 记录时间戳（主要打轴按键）
@@ -314,80 +301,6 @@ export const SyncKeyBinding: FC = () => {
 			const currentTime = calcJudgeTime(evt, store.get(syncCommitOffsetAtom));
 			const lane = store.get(backgroundSyncLaneAtom);
 			const _t1 = performance.now();
-
-			const syncLevelMode = store.get(syncLevelModeAtom);
-			if (syncLevelMode === "line") {
-				store.set(lyricLinesAtom, (prev) => {
-					const state: LyricsState = prev;
-					const prevCurLine = state.lyricLines[location.lineIndex];
-					if (!prevCurLine) return prev;
-
-					const nextLines = state.lyricLines.slice();
-					const curLine = cloneLineWithWords(prevCurLine);
-					curLine.endTime = currentTime;
-
-					const units = getSynchronizableUnits(curLine);
-					if (units.length > 0) {
-						let startTime = getUnitStartTime(units[0]);
-						if (
-							startTime === undefined ||
-							startTime >= currentTime ||
-							startTime === 0
-						) {
-							startTime = Math.max(0, currentTime - 1000);
-						}
-						const timedLine = distributeLineTime(
-							curLine,
-							startTime,
-							currentTime,
-							{ weight: "characters" },
-						);
-						curLine.words = timedLine.words;
-						curLine.startTime = timedLine.startTime;
-						curLine.endTime = timedLine.endTime;
-					}
-
-					const absoluteNextLineIndex = findNextSyncLineIndex(
-						state.lyricLines,
-						location.lineIndex,
-						lane,
-					);
-
-					if (absoluteNextLineIndex !== -1) {
-						const prevNextLine = state.lyricLines[absoluteNextLineIndex];
-						const nextLine = cloneLineWithWords(prevNextLine);
-						nextLine.startTime = currentTime;
-						const nextLineUnits = getSynchronizableUnits(nextLine);
-						if (nextLineUnits.length > 0) {
-							setUnitStartTimeCloned(
-								nextLine,
-								nextLineUnits[0].wordIndex,
-								currentTime,
-							);
-						}
-						nextLines[absoluteNextLineIndex] = nextLine;
-					}
-
-					nextLines[location.lineIndex] = curLine;
-					return { ...state, lyricLines: nextLines };
-				});
-
-				const state = store.get(lyricLinesAtom);
-				const absoluteNextLineIndex = findNextSyncLineIndex(
-					state.lyricLines,
-					location.lineIndex,
-					lane,
-				);
-				if (absoluteNextLineIndex !== -1) {
-					const nextLine = state.lyricLines[absoluteNextLineIndex];
-					store.set(selectedLinesAtom, new Set([nextLine.id]));
-					const nextLineUnits = getSynchronizableUnits(nextLine);
-					if (nextLineUnits.length > 0) {
-						store.set(selectedWordsAtom, new Set([nextLineUnits[0].id]));
-					}
-				}
-				return;
-			}
 
 			// 智能尾字
 			const smartLastWord = store.get(smartLastWordAtom);
@@ -503,9 +416,10 @@ export const SyncKeyBinding: FC = () => {
 			}
 
 			const _t4 = performance.now();
-			console.debug(
-				`[commit] setup=${(_t1 - _t0).toFixed(2)}ms | lyricLinesAtom.set=${(_t3 - _t2).toFixed(2)}ms | post-set=${(_t4 - _t3).toFixed(2)}ms | TOTAL=${(_t4 - _t0).toFixed(2)}ms`,
-			);
+			if (import.meta.env.DEV)
+				console.debug(
+					`[commit] setup=${(_t1 - _t0).toFixed(2)}ms | lyricLinesAtom.set=${(_t3 - _t2).toFixed(2)}ms | post-set=${(_t4 - _t3).toFixed(2)}ms | TOTAL=${(_t4 - _t0).toFixed(2)}ms`,
+				);
 		},
 		[store, moveToNextWord],
 	);
@@ -515,60 +429,6 @@ export const SyncKeyBinding: FC = () => {
 			const location = getCurrentLocation(store);
 			if (!location) return;
 			const currentTime = calcJudgeTime(evt);
-			const lane = store.get(backgroundSyncLaneAtom);
-
-			const syncLevelMode = store.get(syncLevelModeAtom);
-			if (syncLevelMode === "line") {
-				store.set(lyricLinesAtom, (prev) => {
-					const state: LyricsState = prev;
-					const prevCurLine = state.lyricLines[location.lineIndex];
-					if (!prevCurLine) return prev;
-
-					const nextLines = state.lyricLines.slice();
-					const curLine = cloneLineWithWords(prevCurLine);
-					curLine.endTime = currentTime;
-
-					const units = getSynchronizableUnits(curLine);
-					if (units.length > 0) {
-						let startTime = getUnitStartTime(units[0]);
-						if (
-							startTime === undefined ||
-							startTime >= currentTime ||
-							startTime === 0
-						) {
-							startTime = Math.max(0, currentTime - 1000);
-						}
-						const timedLine = distributeLineTime(
-							curLine,
-							startTime,
-							currentTime,
-							{ weight: "characters" },
-						);
-						curLine.words = timedLine.words;
-						curLine.startTime = timedLine.startTime;
-						curLine.endTime = timedLine.endTime;
-					}
-
-					nextLines[location.lineIndex] = curLine;
-					return { ...state, lyricLines: nextLines };
-				});
-
-				const state = store.get(lyricLinesAtom);
-				const absoluteNextLineIndex = findNextSyncLineIndex(
-					state.lyricLines,
-					location.lineIndex,
-					lane,
-				);
-				if (absoluteNextLineIndex !== -1) {
-					const nextLine = state.lyricLines[absoluteNextLineIndex];
-					store.set(selectedLinesAtom, new Set([nextLine.id]));
-					const nextLineUnits = getSynchronizableUnits(nextLine);
-					if (nextLineUnits.length > 0) {
-						store.set(selectedWordsAtom, new Set([nextLineUnits[0].id]));
-					}
-				}
-				return;
-			}
 
 			store.set(lyricLinesAtom, (prev) => {
 				const state: LyricsState = prev;

@@ -3,12 +3,20 @@ import { atomWithStorage, selectAtom } from "jotai/utils";
 import { atomWithMigratedStorage } from "$/modules/settings/states/migrated-storage";
 import { lyricLinesAtom } from "$/states/main.ts";
 import { clampPlaybackRate } from "../utils/playback-rate";
+import { clampSeekStep, DEFAULT_SEEK_STEP } from "../utils/seek-step";
 
 const activeLineIdsBaseAtom = atom((get) => {
 	const currentTime = get(currentTimeAtom);
 	const lyrics = get(lyricLinesAtom);
+	// An untimed line (0 to 0) isn't playing at 0:00, so it's skipped; otherwise
+	// every unsynced line lights up before playback starts.
 	return lyrics.lyricLines
-		.filter((l) => currentTime >= l.startTime && currentTime <= l.endTime)
+		.filter(
+			(l) =>
+				l.endTime > l.startTime &&
+				currentTime >= l.startTime &&
+				currentTime <= l.endTime,
+		)
 		.map((l) => l.id);
 });
 
@@ -40,6 +48,14 @@ export const playbackRateAtom = atom(
 	},
 );
 export const preservesPitchAtom = atomWithStorage("preservesPitch", true);
+/** Dragging the playhead plays the song under it. */
+export const scrubAudioAtom = atomWithStorage("scrubAudio", true);
+/** Seconds the seek forward and backward shortcuts jump. */
+export const seekStepAtom = atomWithMigratedStorage<number>(
+	"seekStep",
+	DEFAULT_SEEK_STEP,
+	{ normalize: clampSeekStep },
+);
 export const audioPlayingAtom = atom(false);
 export const loadedAudioAtom = atom(new Blob([]));
 /** Object URL for artwork embedded in the currently loaded audio file. */

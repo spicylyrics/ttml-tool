@@ -1,6 +1,7 @@
-import { Checkbox, Switch, TextField } from "@radix-ui/themes";
+import { Checkbox, Switch } from "@radix-ui/themes";
 import { useAtom, type WritableAtom } from "jotai";
 import { useTranslation } from "react-i18next";
+import { DraftNumberField } from "$/components/DraftNumberField";
 import {
 	OptionPicker,
 	type OptionPickerVariant,
@@ -11,11 +12,7 @@ import {
 	previewModeTypeAtom,
 	spicyBackgroundModeAtom,
 } from "../states/preview";
-import {
-	syncCommitOffsetAtom,
-	syncLevelModeAtom,
-	syncTimeOffsetAtom,
-} from "../states/sync";
+import { syncCommitOffsetAtom, syncTimeOffsetAtom } from "../states/sync";
 
 // atomWithStorage setters also accept RESET/updater values; the controls only
 // need the common boolean setter contract.
@@ -54,34 +51,13 @@ export function SyncOffsetControl({
 		commit ? syncCommitOffsetAtom : syncTimeOffsetAtom,
 	);
 	return (
-		<TextField.Root
-			type="number"
+		<DraftNumberField
 			step={1}
+			integer
 			size={compact ? "1" : "2"}
 			style={compact ? { width: "8em" } : undefined}
 			value={value}
-			onChange={(event) => setValue(parseSyncOffset(event.target.value))}
-		/>
-	);
-}
-
-export function SyncLevelControl({
-	variant,
-}: {
-	variant?: OptionPickerVariant;
-} = {}) {
-	const [value, setValue] = useAtom(syncLevelModeAtom);
-	const { t } = useTranslation();
-	return (
-		<OptionPicker
-			variant={variant}
-			value={value}
-			onValueChange={setValue}
-			label={t("ribbonBar.syncMode.syncLevel", "Sync by")}
-			options={[
-				{ value: "word", label: t("ribbonBar.syncMode.syncLevelWord", "Word") },
-				{ value: "line", label: t("ribbonBar.syncMode.syncLevelLine", "Line") },
-			]}
+			onCommit={setValue}
 		/>
 	);
 }
@@ -141,7 +117,10 @@ export function PreviewModeControl({
 					label: t("ribbonBar.previewMode.standard", "Standard"),
 				},
 				{ value: PreviewModeType.Toxi, label: "Toxi" },
-				{ value: PreviewModeType.Spicy, label: "Spicy" },
+				{
+					value: PreviewModeType.Spicy,
+					label: t("ribbonBar.previewMode.spicy", "Spicy Lyrics"),
+				},
 				{
 					value: PreviewModeType.Timing,
 					label: t("ribbonBar.previewMode.timing", "Timing"),

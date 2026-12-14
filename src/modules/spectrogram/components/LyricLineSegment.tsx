@@ -1,41 +1,57 @@
 import classNames from "classnames";
-import { useAtomValue, useSetAtom } from "jotai";
-import React, { type FC, useCallback, useContext } from "react";
+import { useAtomValue, useSetAtom, useStore } from "jotai";
+import React, { type FC, memo, useCallback, useContext } from "react";
 import type { ProcessedLyricLine } from "$/modules/segmentation/utils/segment-processing.ts";
+import { spectrogramScrollLeftAtom } from "$/modules/spectrogram/states";
 import {
 	previewLineAtom,
 	selectedWordIdAtom,
 	timelineDragAtom,
 } from "$/modules/spectrogram/states/dnd.ts";
 import {
+	getLineEndDividers,
+	type LineEndDividerProps,
+} from "$/modules/spectrogram/utils/line-end-handles.ts";
+import {
 	getDividerEdge,
 	hasOverlappedStart,
 } from "$/modules/spectrogram/utils/timeline-mutations.ts";
 import { editingTimeFieldAtom, selectedLinesAtom } from "$/states/main.ts";
-import { DividerSegment } from "./DividerSegment.tsx";
+import { WORD_DETAIL_MIN_ZOOM } from "../utils/zoom";
+import { DividerSegment, type LineEndRole } from "./DividerSegment.tsx";
 import { GapSegment } from "./GapSegment.tsx";
 import styles from "./LyricLineSegment.module.css";
 import { LyricWordSegment } from "./LyricWordSegment.tsx";
 import { SpectrogramContext } from "./SpectrogramContext.ts";
 
+/** Accessible names for the line-end handles, translated once by the overlay. */
+export type LineEndLabels = Readonly<Record<LineEndRole, string>>;
+
 interface LyricLineSegmentProps {
 	line: ProcessedLyricLine;
-	allLines: ProcessedLyricLine[];
+	isTouchingStart: boolean;
+	isTouchingEnd: boolean;
 	isGhost?: boolean;
 	offset?: number;
+	lineEndLabels?: LineEndLabels;
+	/** The editor's line number to show on the bar when zoomed out, if any. */
+	lineNumber?: number;
 }
 
-export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
+const LyricLineSegmentImpl: FC<LyricLineSegmentProps> = ({
 	line,
-	allLines,
+	isTouchingStart,
+	isTouchingEnd,
 	isGhost = false,
 	offset = 0,
+	lineEndLabels,
+	lineNumber,
 }) => {
 	const previewLine = useAtomValue(previewLineAtom);
 	const setSelectedLines = useSetAtom(selectedLinesAtom);
 	const setSelectedWordId = useSetAtom(selectedWordIdAtom);
-	const { scrollContainerRef, zoom, scrollLeft } =
-		useContext(SpectrogramContext);
+	const { scrollContainerRef, zoom } = useContext(SpectrogramContext);
+	const store = useStore();
 	const editingTimeField = useAtomValue(editingTimeFieldAtom);
 	const setTimelineDrag = useSetAtom(timelineDragAtom);
 
@@ -54,6 +70,13 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 
 			if (!displayLine) return;
 			e.stopPropagation();
+			// A whole-line drag only moves the segments, so the word still being
+			// synced would stay behind. Select the line, but don't drag it.
+			if (displayLine.syncInProgress) {
+				setSelectedLines(new Set([displayLine.id]));
+				setSelectedWordId(null);
+				return;
+			}
 
 			const { id, startTime } = displayLine;
 
@@ -62,6 +85,7 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 
 			const rect = scrollContainer.getBoundingClientRect();
 			const mouseXPx = e.clientX - rect.left;
+			const scrollLeft = store.get(spectrogramScrollLeftAtom);
 			const initialMouseTimeMS = ((scrollLeft + mouseXPx) / zoom) * 1000;
 
 			setTimelineDrag({
@@ -81,7 +105,7 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 			setSelectedLines,
 			setSelectedWordId,
 			scrollContainerRef,
-			scrollLeft,
+			store,
 			zoom,
 			setTimelineDrag,
 		],
@@ -107,21 +131,19 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 		return null;
 	}
 
-	const isTouchingStart = allLines.some(
-		(l) => l.id !== line.id && l.endTime === startTime,
-	);
-	const isTouchingEnd = allLines.some(
-		(l) => l.id !== line.id && l.startTime === endTime,
-	);
-
 	const dynamicStyles = {
 		left: `${left}px`,
 		width: `${width}px`,
 		cursor: isGhost ? "default" : "auto",
 	};
 
+	const compact = zoom < WORD_DETAIL_MIN_ZOOM;
+	const lineEnd =
+		isGhost || compact
+			? null
+			: getLineEndDividers(segments, displayLine.endTime, zoom, isTouchingEnd);
+
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: <button> 不适用
 		<div
 			className={classNames(
 				styles.lineSegment,
@@ -135,7 +157,12 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 			role={isGhost ? "presentation" : "button"}
 			aria-label={isGhost ? "Ghost Lyric Line" : "Lyric Line"}
 		>
-			{!isGhost && (
+			{compact && !isGhost && !!lineNumber && (
+				<span className={styles.lineNumber} aria-hidden>
+					{lineNumber}
+				</span>
+			)}
+			{!isGhost && !compact && (
 				<DividerSegment
 					key="divider-start"
 					lineId={displayLine.id}
@@ -147,50 +174,63 @@ export const LyricLineSegment: FC<LyricLineSegmentProps> = ({
 				/>
 			)}
 
-			{segments.map((segment, index) => (
-				<React.Fragment key={segment.id}>
-					{!isGhost && hasOverlappedStart(segments, index) && (
-						<DividerSegment
-							key={`divider-start-${segment.id}`}
-							lineId={displayLine.id}
-							segmentIndex={index - 1}
-							timeMs={segment.startTime}
-							lineStartTime={startTime}
-							segmentsLength={segmentsLength}
-							isTouching={false}
-							edge="start"
-						/>
-					)}
-					{segment.type === "word" ? (
-						<LyricWordSegment
-							lineId={displayLine.id}
-							segment={segment}
-							lineStartTime={startTime}
-							offset={offset}
-							isGhost={isGhost}
-						/>
-					) : (
-						<GapSegment
-							segment={segment}
-							lineStartTime={startTime}
-							offset={offset}
-							isGhost={isGhost}
-						/>
-					)}
-					{!isGhost && (
-						<DividerSegment
-							key={`divider-${segment.id}`}
-							lineId={displayLine.id}
-							segmentIndex={index}
-							timeMs={segment.endTime}
-							lineStartTime={startTime}
-							segmentsLength={segmentsLength}
-							isTouching={index === segmentsLength - 1 ? isTouchingEnd : false}
-							edge={getDividerEdge(segments, index, displayLine.endTime)}
-						/>
-					)}
-				</React.Fragment>
-			))}
+			{!compact &&
+				segments.map((segment, index) => (
+					<React.Fragment key={segment.id}>
+						{!isGhost && hasOverlappedStart(segments, index) && (
+							<DividerSegment
+								key={`divider-start-${segment.id}`}
+								lineId={displayLine.id}
+								segmentIndex={index - 1}
+								timeMs={segment.startTime}
+								lineStartTime={startTime}
+								segmentsLength={segmentsLength}
+								isTouching={false}
+								edge="start"
+							/>
+						)}
+						{segment.type === "word" ? (
+							<LyricWordSegment
+								lineId={displayLine.id}
+								segment={segment}
+								lineStartTime={startTime}
+								offset={offset}
+								isGhost={isGhost}
+							/>
+						) : (
+							<GapSegment
+								segment={segment}
+								lineStartTime={startTime}
+								offset={offset}
+								isGhost={isGhost}
+							/>
+						)}
+						{!isGhost && !lineEnd?.hidden.has(index) && (
+							<DividerSegment
+								key={`divider-${segment.id}`}
+								lineId={displayLine.id}
+								segmentIndex={index}
+								timeMs={segment.endTime}
+								lineStartTime={startTime}
+								segmentsLength={segmentsLength}
+								isTouching={
+									index === segmentsLength - 1 ? isTouchingEnd : false
+								}
+								edge={getDividerEdge(segments, index, displayLine.endTime)}
+								{...lineEndProps(lineEnd?.props.get(index), lineEndLabels)}
+							/>
+						)}
+					</React.Fragment>
+				))}
 		</div>
 	);
 };
+
+function lineEndProps(
+	props: LineEndDividerProps | undefined,
+	labels: LineEndLabels | undefined,
+) {
+	return props && { ...props, ariaLabel: labels?.[props.lineEndRole] };
+}
+
+export const LyricLineSegment = memo(LyricLineSegmentImpl);

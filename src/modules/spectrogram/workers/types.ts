@@ -1,3 +1,5 @@
+import type { FrequencyScale, TopFrequency } from "../utils/frequency-scale";
+
 export interface TileGenerationParams {
 	tileIndex: number;
 	startTime: number;
@@ -7,6 +9,8 @@ export interface TileGenerationParams {
 	tileWidthPx: number;
 	paletteId: string;
 	fftSize?: number;
+	frequencyScale?: FrequencyScale;
+	topFrequency?: TopFrequency;
 }
 
 export type WorkerRequest =
@@ -20,6 +24,7 @@ export type WorkerRequest =
 	| { type: "GET_TILE"; reqId: number; params: TileGenerationParams };
 
 export type WorkerResponse =
+	| { type: "FATAL_ERROR"; message: string }
 	| { type: "INIT_COMPLETE"; generation: number }
 	| { type: "TILE_READY"; reqId: number; imageBitmap: ImageBitmap }
 	| { type: "ERROR"; reqId: number; message: string };

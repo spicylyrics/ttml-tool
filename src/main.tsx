@@ -9,6 +9,8 @@
  * https://github.com/spicylyrics/ttml-tool/blob/main/LICENSE
  */
 
+// First, before any settings module writes to storage: notes whether this is a new install.
+import "./utils/has-used-app.ts";
 import * as AMLLLyric from "@applemusic-like-lyrics/lyric";
 import * as Sentry from "@sentry/react";
 import { enableMapSet } from "immer";
@@ -24,10 +26,12 @@ import App from "./App.tsx";
 import "./i18n/index.ts";
 import "./index.css";
 import "./styles/spicy-lyrics-design.css";
+import "./styles/lite-effects.css";
 import "./utils/pwa.tsx";
 import { isMigrationPath } from "$/modules/domain-migration/config";
 import { MigrationRouteApp } from "$/modules/domain-migration/MigrationRouteApp";
 import { globalStore } from "./states/store.ts";
+import { startErrorLog } from "./utils/errorLog.ts";
 
 async function startApp() {
 	const rootEl = document.getElementById("root");
@@ -57,6 +61,7 @@ async function startApp() {
 	}
 
 	enableMapSet();
+	startErrorLog();
 
 	Sentry.init({
 		dsn: import.meta.env.SENTRY_DSN,

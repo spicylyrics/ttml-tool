@@ -1,16 +1,12 @@
 import { Button, Checkbox, Dialog, Flex, Text } from "@radix-ui/themes";
-import { useAtom, useAtomValue } from "jotai";
-import { useSetImmerAtom } from "jotai-immer";
+import { useAtom, useAtomValue, useStore } from "jotai";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLyricLinesWhileOpen } from "$/hooks/useLyricLinesWhileOpen.ts";
 import { combineWordsDialogAtom } from "$/states/dialogs";
-import { lyricLinesAtom, selectedWordsAtom } from "$/states/main";
-import {
-	combineMatchingWordSequences,
-	combineSelectedWords,
-	getCombineWordSelection,
-} from "../utils/combine-words";
+import { selectedWordsAtom } from "$/states/main";
+import { applyCombine } from "../utils/apply-combine";
+import { getCombineWordSelection } from "../utils/combine-words";
 import {
 	combineWordsApplyToAllAtom,
 	combineWordsIgnoreCaseAtom,
@@ -23,7 +19,7 @@ export const CombineWordsDialog = memo(() => {
 	const [ignoreCase, setIgnoreCase] = useAtom(combineWordsIgnoreCaseAtom);
 	const lyricLines = useLyricLinesWhileOpen(dialogState.open);
 	const selectedWordIds = useAtomValue(selectedWordsAtom);
-	const editLyricLines = useSetImmerAtom(lyricLinesAtom);
+	const store = useStore();
 
 	const selection = useMemo(() => {
 		const line = lyricLines.lyricLines[dialogState.lineIndex];
@@ -38,30 +34,9 @@ export const CombineWordsDialog = memo(() => {
 	};
 
 	const handleConfirm = () => {
-		editLyricLines((state) => {
-			const sourceLine = state.lyricLines[dialogState.lineIndex];
-			if (!sourceLine) return;
-
-			const currentSelection = getCombineWordSelection(
-				sourceLine.words,
-				selectedWordIds,
-			);
-			if (!currentSelection) return;
-
-			if (effectiveApplyToAll && currentSelection.isContiguous) {
-				for (const line of state.lyricLines) {
-					line.words = combineMatchingWordSequences(
-						line.words,
-						currentSelection.words,
-						ignoreCase,
-					);
-				}
-			} else {
-				sourceLine.words = combineSelectedWords(
-					sourceLine.words,
-					selectedWordIds,
-				);
-			}
+		applyCombine(store, dialogState.lineIndex, {
+			applyToAll: effectiveApplyToAll,
+			ignoreCase,
 		});
 		closeDialog();
 	};

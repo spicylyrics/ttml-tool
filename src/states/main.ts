@@ -9,8 +9,8 @@
  * https://github.com/spicylyrics/ttml-tool/blob/main/LICENSE
  */
 
-import { type Atom, atom } from "jotai";
-import { atomWithStorage, selectAtom } from "jotai/utils";
+import { atom, type Getter, type SetStateAction, type Setter } from "jotai";
+import { atomWithStorage } from "jotai/utils";
 import { REDO, RESET, UNDO, withHistory } from "jotai-history";
 import { uid } from "uid";
 import {
@@ -35,42 +35,75 @@ export const previousToolModeAtom = atom<ToolMode | null>(null);
 export const showPreviewPanelAtom = atomWithStorage("showPreviewPanel", false);
 export const previewPanelWidthAtom = atomWithStorage("previewPanelWidth", 400);
 
-export const autoDarkModeAtom = atom(true);
-export const isDarkThemeAtom = autoDarkModeAtom;
+export const isDarkThemeAtom = atom(true);
 
-export const lyricLinesAtom = atom({
+const lyricDocumentAtom = atom({
 	lyricLines: [],
 	metadata: [],
 	marks: [],
 	sections: [],
 } as TTMLLyric);
 
+interface CursorSnapshot {
+	lines: Set<string>;
+	words: Set<string>;
+}
+
+/**
+ * The sync cursor (selected line and word) as it was when each document
+ * snapshot was replaced. Undo and redo put it back, so the next key press
+ * lands on the word you just took back instead of the one after it.
+ */
+const cursorBeforeEdit = new WeakMap<TTMLLyric, CursorSnapshot>();
+
+/**
+ * The lyric document. Every write remembers the cursor that went with the
+ * document it replaces; callers use it like a plain atom.
+ */
+export const lyricLinesAtom = atom(
+	(get) => get(lyricDocumentAtom),
+	(get, set, update: SetStateAction<TTMLLyric>) => {
+		const prev = get(lyricDocumentAtom);
+		const next = typeof update === "function" ? update(prev) : update;
+		if (next !== prev)
+			cursorBeforeEdit.set(prev, {
+				lines: get(selectedLinesAtom),
+				words: get(selectedWordsAtom),
+			});
+		set(lyricDocumentAtom, next);
+	},
+);
+
+/**
+ * Drops selected ids that no longer exist in `doc`. When a kept line lost its
+ * word and `pickFirstWord` is set, selects that line's first word so keyboard
+ * sync still has somewhere to start.
+ */
+export function repairSelection(
+	doc: TTMLLyric,
+	selection: CursorSnapshot,
+	pickFirstWord: boolean,
+): CursorSnapshot {
+	const lineIds = new Set(doc.lyricLines.map((line) => line.id));
+	const lines = new Set([...selection.lines].filter((id) => lineIds.has(id)));
+	const wordsInKeptLines = new Set(
+		doc.lyricLines
+			.filter((line) => lines.has(line.id))
+			.flatMap((line) => line.words.map((word) => word.id)),
+	);
+	const words = new Set(
+		[...selection.words].filter((id) => wordsInKeptLines.has(id)),
+	);
+	if (pickFirstWord && words.size === 0 && lines.size === 1) {
+		const line = doc.lyricLines.find((candidate) => lines.has(candidate.id));
+		const first = line?.words.find((word) => word.word.trim().length > 0);
+		if (first) words.add(first.id);
+	}
+	return { lines, words };
+}
+
 /** Keeps its identity through word and line edits, unlike the whole document. */
 export const lyricMetadataAtom = atom((get) => get(lyricLinesAtom).metadata);
-
-const setsEqual = (a: Set<string>, b: Set<string>) => {
-	if (a.size !== b.size) return false;
-	for (const v of a) if (!b.has(v)) return false;
-	return true;
-};
-
-export const allLyricsWordsAtom: Atom<Set<string>> = selectAtom(
-	lyricLinesAtom,
-	(lyrics) => {
-		const words = new Set<string>();
-		for (const line of lyrics.lyricLines) {
-			for (const wordObj of line.words) {
-				const cleaned = wordObj.word
-					.trim()
-					.toLowerCase()
-					.replace(/[^a-z']/g, "");
-				if (cleaned) words.add(cleaned);
-			}
-		}
-		return words;
-	},
-	setsEqual,
-);
 
 /**
  * @description 当前项目的唯一标识符
@@ -85,8 +118,7 @@ export const projectIdAtom = atom(uid());
  * @readonly
  */
 export const projectIdentityAtom = atom((get) => {
-	const lyrics = get(lyricLinesAtom);
-	return identifyProject(lyrics);
+	return identifyProject({ metadata: get(lyricMetadataAtom) });
 });
 
 /**
@@ -117,7 +149,17 @@ export const saveStatusAtom = atom<SaveStatus>(SaveStatus.Saved);
  */
 export const lastSavedTimeAtom = atom<number | null>(null);
 
-export const undoableLyricLinesAtom = withHistory(lyricLinesAtom, 10);
+/**
+ * Steps of undo. Every sync key press is one step, so this covers roughly 100
+ * to 200 synced words. A normal edit shares all but one line with its
+ * neighbours, so 200 of them cost well under a megabyte; only whole-document
+ * rewrites (segmentation, Edit as text) are heavy.
+ */
+export const LYRIC_HISTORY_LIMIT = 200;
+export const undoableLyricLinesAtom = withHistory(
+	lyricLinesAtom,
+	LYRIC_HISTORY_LIMIT,
+);
 // The history object changes on every edit; menus only need these flags.
 export const canUndoLyricLinesAtom = atom(
 	(get) => get(undoableLyricLinesAtom).canUndo,
@@ -151,12 +193,32 @@ export const startFreshLyricDocumentAtom = atom(null, (get, set) => {
 	set(undoableLyricLinesAtom, RESET);
 	set(savedLyricLinesAtom, get(lyricLinesAtom));
 });
-export const undoLyricLinesAtom = atom(null, (_get, set) => {
-	set(undoableLyricLinesAtom, UNDO);
-});
-export const redoLyricLinesAtom = atom(null, (_get, set) => {
-	set(undoableLyricLinesAtom, REDO);
-});
+/** Moves through history, then puts the cursor back where that document had it. */
+const stepHistory = (
+	get: Getter,
+	set: Setter,
+	direction: typeof UNDO | typeof REDO,
+) => {
+	set(undoableLyricLinesAtom, direction);
+	const doc = get(lyricLinesAtom);
+	const remembered = cursorBeforeEdit.get(doc) ?? {
+		lines: get(selectedLinesAtom),
+		words: get(selectedWordsAtom),
+	};
+	const repaired = repairSelection(
+		doc,
+		remembered,
+		get(toolModeAtom) !== ToolMode.Edit,
+	);
+	set(selectedLinesAtom, repaired.lines);
+	set(selectedWordsAtom, repaired.words);
+};
+export const undoLyricLinesAtom = atom(null, (get, set) =>
+	stepHistory(get, set, UNDO),
+);
+export const redoLyricLinesAtom = atom(null, (get, set) =>
+	stepHistory(get, set, REDO),
+);
 export const editingWordStateAtom = atom({
 	wordIndex: -1,
 	lineIndex: -1,

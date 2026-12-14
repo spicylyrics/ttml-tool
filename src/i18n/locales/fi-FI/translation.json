@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "Muutosloki ja päivitykset",
     "viewCommits": "Näytä muutokset GitHubissa"
+  },
+  "updatedToast": {
+    "message": "Päivitetty versioon v{version}",
+    "seeChanges": "Katso muutokset",
+    "setting": "Näytä muutokset päivityksen jälkeen",
+    "settingDesc": "Kun sovellus käynnistyy ensimmäistä kertaa uudessa versiossa, näytetään lyhyt ilmoitus ja linkki muutoslokiin."
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "Pienennä ikkuna",
       "maximize": "Suurenna ikkuna",
+      "restore": "Palauta ikkuna",
       "close": "Sulje ikkuna"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, one {# riviltä puuttuu ajoitus} other {# riviltä puuttuu ajoitus}}",
     "jumpToUntimed": "Ajoita ensimmäinen ajoittamaton rivi"
+  },
+  "previewProblems": {
+    "count": "{count, plural, one {# sanan ajoituksessa on ongelma} other {# sanan ajoituksessa on ongelmia}}",
+    "jump": "Valitse ensimmäinen",
+    "untimed": "Ei ajoitusta ajoitetulla rivillä",
+    "untimedLine": "Ei vielä ajoitettu",
+    "endsBeforeStart": "Päättyy ennen kuin alkaa",
+    "startsBeforeLine": "Alkaa ennen riviään",
+    "endsAfterLine": "Päättyy rivinsä jälkeen"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "Lisää lauluntekijät",
-        "description": "Avaa metatiedot ja valitse ”Hae lauluntekijät Genius-palvelusta” tai lisää jokainen oikea nimi erikseen lauluntekijäksi. Opas tunnistaa, kun vähintään yksi on tallennettu.",
-        "waiting": "Avaa metatiedot ja lisää vähintään yksi lauluntekijän nimi."
+        "description": "Avaa metatiedot ja valitse ”Etsi lauluntekijät” tai kirjoita jokaisen lauluntekijän oikea nimi. Opas tunnistaa, kun vähintään yksi on tallennettu.",
+        "waiting": "Avaa metatiedot ja lisää vähintään yksi lauluntekijä."
       },
       "export": {
         "title": "Vie TTML",
@@ -152,16 +167,21 @@
     "splitHint": "Merkitsee tavut sanaerottimella jakoasetustesi ja opittujen jakojen mukaan. Korjaa merkinnät tekstiin ennen tuontia.",
     "splitDone": "Tavut merkitty. Tarkista ne ennen tuontia.",
     "splitNothing": "Ei jaettavaa.",
+    "processNothing": "Ei muutettavaa.",
+    "autoProcess": "Käsittele sanat, kun liität tai valitset ne",
+    "autoProcessed": "Sanat käsitelty.",
+    "undoProcess": "Kumoa",
     "restoreOriginal": "Palauta alkuperäinen teksti",
     "sectionsTitle": "Osioiden otsikot",
     "sectionsFound": "{count, plural, one {# otsikko löytyi} other {# otsikkoa löytyi}}",
     "makeSections": "Luo osiot",
-    "makeSectionsHint": "Jokainen otsikko aloittaa osion. Ottaa Genius-osiot käyttöön.",
+    "makeSectionsHint": "Jokainen otsikko aloittaa osion.",
     "removeHeaders": "Poista",
     "removeHeadersHint": "Poistaa otsikkorivit sanoituksista.",
+    "findSongwriters": "Lisää lauluntekijät MusicBrainzista ja Geniuksesta",
     "textFormat": "Tekstin muoto",
     "reviewSections": "Tarkista osiot",
-    "reviewHint": "Korjaa väärin arvatut luokat. Värit, laulajat ja huomautukset voi asettaa myöhemmin osion valikosta.",
+    "reviewHint": "Korjaa väärin arvatut tyypit. Voit nimetä osiot myöhemmin uudelleen napsauttamalla niiden nimeä editorissa.",
     "sectionLabel": "Osion nimi",
     "sectionCategory": "Osion luokka",
     "lowConfidence": "Luokka on arvattu. Tarkista se.",
@@ -181,8 +201,8 @@
       "emDashesHint": "Muuttaa kaksoistavuviivat ja irralliset tavuviivat ajatusviivoiksi.",
       "splitHyphens": "Jaa yhdysmerkilliset sanat",
       "splitHyphensHint": "Jakaa sanat kuten mm-hmm yhdysmerkin jälkeen.",
-      "splitCjk": "Jaa CJK-merkit",
-      "splitCjkHint": "Jakaa kiinan, japanin ja korean tekstin merkeiksi ja kirjoitusjärjestelmän vaihtuessa.",
+      "splitCjk": "Jaa CJK-teksti",
+      "splitCjkHint": "Jakaa japanin sanoiksi, kiinan ja korean merkeiksi sekä tekstin kirjoitusjärjestelmän vaihtuessa.",
       "punctuationSpacing": "Siisti välimerkit",
       "punctuationSpacingHint": "Yksi välilyönti pilkun jälkeen, ei välilyöntiä ennen välimerkkiä, ja lainausmerkit pysyvät sanassaan.",
       "collapseSpaces": "Yhdistä välilyönnit",
@@ -210,7 +230,92 @@
       "dropped": "Ei tuoda",
       "missingTranslation": "Käännös puuttuu",
       "missingRomanization": "Latinisointi puuttuu"
+    },
+    "search": {
+      "label": "Etsi ja korvaa",
+      "find": "Etsi",
+      "replace": "Korvaa tekstillä",
+      "matchCase": "Sama kirjainkoko",
+      "wholeWord": "Koko sana",
+      "regex": "Käytä hakulauseketta (regex)",
+      "inSelection": "Vain valinnassa",
+      "showList": "Näytä kaikki osumat",
+      "listLabel": "Osumat",
+      "rows": "Haettavat rivit",
+      "rowsAll": "Kaikki rivit",
+      "rowsLyrics": "Vain sanoitus",
+      "rowsTranslations": "Käännökset ja latinisointi",
+      "previous": "Edellinen osuma",
+      "next": "Seuraava osuma",
+      "toggleReplace": "Näytä korvaus",
+      "close": "Sulje haku",
+      "replaceOne": "Korvaa",
+      "replaceAll": "Korvaa kaikki",
+      "replaceThis": "Korvaa tämä osuma",
+      "count": "{count, plural, one {# osuma} other {# osumaa}}",
+      "position": "{current}/{count}",
+      "noMatches": "Ei osumia",
+      "replaced": "{count, plural, one {Korvattiin # osuma} other {Korvattiin # osumaa}}",
+      "invalid": "Hakulauseke ei kelpaa"
     }
+  },
+  "copyAsText": {
+    "menu": "Kopioi tekstinä...",
+    "title": "Kopioi tekstinä",
+    "description": "Kopioi sanat pelkkänä tekstinä siihen muotoon, jota liittämispaikka käyttää.",
+    "textLabel": "Kopioitava teksti",
+    "editHint": "Voit muokata tekstiä tässä ennen kopiointia.",
+    "editedHint": "Asetuksen muuttaminen luo tekstin uudelleen ja hylkää muokkauksesi.",
+    "style": "Tyyli",
+    "styles": {
+      "plain": "Pelkkä teksti",
+      "genius": "Genius",
+      "custom": "Mukautettu"
+    },
+    "headers": "Osioiden otsikot",
+    "sectionGaps": "Tyhjä rivi osioiden välissä",
+    "voiceTags": "Kursiivi ja lihavointi muille laulajille",
+    "background": "Taustalaulu",
+    "backgroundOptions": {
+      "inline": "Oman rivinsä perässä",
+      "inlineHint": "Sulkeissa sen rivin lopussa, johon ne kuuluvat",
+      "ownLine": "Omalla rivillään",
+      "ownLineHint": "Sulkeissa omalla rivillään",
+      "omit": "Jätä pois"
+    },
+    "lines": "Rivit",
+    "linesOptions": {
+      "original": "Alkuperäinen",
+      "translation": "Käännös",
+      "romanization": "Latinisointi"
+    },
+    "linesHint": "Jokainen rivi korvataan, kuten Geniuksen käännössivulla. Rivit ilman sitä pysyvät ennallaan.",
+    "keepOriginal": "Alkuperäinen rivi kunkin yläpuolella",
+    "copied": "Sanat kopioitu",
+    "copyFailed": "Sanoja ei voitu kopioida"
+  },
+  "editAsText": {
+    "menuItem": "Muokkaa tekstinä...",
+    "title": "Muokkaa tekstinä",
+    "description": "Muokkaa koko sanoitusta pelkkänä tekstinä. Sanat, joita et muuta, säilyttävät ajoituksensa.",
+    "textLabel": "Sanoitusteksti",
+    "toolsHint": "Käsittele sanoitukset ja Jaa tavuihin toimivat valituilla riveillä tai koko tekstillä, jos mitään ei ole valittu.",
+    "nothingToProcess": "Ei muutettavaa.",
+    "summaryTitle": "Muutokset",
+    "unchanged": "{count, plural, one {# rivi ennallaan} other {# riviä ennallaan}}",
+    "edited": "{count, plural, one {# rivi muokattu} other {# riviä muokattu}}",
+    "editedHint": "Ajoitukset säilyvät, kun sanat täsmäävät.",
+    "moved": "{count, plural, one {# rivi siirretty} other {# riviä siirretty}}",
+    "added": "{count, plural, one {# rivi lisätty} other {# riviä lisätty}}",
+    "removed": "{count, plural, one {# rivi poistettu} other {# riviä poistettu}}",
+    "noChanges": "Ei vielä muutoksia.",
+    "droppedTimings": "{count, plural, one {# ajoitettu sana menettää ajoituksensa} other {# ajoitettua sanaa menettää ajoituksensa}}",
+    "lineNumber": "Rivi {line}",
+    "more": "{count, plural, one {ja # muu} other {ja # muuta}}",
+    "help": "Uudet sanat tulevat ilman ajoitusta. Pelkästään siirretyt rivit säilyttävät ajoituksensa. Käyttö kumotaan yhdellä askeleella.",
+    "apply": "Käytä",
+    "applied": "Teksti otettiin käyttöön. Kumoa palauttaa sen yhdellä askeleella.",
+    "failed": "Tekstiä ei voitu ottaa käyttöön. Tarkista se ja yritä uudelleen."
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Peruuta",
     "confirm": "Vahvista",
+    "delete": {
+      "title": "Poistetaanko \"{name}\"?",
+      "description": "Tätä ei voi perua.",
+      "confirm": "Poista"
+    },
     "useMetadataName": {
       "title": "Käytetäänkö metatiedoista saatua nimeä?",
       "description": "Käytetäänkö tiedostonimenä nimeä ”{name}”?"
     },
     "newFile": {
       "title": "Aloitetaanko uusi sanoitus?",
-      "description": "Sinulla on tallentamattomia muutoksia. Jos jatkat, ne menetetään. Haluatko varmasti luoda uuden tiedoston?"
+      "description": "Sinulla on tallentamattomia muutoksia. Jos jatkat, ne menetetään. Haluatko varmasti luoda uuden tiedoston?",
+      "descriptionLoaded": "Avoinna olevat sanoitukset suljetaan. Aloitetaanko uudet sanoitukset?"
     },
     "untimedLyrics": {
       "title": "Sanoituksista puuttuu ajoitus",
@@ -257,6 +368,12 @@
       "title": "Tuodaanko uudet sanoitukset?",
       "description": "Sinulla on tallentamattomia muutoksia. Jos jatkat, menetät muutokset. Oletko varma että haluat tuoda uudet sanoitukset?"
     },
+    "discardTextEdits": {
+      "title": "Hylätäänkö muokkaukset?",
+      "description": "Tekstissä on muutoksia, joita et ole ottanut käyttöön. Jos suljet nyt, ne menetetään.",
+      "discard": "Hylkää",
+      "keepEditing": "Jatka muokkausta"
+    },
     "noSongwriter": {
       "description": "Kappaleelle ei ole lisätty lauluntekijöitä. Tallennetaanko silti?"
     },
@@ -265,31 +382,39 @@
       "description": "Sinulla on tallentamattomia muutoksia. Jos jatkat, ne menetetään. Haluatko varmasti luoda uuden projektin?"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "Genius-osioiden otsikoita löytyi",
-      "dialogDesc": "Sanoituksissa on osioiden otsikoita, kuten [Verse] ja [Chorus]. Otetaanko kokeellinen Genius-osiot käyttöön niiden hyödyntämiseksi?",
-      "usageInfo": "Osioiden otsikot saavat oman tyylinsä editorissa. Napsauta otsikkoa käyttääksesi toimintoja, kuten Kopioi edellinen ajoitus ja Kohdista toistokohdistimeen.",
-      "maybeLater": "Ehkä myöhemmin",
-      "enableNow": "Ota nyt käyttöön",
-      "title": "Genius-osiot",
-      "snapToPlayhead": "Kohdista toistokohdistimeen",
-      "noPreviousFound": "Aiempaa vastaavaa ajoitettua osiota ei löytynyt.",
-      "noMatchingLines": "Mikään tämän osion rivi ei vastaa aiempaa, joten mitään ei kopioitu.",
-      "copyPrevious": "Kopioi edellinen ajoitus"
+  "logoColor": {
+    "title": "Logon väri",
+    "description": "Valitse logon väri otsikkopalkkiin ja oppaan aloitusnäyttöön.",
+    "descriptionDesktop": "Valitse väri sovelluksen ikkuna- ja tehtäväpalkkikuvakkeelle sekä Windowsissa työpöydän ja Käynnistä-valikon pikakuvakkeille.",
+    "colorLabel": "Väri",
+    "customLabel": "Mukautettu logon väri",
+    "designNote": "Logo näkyy vain, kun Spicy Lyrics -ulkoasu on käytössä.",
+    "presets": {
+      "default": "Oletus",
+      "defaultDesc": "Ulkoasun oma väri",
+      "lilac": "Liila",
+      "lilacDesc": "v3-logosta",
+      "purple": "Violetti",
+      "purpleDesc": "Monivärisestä logosta",
+      "red": "Punainen",
+      "redDesc": "v0.9-logosta",
+      "gold": "Kulta",
+      "green": "Vihreä",
+      "blue": "Sininen",
+      "white": "Valkoinen",
+      "custom": "Mukautettu",
+      "customDesc": "Valitse mikä tahansa väri"
     }
   },
   "common": {
     "close": "Sulje",
     "autoDetect": "Automaattinen tunnistus",
     "about": "Tietoja",
-    "resultsFound": "{count, plural, one {Löytyi # tulos} other {Löytyi # tulosta}}",
     "cancel": "Peruuta",
     "save": "Tallenna",
     "search": "Etsi",
     "success": "Palautus onnistui",
     "error": "Tiedot vioittuneet tai kadonneet",
-    "edit": "Muokkaa",
     "apply": "Käytä",
     "confirm": "Vahvista",
     "back": "Takaisin",
@@ -297,7 +422,6 @@
     "time": "Aika",
     "restore": "Palauta",
     "loading": "Ladataan...",
-    "sync": "Synkronoi",
     "remove": "Poista",
     "clickToSet": "Aseta napsauttamalla",
     "move": "Siirrä",
@@ -306,6 +430,7 @@
     "preview": "Esikatselu"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa kerralla yksi sanoitustiedosto ja yksi äänitiedosto.",
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
       "description": "Säilytä ääni ja sanat yhdessä projektikansiossa.",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "Valitse projekteja sisältävä työtilakansio"
     }
+  },
+  "commandPalette": {
+    "title": "Komentopaletti",
+    "placeholder": "Etsi komentoja ja asetuksia",
+    "noResults": "Ei vastaavia komentoja tai asetuksia",
+    "settingTag": "Asetukset",
+    "hint": "Nuolinäppäimet siirtävät, Enter suorittaa, Esc sulkee",
+    "notRunnable": "Komentoa ei voitu suorittaa. Anna sille pikanäppäin asetuksissa ja yritä uudelleen.",
+    "menu": "Komentopaletti...",
+    "shortcut": "Näkymä - Avaa komentopaletti",
+    "shortcutAlternate": "Näkymä - Avaa komentopaletti (vaihtoehtoinen pikanäppäin)"
   },
   "projectsDialog": {
     "title": "Projektit",
@@ -378,10 +514,7 @@
       "newLyricLine": "Lisää tyhjän rivin sanoitusten loppuun.",
       "bgLyric": "Merkitsee valitut rivit taustalauluksi.",
       "duetLyric": "Merkitsee valitut rivit toisen laulajan laulamiksi.",
-      "ignoreSync": "Ajoitusnäppäimet hyppäävät valittujen rivien yli, joten niitä ei ajoiteta.",
-      "romanizationLanguage": "Latinalaistuksen kieli",
-      "romanizationLanguageDesc": "Valittujen sanoitusten kieli. Automaattinen tunnistus toimii useimmissa kappaleissa.",
-      "romanize": "Täyttää latinalaistuksen valituille riveille tai sanoille."
+      "ignoreSync": "Ajoitusnäppäimet hyppäävät valittujen rivien yli, joten niitä ei ajoiteta."
     },
     "editMode": {
       "multipleValues": "Useita arvoja...",
@@ -389,23 +522,12 @@
       "showTranslation": "Näytä käännösrivi",
       "showRomanization": "Näytä latinalaistusrivi",
       "showWordRomanizationInput": "Näytä sanakohtainen latinalaistus",
-      "phonetic": {
-        "noSelection": "Valitse ensin rivit tai sanat",
-        "success": "Ääntämistiedot haettu",
-        "error": "Ääntämistietojen haku epäonnistui"
-      },
       "romanization": {
         "section": "Latinalaistus",
-        "info": {
-          "title": "Tietoja latinalaistuksesta",
-          "canDo": "✓ Tukee japanin romajia, mandariinikiinan pinyiniä, kantoninkiinan jyutpingia ja korean latinalaistusta, myös kanjien osalta.",
-          "cannotDo": "✗ Harvinaisten kanjien ja nimien oikeellisuutta ei voida taata. Vain kiina, japani ja korea; pieniä virheitä voi esiintyä."
-        },
         "ja": "Japani (romaji)",
         "zh": "Kiina (pinyin)",
         "yue": "Kantoninkiina (jyutping)",
-        "ko": "Korea (uudistettu latinalaistus)",
-        "autoFetch": "Latinalaista"
+        "ko": "Korea (uudistettu latinalaistus)"
       },
       "new": "Uusi",
       "lyricLine": "Sanoitusrivi",
@@ -433,9 +555,8 @@
       "mode": "Tila",
       "standard": "Standard",
       "timing": "Ajoitus",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "Yksinkertainen sanoitustila",
-      "forceLineRendering": "Näytä rivikohtaisesti ajoitettuna",
       "background": "Tausta",
       "backgroundAnimated": "Animoitu",
       "backgroundColor": "Väri",
@@ -452,34 +573,22 @@
       "syncAdjustment": "Siirtymät",
       "timeOffset": "Ajoituksen siirtymä",
       "commitOffset": "Seuraava-näppäimen siirtymä",
-      "syncLevel": "Ajoita",
-      "syncLevelWord": "Sana",
-      "syncLevelLine": "Rivi",
       "assistSettings": "Ajoitusavut",
-      "showTimestampUpdate": "Näytä aikaleimapäivitykset",
       "touchSyncPanel": "Kosketusajoituspaneeli",
       "bgLyricSync": "Taustalaulurivit",
       "bgSyncInline": "Päärivin kanssa",
       "bgSyncInlineDesc": "Ajoita jokainen taustalaulurivi heti päärivinsä jälkeen.",
       "bgSyncSeparate": "Ohita ajoitettaessa",
       "bgSyncSeparateDesc": "G ja H pysyvät pääriveillä. Napsauta taustalauluriviä ajoittaaksesi ne erikseen.",
-      "quickFixes": "Pikakorjaukset",
-      "manualTimestampEdit": "Aikaleimojen manuaalinen muokkaus",
       "doubleClickEdit": "Muokkaa sanaa kaksoisnapsauttamalla",
       "displayOptions": "Näyttöasetukset",
       "showTimestamps": "Näytä aikaleimat",
       "highlightActiveWord": "Korosta aktiivinen sana",
-      "enableGlowAnimation": "Ota hehkuanimaatio käyttöön",
       "highlightErrors": "Korosta virheet",
       "showPerWordRomanization": "Näytä sanakohtainen latinalaistus",
       "startSync": "Aloita",
       "continuousSync": "Seuraava",
       "endSync": "Lopeta",
-      "manageQuickFixExclusions": {
-        "title": "Hallitse pikakorjausten ohitettavia sanoja",
-        "description": "Lisää sanat, jotka ohitetaan pikakorjauksissa.",
-        "placeholder": "Kirjoita ohitettava sana"
-      },
       "playbackTracking": "Seuranta",
       "autoScroll": "Automaattinen vieritys",
       "highlightActiveLine": "Korosta rivi",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "Jatkaa toistoa ja pitää aktiivisen rivin keskellä, kun vaihdat Muokkaus-, Ajoitus- ja Esikatselu-välilehtien välillä.",
       "volume": "Musiikin äänenvoimakkuus",
       "playbackRate": "Toistonopeus",
+      "scrubAudio": "Kuuntele ääntä vetäessä",
+      "scrubAudioDesc": "Toistaa kappaletta toistopään kohdalta, kun vedät sitä äänipalkissa tai spektrogrammissa. Noudattaa Säilytä sävelkorkeus -asetusta.",
       "autosave": {
         "enable": "Ota automaattinen tallennus käyttöön",
         "enableDesc": "Tallentaa sanoitukset muutaman sekunnin kuluttua jokaisesta muutoksesta ja säilyttää tilannekuvia, jotka voit palauttaa Tiedosto-valikosta.",
         "interval": "Tallennusväli (minuuttia)",
         "intervalDesc": "Lyhin aika tilannekuvien välillä. Viimeisimmät muutokset tallennetaan silti jokaisen muokkauksen jälkeen.",
         "limit": "Säilytettävät tilannekuvat",
-        "limitDesc": "Montako tilannekuvaa säilytetään kutakin kappaletta kohden. Vanhimmat poistetaan ensin."
+        "limitDesc": "Montako tilannekuvaa säilytetään kutakin kappaletta kohden. Vanhimmat poistetaan ensin.",
+        "restoreAutomatically": "Palauta tallentamaton työ automaattisesti",
+        "restoreAutomaticallyDesc": "Ohita kysymys käynnistyksessä ja avaa se, mitä sinulla oli viimeksi suljettaessa tallentamattomin muutoksin."
       },
-      "customBackground": "Mukautettu tausta",
       "customBackgroundDesc": "Valitse taustana käytettävä kuva.",
       "customBackgroundPick": "Valitse kuva",
       "customBackgroundClear": "Tyhjennä",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "Sumennuksen säde",
       "customBackgroundBrightness": "Kirkkaus",
       "customBackgroundEnabled": "Tausta asetettu",
-      "customBackgroundManage": "Asetukset",
       "discordRichPresence": "Discord Rich Presence",
       "discordRichPresenceDesc": "Jaa muokattavia projekti- ja toistotietoja Discordin työpöytäsovellukseen.",
       "discordCustomize": "Muokkaa tilaa ja passiivisuutta",
@@ -578,10 +689,22 @@
     "about": {
       "update": "Päivitys",
       "newVersion": "Uusi versio",
+      "checkForUpdates": "Tarkista päivitykset",
+      "checking": "Tarkistetaan päivityksiä...",
+      "upToDate": "Sinulla on uusin versio",
+      "checkFailed": "Päivityksiä ei voitu tarkistaa. Tarkista yhteys ja yritä uudelleen",
       "updateNow": "Päivitä nyt",
       "downloading": "Ladataan päivitystä...",
       "ready": "Päivitys on valmis. Käynnistä sovellus uudelleen, jotta se tulee voimaan.",
       "restart": "Käynnistä uudelleen",
+      "betaUpdates": "Beta-päivitykset",
+      "betaUpdatesDescription": "Saat uudet versiot muutamaa päivää aiemmin kokeiltavaksi ja voit ilmoittaa ongelmista. Kun poistat tämän käytöstä, versiosi pysyy, kunnes seuraava vakaa versio on uudempi.",
+      "downloadUpdateHint": "Tämä kopio ei voi päivittää itseään. Lataa uusi versio järjestelmällesi julkaisusivulta.",
+      "openDownloadPage": "Avaa lataussivu",
+      "aurUpdateHint": "Tämä kopio on koottu AUR:sta, joten päivitä se AUR-apuohjelmallasi.",
+      "readOnlyUpdateHint": "macOS ajaa tätä kopiota vain luku -sijainnista, kuten levykuvasta, joten se ei voi päivittää itseään. Siirrä sovellus Finderissa Ohjelmat-kansioon ja avaa se sieltä.",
+      "installFailed": "Päivitystä ei voitu asentaa. Yritä uudelleen tai lataa se julkaisusivulta.",
+      "retryUpdate": "Yritä uudelleen",
       "websiteUpdate": "Verkkosivuston päivitys",
       "websiteUpdateDescription": "Lataa verkkosivusto uudelleen saadaksesi uusimman version.",
       "forceRefresh": "Pakota päivitys",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "Ulkoasun muokkain",
-        "labelDesc": "Yksinkertainen sisältää teeman, taustan, skaalauksen ja fontin. Edistynyt säätää yksittäiset värit, välit ja paneelien järjestyksen.",
-        "basic": "Yksinkertainen asettelu",
-        "advanced": "Edistynyt asettelu",
         "none": "Ei mitään",
         "image": "Kuva",
         "gradient": "Liukuväri"
       },
       "design": {
-        "title": "Spicy Lyrics -ulkoasu",
-        "description": "Tumma laventelinsävyinen ulkoasu ja Geist-fontti muualta Spicy Lyricsistä. Se on aina tumma, joten poista se käytöstä, jos haluat seurata järjestelmän vaaleaa tai tummaa tilaa.",
-        "accentNote": "Spicy Lyrics -ulkoasulla on oma laventelinsävyinen korostusväri. Ota mukautettu korostusväri käyttöön, jos haluat toisen.",
-        "legacyDarkThemeNote": "Ei vaikuta, kun Spicy Lyrics -ulkoasu on käytössä.",
-        "fontNote": "Geist, Spicy Lyrics -ulkoasusta"
+        "legacyDarkThemeNote": "Ei vaikuta, kun Spicy Lyrics -ulkoasu on käytössä."
+      },
+      "effects": {
+        "title": "Visuaaliset tehosteet",
+        "description": "Kevyempi poistaa sumennuksen, hehkut, valintaikkunoiden animaatiot ja esikatselun liikkuvan taustan, jotta sovellus pysyy sulavana, kun niiden piirto on hidasta. Se poistaa myös lasisumennuksen.",
+        "auto": "Automaattinen",
+        "full": "Täysi",
+        "lite": "Kevyempi",
+        "autoLite": "Käytössä Kevyempi, koska Linux piirtää nämä tehosteet hitaasti.",
+        "autoFull": "Käytössä Täysi."
       },
       "presets": {
         "missingBackground": "Tämän esiasetuksen taustakuva ei ole käytettävissä tällä laitteella. Nykyinen kuva säilytettiin.",
-        "title": "Ulkoasun esiasetukset",
-        "namePlaceholder": "Teeman nimi...",
         "save": "Tallenna nykyinen",
-        "empty": "Ei vielä tallennettuja esiasetuksia.",
-        "active": "Aktiivinen",
-        "load": "Käytä esiasetusta",
         "delete": "Poista esiasetus"
       },
-      "theme": "Teema",
       "useCustomAccent": "Mukautettu korostusväri",
-      "useCustomAccentDesc": "Valitse oma korostusväri.",
-      "glass": "Lasitehoste",
+      "useSystemAccent": "Seuraa järjestelmän korostusväriä",
       "glassBlur": "Lasitehosteen voimakkuus",
       "glassBlurDesc": "Säädä lasitehosteisten elementtien taustan sumennusta.",
+      "glassNeedsBackground": "Vaatii mukautetun taustan",
+      "glassLite": "Pois päältä, kun visuaaliset tehosteet ovat Kevyempi",
+      "groups": {
+        "look": "Ulkoasu",
+        "fineTune": "Hienosäätö",
+        "fineTuneDesc": "Värit ja koot sovelluksen jokaiselle osalle",
+        "text": "Teksti",
+        "editor": "Editori",
+        "playback": "Toisto",
+        "window": "Ikkuna",
+        "resetFineTune": "Palauta hienosäätö",
+        "accent": "Korostusväri",
+        "more": "Lisää"
+      },
+      "swatch": {
+        "default": "Oletus",
+        "hex": "Hex-väri"
+      },
+      "fontPicker": {
+        "default": "Oletus",
+        "sans": "Järjestelmän sans",
+        "serif": "Järjestelmän serif",
+        "mono": "Järjestelmän mono",
+        "search": "Hae tai kirjoita fontin nimi...",
+        "empty": "Ei vastaavia fontteja",
+        "useTyped": "Käytä \"{name}\"",
+        "removeImport": "Poista tuotu fontti"
+      },
+      "looks": {
+        "classic": "Klassinen",
+        "followsSystem": "Seuraa järjestelmää",
+        "custom": "Mukautettu",
+        "yours": "Omat",
+        "namePlaceholder": "Nimi",
+        "options": "Valinnat: {name}",
+        "applied": "Käytössä: {name}"
+      },
+      "accentNames": {
+        "red": "Punainen",
+        "orange": "Oranssi",
+        "amber": "Meripihka",
+        "grass": "Vihreä",
+        "teal": "Sinivihreä",
+        "blue": "Sininen",
+        "indigo": "Indigo",
+        "violet": "Violetti",
+        "pink": "Pinkki",
+        "gray": "Harmaa"
+      },
       "background": "Tausta",
-      "backgroundDesc": "Näytä kuva tai liukuväri sovelluksen takana.",
-      "useCustomGradient": "Mukautettu liukuväri",
-      "useCustomGradientDesc": "Luo liukuväri yhdestä väristä.",
-      "syncGradientToAccent": "Synkronoi ensimmäinen väri korostusväriin",
       "addGradientColor": "Lisää väri",
+      "gradientPresets": "Valmiit",
+      "gradientColors": "Värit",
+      "gradientColor": "Väri {n}",
       "gradientType": "Liukuvärin tyyppi",
       "type": {
         "linear": "Lineaarinen",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "Liukuvärin peittävyys",
       "gradientSize": "Liukuvärin skaala",
-      "gradientPositionSettings": "Keskipiste ja kulma",
       "gradientCenterX": "Keskipiste X (vaaka)",
       "gradientCenterY": "Keskipiste Y (pysty)",
       "gradientAngle": "Kulma",
       "font": "Sovelluksen fontti",
-      "currentFont": "Nykyinen fontti",
-      "changeFont": "Vaihda fonttia...",
       "advanced": {
         "resetToDefault": "Palauta oletusarvo",
-        "projectColors": "Projektin värit",
         "primaryText": "Tekstin ensisijainen väri",
-        "primaryTextDesc": "Korvaa ensisijaisen tekstin värin kaikkialla.",
         "secondaryText": "Toissijainen tekstin väri",
-        "workspace": "Työtilan teema",
         "titlebarBackground": "Otsikkopalkin tausta",
-        "sidebarBackground": "Sivupalkin tausta",
-        "activeItemHighlight": "Aktiivisen kohteen korostus",
-        "menuHoverColor": "Valikon osoitusväri",
-        "editor": "Editorin asettelu",
         "editorCanvas": "Editorin työalue",
         "activeLineHighlight": "Aktiivisen rivin korostus",
         "lineHoverEffect": "Rivin osoitustehoste",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "Sanakortin sisämarginaali (H)",
         "legacySpaceLabels": "Vanhat välilyöntimerkinnät",
         "legacySpaceLabelsDesc": "Näytä ”Space ×N” tiiviiden tyhjien välilyöntisolujen sijaan.",
-        "audioVisuals": "Toisto ja ulkoasu",
         "audioBarColor": "Äänipalkin väri",
         "audioBarText": "Äänipalkin teksti",
         "waveformInactive": "Toistamaton aaltomuoto",
         "waveformProgress": "Toistettu aaltomuoto",
-        "global": "Globaali suunnittelujärjestelmä",
         "legacyDarkTheme": "Klassinen tumma teema",
         "legacyDarkThemeDesc": "Käytä Intonated Black -uudistusta edeltävää vaaleampaa tummaa väripalettia.",
-        "masterResetNote": "Palauttaa kaikki tämän sivun lisämukautukset oletusarvoihin.",
-        "resetMaster": "Palauta kaikki lisäasetukset",
         "scrollbarThumb": "Vierityspalkin liukusäädin",
-        "dialogBackground": "Valintaikkunoiden tausta",
-        "dialogBorder": "Valintaikkunoiden reunus",
         "globalBorderRadius": "Yleinen kulmien pyöristys",
         "globalBorderWidth": "Yleinen reunuksen leveys",
         "shadowIntensity": "Varjojen voimakkuus",
@@ -685,10 +834,8 @@
         "translationText": "Käännöksen teksti",
         "geniusHeaderColor": "Genius-otsikoiden väri"
       },
-      "secondaryDesc": "Käännökset ja metatiedot.",
       "layout": {
         "title": "Sovelluksen asettelu",
-        "order": "Elementtien järjestys",
         "orderDesc": "Muuta elementtien järjestystä vetämällä. Kaikki sijainnit eivät ole sallittuja.",
         "titlebar": "Otsikkopalkki",
         "ribbonbar": "Työkalupalkki (valintanauha)",
@@ -696,7 +843,7 @@
         "audio": "Ääniohjaimet"
       },
       "fontImportSuccess": "Fontti tuotu",
-      "fontLibrary": "Fonttikirjasto",
+      "fontImportFailed": "Fontin tuonti epäonnistui",
       "fontWeight": "Fontin paksuus",
       "weight": {
         "regular": "Tavallinen",
@@ -712,7 +859,6 @@
       "defaultFonts": "Oletusfonttipinot",
       "systemFonts": "Järjestelmän fontit",
       "googleFonts": "Google Fonts -kirjasto",
-      "fontDialogDescription": "Valitse fontti vakio-, järjestelmä- tai Google-fonttikirjastosta.",
       "interfaceScale": "Käyttöliittymän skaalaus",
       "interfaceScaleDesc": "Valitse skaalaus ja ota se käyttöön. Voit käyttää myös Ctrl/Cmd +, - tai 0.",
       "resetTitle": "Palauta teema",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, one {# tallennettu arvo} other {# tallennettua arvoa}}",
         "keybindings": "{count, plural, one {# pikanäppäin} other {# pikanäppäintä}}",
-        "assetsSet": "Mukautettu taustakuva asetettu",
         "assetsNone": "Ei mukautettuja tiedostoja",
         "presetsCount": "{count, plural, one {# esiasetus} other {# esiasetusta}}",
         "backgroundSet": "Mukautettu tausta",
@@ -783,9 +928,7 @@
       "exportTitle": "Vienti",
       "exportDesc": "Tallenna asetuksesi ja tietosi tiedostoon, jonka voit palauttaa myöhemmin tai siirtää toiseen laitteeseen.",
       "exportButton": "Vie varmuuskopio",
-      "previewToggle": "Esikatsele sisältöä",
       "previewLoading": "Ladataan esikatselua…",
-      "previewEmpty": "Mitään ei ole valittu esikatseluun",
       "previewCategoryEmpty": "Ei mitään vietävää tässä luokassa",
       "previewMore": "+{count} lisää",
       "previewTotal": "Arvioitu kokonaiskoko",
@@ -806,7 +949,8 @@
       "palette": "Väripaletti",
       "paletteCustom": "Mukautettu",
       "gradientEditorDesc": "Kohta 0.0 vastaa hiljaisinta ja 1.0 voimakkainta ääntä. Kirkkaammat värit korkeammissa kohdissa erottuvat yleensä parhaiten.",
-      "addStop": "Lisää väripiste"
+      "addStop": "Lisää väripiste",
+      "stopPosition": "Pysäytyksen sijainti"
     },
     "preview": {
       "vsync": "Sulava esikatselu (joka ruutu)"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "Näytä latinalaistuskenttä jokaisessa sanassa.",
       "showTimestampsDesc": "Näytä jokaisen sanan alku- ja loppuaika.",
       "highlightActiveWordDesc": "Korosta parhaillaan soiva sana.",
-      "enableGlowAnimationDesc": "Täytä jokainen sana hehkulla sen soidessa.",
       "showPerWordRomanizationDesc": "Näytä jokaisen sanan latinalaistus sen alla.",
       "previewPanelDesc": "Näytä sanoitusten reaaliaikainen esikatselu sanaluettelon vieressä.",
       "bgLyricSyncDesc": "Miten G ja H käsittelevät taustalaulurivejä ajoitettaessa.",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "Näytä käännösrivit esikatselussa.",
       "previewShowRomanDesc": "Näytä latinalaistus esikatselussa.",
       "simpleLyricsDesc": "Jäljittele Spicy Lyricsin Simple Lyrics -tilaa rauhallisemmilla sana-animaatioilla.",
-      "forceLineRenderingDesc": "Näytä kaikki Spicy-esikatselun rivit rivitason synkronointina ilman sanojen ajoitusta.",
       "instantFadeDesc": "Poista sanan korostus heti sen päätyttyä hitaan häivytyksen sijaan.",
       "timingOverviewAutoScrollDesc": "Pidä ajoituskatsaus vieritettynä toistokohtaan.",
       "vsyncDesc": "Päivitä Standard- ja Toxi-esikatselut joka ruudulla noin 30 kertaa sekunnissa tapahtuvan päivityksen sijaan. Sulavampi, mutta kuormittaa suoritinta enemmän.",
       "showFpsDesc": "Näytä esikatselussa kuvataajuuslaskuri.",
-      "syncLevelDesc": "Sana: ajoita jokainen sana erikseen. Rivi: ajoita kokonaiset rivit ja jaa sanat tasaisesti alustavaksi ajoitukseksi, jota tarkennat spektrogrammissa.",
       "previewModeDesc": "Valitse, mikä esikatselu näkyy Esikatselu-välilehdellä.",
       "spicyBackgroundDesc": "Mitä Spicy-esikatselun taustalla näkyy.",
-      "fadeWidthDesc": "Kuinka pehmeä korostuksen reuna on, kun sana täyttyy Standard- ja Toxi-esikatseluissa."
+      "fadeWidthDesc": "Kuinka pehmeä korostuksen reuna on, kun sana täyttyy Standard- ja Toxi-esikatseluissa.",
+      "spicyPreviewOffset": "Spicy-esikatselun siirtymä",
+      "spicyPreviewOffsetDesc": "Kuinka monta millisekuntia Spicy-esikatselu on äänen edellä. Spicy Lyrics -laajennus on noin 100 ms edellä, joten 100 saa esikatselun näyttämään samalta."
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "Kronologinen",
     "orderTextual": "Tekstijärjestys"
   },
+  "joinSplitWords": {
+    "label": "Yhdistä jaetut sanat",
+    "description": "Näytä osissa laulettu sana yhtenä sanana, kun osat on ajoitettu tasaisesti, kuten Spicy Lyricsin Join Split Words -asetus."
+  },
   "topBar": {
     "modeBtns": {
       "edit": "Muokkaus",
@@ -869,6 +1016,7 @@
       "previewDesc": "Toista sanoitukset niin kuin kuulijat ne näkevät."
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "Kumoa",
       "redo": "Tee uudelleen",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "Kopioi TTML leikepöydälle",
       "file": "Tiedosto",
       "helpDoc": "TTML-oppaat",
+      "reportProblem": "Ilmoita ongelmasta...",
+      "suggestSomething": "Ehdota jotain...",
       "help": "Apua",
       "segmentationTools": "Segmentointityökalut",
       "autoSegment": "Automaattinen jako…",
       "advancedSegment": "Edistynyt jako…",
       "learnedSplits": "Opitut jaot…",
       "syncLineTimestamps": "Sovita rivit sanojen aikoihin",
-      "ttmlChecklist": "TTML-tarkistuslista",
+      "ttmlChecklist": "Ajoitettavat kappaleet",
       "tool": "Työkalut",
       "importLyric": {
         "import": "Tuo sanoituksia..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "Ajoita hiiren kohdalla",
       "changelog": "Muutosloki ja päivitykset",
-      "projects": "Projektit"
+      "projects": "Projektit",
+      "keyboardShortcuts": "Pikanäppäimet"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "{count, plural, one {Poista # sana} other {Poista # sanaa}}",
     "bgLyric": "Taustalaulurivi",
     "duetLyric": "Duettorivi",
+    "lineRole": "Rivin rooli",
     "moveLineToPlayhead": "Siirrä rivi toistokohdistimeen",
     "copyTimingsTo": "Kopioi ajoitukset kohteeseen…",
     "cancelCopyTimings": "Peruuta ajoituskopiointi",
@@ -977,8 +1129,7 @@
     "splitWord": "Jaa sana…",
     "autoSegmentWords": "{count, plural, one {Tavuta sana automaattisesti} other {Tavuta # sanaa automaattisesti}}",
     "autoSegmentWordsNothing": "Valituissa sanoissa ei ole jaettavaa.",
-    "noSyllablesFound": "Jaettavia tavuja ei löytynyt.",
-    "splitIntoSyllables": "Jaa tavuiksi (latinalaistettu)",
+    "replace": "Korvaa",
     "replaceWord": "Korvaa sana…",
     "replaceRomanization": "Korvaa latinalaistus…",
     "combineWords": "Yhdistä sanat",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "Etsi asetuksia",
     "clearSearch": "Tyhjennä haku",
-    "noSearchResults": "Ei vastaavia luokkia",
+    "matchCount": "Vastaavat asetukset: {count}",
+    "noResults": "Mikään asetus ei vastaa hakua \"{query}\"",
+    "noResultsDesc": "Kokeile toista sanaa tai tyhjennä haku.",
     "title": "Asetukset",
     "common": {
       "latencyTest": "Äänen ja syötteen viivetesti"
     },
     "keybindings": {
+      "clearWordTiming": "Ajoitus - Tyhjennä sanan/tavun aikaleimat",
+      "sectionRename": "Osio - Nimeä uudelleen",
+      "sectionStartHere": "Osio - Aloita osio tästä",
+      "sectionApplyTimings": "Osio - Käytä ajoituksia osiosta...",
+      "sectionSnapToPlayhead": "Osio - Kohdista toistokohdistimeen",
+      "sectionMergePrevious": "Osio - Yhdistä edelliseen",
+      "sectionRemove": "Osio - Poista otsikko (säilytä sanoitukset)",
       "newFile": "Uusi tiedosto",
       "openFile": "Avaa tiedosto",
       "saveFile": "Tallenna tiedosto",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "Tee uudelleen (vaihtoehtoinen pikanäppäin)",
       "selectAll": "Valitse kaikki",
       "unselectAll": "Poista kaikki valinnat",
+      "findInLyrics": "Etsi sanoituksesta",
+      "replaceInLyrics": "Korvaa sanoituksessa",
       "deleteSelection": "Poista valinta",
       "autoSegment": "Nopea automaattinen jako",
       "autoSegmentDialog": "Automaattinen jako…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "Ajoitus - Siirry edelliseen sanaan ja toista",
       "moveNextWordAndPlay": "Ajoitus - Siirry seuraavaan sanaan ja toista",
       "syncStart": "Ajoitus - Aloita",
-      "syncNext": "Ajoitus - Seuraava",
+      "syncNext": "Ajoitus - Lopeta sana ja aloita seuraava",
       "syncEnd": "Ajoitus - Lopeta",
       "toggleWordHighlight": "Ajoitus - Vaihda aktiivisen sanan korostusta",
       "urbanDictionary": "Muokkaus - Hae Urban Dictionarysta",
       "urbanDictionarySync": "Ajoitus - Hae Urban Dictionarysta",
       "moveFirstWordAndPlay": "Ajoitus - Siirry ensimmäiseen sanaan ja toista",
       "moveLastWordAndPlay": "Ajoitus - Siirry viimeiseen sanaan ja toista",
+      "nudgeEarlier": "Ajoitus - Siirrä alkua aiemmaksi",
+      "nudgeLater": "Ajoitus - Siirrä alkua myöhemmäksi",
+      "nudgeEndEarlier": "Ajoitus - Siirrä loppua aiemmaksi",
+      "nudgeEndLater": "Ajoitus - Siirrä loppua myöhemmäksi",
       "playPause": "Toisto - Toista/Tauko",
-      "seekForward": "Toisto - Siirry 5 s eteenpäin",
-      "seekBackward": "Toisto - Siirry 5 s taaksepäin",
+      "seekForward": "Toisto - Siirry eteenpäin",
+      "seekBackward": "Toisto - Siirry taaksepäin",
       "volumeUp": "Toisto - Lisää äänenvoimakkuutta",
       "volumeDown": "Toisto - Vähennä äänenvoimakkuutta",
       "playbackRateUp": "Toisto - Lisää nopeutta",
       "playbackRateDown": "Toisto - Vähennä nopeutta",
       "playbackRateReset": "Toisto - Nollaa nopeus",
       "duplicatePaste": "Muokkaus - Monista toistokohdistimen kohdalle",
-      "auditionSelectionBefore": "Spektrogrammi - Toista valinta (+0,5 s ennen)",
-      "auditionSelection": "Spektrogrammi - Toista valinta",
-      "auditionSelectionAfter": "Spektrogrammi - Toista valinta (+0,5 s jälkeen)",
+      "auditionSelectionBefore": "Toista valinta (+0,5 s ennen)",
+      "auditionSelection": "Toista valinta",
+      "auditionSelectionAfter": "Toista valinta (+0,5 s jälkeen)",
       "cancelTimelineEditing": "Spektrogrammi - Peruuta aikajanan muokkaus",
+      "exportTtml": "Vie sanoituksia: TTML",
+      "exportLrc": "Vie sanoituksia: LRC",
+      "exportEslrc": "Vie sanoituksia: ESLRC",
+      "exportQrc": "Vie sanoituksia: QRC",
+      "exportYrc": "Vie sanoituksia: YRC",
+      "exportLys": "Vie sanoituksia: Lyricify Syllable",
+      "exportAss": "Vie sanoituksia: ASS-tekstitys",
+      "newLyricLine": "Uusi sanoitusrivi",
+      "advancedRibbonControls": "Valintanauhan lisäasetukset",
       "resetDefault": "Palauta oletusarvo",
       "clear": "Tyhjennä",
       "unbound": "Ei asetettu",
@@ -1051,33 +1226,69 @@
         "View": "Näkymä",
         "Sync": "Ajoitus",
         "Audio": "Ääni",
-        "Spectrogram": "Spektrogrammi"
+        "Spectrogram": "Spektrogrammi",
+        "Tools": "Työkalut",
+        "Help": "Apua",
+        "Preview": "Esikatselu"
       },
-      "autoSegmentOptions": "Automaattinen jako",
-      "autoSegmentDoublePress": "Vaatii kaksoispainalluksen",
-      "autoSegmentDoublePressDesc": "Suorita nopea automaattinen jako vain, kun painat pikanäppäintä nopeasti kahdesti."
+      "showAll": "Näytä toiminnot ilman näppäintä"
     },
     "tab": {
       "common": "Yleiset",
       "appearance": "Ulkonäkö",
-      "audio": "Ääni",
-      "keybindings": "Pikanäppäimet",
-      "spectrogram": "Spektrogrammi",
+      "editing": "Muokkaus",
+      "syncing": "Ajoitus",
+      "preview": "Esikatselu",
+      "audioSpectrogram": "Ääni ja spektrogrammi",
+      "importFiles": "Tuonti ja tiedostot",
       "backup": "Varmuuskopio",
-      "editor": "Editori ja ajoitus",
-      "files": "Tiedostot ja tallennus"
-    },
-    "page": {
-      "generalDesc": "Kieli, yksityisyys ja koko sovelluksen toiminta.",
-      "editorDesc": "Ajoitussyöte, synkronoinnin toiminta ja visuaaliset vihjeet.",
-      "filesDesc": "Tuonnin siivous, automaattitallennuksen historia ja siirrettävät varmuuskopiot.",
-      "audioDesc": "Toisto, taajuuskorjain ja spektrogrammin näyttö."
+      "keybindings": "Pikanäppäimet",
+      "changelog": "Muutosloki"
     }
+  },
+  "keyboardView": {
+    "title": "Näppäimistö",
+    "search": "Hae toimintoja",
+    "searchResults": "{count, plural, =0 {Mikään toiminto ei vastaa} one {# toiminto vastaa} other {# toimintoa vastaa}}",
+    "layout": "Näppäimistöasettelu",
+    "layoutAuto": "Automaattinen",
+    "layoutDetected": "Tunnistettu: {layout}",
+    "layoutUnavailable": "Asettelua ei voi tunnistaa täällä, joten näytetään QWERTY",
+    "layerHint": "Napsauta muokkausnäppäintä, kuten Shift, nähdäksesi sitä käyttävät pikanäppäimet.",
+    "category": {
+      "sync": "Ajoitus",
+      "edit": "Muokkaus",
+      "playback": "Toisto",
+      "navigation": "Siirtyminen"
+    },
+    "free": "Vapaa",
+    "keyFree": "{key}: vapaa",
+    "keyActions": "{key}: {actions}",
+    "modifierLayer": "Näytä pikanäppäimet näppäimellä {key}",
+    "freeKey": "Mikään ei vielä käytä näppäintä {key}.",
+    "assignLabel": "Toiminto",
+    "assignPlaceholder": "Valitse toiminto...",
+    "assign": "Lisää näppäimeen {key}",
+    "changeKey": "Vaihda näppäin",
+    "addKey": "Lisää toinen näppäin",
+    "removeKey": "Poista {key}",
+    "duplicateKey": "Tämä näppäin on jo asetettu tälle toiminnolle.",
+    "doublePress": "Suorita kahdella painalluksella",
+    "doublePressDesc": "Suoritetaan vain, kun painat näppäintä nopeasti kahdesti.",
+    "seekStep": "Siirtymä",
+    "seekStepDesc": "Kuinka pitkälle yksi painallus siirtyy. Pidä näppäintä pohjassa jatkaaksesi.",
+    "seekStepUnit": "s",
+    "nudgeStep": "Siirtoaskel",
+    "nudgeStepDesc": "Kuinka paljon kukin painallus siirtää valitun sanan alkua tai loppua, tai muokkaustilassa valittuja rivejä. Shift siirtää 10 kertaa enemmän, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
+    "otherLayers": "Myös tässä näppäimessä",
+    "closePanel": "Sulje"
   },
   "autoSegmentApplied": "Automaattinen jako tehty moottorilla {engine}",
   "error": {
     "unsupportedFileFormat": "Ei tuettu tiedostomuoto: {ext}",
     "openFileFailed": "Tiedoston avaaminen epäonnistui",
+    "noLyricsInFile": "Tiedostosta {name} ei löytynyt sanoituksia",
     "linkedProjectInvalidPath": "Valittuja tiedostoja ei voi linkittää. Valitse paikalliselta asemalta .ttml-tiedosto ja äänitiedosto. Verkkojakoja ei tueta.",
     "linkedProjectBackupFailed": "Alkuperäistä TTML-tiedostoa ei voitu varmuuskopioida, joten sitä ei kirjoitettu päälle",
     "linkedProjectNoBackup": "Tälle projektille ei löytynyt varmuuskopiota",
@@ -1130,11 +1341,23 @@
     "volume": "Äänenvoimakkuus",
     "playbackRate": "Toistonopeus",
     "preservesPitch": "Säilytä sävelkorkeus",
-    "clickToLoadMusic": "Lataa ääni napsauttamalla musiikkikuvaketta",
+    "audioMenu": "Ääni ja toisto",
+    "loadedAudio": "Ladattu ääni",
+    "replaceAudio": "Korvaa",
+    "resetSpeed": "Palauta 1×",
     "playPause": "Toista / keskeytä musiikki",
     "expandSpectrogram": "Laajenna / tiivistä spektrogrammi"
   },
   "latencyTestDialog": {
+    "invalidOffset": "Anna siirtymä kokonaisina millisekunteina",
+    "precision": "Keskimääräinen absoluuttinen virhe: {error} ms ({count} painallusta)",
+    "recommendationProgress": "Paina vähintään 20 kertaa saadaksesi suosituksen ({count}/20)",
+    "recommendedOffset": "Suositeltu ajoituksen siirtymä: {offset} ms",
+    "tryRecommendation": "Kokeile suositeltua siirtymää",
+    "trialOffsetHint": "Muutokset tallennetaan vasta, kun valitset Tallenna siirtymä",
+    "saveOffset": "Tallenna siirtymä",
+    "useOffset": "Käytä ajoituksen siirtymää",
+    "offsetNotice": "Tulokset sisältävät ajoituksen siirtymän {offset} ms.",
     "title": "Viivetesti",
     "latencyDisplay": {
       "fastest": "Nopein",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "Lauluntekijöiden hakeminen epäonnistui",
-      "noSongwriters": "Tälle kappaleelle ei ole merkitty lauluntekijöitä",
-      "findingRealName": "Etsitään oikeaa nimeä {name} ({current}/{total})...",
-      "success": "Lauluntekijät haettu Genius-palvelusta",
       "setupTitle": "Genius-käyttöoikeustunnus",
       "setupDesc": "Lisää Genius-käyttöoikeustunnuksesi lauluntekijöiden hakua varten (Genius käyttää nimeä Client Access Token). Voit luoda sen palvelun ",
       "setupDescEnd": " kehittäjäportaalissa.",
       "keyPlaceholder": "Liitä Genius-käyttöoikeustunnuksesi",
-      "button": "Hae lauluntekijät Genius-palvelusta",
-      "tryFindRealNames": "Hae oikeat (viralliset) nimet",
       "searchError": "Haku epäonnistui: {error}",
       "fetchError": "Sanoitusta ei voitu hakea: {error}",
       "noLyricsError": "Ei tuotavia sanoituksia.",
       "howToGetKey": "Genius-käyttöoikeustunnuksen hankkiminen"
     },
-    "openLink": "Avaa linkki",
-    "duplicateMsg": "Löytyi päällekkäisiä metatietoarvoja",
-    "addValue": "Lisää",
     "builtinOptions": {
       "musicName": "Kappaleen nimi",
       "artists": "Esittäjät",
-      "artistsInvalidMsg": "Lisää jokainen esittäjä erikseen. Älä erottele nimiä pilkuilla tai vinoviivoilla. Ohita huomautus, jos merkki kuuluu esittäjän nimeen.",
-      "songwriter": "Lauluntekijä",
-      "songwriterInvalidMsg": "Lisää jokainen lauluntekijä erikseen. Älä erottele nimiä pilkuilla tai vinoviivoilla.",
       "album": "Albumi",
       "coverArt": "Kansikuvan URL-osoite"
     },
-    "title": "Metatiedot",
-    "key": "Avain",
-    "value": "Arvo",
-    "empty": "Ei metatietoja",
+    "title": "Muokkaa metatietoja",
+    "description": "TTML-tiedostoon tallennettavat kappaleen tiedot.",
+    "songwriters": "Lauluntekijät",
+    "songwritersReady": "Valmis Spicy Lyricsiä varten",
+    "songwritersNeeded": "Tarvitaan Spicy Lyricsiä varten",
+    "addName": "Lisää nimi...",
+    "artistsHint": "Kuten suoratoistopalveluissa mainitaan. Yksi nimi esittäjää kohden.",
+    "songDetails": "Kappaleen tiedot (valinnainen)",
+    "songDetailsHint": "Käytetään tiedoston nimessä, projektiluettelossa ja Discord-tilassa. Spicy Lyrics ei tarvitse niitä.",
+    "otherFields": "{count, plural, =0 {Omat kentät} one {Omat kentät (#)} other {Omat kentät (#)}}",
+    "otherFieldsHint": "Tiedostoon tallennettavia lisäarvoja. Spicy Lyrics ei käytä niitä, joten useimmat kappaleet eivät tarvitse niitä.",
+    "addValue": "Lisää arvo...",
+    "removeField": "Poista {key}",
     "addKeyValue": "Lisää kenttä",
-    "customKey": "Mukautettu kenttä",
-    "addPresets": "Lisää kaikki vakiokentät",
-    "clear": "Tyhjennä"
+    "customKey": "Kentän nimi",
+    "clear": "Tyhjennä kaikki...",
+    "clearTitle": "Tyhjennetäänkö kaikki metatiedot?",
+    "clearDescription": "Tämä tyhjentää kaikki kentät, myös lauluntekijät ja muut kentät.",
+    "clearConfirm": "Tyhjennä kaikki",
+    "done": "Valmis"
+  },
+  "nameList": {
+    "editName": "Muokkaa: {name}",
+    "removeName": "Poista {name}",
+    "looksLikeSeveral": "{count, plural, one {Tämä näyttää # nimeltä.} other {Tämä näyttää # nimeltä yhdessä.}}",
+    "split": "{count, plural, one {Jaa # nimeksi} other {Jaa # nimeksi}}"
+  },
+  "songwriterFinder": {
+    "open": "Etsi lauluntekijät",
+    "title": "Etsi lauluntekijät",
+    "description": "Hakee kappaleen tekijätiedot Geniuksesta ja MusicBrainzista.",
+    "tokenWhy": "Tunnuksen kanssa haku tarkistaa myös Geniuksen. MusicBrainz toimii ilman.",
+    "addToken": "Lisää Genius-tunnus",
+    "songTitle": "Kappaleen nimi",
+    "artist": "Esittäjä",
+    "pickSong": "Valitse kappale, jota synkronoit.",
+    "startTitle": "Hae kappaletta",
+    "startHint": "Kirjoita nimi ja esittäjä nähdäksesi, kuka kappaleen kirjoitti.",
+    "noSongs": "Kappaleita ei löytynyt",
+    "noSongsHint": "Tarkista kirjoitusasu tai hae pelkällä nimellä.",
+    "notThisSong": "Eikö tämä kappale?",
+    "lookingUp": "Haetaan lauluntekijöitä...",
+    "foundOn": "Löytyi lähteistä: {sources}.",
+    "and": " ja ",
+    "sourceEmpty": "Lähteessä {source} ei ole sille tekijätietoja.",
+    "sourceFailed": "{source} ei vastannut.",
+    "checkNames": "Tarkista nimet ennen lisäämistä.",
+    "noCredits": "Lauluntekijöitä ei löytynyt",
+    "manualGuide": "Etsi ne käsin",
+    "alreadyAdded": "Jo lisätty",
+    "creditedAs": "Mainittu nimellä {name}.",
+    "legalName": "Oikea nimi: {name}.",
+    "useCredited": "Käytä mainittua nimeä",
+    "useLegal": "Käytä oikeaa nimeä",
+    "oneSource": "Vain yksi lähde mainitsee tämän nimen.",
+    "add": "{count, plural, =0 {Lisää lauluntekijät} one {Lisää # lauluntekijä} other {Lisää # lauluntekijää}}",
+    "added": "{count, plural, one {Lisättiin # lauluntekijä} other {Lisättiin # lauluntekijää}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "Avaa lauluntekijäopas"
   },
   "lrclib": {
     "placeholder": "Kappaleen nimi ja esittäjä…",
-    "notFound": "Tuloksia ei löytynyt, kokeile eri avainsanoja",
-    "noResult": "Hae kirjoittamalla kappale tai esittäjä",
     "matchesAudio": "Vastaa äänitiedostoasi"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "Käytä {applied} ajoitusta {total} ajoituksesta tästä alkaen",
     "timingsApplied": "{count, plural, one {Ajoitus asetettu # riville.} other {Ajoitus asetettu # riville.}}",
     "partialTimingCopy": "Vain {applied} ajoitusta {total} lähdeajoituksesta mahtuu ennen sanoitusten loppua.",
+    "timingCopyOriginalTimes": "Yläpuolella ei ole ajoitettua riviä, joten kopioidut rivit säilyttivät alkuperäiset aikansa.",
     "wordTimingMismatch": "{count, plural, one {# rivillä oli eri sanamäärä; vain vastaavat sanapaikat kopioitiin.} other {# rivillä oli eri sanamäärä; vain vastaavat sanapaikat kopioitiin.}}",
     "insertLine": "Lisää uusi rivi tähän",
     "insertWord": "Lisää sana tähän…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "Jaa kirjoitetut rivit sanoiksi",
+    "splitTypedLinesDesc": "Riville kirjoitettu teksti jaetaan sanoiksi välilyöntien ja yhdysmerkkien kohdalta sekä opettamiesi jakojen mukaan.",
+    "scrollMemoryTitle": "Muista muokkaustilan kohta",
+    "scrollMemoryDesc": "Avaa jokainen projekti riviltä, jolla olit muokkaustilassa.",
+    "swapDuetAll": "Vaihda pää- ja duettorivit",
+    "swapDuetSelected": "Vaihda pää- ja duettorivi"
+  },
   "lyricWordView": {
     "empty": "Tyhjä",
-    "spaceCount": "Välilyönti ×{count}",
-    "removeWord": "Poista päällekkäinen sana",
-    "editingWordTitle": "Sanan muokkaus",
-    "editingWordDesc": "Muokkaa sanaa tai käytä ehdotettuja pikakorjauksia.",
-    "correctedWordPlaceholder": "Kirjoita korjattu sana",
-    "noSuggestions": "Ei ehdotuksia"
+    "spaceCount": "Välilyönti ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "{count, plural, one {Luokittele # valittu rivi} other {Luokittele # valittua riviä}}",
-    "categorizeTitle": "Luokittele valitut rivit",
-    "categorize": "Luokittele",
     "expand": "Laajenna osio",
     "collapse": "Tiivistä osio",
-    "editTitle": "Muokkaa osiota",
-    "vocalist": "Laulaja / rooli",
-    "notes": "Huomautuksia",
-    "manage": "Hallinnoi osioita",
-    "goPrevious": "Siirry edelliseen osioon",
-    "goNext": "Siirry seuraavaan osioon",
-    "editMetadata": "Muokkaa metatietoja",
-    "split": "Jaa valitulla rivillä",
     "mergePrevious": "Yhdistä edelliseen",
-    "mergeNext": "Yhdistä seuraavaan",
-    "moveUp": "Siirrä ylös",
-    "moveDown": "Siirrä alas",
-    "linkPrevious": "Linkitä edelliseen osioon: {category}",
-    "unlinkRepeat": "Poista toiston linkitys",
-    "removeHeader": "Poista otsikko (säilytä sanoitukset)",
-    "addToPrevious": "Lisää luokittelemattomat rivit edelliseen osioon",
-    "addToNext": "Lisää luokittelemattomat rivit seuraavaan osioon",
-    "section": "Osio"
+    "removeHeader": "Poista otsikko (säilytä sanoitukset)"
+  },
+  "sectionEditing": {
+    "menu": "Osion toiminnot",
+    "startHere": "Aloita osio tästä",
+    "noSection": "Ei osiota",
+    "rename": "Nimeä uudelleen",
+    "renameHint": "Nimeä uudelleen tai vaihda tyyppi",
+    "label": "Osion nimi",
+    "type": "Osion tyyppi",
+    "snapToPlayhead": "Kohdista toistokohdistimeen",
+    "applyTimings": "Käytä ajoituksia osiosta...",
+    "applyTitle": "Käytä ajoituksia osioon {name}",
+    "applyDesc": "Täsmäävät sanat saavat ajoituksensa valitsemastasi osiosta. Muut säilyttävät omansa.",
+    "source": "Kopioi osiosta",
+    "similarity": "{percent} % vastaavuus",
+    "showMore": "{count, plural, one {Näytä # osio lisää} other {Näytä # osiota lisää}}",
+    "noSources": "Millään muulla osiolla ei ole vielä ajoituksia. Synkronoi ensin jokin osio.",
+    "anchor": "Aloituskohta",
+    "anchorSection": "Osion alku ({time})",
+    "anchorPlayhead": "Toistokohdistin ({time})",
+    "anchorPlayheadOnly": "Alkaa toistokohdistimesta ({time}). Tällä osiolla ei ole vielä ajoitusta.",
+    "refineNote": "Kopioidut ajoitukset ovat vasta lähtökohta. Toista osio ja korjaa kohdat, jotka eivät täsmää.",
+    "apply": "Käytä",
+    "applied": "Ajoitukset kopioitu {copied}/{total} riville. {untimed, plural, =0 {Kaikilla sanoilla on ajoitus.} one {# sana jäi ilman ajoitusta.} other {# sanaa jäi ilman ajoitusta.}}",
+    "nothingMatched": "Tämän osion rivit eivät vastaa toista osiota, joten mitään ei kopioitu."
+  },
+  "sectionCategories": {
+    "intro": "Intro",
+    "verse": "Säkeistö",
+    "pre-chorus": "Esikertosäe",
+    "chorus": "Kertosäe",
+    "post-chorus": "Jälkikertosäe",
+    "refrain": "Refrääni",
+    "hook": "Koukku",
+    "bridge": "Silta",
+    "break": "Tauko",
+    "interlude": "Välisoitto",
+    "instrumental": "Instrumentaali",
+    "solo": "Soolo",
+    "spoken": "Puhuttu",
+    "skit": "Sketsi",
+    "sample": "Sample",
+    "outro": "Outro",
+    "other": "Muu"
   },
   "touchSyncPanel": {
     "prevWord": "Edellinen sana",
@@ -1265,12 +1555,63 @@
     "applyToAll": "Korvaa kaikki samanlaiset sanat",
     "caseSensitive": "Erota kirjainkoko"
   },
+  "replaceWordCombinationDialog": {
+    "title": "Korvaa sanayhdistelmä",
+    "description": "Muokkaa tekstiä napsauttamalla sanaa. Ajoitukset pysyvät samoina.",
+    "word": "Sana {index}",
+    "reorderWord": "Siirrä sanaa {index}",
+    "reorderHint": "Muuta järjestystä vetämällä kahvasta tai kohdista sanaan ja paina Alt+vasen/oikea.",
+    "position": "Paikka {index}/{count}",
+    "applyToAll": "Korvaa kaikki vastaavat yhdistelmät",
+    "adjacentOnly": "Valitse vierekkäisiä sanoja tai tavuja samalta riviltä korvataksesi yhdistelmän."
+  },
   "replaceRomanizationDialog": {
     "title": "Korvaa latinalaistus",
     "description": "Uusi latinalaistus:",
     "placeholder": "Uusi latinalaistus",
     "applyToAll": "Käytä kaikkiin samanlaisiin sanoihin",
     "caseSensitive": "Erota kirjainkoko"
+  },
+  "romanizationPanel": {
+    "title": "Latinisointi",
+    "description": "Kun latinisointi on päällä, Spicy Lyrics näyttää sanoituksen sijaan kunkin sanan latinisoinnin.",
+    "open": "Latinisointi...",
+    "ribbonButton": "Latinisoi...",
+    "tooltip": "Täytä latinisointi koko kappaleelle tai valituille riveille, automaattisesti tai latinisoidulta sanoitussivulta.",
+    "coverage": "{romanized}/{total} riviä latinisoitu",
+    "coverageLabel": "Latinisoidut rivit",
+    "empty": "Ei latinisoitavaa. Latinisointi toimii japanin-, kiinan-, kantoninkiinan-, korean-, kyrillisille ja kreikankielisille sanoituksille.",
+    "source": "Lähde",
+    "sourceAuto": "Automaattinen",
+    "sourceAutoDetail": "Tällä laitteella",
+    "sourcePaste": "Sanoitussivulta",
+    "sourcePasteDetail": "Genius tai muu latinisoitu sivu",
+    "language": "Kieli",
+    "languageCyrillic": "Kyrillinen (venäjä, ukraina ym.)",
+    "languageGreek": "Kreikka",
+    "detected": "Tunnistettu: {language}. Toisella kirjoitusjärjestelmällä kirjoitetut rivit käyttävät omaansa.",
+    "options": "Asetukset",
+    "optionsSummary": "{language}, {lines}",
+    "scope": "Rivit",
+    "scopeSong": "Koko kappale",
+    "scopeSelection": "{count, plural, one {# valittu rivi} other {# valittua riviä}}",
+    "pastePlaceholder": "Tai liitä latinisoitu sanoitussivu. Sen rivien ei tarvitse katketa samoista kohdista kuin sinun, [osio]otsikot auttavat kohdistuksessa, ja (sulkeet) menevät taustariveille.",
+    "pasteLabel": "Latinisoitu sanoitussivu",
+    "geniusTitle": "Kappaleen nimi",
+    "geniusFind": "Etsi Geniuksesta",
+    "geniusNone": "Latinisoitua sivua ei löytynyt. Kokeile nimeä niin kuin Genius sen kirjoittaa.",
+    "geniusFailed": "Genius ei vastannut: {message}",
+    "existing": "{count, plural, one {# sanalla on jo latinisointi} other {# sanalla on jo latinisointi}}",
+    "keepExisting": "Pidä ne",
+    "replace": "Korvaa kaikki",
+    "pageMismatch": "Sivu ei vastaa sanoitusta. Tarkista, että kyseessä on sama kappale.",
+    "check": "Joitakin sanoja arvattiin. Tarkista rivit {lines}.",
+    "run": "{count, plural, one {Latinisoi # rivi} other {Latinisoi # riviä}}",
+    "runPaste": "Latinisoi sivulta",
+    "loadingDictionary": "Ladataan japanin sanakirjaa. Ensimmäisellä kerralla se kestää hetken.",
+    "done": "{count, plural, one {Latinisoitiin # rivi.} other {Latinisoitiin # riviä.}}",
+    "nothingChanged": "Mikään ei muuttunut: noilla riveillä on jo latinisointi.",
+    "failed": "Latinisointia ei voitu ladata. Tarkista yhteys ja yritä uudelleen."
   },
   "timeShiftDialog": {
     "title": "Ajoituksen siirto",
@@ -1324,7 +1665,9 @@
     "notFound": "Tuloksia ei löytynyt. Kokeile eri avainsanoja.",
     "noResult": "Aloita kirjoittamalla kappaleen nimi tai esittäjä.",
     "howToGetKey": "Genius-käyttöoikeustunnuksen hankkiminen",
-    "changeKey": "Vaihda käyttöoikeustunnus"
+    "changeKey": "Vaihda käyttöoikeustunnus",
+    "lyricsBlocked": "Genius esti tämän sanoituspyynnön, todennäköisesti Cloudflare-tarkistuksella. Yritä hetken kuluttua uudelleen tai kopioi sanat kappaleen sivulta.",
+    "openOnGenius": "Avaa Geniuksessa"
   },
   "textImportDialog": {
     "processLyrics": "Käsittele sanoitukset",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "Taustalaulurivin etuliite",
     "duetLyricPrefix": "Duettorivin etuliite"
   },
+  "joinedBackground": {
+    "title": "Tarkista yhdistetyt ad-libit",
+    "description": "{count, plural, one {# rivillä oli ad-libejä sanojen välissä.} other {# rivillä oli ad-libejä sanojen välissä.}} Ne yhdistettiin yhdeksi taustariviksi, ja jokainen osa ensimmäisen jälkeen alkaa pienellä kirjaimella. Korjaa nimet, isot kirjaimet ja ylimääräiset pilkut. Lopun sulkeista tulee taustarivi.",
+    "keep": "Pidä käsiteltynä",
+    "apply": "Käytä muutokset"
+  },
   "sectionImportReview": {
     "title": "Tarkista havaitut osiot",
     "lineCount": "{count, plural, one {# sanoitusrivi} other {# sanoitusriviä}}"
   },
   "globalDragOverlay": {
     "title": "Vapauta ladataksesi"
+  },
+  "sessionRestore": {
+    "title": "Jatketaanko siitä, mihin jäit?",
+    "note": "Viimeksi automaattisesti tallennetut sanoitukset ovat yhä tallessa: {name}.",
+    "restore": "Palauta",
+    "dismiss": "Aloita alusta",
+    "always": "Palauta aina automaattisesti",
+    "audioNamed": "Sanoitukset ovat takaisin. Lataa {name} uudelleen jatkaaksesi synkronointia.",
+    "audio": "Sanoitukset ovat takaisin. Lataa ääni uudelleen jatkaaksesi synkronointia.",
+    "chooseAudio": "Valitse ääni",
+    "later": "Myöhemmin",
+    "auto": "Tallentamaton työsi viime kerralta palautettiin."
   },
   "historyRestoreDialog": {
     "loadError": "Historian lataaminen epäonnistui",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "Vanhat tilannekuvat",
     "untitledProjectName": "Nimetön projekti"
+  },
+  "didYouKnow": {
+    "title": "Tiesitkö?",
+    "repeatedSection": "Toistuvat rivit voivat käyttää aiempaa ajoitusta. Valitse aiemmat rivit, siirrä toistokohdistin toiston alkuun ja valitse Monista toistokohdistimen kohdalle.",
+    "splitInTimeMode": "Voit jakaa sanan poistumatta Ajoitus-tilasta: pidä {modifier} pohjassa ja kaksoisnapsauta sanaa.",
+    "turnOff": "Älä näytä vinkkejä",
+    "setting": "Näytä vinkit",
+    "settingDesc": "Kun teet käsin jotain, mihin on nopeampi tapa, näytetään lyhyt vinkki. Jokainen vinkki näytetään vain kerran."
   },
   "time": {
     "daysAgo": "{count, plural, one {# päivä sitten} other {# päivää sitten}}",
@@ -1466,12 +1835,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML-tarkistuslista",
+    "title": "Ajoitettavat kappaleet",
     "description": "Pidä kirjaa kappaleista ja ideoista, jotka haluat synkronoida myöhemmin.",
     "songPlaceholder": "Kappaleen nimi *",
     "artistPlaceholder": "Artisti (valinnainen)",
     "notesPlaceholder": "Huomautukset, versio, lähde tai ajoitusidea (valinnainen)",
-    "add": "Lisää tarkistuslistaan",
+    "add": "Lisää kappale",
     "save": "Tallenna",
     "cancel": "Peruuta",
     "empty": "Ei vielä suunniteltuja TTML-tiedostoja. Lisää seuraava kappale ennen kuin idea unohtuu.",
@@ -1480,14 +1849,19 @@
     "hideCompleted": "Piilota valmiit",
     "markDone": "Valmis",
     "reopen": "Avaa uudelleen",
-    "edit": "Muokkaa tarkistuslistan kohdetta",
-    "delete": "Poista tarkistuslistan kohde"
+    "edit": "Muokkaa kappaletta",
+    "delete": "Poista kappale"
   },
   "autoSegmentDialog": {
     "title": "Automaattinen jako",
     "description": "Valitse tavutusmoottori kaikille sanoitusriveille.",
     "suggested": "Ehdotettu sanoituksesta:",
-    "applyAll": "Käytä kaikkiin riveihin"
+    "applyAll": "Käytä kaikkiin riveihin",
+    "japanese": "Japani",
+    "japaneseSound": "Äänteen mukaan",
+    "japaneseWords": "Sanoiksi",
+    "japaneseSoundDesc": "Yksi osa per äänne, kuten lauletaan: koo|hii, is|sho.",
+    "japaneseWordsDesc": "Kokonaiset sanat, kuten Käsittele sanoitukset: 君|の|名前|を. Jaa ne äänteen mukaan myöhemmin."
   },
   "suggestedSplits": {
     "title": "Ehdotetut jaot",
@@ -1495,18 +1869,44 @@
     "apply": "Käytä ehdotusta",
     "noSuggestions": "Tälle sisällölle ei ole saatavilla automaattisia jakoehdotuksia."
   },
+  "changelogScreen": {
+    "viewLabel": "Näytä",
+    "viewAll": "Kaikki",
+    "viewHighlights": "Kohokohdat",
+    "highlights": "Kohokohdat",
+    "latest": "Uusin",
+    "sectionNew": "Uutta",
+    "sectionChanged": "Muutettu",
+    "sectionFixed": "Korjattu",
+    "empty": "Ei näytettäviä julkaisuja.",
+    "versions": "Versiot",
+    "earlier": "Aiemmat"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "Sanakohtainen TTML-editori ja ajoitustyökalu Apple Musicin kaltaisille sanoituksille",
+    "description": "Kirjoita ja tahdista sanoitukset sana sanalta Spicy Lyricsiin",
     "maintainers": "Ylläpitäjät ja avustajat",
-    "maintainersDesc": "Projektia ylläpitävät ja kehittävät:",
     "forkMaintainer": "Ylläpitäjä ja avustaja",
     "visitWebsite": "Vieraile verkkosivustolla",
     "credits": "Kiitokset ja kolmansien osapuolten ilmoitukset",
+    "creditsShow": "Näytä tiedot",
+    "creditsHide": "Piilota tiedot",
     "creditsIntro": "Tämä projekti sisältää työtä, joka on muokattu seuraavista avoimen lähdekoodin projekteista.",
+    "creditRoles": {
+      "spicyLyrics": "Sanoitusten piirto ja fontti, tekijöinä Spikerko ja avustajat",
+      "fork": "Editori, josta tämä työkalu on haarautettu",
+      "prosodic": "Tavutusmoottori ja sanakirja",
+      "spring": "Jousianimaatioiden laskenta, tekijänä Fraktality",
+      "kuromoji": "Lukee japanilaista tekstiä latinisointia varten",
+      "ipadic": "Japanin sanakirja, jota kuromoji käyttää",
+      "kuroshiro": "Säännöt japanin kirjoittamiseen latinalaisin kirjaimin",
+      "jyutping": "Kantoninkiinan latinisointi"
+    },
     "community": "Yhteisö ja osallistuminen",
     "communityDesc": "Auta meitä parantamaan työkalua lisäämällä koodia, raportoimalla ongelmista tai toimittamalla käännöksiä.",
     "github": "Anna tähti GitHubissa",
+    "buildDetails": "Koontiversion tiedot",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "Koontipäivä: {date}",
     "gitCommit": "Git-commit: {commit}",
     "platform": "Alusta: {platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "Avaa käyttäjän {name} GitHub-profiili",
     "unknown": "Tuntematon"
   },
+  "reportDialog": {
+    "problemTitle": "Ilmoita ongelmasta",
+    "suggestionTitle": "Ehdota jotain",
+    "kind": "Mitä lähetät",
+    "problem": "Ongelma",
+    "suggestion": "Ehdotus",
+    "problemIntro": "Avaa GitHubiin virheilmoituksen, jossa nämä tiedot on jo täytetty. Kuvaile siellä, mitä teit ja mikä meni pieleen.",
+    "suggestionIntro": "Avaa GitHubiin ominaisuustoiveen, jossa nämä tiedot on jo täytetty. Kuvaile siellä, mitä haluaisit.",
+    "details": "Sovelluksen tiedot",
+    "collecting": "Kerätään tietoja...",
+    "hidden": "Avaimet, tunnisteet, linkkien yksityiskohdat ja käyttäjäkansiosi nimi on piilotettu.",
+    "discordHint": "Eikö sinulla ole GitHub-tiliä? Kopioi tiedot ja julkaise ne Spicy Lyricsin Discordin #ttml-tool-foorumilla.",
+    "openForum": "Avaa foorumi",
+    "copy": "Kopioi tiedot",
+    "copied": "Kopioitu",
+    "copyFailed": "Kopiointi ei onnistunut. Valitse tiedot ja kopioi ne itse.",
+    "tooLong": "Viimeisimmät virheet eivät mahtuneet linkkiin, joten kaikki tiedot ovat leikepöydälläsi. Liitä ne ilmoitukseen.",
+    "openGitHub": "Avaa GitHubissa"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "Erilliset raidat",
+    "settingDesc": "Näytä taustalaulurivit omalla raidallaan päärivien alla. Raidat ovat vain näyttöä varten: vaihda rivin rooli muokkaustilassa.",
+    "menu": "Raidat",
+    "visibleLanes": "Näytä raidat",
+    "duetLane": "Erillinen duettoraita",
+    "lane": {
+      "main": "Pää",
+      "duet": "Duetto",
+      "bg": "Tausta"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "Rivin ja viimeisen sanan loppu. Siirrä vain toista Alt-vedolla.",
+    "wordEndHandle": "Viimeisen sanan loppu",
+    "lineEndHandle": "Rivin loppu"
+  },
   "spectrogram": {
     "invalidEndTime": "Tätä loppuaikaa ei voi valita",
     "noAudioLoaded": "Lataa äänitiedosto näyttääksesi spektrogrammin",
@@ -1525,13 +1961,29 @@
     "settings": "Spektrogrammin asetukset",
     "fftSize": "FFT-koko",
     "resolution": "FFT-resoluutio",
-    "fftSizeOption": {
-      "512": "512 (nopein)",
-      "1024": "1024 (tasapainoinen)",
-      "2048": "2048 (tarkemmat taajuudet)",
-      "4096": "4096 (tarkin)"
+    "height": "Näyttökorkeus",
+    "frequencyScale": "Taajuusasteikko",
+    "scale": {
+      "linear": "Lineaarinen",
+      "log": "Log",
+      "mel": "Mel"
     },
-    "height": "Näyttökorkeus"
+    "topFrequency": "Ylin taajuus",
+    "top": {
+      "full": "Täysi",
+      "voice": "Ääni"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "Seuraa toistokohtaa",
+    "shortcut": "Spektrogrammi - Toistokohdan seuraaminen päälle/pois",
+    "setting": "Seuraa toistokohtaa",
+    "settingDesc": "Vierittää spektrogrammia niin, että toistokohta pysyy näkyvissä. Vierittäminen tai vetäminen keskeyttää sen, kunnes painat toistoa tai odotat hetken.",
+    "style": "Seuraamistapa",
+    "page": "Sivuittain",
+    "pageDesc": "Hyppää eteenpäin, kun toistokohta poistuu näkymästä.",
+    "continuous": "Jatkuva",
+    "continuousDesc": "Vierittää toistokohdan mukana ja pitää sen keskellä."
   },
   "export": {
     "recoveryUntimed": "Tämä palautusvienti sisältää ajoittamattomia sanoituksia. Tarkista ajoitus ennen lähettämistä.",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "TTML Toolilla on uusi osoite",
-      "description": "Siirrä projektisi ja asetuksesi sinne nyt. Tämä osoite alkaa pian uudelleenohjata, eivätkä selaimen tiedot seuraa uudelleenohjausta.",
-      "counts": "Tästä osoitteesta löytyi {projects, plural, one {# projekti} other {# projektia}} ja {settings, plural, one {# asetus} other {# asetusta}}.",
       "backup": "Lataa varmuuskopio",
-      "later": "Myöhemmin",
-      "move": "Siirrä tietoni"
+      "later": "Myöhemmin"
+    },
+    "transfer": {
+      "counts": "{projects, plural, one {# projekti} other {# projektia}}, {settings, plural, one {# asetus} other {# asetusta}}, {shortcuts, plural, one {# pikanäppäin} other {# pikanäppäintä}}",
+      "includesToken": "Sisältää Genius-tunnuksesi",
+      "includesAppearance": "Sisältää taustasi, esiasetuksesi ja fonttisi",
+      "ready": "Valmis kopioimaan tietosi.",
+      "readFailed": "Tämän sivuston tietoja ei voitu lukea.",
+      "popupBlocked": "Selaimesi esti uuden ikkunan. Salli ponnahdusikkunat ja yritä uudelleen, tai lataa varmuuskopio.",
+      "waiting": "Odotetaan toisen sivuston avautumista...",
+      "preparing": "Valmistellaan tietojasi...",
+      "finishThere": "Tarkista ja viimeistele uudessa ikkunassa.",
+      "done": "Kopioitu. Tietosi tällä sivustolla eivät muuttuneet.",
+      "timedOut": "Toinen sivusto ei vastannut ajoissa. Tietosi tällä sivustolla eivät muuttuneet. Yritä uudelleen.",
+      "stopped": "Toinen ikkuna sulkeutui ennen kopioinnin valmistumista. Tietosi tällä sivustolla eivät muuttuneet.",
+      "failed": "Kopiointi epäonnistui. Tietosi tällä sivustolla eivät muuttuneet.",
+      "sendTitle": "Kopioi tietosi kohteeseen {address}",
+      "checking": "Tarkistetaan tietojasi...",
+      "copyNote": "Tämä on kertaluonteinen kopio, ei synkronointi. Myöhemmät muutokset jäävät sille sivustolle, jossa teet ne.",
+      "private": "Tietosi kulkevat suoraan kahden selainikkunan välillä, eikä niitä koskaan ladata palvelimelle.",
+      "copy": "Kopioi tietoni",
+      "connecting": "Yhdistetään toiseen sivustoon...",
+      "copyName": "{name} (kopio)",
+      "opening": "Kopioitu. Avataan TTML Tool...",
+      "applyFailed": "Kopioituja tietoja ei voitu tallentaa tänne. Toisen sivuston tiedot eivät muuttuneet.",
+      "invalidLink": "Tämä sivu toimii vain, kun tietosi sisältävä sivusto avaa sen. Aloita siltä sivustolta.",
+      "receiving": "Vastaanotetaan tietojasi...",
+      "receiveFailed": "Tiedot eivät saapuneet kokonaan. Yritä uudelleen tietosi sisältävältä sivustolta.",
+      "review": "Osa näistä tiedoista on jo täällä. Valitse, mitä säilytetään.",
+      "receiveTitle": "Vastaanota tietosi",
+      "projectsKept": "Täällä jo olevia projekteja ei koskaan korvata. Jos toisella sivustolla on uudempi versio, se lisätään omasi viereen kopiona.",
+      "useSettings": "Käytä toisen sivuston arvoa niissä asetuksissa, jotka eroavat",
+      "useShortcuts": "Käytä toisen sivuston pikanäppäimiä, kun ne eroavat",
+      "useToken": "Käytä toisen sivuston Genius-tunnusta",
+      "useAppearance": "Käytä toisen sivuston taustaa, esiasetuksia ja fonttia",
+      "finish": "Viimeistele kopiointi",
+      "downloadReceived": "Lataa vastaanotetut tiedot",
+      "invalidTitle": "Tämä sivu ei ole käytettävissä täällä",
+      "invalidBody": "Tietoja voi kopioida vain virallisten TTML Tool -sivustojen välillä."
+    },
+    "beta": {
+      "offerTitle": "Onko sinulla projekteja vakaalla sivustolla?",
+      "note": "Voit tuoda niistä kopion tänne. Se on kertaluonteinen kopio, ei synkronointi, joten sivustot eriytyvät sen jälkeen.",
+      "bring": "Tuo tietoni vakaasta versiosta",
+      "copied": "Tietosi kopioitiin tänne",
+      "reload": "Lataa uudelleen nähdäksesi ne",
+      "sectionTitle": "Tiedot vakaalta sivustolta",
+      "again": "Voit kopioida uudelleen myöhemmin. Mitään täällä jo olevaa ei korvata, ellet itse valitse niin."
     }
   }
 }

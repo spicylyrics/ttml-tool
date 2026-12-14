@@ -1,5 +1,14 @@
+import { migrateKeyBindingDefaults } from "./default-migrations";
 import { t } from "./i18n-helper";
 import { registerCommand } from "./registry";
+
+// Before any shortcut is read, so regulars keep defaults that changed.
+try {
+	if (typeof localStorage !== "undefined")
+		migrateKeyBindingDefaults(localStorage);
+} catch {
+	// Storage can be blocked; the shipped defaults still apply.
+}
 
 const IS_MAC = navigator.userAgent.includes("Mac");
 const CONTROL_KEY = IS_MAC ? "Meta" : "Control";
@@ -69,6 +78,22 @@ export const cmdUnselectAll = registerCommand(
 	"Edit",
 );
 
+// Edit as text mounts their handlers and opens with its search ready.
+export const cmdFindInLyrics = registerCommand(
+	"findInLyrics",
+	[CONTROL_KEY, "KeyF"],
+	t("settingsDialog.keybindings.findInLyrics"),
+	"Edit",
+);
+
+// Cmd+H hides the app on macOS.
+export const cmdReplaceInLyrics = registerCommand(
+	"replaceInLyrics",
+	IS_MAC ? [CONTROL_KEY, "Alt", "KeyF"] : [CONTROL_KEY, "KeyH"],
+	t("settingsDialog.keybindings.replaceInLyrics"),
+	"Edit",
+);
+
 export const cmdDeleteSelection = registerCommand(
 	"deleteSelection",
 	[DELETE_KEY],
@@ -81,6 +106,8 @@ export const cmdAutoSegment = registerCommand(
 	["KeyE"],
 	t("settingsDialog.keybindings.autoSegment"),
 	"Edit",
+	// Sync mode uses E for "next word and play".
+	["edit"],
 );
 
 export const cmdAutoSegmentDialog = registerCommand(
@@ -150,6 +177,21 @@ export const cmdInterfaceScaleReset = registerCommand(
 	"View",
 );
 
+// The command palette mounts their handlers.
+export const cmdOpenCommandPalette = registerCommand(
+	"openCommandPalette",
+	[CONTROL_KEY, "KeyK"],
+	t("commandPalette.shortcut"),
+	"View",
+);
+
+export const cmdOpenCommandPaletteAlternate = registerCommand(
+	"openCommandPaletteAlternate",
+	[CONTROL_KEY, "Shift", "KeyP"],
+	t("commandPalette.shortcutAlternate"),
+	"View",
+);
+
 // =========================================================================================
 //  打轴操作
 // =========================================================================================
@@ -184,14 +226,14 @@ export const cmdMovePrevLine = registerCommand(
 
 export const cmdMovePrevWordAndPlay = registerCommand(
 	"movePrevWordAndPlay",
-	["KeyR"],
+	["KeyQ"],
 	t("settingsDialog.keybindings.movePrevWordAndPlay"),
 	"Sync",
 );
 
 export const cmdMoveNextWordAndPlay = registerCommand(
 	"moveNextWordAndPlay",
-	["KeyY"],
+	["KeyE"],
 	t("settingsDialog.keybindings.moveNextWordAndPlay"),
 	"Sync",
 );
@@ -250,6 +292,38 @@ export const cmdMoveLastWordAndPlay = registerCommand(
 	"moveLastWordAndPlay",
 	["End"],
 	t("settingsDialog.keybindings.moveLastWordAndPlay"),
+	"Sync",
+);
+
+// Shift moves 10 times as far and Alt by 1 ms; Edit mode moves whole lines.
+export const cmdNudgeEarlier = registerCommand(
+	"nudgeEarlier",
+	["Comma"],
+	t("settingsDialog.keybindings.nudgeEarlier"),
+	"Sync",
+	["edit", "sync"],
+);
+
+export const cmdNudgeLater = registerCommand(
+	"nudgeLater",
+	["Period"],
+	t("settingsDialog.keybindings.nudgeLater"),
+	"Sync",
+	["edit", "sync"],
+);
+
+// The word's end, in Time mode; a pair of its own, away from the start keys.
+export const cmdNudgeEndEarlier = registerCommand(
+	"nudgeEndEarlier",
+	["Minus"],
+	t("settingsDialog.keybindings.nudgeEndEarlier"),
+	"Sync",
+);
+
+export const cmdNudgeEndLater = registerCommand(
+	"nudgeEndLater",
+	["Equal"],
+	t("settingsDialog.keybindings.nudgeEndLater"),
 	"Sync",
 );
 
@@ -321,34 +395,42 @@ export const cmdDuplicatePaste = registerCommand(
 );
 
 // =========================================================================================
-//  频谱图/试听
+//  试听 (Audio) / 频谱图
 // =========================================================================================
 
+// Play selection works on words picked in the editor or the spectrogram.
 export const cmdAuditionSelectionBefore = registerCommand(
 	"auditionSelectionBefore",
-	["KeyQ"],
+	["KeyZ"],
 	t("settingsDialog.keybindings.auditionSelectionBefore"),
-	"Spectrogram",
+	"Audio",
 );
 
 export const cmdAuditionSelection = registerCommand(
 	"auditionSelection",
-	["KeyB"],
+	["KeyX"],
 	t("settingsDialog.keybindings.auditionSelection"),
-	"Spectrogram",
+	"Audio",
 );
 
 export const cmdAuditionSelectionAfter = registerCommand(
 	"auditionSelectionAfter",
-	["KeyN"],
+	["KeyC"],
 	t("settingsDialog.keybindings.auditionSelectionAfter"),
-	"Spectrogram",
+	"Audio",
 );
 
 export const cmdCancelTimelineEditing = registerCommand(
 	"cancelTimelineEditing",
 	["Escape"],
 	t("settingsDialog.keybindings.cancelTimelineEditing"),
+	"Spectrogram",
+);
+
+export const cmdToggleSpectrogramFollow = registerCommand(
+	"toggleSpectrogramFollow",
+	["Shift", "KeyP"],
+	t("spectrogramFollow.shortcut"),
 	"Spectrogram",
 );
 
@@ -359,4 +441,8 @@ if (import.meta.env.DEV) {
 	t("settingsDialog.keybindings.category.Sync");
 	t("settingsDialog.keybindings.category.Audio");
 	t("settingsDialog.keybindings.category.Spectrogram");
+	// Menu and ribbon actions (src/modules/menu-actions) register these.
+	t("settingsDialog.keybindings.category.Tools");
+	t("settingsDialog.keybindings.category.Help");
+	t("settingsDialog.keybindings.category.Preview");
 }

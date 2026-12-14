@@ -12,14 +12,23 @@ import {
 	Text,
 	Tooltip,
 } from "@radix-ui/themes";
+import { memo } from "react";
 import { OptionPicker } from "$/components/OptionPicker";
 import type { useAudioSpectrogram } from "../hooks/useAudioSpectrogram";
+import {
+	FREQUENCY_SCALES,
+	isFrequencyScale,
+	isTopFrequency,
+	TOP_FREQUENCIES,
+} from "../utils/frequency-scale";
 import styles from "./AudioSpectrogram.module.css";
+import { FollowPlayheadButton } from "./FollowPlayheadButton.tsx";
 import { FrequencyRuler } from "./FrequencyRuler.tsx";
+import { SpectrogramLaneToggles } from "./SpectrogramLaneToggles.tsx";
 
 type SpectrogramState = ReturnType<typeof useAudioSpectrogram>;
 
-export function SpectrogramGainSidebar({
+function GainSidebar({
 	gain,
 	setGain,
 	minGain,
@@ -79,13 +88,17 @@ export function SpectrogramGainSidebar({
 	);
 }
 
-export function SpectrogramSettingsSidebar({
+function SettingsSidebar({
 	t,
 	showUnselectedLines,
 	setShowUnselectedLines,
 	setPreviewActive,
 	fftSize,
 	setFftSize,
+	frequencyScale,
+	setFrequencyScale,
+	topFrequency,
+	setTopFrequency,
 	dynamicMaxHeight,
 	dataHeight,
 	setDataHeight,
@@ -97,6 +110,10 @@ export function SpectrogramSettingsSidebar({
 	| "setPreviewActive"
 	| "fftSize"
 	| "setFftSize"
+	| "frequencyScale"
+	| "setFrequencyScale"
+	| "topFrequency"
+	| "setTopFrequency"
 	| "dynamicMaxHeight"
 	| "dataHeight"
 	| "setDataHeight"
@@ -117,6 +134,8 @@ export function SpectrogramSettingsSidebar({
 				</IconButton>
 			</Tooltip>
 
+			<SpectrogramLaneToggles />
+
 			<Tooltip content={t("timeShiftDialog.title", "Time Shift")} side="left">
 				<IconButton
 					variant="ghost"
@@ -130,6 +149,8 @@ export function SpectrogramSettingsSidebar({
 				</IconButton>
 			</Tooltip>
 
+			<FollowPlayheadButton />
+
 			<Popover.Root>
 				<Popover.Trigger>
 					<IconButton
@@ -140,7 +161,7 @@ export function SpectrogramSettingsSidebar({
 						<SettingsFilled />
 					</IconButton>
 				</Popover.Trigger>
-				<Popover.Content side="left" align="end" style={{ width: 220 }}>
+				<Popover.Content side="left" align="end" style={{ width: 260 }}>
 					<Flex direction="column" gap="3">
 						<Text size="2" weight="bold">
 							{t("spectrogram.settings", "Spectrogram settings")}
@@ -159,6 +180,46 @@ export function SpectrogramSettingsSidebar({
 									value: size,
 									label: size,
 								}))}
+								variant="segmented"
+								fullWidth
+							/>
+						</Flex>
+
+						<Flex direction="column" gap="2">
+							<Text size="1" color="gray">
+								{t("spectrogram.frequencyScale", "Frequency scale")}
+							</Text>
+							<OptionPicker
+								value={frequencyScale}
+								onValueChange={(v) => {
+									if (isFrequencyScale(v)) setFrequencyScale(v);
+								}}
+								label={t("spectrogram.frequencyScale", "Frequency scale")}
+								options={FREQUENCY_SCALES.map((scale) => ({
+									value: scale,
+									label: t(`spectrogram.scale.${scale}`, scale),
+								}))}
+								variant="segmented"
+								fullWidth
+							/>
+						</Flex>
+
+						<Flex direction="column" gap="2">
+							<Text size="1" color="gray">
+								{t("spectrogram.topFrequency", "Top frequency")}
+							</Text>
+							<OptionPicker
+								value={topFrequency}
+								onValueChange={(v) => {
+									if (isTopFrequency(v)) setTopFrequency(v);
+								}}
+								label={t("spectrogram.topFrequency", "Top frequency")}
+								options={TOP_FREQUENCIES.map((top) => ({
+									value: top,
+									label: t(`spectrogram.top.${top}`, top),
+								}))}
+								variant="segmented"
+								fullWidth
 							/>
 						</Flex>
 
@@ -182,3 +243,8 @@ export function SpectrogramSettingsSidebar({
 		</div>
 	);
 }
+
+// Memoized so pointer movement and playback over the spectrogram don't
+// re-render these controls.
+export const SpectrogramGainSidebar = memo(GainSidebar);
+export const SpectrogramSettingsSidebar = memo(SettingsSidebar);

@@ -1,0 +1,28 @@
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	height: min(720px, 85vh);
+}
+
+/* Same shape as Edit as text: the text takes the room, the settings sit beside it. */
+.body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 288px;
+	gap: var(--space-5);
+	flex: 1;
+	min-height: 0;
+}
+
+.main {
+	min-width: 0;
+	min-height: 0;
+}
+
+.side {
+	min-height: 0;
+}
+
+.sideInner {
+	padding-right: var(--space-3);
+}

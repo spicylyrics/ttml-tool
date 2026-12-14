@@ -1,6 +1,6 @@
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { cmdCancelTimelineEditing } from "$/modules/keyboard/commands";
 import { useCommand } from "$/modules/keyboard/hooks";
 import {
@@ -15,7 +15,12 @@ import {
 	requestFocusAtom,
 	selectedLinesAtom,
 } from "$/states/main.ts";
-import { spectrogramHoverTimeMsAtom } from "../states";
+import {
+	idleHoverTimeMsAtom,
+	pendingTimelineStartTimeAtom,
+	spectrogramHoverTimeMsAtom,
+} from "../states";
+import { timelineDragAtom } from "../states/dnd";
 
 export function useTimelineEditing(scrollLeft: number, zoom: number) {
 	const editingTimeField = useAtomValue(editingTimeFieldAtom);
@@ -23,8 +28,16 @@ export function useTimelineEditing(scrollLeft: number, zoom: number) {
 	const selectedLines = useAtomValue(selectedLinesAtom);
 	const rawLyricLines = useAtomValue(lyricLinesAtom);
 	const setRequestFocus = useSetAtom(requestFocusAtom);
-	const [pendingStartTime, setPendingStartTime] = useState<number | null>(null);
-	const hoverTimeMs = useAtomValue(spectrogramHoverTimeMsAtom);
+	const [pendingStartTime, setPendingStartTime] = useAtom(
+		pendingTimelineStartTimeAtom,
+	);
+	// Only follow the pointer while picking an end time; otherwise every mouse
+	// move would re-render the whole spectrogram panel.
+	const hoverTimeMs = useAtomValue(
+		editingTimeField?.field === "endTime"
+			? spectrogramHoverTimeMsAtom
+			: idleHoverTimeMsAtom,
+	);
 
 	const referenceStartTime = useMemo(() => {
 		if (pendingStartTime !== null) return pendingStartTime;
@@ -46,14 +59,22 @@ export function useTimelineEditing(scrollLeft: number, zoom: number) {
 		return 0;
 	}, [pendingStartTime, editingTimeField, rawLyricLines, selectedLines]);
 
+	const [timelineDrag, setTimelineDrag] = useAtom(timelineDragAtom);
+
 	useCommand(cmdCancelTimelineEditing, () => {
+		// Escape mid-drag drops the drag: clearing it removes the mouse-up
+		// listener, so nothing is committed.
+		if (timelineDrag) {
+			setTimelineDrag(null);
+			return;
+		}
 		if (pendingStartTime !== null || editingTimeField) {
 			setPendingStartTime(null);
 			if (document.activeElement instanceof HTMLElement) {
 				document.activeElement.blur();
 			}
 		}
-	}, [pendingStartTime, editingTimeField]);
+	}, [pendingStartTime, editingTimeField, timelineDrag, setTimelineDrag]);
 
 	const handleContainerMouseDown = useCallback(
 		(event: React.MouseEvent<HTMLDivElement>) => {
@@ -115,6 +136,7 @@ export function useTimelineEditing(scrollLeft: number, zoom: number) {
 			selectedLines,
 			setRequestFocus,
 			pendingStartTime,
+			setPendingStartTime,
 			referenceStartTime,
 		],
 	);

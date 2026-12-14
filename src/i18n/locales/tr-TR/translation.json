@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "Değişiklik günlüğü ve güncellemeler",
     "viewCommits": "GitHub'daki commit'leri görüntüle"
+  },
+  "updatedToast": {
+    "message": "v{version} sürümüne güncellendi",
+    "seeChanges": "Neler değişti",
+    "setting": "Güncellemeden sonra neyin değiştiğini göster",
+    "settingDesc": "Uygulama yeni bir sürümde ilk kez açıldığında, değişiklik günlüğüne bağlantı içeren kısa bir bildirim gösterir."
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "Pencereyi simge durumuna küçült",
       "maximize": "Pencereyi büyüt",
+      "restore": "Pencereyi eski boyutuna getir",
       "close": "Pencereyi kapat"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, one {# satır henüz zamanlanmamış} other {# satır henüz zamanlanmamış}}",
     "jumpToUntimed": "Zamanlanmamış ilk satırı senkronize et"
+  },
+  "previewProblems": {
+    "count": "{count, plural, one {# kelimede zamanlama sorunu var} other {# kelimede zamanlama sorunu var}}",
+    "jump": "İlkini seç",
+    "untimed": "Zamanlanmış satırda zamanlaması yok",
+    "untimedLine": "Henüz zamanlanmadı",
+    "endsBeforeStart": "Başlamadan önce bitiyor",
+    "startsBeforeLine": "Satırından önce başlıyor",
+    "endsAfterLine": "Satırından sonra bitiyor"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "Şarkı yazarlarını ekleyin",
-        "description": "Meta verileri açıp “Genius'tan şarkı yazarlarını al”ı kullanın veya her gerçek ad için bir “Şarkı yazarı” değeri ekleyin. Rehber en az birinin kaydedildiğini algılar.",
-        "waiting": "Meta verileri açın ve en az bir dolu “Şarkı yazarı” değeri ekleyin."
+        "description": "Meta verileri açıp “Söz yazarlarını bul”u kullanın veya her söz yazarının gerçek adını yazın. Rehber en az birinin kaydedildiğini algılar.",
+        "waiting": "Meta verileri açın ve en az bir söz yazarı ekleyin."
       },
       "export": {
         "title": "TTML'yi dışa aktarın",
@@ -152,16 +167,21 @@
     "splitHint": "Heceleri, bölme ayarlarınıza ve öğrenilen bölmelere göre kelime ayırıcıyla işaretler. İçe aktarmadan önce işaretleri metinde düzeltin.",
     "splitDone": "Heceler işaretlendi. İçe aktarmadan önce kontrol edin.",
     "splitNothing": "Bölünecek bir şey yok.",
+    "processNothing": "Değiştirilecek bir şey yok.",
+    "autoProcess": "Sözleri yapıştırınca veya seçince işle",
+    "autoProcessed": "Sözler işlendi.",
+    "undoProcess": "Geri al",
     "restoreOriginal": "Orijinal metni geri yükle",
     "sectionsTitle": "Bölüm başlıkları",
     "sectionsFound": "{count, plural, one {# başlık bulundu} other {# başlık bulundu}}",
     "makeSections": "Bölüm oluştur",
-    "makeSectionsHint": "Her başlık bir bölüm başlatır. Genius bölümlerini açar.",
+    "makeSectionsHint": "Her başlık bir bölüm başlatır.",
     "removeHeaders": "Kaldır",
     "removeHeadersHint": "Başlık satırlarını şarkı sözlerinden siler.",
+    "findSongwriters": "Söz yazarlarını MusicBrainz ve Genius'tan ekle",
     "textFormat": "Metin biçimi",
     "reviewSections": "Bölümleri incele",
-    "reviewHint": "Yanlış tahmin edilen kategorileri düzeltin. Renkler, vokalistler ve notlar daha sonra bölüm menüsünden ayarlanabilir.",
+    "reviewHint": "Yanlış tahmin edilen türleri düzeltin. Bölümleri daha sonra düzenleyicide adlarına tıklayarak yeniden adlandırabilirsiniz.",
     "sectionLabel": "Bölüm adı",
     "sectionCategory": "Bölüm kategorisi",
     "lowConfidence": "Kategori tahmin edildi. Kontrol edin.",
@@ -181,8 +201,8 @@
       "emDashesHint": "Çift ve tek başına kalan kısa çizgileri uzun tireye çevirir.",
       "splitHyphens": "Tireli kelimeleri böl",
       "splitHyphensHint": "mm-hmm gibi kelimeleri tireden sonra böler.",
-      "splitCjk": "CJK karakterlerini böl",
-      "splitCjkHint": "Çince, Japonca ve Korece metni karakterlere ve yazı değişimlerinde böler.",
+      "splitCjk": "CJK metnini böl",
+      "splitCjkHint": "Japoncayı kelimelere, Çince ve Koreceyi karakterlere, metni de yazı değiştiği yerlerde böler.",
       "punctuationSpacing": "Noktalamayı düzenle",
       "punctuationSpacingHint": "Virgülden sonra bir boşluk, noktalamadan önce boşluk yok ve tırnaklar kelimesinde kalır.",
       "collapseSpaces": "Boşlukları birleştir",
@@ -210,7 +230,92 @@
       "dropped": "İçe aktarılmaz",
       "missingTranslation": "Çeviri eksik",
       "missingRomanization": "Romanizasyon eksik"
+    },
+    "search": {
+      "label": "Bul ve değiştir",
+      "find": "Bul",
+      "replace": "Şununla değiştir",
+      "matchCase": "Büyük/küçük harf duyarlı",
+      "wholeWord": "Tam sözcük",
+      "regex": "Desen kullan (regex)",
+      "inSelection": "Yalnızca seçimde",
+      "showList": "Tüm eşleşmeleri listele",
+      "listLabel": "Eşleşmeler",
+      "rows": "Aranacak satırlar",
+      "rowsAll": "Tüm satırlar",
+      "rowsLyrics": "Yalnızca sözler",
+      "rowsTranslations": "Çeviriler ve romanizasyon",
+      "previous": "Önceki eşleşme",
+      "next": "Sonraki eşleşme",
+      "toggleReplace": "Değiştirmeyi göster",
+      "close": "Aramayı kapat",
+      "replaceOne": "Değiştir",
+      "replaceAll": "Tümünü değiştir",
+      "replaceThis": "Bu eşleşmeyi değiştir",
+      "count": "{count, plural, one {# eşleşme} other {# eşleşme}}",
+      "position": "{current}/{count}",
+      "noMatches": "Eşleşme yok",
+      "replaced": "{count, plural, one {# eşleşme değiştirildi} other {# eşleşme değiştirildi}}",
+      "invalid": "Desen geçerli değil"
     }
+  },
+  "copyAsText": {
+    "menu": "Metin olarak kopyala...",
+    "title": "Metin olarak kopyala",
+    "description": "Sözleri, yapıştıracağın yere göre düzenlenmiş düz metin olarak kopyala.",
+    "textLabel": "Kopyalanacak metin",
+    "editHint": "Gerekirse kopyalamadan önce metni burada düzenle.",
+    "editedHint": "Bir ayarı değiştirmek metni yeniden oluşturur ve düzenlemelerini siler.",
+    "style": "Stil",
+    "styles": {
+      "plain": "Düz metin",
+      "genius": "Genius",
+      "custom": "Özel"
+    },
+    "headers": "Bölüm başlıkları",
+    "sectionGaps": "Bölümler arasında boş satır",
+    "voiceTags": "Diğer şarkıcılar için italik ve kalın",
+    "background": "Arka vokaller",
+    "backgroundOptions": {
+      "inline": "Kendi satırlarından sonra",
+      "inlineHint": "Eşlik ettikleri satırın sonunda parantez içinde",
+      "ownLine": "Ayrı bir satırda",
+      "ownLineHint": "Kendi satırlarında parantez içinde",
+      "omit": "Dahil etme"
+    },
+    "lines": "Satırlar",
+    "linesOptions": {
+      "original": "Orijinal",
+      "translation": "Çeviri",
+      "romanization": "Romanizasyon"
+    },
+    "linesHint": "Her satır, Genius çeviri sayfasındaki gibi değiştirilir. Çevirisi olmayan satırlar olduğu gibi kalır.",
+    "keepOriginal": "Her birinin üstünde orijinal satır",
+    "copied": "Sözler kopyalandı",
+    "copyFailed": "Sözler kopyalanamadı"
+  },
+  "editAsText": {
+    "menuItem": "Metin olarak düzenle...",
+    "title": "Metin olarak düzenle",
+    "description": "Şarkı sözlerinin tamamını düz metin olarak düzenleyin. Değiştirmediğiniz kelimeler zamanlamasını korur.",
+    "textLabel": "Şarkı sözü metni",
+    "toolsHint": "Şarkı sözlerini işle ve Hecelere böl seçili satırlarda, hiçbir şey seçili değilse tüm metinde çalışır.",
+    "nothingToProcess": "Değiştirilecek bir şey yok.",
+    "summaryTitle": "Değişiklikler",
+    "unchanged": "{count, plural, one {# satır değişmedi} other {# satır değişmedi}}",
+    "edited": "{count, plural, one {# satır düzenlendi} other {# satır düzenlendi}}",
+    "editedHint": "Kelimelerin eşleştiği yerlerde zamanlama korunur.",
+    "moved": "{count, plural, one {# satır taşındı} other {# satır taşındı}}",
+    "added": "{count, plural, one {# satır eklendi} other {# satır eklendi}}",
+    "removed": "{count, plural, one {# satır kaldırıldı} other {# satır kaldırıldı}}",
+    "noChanges": "Henüz değişiklik yok.",
+    "droppedTimings": "{count, plural, one {# zamanlanmış kelime zamanlamasını kaybeder} other {# zamanlanmış kelime zamanlamasını kaybeder}}",
+    "lineNumber": "Satır {line}",
+    "more": "{count, plural, one {ve # tane daha} other {ve # tane daha}}",
+    "help": "Yeni kelimeler zamanlamasız gelir. Yalnızca taşınan satırlar zamanlamasını korur. Uygula tek adımda geri alınır.",
+    "apply": "Uygula",
+    "applied": "Metin uygulandı. Geri al tek adımda eski haline döndürür.",
+    "failed": "Metin uygulanamadı. Kontrol edip tekrar deneyin."
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "İptal",
     "confirm": "Onayla",
+    "delete": {
+      "title": "\"{name}\" silinsin mi?",
+      "description": "Bu işlem geri alınamaz.",
+      "confirm": "Sil"
+    },
     "useMetadataName": {
       "title": "Meta verilerdeki ad kullanılsın mı?",
       "description": "Dosya ismi \"{name}\" olarak kullanılsın mı?"
     },
     "newFile": {
       "title": "Yeni şarkı sözlerine başlansın mı?",
-      "description": "Kaydedilmemiş değişiklikleriniz var. Eğer devam ederseniz, bunlar kaybolacak. Yeni bir dosya oluşturmak istediğinize emin misiniz?"
+      "description": "Kaydedilmemiş değişiklikleriniz var. Eğer devam ederseniz, bunlar kaybolacak. Yeni bir dosya oluşturmak istediğinize emin misiniz?",
+      "descriptionLoaded": "Açık olan sözler kapatılacak. Yeni söz başlatılsın mı?"
     },
     "untimedLyrics": {
       "title": "Zamanlanmamış sözler bulundu",
@@ -257,6 +368,12 @@
       "title": "Yeni şarkı sözleri içe aktarılsın mı?",
       "description": "Kaydedilmemiş değişiklikleriniz var. Eğer devam ederseniz, bunlar kaybolacak. Yeni şarkı sözü içe aktarmak istediğinize emin misiniz?"
     },
+    "discardTextEdits": {
+      "title": "Düzenlemeler atılsın mı?",
+      "description": "Metinde uygulanmamış değişiklikler var. Şimdi kapatırsanız kaybolur.",
+      "discard": "At",
+      "keepEditing": "Düzenlemeye devam et"
+    },
     "noSongwriter": {
       "description": "Şarkı yazarı belirtilmemiş. Yine de kaydedilsin mi?"
     },
@@ -265,31 +382,39 @@
       "description": "Kaydedilmemiş değişiklikleriniz var. Devam ederseniz bu değişiklikler kaybolacak. Yeni bir proje oluşturmak istediğinizden emin misiniz?"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "Genius bölüm başlıkları bulundu",
-      "dialogDesc": "Şarkı sözlerinde [Verse] ve [Chorus] gibi bölüm başlıkları var. Bunları kullanmak için deneysel Genius bölümleri özelliği açılsın mı?",
-      "usageInfo": "Bölüm başlıkları düzenleyicide farklı bir stille gösterilir. “Önceki zamanlamayı kopyala” ve “Oynatma konumuna hizala” gibi araçları açmak için başlığa tıklayın.",
-      "maybeLater": "Belki daha sonra",
-      "enableNow": "Şimdi etkinleştir",
-      "title": "Genius bölümleri",
-      "snapToPlayhead": "Oynatma konumuna hizala",
-      "noPreviousFound": "Zamanlaması olan önceki bir eşleşen bölüm bulunamadı.",
-      "noMatchingLines": "Bu bölümdeki hiçbir satır öncekiyle eşleşmiyor, bu yüzden hiçbir şey kopyalanmadı.",
-      "copyPrevious": "Önceki zamanlamayı kopyala"
+  "logoColor": {
+    "title": "Logo rengi",
+    "description": "Başlık çubuğundaki ve rehberin karşılama ekranındaki logo için bir renk seçin.",
+    "descriptionDesktop": "Uygulamanın pencere ve görev çubuğu simgesi, Windows'ta ise masaüstü ve Başlat menüsü kısayolları için bir renk seçin.",
+    "colorLabel": "Renk",
+    "customLabel": "Özel logo rengi",
+    "designNote": "Logo yalnızca Spicy Lyrics tasarımı açıkken görünür.",
+    "presets": {
+      "default": "Varsayılan",
+      "defaultDesc": "Tasarımın kendi rengi",
+      "lilac": "Leylak",
+      "lilacDesc": "v3 logosundan",
+      "purple": "Mor",
+      "purpleDesc": "Çok renkli logodan",
+      "red": "Kırmızı",
+      "redDesc": "v0.9 logosundan",
+      "gold": "Altın",
+      "green": "Yeşil",
+      "blue": "Mavi",
+      "white": "Beyaz",
+      "custom": "Özel",
+      "customDesc": "İstediğiniz rengi seçin"
     }
   },
   "common": {
     "close": "Kapat",
     "autoDetect": "Otomatik algıla",
     "about": "Hakkında",
-    "resultsFound": "{count, plural, one {# sonuç bulundu} other {# sonuç bulundu}}",
     "cancel": "İptal",
     "save": "Kaydet",
     "search": "Ara",
     "success": "Geri yükleme başarılı",
     "error": "Veri bozuk veya kayıp",
-    "edit": "Düzenle",
     "apply": "Uygula",
     "confirm": "Onayla",
     "back": "Geri",
@@ -297,7 +422,6 @@
     "time": "Zaman",
     "restore": "Geri yükle",
     "loading": "Yükleniyor...",
-    "sync": "Senkronize et",
     "remove": "Kaldır",
     "clickToSet": "Ayarlamak için tıklayın ",
     "move": "Taşı",
@@ -306,6 +430,7 @@
     "preview": "Önizleme"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: aynı anda bir şarkı sözü dosyası ve bir ses dosyası açın.",
     "createProjectPrompt": {
       "title": "Proje oluşturulsun mu?",
       "description": "Sesi ve şarkı sözlerini bir proje klasöründe bir arada tutun.",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "Proje içeren bir çalışma alanı klasörü seçin"
     }
+  },
+  "commandPalette": {
+    "title": "Komut paleti",
+    "placeholder": "Komutlarda ve ayarlarda ara",
+    "noResults": "Eşleşen komut veya ayar yok",
+    "settingTag": "Tercihler",
+    "hint": "Ok tuşlarıyla gezinin, Enter ile çalıştırın, Esc ile kapatın",
+    "notRunnable": "Komut çalıştırılamadı. Tercihler'den ona bir kısayol atayın ve tekrar deneyin.",
+    "menu": "Komut paleti...",
+    "shortcut": "Görünüm - Komut paletini aç",
+    "shortcutAlternate": "Görünüm - Komut paletini aç (alternatif kısayol)"
   },
   "projectsDialog": {
     "title": "Projeler",
@@ -378,10 +514,7 @@
       "newLyricLine": "Şarkı sözlerinin sonuna boş bir satır ekler.",
       "bgLyric": "Seçili satırları arka vokal olarak işaretler.",
       "duetLyric": "Seçili satırları ikinci şarkıcının söylediği satırlar olarak işaretler.",
-      "ignoreSync": "Senkronizasyon tuşları seçili satırları atlar, böylece onları zamanlamazsınız.",
-      "romanizationLanguage": "Latin harflerine çeviri dili",
-      "romanizationLanguageDesc": "Seçili sözlerin dili. Otomatik algılama çoğu şarkıda işe yarar.",
-      "romanize": "Seçili satırlar veya kelimeler için Latin harfli yazımı doldurur."
+      "ignoreSync": "Senkronizasyon tuşları seçili satırları atlar, böylece onları zamanlamazsınız."
     },
     "editMode": {
       "multipleValues": "Birden çok değer…",
@@ -389,23 +522,12 @@
       "showTranslation": "Çeviri satırını göster",
       "showRomanization": "Latin harflerine çeviri satırını göster",
       "showWordRomanizationInput": "Kelimelerin Latin harflerine çevirisini göster",
-      "phonetic": {
-        "noSelection": "Önce satır veya kelime seçin",
-        "success": "Fonetik yazım alındı",
-        "error": "Fonetik yazım alınamadı"
-      },
       "romanization": {
         "section": "Latin harflerine çeviri",
-        "info": {
-          "title": "Latin harflerine çeviri hakkında",
-          "canDo": "✓ Destekler: Japonca romaji, Mandarin pinyin, Kantonca jyutping ve Korece Latin harflerine çeviri; kanji dahil.",
-          "cannotDo": "✗ Nadir kanji ve özel adların doğruluğunu garanti etmez. Yalnızca CJK; küçük hatalar olabilir."
-        },
         "ja": "Japonca (romaji)",
         "zh": "Çince (pinyin)",
         "yue": "Kantonca (jyutping)",
-        "ko": "Korece (gözden geçirilmiş Latin harflerine çeviri)",
-        "autoFetch": "Latin harflerine çevir"
+        "ko": "Korece (gözden geçirilmiş Latin harflerine çeviri)"
       },
       "new": "Yeni",
       "lyricLine": "Şarkı sözü satırı",
@@ -433,9 +555,8 @@
       "mode": "Mod",
       "standard": "Standard",
       "timing": "Zamanlama",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "Basit şarkı sözleri",
-      "forceLineRendering": "Satır senkronizasyonuyla göster",
       "background": "Arka plan",
       "backgroundAnimated": "Animasyonlu",
       "backgroundColor": "Renk",
@@ -452,34 +573,22 @@
       "syncAdjustment": "Kaymalar",
       "timeOffset": "Senkronizasyon kayması",
       "commitOffset": "Sonraki tuşu kayması",
-      "syncLevel": "Senkronizasyon birimi",
-      "syncLevelWord": "Kelime",
-      "syncLevelLine": "Satır",
       "assistSettings": "Senkronizasyon yardımcıları",
-      "showTimestampUpdate": "Zaman damgası güncellemelerini göster",
       "touchSyncPanel": "Dokunmatik senkronizasyon paneli",
       "bgLyricSync": "Arka vokal satırları",
       "bgSyncInline": "Ana satırla birlikte",
       "bgSyncInlineDesc": "Her arka vokal satırını ana satırından hemen sonra senkronize edin.",
       "bgSyncSeparate": "Senkronizasyonda atla",
       "bgSyncSeparateDesc": "G ve H ana satırlarda kalır. Arka vokalleri ayrıca senkronize etmek için bir arka vokal satırına tıklayın.",
-      "quickFixes": "Hızlı düzeltmeler",
-      "manualTimestampEdit": "Zaman damgalarını elle düzenleme",
       "doubleClickEdit": "Çift tıklamayla kelime düzenleme",
       "displayOptions": "Görünüm seçenekleri",
       "showTimestamps": "Zaman damgalarını göster",
       "highlightActiveWord": "Etkin kelimeyi vurgula",
-      "enableGlowAnimation": "Parlama animasyonunu etkinleştir",
       "highlightErrors": "Hataları vurgula",
       "showPerWordRomanization": "Kelimelerin Latin harflerine çevirisini göster",
       "startSync": "Başlat",
       "continuousSync": "Sonraki",
       "endSync": "Bitir",
-      "manageQuickFixExclusions": {
-        "title": "Hızlı düzeltme istisnalarını yönet",
-        "description": "Hızlı düzeltmelerde görmezden gelinecek kelimeler ekleyin.",
-        "placeholder": "Görmezden gelinecek kelime yazın"
-      },
       "playbackTracking": "Takip",
       "autoScroll": "Otomatik kaydırma",
       "highlightActiveLine": "Satırı vurgula",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "Düzenle, Zamanla ve Önizleme sekmeleri arasında geçerken oynatmayı sürdürür ve etkin satırı ortalar.",
       "volume": "Müzik ses düzeyi",
       "playbackRate": "Oynatma hızı",
+      "scrubAudio": "Sürüklerken sesi duy",
+      "scrubAudioDesc": "Oynatma imlecini ses çubuğunda veya spektrogramda sürüklerken altındaki şarkıyı çalar. Ses perdesini koru ayarına uyar.",
       "autosave": {
         "enable": "Otomatik kaydı etkinleştir",
         "enableDesc": "Şarkı sözlerinizi her değişiklikten birkaç saniye sonra kaydeder ve Dosya menüsünden geri yükleyebileceğiniz anlık görüntüler tutar.",
         "interval": "Kayıt aralığı (dakika)",
         "intervalDesc": "Anlık görüntüler arasındaki en kısa süre. Son değişiklikleriniz yine de her düzenlemeden sonra kaydedilir.",
         "limit": "Tutulacak anlık görüntü sayısı",
-        "limitDesc": "Her şarkı için tutulacak anlık görüntü sayısı. En eskiler önce silinir."
+        "limitDesc": "Her şarkı için tutulacak anlık görüntü sayısı. En eskiler önce silinir.",
+        "restoreAutomatically": "Kaydedilmemiş çalışmayı otomatik geri yükle",
+        "restoreAutomaticallyDesc": "Açılışta soruyu atlar ve kaydedilmemiş değişikliklerle en son kapattığında elindekini yeniden açar."
       },
-      "customBackground": "Özel arka plan",
       "customBackgroundDesc": "Arka plan olarak kullanılacak bir resim seçin.",
       "customBackgroundPick": "Resim seç",
       "customBackgroundClear": "Temizle",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "Bulanıklık yarıçapı",
       "customBackgroundBrightness": "Parlaklık",
       "customBackgroundEnabled": "Arka plan ayarlandı",
-      "customBackgroundManage": "Ayarlar",
       "discordRichPresence": "Discord Rich Presence",
       "discordRichPresenceDesc": "Özelleştirilebilir proje ve oynatma ayrıntılarını Discord masaüstü uygulamasıyla paylaşın.",
       "discordCustomize": "Durumu ve hareketsizliği özelleştir",
@@ -578,10 +689,22 @@
     "about": {
       "update": "Güncelleme",
       "newVersion": "Yeni sürüm",
+      "checkForUpdates": "Güncellemeleri denetle",
+      "checking": "Güncellemeler denetleniyor...",
+      "upToDate": "En yeni sürümü kullanıyorsunuz",
+      "checkFailed": "Güncellemeler denetlenemedi. Bağlantınızı kontrol edip tekrar deneyin",
       "updateNow": "Şimdi güncelle",
       "downloading": "Güncelleme indiriliyor...",
       "ready": "Güncelleme hazır. Uygulanması için uygulamayı yeniden başlatın.",
       "restart": "Yeniden başlat",
+      "betaUpdates": "Beta güncellemeleri",
+      "betaUpdatesDescription": "Yeni sürümleri denemek ve sorunları bildirmek için birkaç gün önce alın. Kapatırsanız, bir sonraki kararlı sürüm daha yeni olana kadar sürümünüz kalır.",
+      "downloadUpdateHint": "Bu kopya kendini güncelleyemez. Sisteminiz için yeni sürümü sürüm sayfasından indirin.",
+      "openDownloadPage": "İndirme sayfasını aç",
+      "aurUpdateHint": "Bu kopya AUR'dan derlendi, bu yüzden AUR yardımcınızla güncelleyin.",
+      "readOnlyUpdateHint": "macOS bu kopyayı disk görüntüsü gibi salt okunur bir yerden çalıştırıyor, bu yüzden kendini güncelleyemiyor. Finder'da uygulamayı Uygulamalar klasörüne taşıyın ve oradan açın.",
+      "installFailed": "Güncelleme yüklenemedi. Tekrar deneyin veya sürüm sayfasından indirin.",
+      "retryUpdate": "Tekrar dene",
       "websiteUpdate": "Web sitesi güncellemesi",
       "websiteUpdateDescription": "En son sürümü almak için web sitesini yeniden yükleyin.",
       "forceRefresh": "Zorla yenile",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "Görünüm düzenleyici",
-        "labelDesc": "Basit; tema, arka plan, ölçek ve yazı tipini içerir. Gelişmiş; tek tek renkleri, boşlukları ve panel sırasını ayarlar.",
-        "basic": "Basit düzen",
-        "advanced": "Gelişmiş düzen",
         "none": "Hiçbiri",
         "image": "Resim",
         "gradient": "Gradyan"
       },
       "design": {
-        "title": "Spicy Lyrics tasarımı",
-        "description": "Spicy Lyrics'in geri kalanındaki koyu lavanta görünüm ve Geist yazı tipi. Her zaman koyudur, bu yüzden sistemin açık veya koyu modunu izlemek için kapatın.",
-        "accentNote": "Spicy Lyrics tasarımının kendi lavanta vurgu rengi var. Başka bir renk kullanmak için özel vurgu rengini açın.",
-        "legacyDarkThemeNote": "Spicy Lyrics tasarımı açıkken etkisi yoktur.",
-        "fontNote": "Geist, Spicy Lyrics tasarımından"
+        "legacyDarkThemeNote": "Spicy Lyrics tasarımı açıkken etkisi yoktur."
+      },
+      "effects": {
+        "title": "Görsel efektler",
+        "description": "Hafif; bulanıklığı, parlamaları, iletişim kutusu animasyonlarını ve önizlemenin hareketli arka planını kapatır, böylece uygulama bunların yavaş çizildiği yerlerde akıcı kalır. Cam bulanıklığını da kapatır.",
+        "auto": "Otomatik",
+        "full": "Tam",
+        "lite": "Hafif",
+        "autoLite": "Hafif kullanılıyor, çünkü Linux bu efektleri yavaş çiziyor.",
+        "autoFull": "Tam kullanılıyor."
       },
       "presets": {
         "missingBackground": "Bu ön ayarın arka plan resmi bu cihazda kullanılamıyor. Mevcut görüntü korundu.",
-        "title": "Görünüm ön ayarları",
-        "namePlaceholder": "Tema adı…",
         "save": "Mevcut görünümü kaydet",
-        "empty": "Henüz kaydedilmiş ön ayar yok.",
-        "active": "Etkin",
-        "load": "Ön ayarı uygula",
         "delete": "Ön ayarı sil"
       },
-      "theme": "Tema",
       "useCustomAccent": "Özel vurgu rengi",
-      "useCustomAccentDesc": "Kendi vurgu renginizi seçin.",
-      "glass": "Cam efekti",
+      "useSystemAccent": "Sistem vurgu rengini kullan",
       "glassBlur": "Cam efekti yoğunluğu",
       "glassBlurDesc": "Cam efektli öğelerin arka plan bulanıklığını ayarlayın.",
+      "glassNeedsBackground": "Özel bir arka plan gerekir",
+      "glassLite": "Görsel efektler Hafif iken kapalı",
+      "groups": {
+        "look": "Görünüm",
+        "fineTune": "İnce ayar",
+        "fineTuneDesc": "Uygulamanın her bölümü için renkler ve boyutlar",
+        "text": "Metin",
+        "editor": "Düzenleyici",
+        "playback": "Oynatma",
+        "window": "Pencere",
+        "resetFineTune": "İnce ayarı sıfırla",
+        "accent": "Vurgu rengi",
+        "more": "Daha fazla"
+      },
+      "swatch": {
+        "default": "Varsayılan",
+        "hex": "Hex renk"
+      },
+      "fontPicker": {
+        "default": "Varsayılan",
+        "sans": "Sistem sans",
+        "serif": "Sistem serif",
+        "mono": "Sistem mono",
+        "search": "Yazı tipi arayın veya adını yazın...",
+        "empty": "Eşleşen yazı tipi yok",
+        "useTyped": "\"{name}\" kullan",
+        "removeImport": "İçe aktarılan yazı tipini kaldır"
+      },
+      "looks": {
+        "classic": "Klasik",
+        "followsSystem": "Sisteminizi izler",
+        "custom": "Özel",
+        "yours": "Sizinkiler",
+        "namePlaceholder": "Ad",
+        "options": "{name} seçenekleri",
+        "applied": "{name} uygulandı"
+      },
+      "accentNames": {
+        "red": "Kırmızı",
+        "orange": "Turuncu",
+        "amber": "Kehribar",
+        "grass": "Yeşil",
+        "teal": "Camgöbeği",
+        "blue": "Mavi",
+        "indigo": "Çivit",
+        "violet": "Mor",
+        "pink": "Pembe",
+        "gray": "Gri"
+      },
       "background": "Arka plan",
-      "backgroundDesc": "Uygulamanın arkasında bir görsel veya gradyan gösterir.",
-      "useCustomGradient": "Özel gradyan rengi",
-      "useCustomGradientDesc": "Tek bir renkten gradyan oluşturun.",
-      "syncGradientToAccent": "İlk rengi vurgu rengiyle eşitle",
       "addGradientColor": "Renk ekle",
+      "gradientPresets": "Hazır",
+      "gradientColors": "Renkler",
+      "gradientColor": "Renk {n}",
       "gradientType": "Gradyan türü",
       "type": {
         "linear": "Doğrusal",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "Gradyan opaklığı",
       "gradientSize": "Gradyan ölçeği",
-      "gradientPositionSettings": "Merkez ve açı",
       "gradientCenterX": "Merkez X (yatay)",
       "gradientCenterY": "Merkez Y (dikey)",
       "gradientAngle": "Açı",
       "font": "Uygulama yazı tipi",
-      "currentFont": "Mevcut yazı tipi",
-      "changeFont": "Yazı tipi değiştir...",
       "advanced": {
         "resetToDefault": "Varsayılana sıfırla",
-        "projectColors": "Proje renkleri",
         "primaryText": "Birincil metin rengi",
-        "primaryTextDesc": "Ana metin rengini uygulamanın her yerinde değiştirir.",
         "secondaryText": "İkincil metin rengi",
-        "workspace": "Çalışma alanı teması",
         "titlebarBackground": "Başlık çubuğu arka planı",
-        "sidebarBackground": "Kenar çubuğu arka planı",
-        "activeItemHighlight": "Etkin öğe vurgusu",
-        "menuHoverColor": "Üzerine gelinen menü öğesinin rengi",
-        "editor": "Düzenleyici düzeni",
         "editorCanvas": "Düzenleyici alanı",
         "activeLineHighlight": "Etkin satır vurgusu",
         "lineHoverEffect": "Satırın üzerine gelme efekti",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "Kart iç boşluğu (yatay)",
         "legacySpaceLabels": "Eski boşluk etiketleri",
         "legacySpaceLabelsDesc": "Kompakt boş hücreler yerine “Boşluk ×N” gösterir.",
-        "audioVisuals": "Oynatma ve görseller",
         "audioBarColor": "Ses çubuğu rengi",
         "audioBarText": "Ses çubuğu metni",
         "waveformInactive": "Dalga biçiminin çalınmamış kısmı",
         "waveformProgress": "Dalga biçiminin çalınmış kısmı",
-        "global": "Genel tasarım sistemi",
         "legacyDarkTheme": "Klasik koyu tema",
         "legacyDarkThemeDesc": "Intonated Black tasarımından önceki daha açık koyu paleti kullanın.",
-        "masterResetNote": "Bu sayfadaki tüm gelişmiş özelleştirmeleri sıfırlar.",
-        "resetMaster": "Tüm gelişmiş ayarları sıfırla",
         "scrollbarThumb": "Kaydırma çubuğu tutamacı",
-        "dialogBackground": "İletişim kutusu arka planı",
-        "dialogBorder": "İletişim kutusu kenarlığı",
         "globalBorderRadius": "Genel köşe yuvarlaklığı",
         "globalBorderWidth": "Genel kenarlık kalınlığı",
         "shadowIntensity": "Gölge yoğunluğu",
@@ -685,10 +834,8 @@
         "translationText": "Çeviri metni",
         "geniusHeaderColor": "Genius başlık rengi"
       },
-      "secondaryDesc": "Çeviriler ve meta veriler.",
       "layout": {
         "title": "Uygulama düzeni",
-        "order": "Öğe sırası",
         "orderDesc": "Öğeleri sürükleyerek yeniden sıralayın. Bazı konumlar kısıtlanmış olabilir.",
         "titlebar": "Başlık çubuğu",
         "ribbonbar": "Araç çubuğu (şerit)",
@@ -696,7 +843,7 @@
         "audio": "Ses kontrolleri"
       },
       "fontImportSuccess": "Yazı tipi başarıyla içe aktarıldı!",
-      "fontLibrary": "Yazı tipi kitaplığı",
+      "fontImportFailed": "Bu yazı tipi içe aktarılamadı",
       "fontWeight": "Yazı tipi kalınlığı",
       "weight": {
         "regular": "Normal",
@@ -712,7 +859,6 @@
       "defaultFonts": "Standart yazı tipi grupları",
       "systemFonts": "Sistem yazı tipleri",
       "googleFonts": "Google Fonts kitaplığı",
-      "fontDialogDescription": "Standart, sistem veya Google Fonts kitaplığından bir yazı tipi seçin.",
       "interfaceScale": "Arayüz ölçeği",
       "interfaceScaleDesc": "Bir ölçek seçin ve uygulayın. Ctrl/Cmd +, - veya 0 da kullanabilirsiniz.",
       "resetTitle": "Temayı sıfırla",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, one {# kayıtlı değer} other {# kayıtlı değer}}",
         "keybindings": "{count, plural, one {# kısayol} other {# kısayol}}",
-        "assetsSet": "Özel arka plan resmi ayarlandı",
         "assetsNone": "Özel görünüm dosyası yok",
         "presetsCount": "{count, plural, one {# ön ayar} other {# ön ayar}}",
         "backgroundSet": "Özel arka plan",
@@ -783,9 +928,7 @@
       "exportTitle": "Dışa aktarma",
       "exportDesc": "Ayarlarınızı ve verilerinizi daha sonra geri yükleyebileceğiniz veya başka bir cihaza taşıyabileceğiniz bir dosyaya kaydedin.",
       "exportButton": "Yedeği dışa aktar",
-      "previewToggle": "İçeriği önizle",
       "previewLoading": "Önizleme yükleniyor…",
-      "previewEmpty": "Önizlemek için hiçbir şey seçilmedi",
       "previewCategoryEmpty": "Bu kategoride dışa aktarılacak bir şey yok",
       "previewMore": "+{count} daha",
       "previewTotal": "Tahmini toplam boyut",
@@ -806,7 +949,8 @@
       "palette": "Renk paleti",
       "paletteCustom": "Özel",
       "gradientEditorDesc": "0.0 konumu en sessiz, 1.0 en yüksek sesli kısımdır. Yüksek konumlarda daha parlak renkler genellikle daha okunaklıdır.",
-      "addStop": "Renk noktası ekle"
+      "addStop": "Renk noktası ekle",
+      "stopPosition": "Durak konumu"
     },
     "preview": {
       "vsync": "Akıcı önizleme (her kare)"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "Her kelimede Latin harflerine çeviri alanı gösterir.",
       "showTimestampsDesc": "Her kelimenin başlangıç ve bitiş zamanını gösterir.",
       "highlightActiveWordDesc": "O anda çalan kelimeyi vurgular.",
-      "enableGlowAnimationDesc": "Her kelimeyi çalarken parıltıyla doldurur.",
       "showPerWordRomanizationDesc": "Her kelimenin altında Latin harflerine çevirisini gösterir.",
       "previewPanelDesc": "Kelime listesinin yanında şarkı sözlerinin canlı önizlemesini gösterir.",
       "bgLyricSyncDesc": "G ve H'nin senkronizasyon sırasında arka vokal satırlarını nasıl ele aldığı.",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "Önizlemede çeviri satırlarını gösterir.",
       "previewShowRomanDesc": "Önizlemede Latin harflerine çeviriyi gösterir.",
       "simpleLyricsDesc": "Spicy Lyrics'in Simple Lyrics modunu daha sakin kelime animasyonlarıyla taklit eder.",
-      "forceLineRenderingDesc": "Spicy önizlemesindeki her satırı kelime zamanlaması olmadan satır senkronizasyonuyla gösterir.",
       "instantFadeDesc": "Kelimenin vurgusunu yavaşça soldurmak yerine biter bitmez kaldırır.",
       "timingOverviewAutoScrollDesc": "Zamanlama görünümünü oynatma konumuna göre kaydırır.",
       "vsyncDesc": "Standard ve Toxi önizlemelerini saniyede yaklaşık 30 kez yerine her karede günceller. Daha akıcıdır, ancak daha fazla CPU kullanır.",
       "showFpsDesc": "Önizlemede kare hızı sayacı gösterir.",
-      "syncLevelDesc": "Kelime: her kelimeyi ayrı zamanlayın. Satır: tüm satırı zamanlayıp kelimeleri eşit dağıtın. Bu kaba senkronizasyonu spektrogramda ince ayarlayabilirsiniz.",
       "previewModeDesc": "Önizleme sekmesinin hangi önizlemeyi göstereceğini seçin.",
       "spicyBackgroundDesc": "Spicy önizlemesinin arkasında ne görüneceği.",
-      "fadeWidthDesc": "Standard ve Toxi önizlemelerinde bir kelime dolarken vurgunun kenarının ne kadar yumuşak olacağı."
+      "fadeWidthDesc": "Standard ve Toxi önizlemelerinde bir kelime dolarken vurgunun kenarının ne kadar yumuşak olacağı.",
+      "spicyPreviewOffset": "Spicy önizleme kaydırması",
+      "spicyPreviewOffsetDesc": "Spicy önizlemesinin sesin kaç milisaniye önünde çalıştığı. Spicy Lyrics uzantısı yaklaşık 100 ms öndedir, bu yüzden 100 önizlemeyi ona benzetir."
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "Zamana göre",
     "orderTextual": "Metne göre"
   },
+  "joinSplitWords": {
+    "label": "Bölünmüş kelimeleri birleştir",
+    "description": "Parçalar halinde söylenen bir kelimeyi, parçalar düzenli şekilde hizalandığında tek kelime olarak gösterir; Spicy Lyrics'teki Join Split Words ayarı gibi."
+  },
   "topBar": {
     "modeBtns": {
       "edit": "Düzenle",
@@ -869,6 +1016,7 @@
       "previewDesc": "Sözleri dinleyicilerin göreceği şekilde oynatır."
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "Geri al",
       "redo": "İleri al",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "TTML'yi panoya kopyala",
       "file": "Dosya",
       "helpDoc": "TTML kılavuzları",
+      "reportProblem": "Sorun bildir...",
+      "suggestSomething": "Bir şey öner...",
       "help": "Yardım",
       "segmentationTools": "Bölme araçları",
       "autoSegment": "Otomatik bölme…",
       "advancedSegment": "Gelişmiş bölme…",
       "learnedSplits": "Öğrenilen bölmeler…",
       "syncLineTimestamps": "Satırları kelimelerine uydur",
-      "ttmlChecklist": "TTML yapılacaklar listesi",
+      "ttmlChecklist": "Zamanlanacak şarkılar",
       "tool": "Araçlar",
       "importLyric": {
         "import": "Şarkı sözlerini içe aktar..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "Fare konumunda senkronize et",
       "changelog": "Değişiklik günlüğü ve güncellemeler",
-      "projects": "Projeler"
+      "projects": "Projeler",
+      "keyboardShortcuts": "Klavye kısayolları"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "{count, plural, one {# kelimeyi sil} other {# kelimeyi sil}}",
     "bgLyric": "Arka vokal satırı",
     "duetLyric": "Düet satırı",
+    "lineRole": "Satır rolü",
     "moveLineToPlayhead": "Satırı oynatma konumuna taşı",
     "copyTimingsTo": "Zamanlamaları şuraya kopyala…",
     "cancelCopyTimings": "Zamanlama kopyalamasını iptal et",
@@ -977,8 +1129,7 @@
     "splitWord": "Kelimeyi böl…",
     "autoSegmentWords": "{count, plural, one {Kelimeyi otomatik böl} other {# kelimeyi otomatik böl}}",
     "autoSegmentWordsNothing": "Seçili kelimelerde bölünecek bir şey yok.",
-    "noSyllablesFound": "Bölünecek hece bulunamadı.",
-    "splitIntoSyllables": "Hecelere böl (Latin harflerine çeviri)",
+    "replace": "Değiştir",
     "replaceWord": "Kelimeyi değiştir…",
     "replaceRomanization": "Latin harflerine çeviriyi değiştir…",
     "combineWords": "Kelimeleri birleştir",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "Ayarlarda ara",
     "clearSearch": "Aramayı temizle",
-    "noSearchResults": "Eşleşen kategori yok",
+    "matchCount": "Eşleşen ayarlar: {count}",
+    "noResults": "\"{query}\" ile eşleşen ayar yok",
+    "noResultsDesc": "Başka bir kelime deneyin veya aramayı temizleyin.",
     "title": "Tercihler",
     "common": {
       "latencyTest": "Ses/giriş gecikme testi"
     },
     "keybindings": {
+      "clearWordTiming": "Zamanlama - Sözcük/hece zaman damgalarını temizle",
+      "sectionRename": "Bölüm - Yeniden adlandır",
+      "sectionStartHere": "Bölüm - Bölümü buradan başlat",
+      "sectionApplyTimings": "Bölüm - Zamanlamaları şuradan uygula...",
+      "sectionSnapToPlayhead": "Bölüm - Oynatma konumuna hizala",
+      "sectionMergePrevious": "Bölüm - Öncekiyle birleştir",
+      "sectionRemove": "Bölüm - Başlığı kaldır (şarkı sözlerini sakla)",
       "newFile": "Yeni dosya",
       "openFile": "Dosya aç",
       "saveFile": "Dosyayı kaydet",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "İleri al (alternatif kısayol)",
       "selectAll": "Tümünü seç",
       "unselectAll": "Tüm seçimi kaldır",
+      "findInLyrics": "Sözlerde bul",
+      "replaceInLyrics": "Sözlerde değiştir",
       "deleteSelection": "Seçimi sil",
       "autoSegment": "Hızlı otomatik bölme",
       "autoSegmentDialog": "Otomatik bölme…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "Zamanlama - Önceki kelimeye geç ve oynat",
       "moveNextWordAndPlay": "Zamanlama - Sonraki kelimeye geç ve oynat",
       "syncStart": "Zamanlama - Başlat",
-      "syncNext": "Zamanlama - Sonraki",
+      "syncNext": "Zamanlama - Kelimeyi bitir ve sonrakini başlat",
       "syncEnd": "Zamanlama - Bitir",
       "toggleWordHighlight": "Zamanlama - Etkin kelime vurgusunu aç/kapat",
       "urbanDictionary": "Düzenle - Urban Dictionary'de ara",
       "urbanDictionarySync": "Zamanlama - Urban Dictionary'de ara",
       "moveFirstWordAndPlay": "Zamanlama - İlk kelimeye geç ve oynat",
       "moveLastWordAndPlay": "Zamanlama - Son kelimeye geç ve oynat",
+      "nudgeEarlier": "Zamanlama - Başlangıcı biraz öne al",
+      "nudgeLater": "Zamanlama - Başlangıcı biraz geri al",
+      "nudgeEndEarlier": "Zamanlama - Bitişi biraz öne al",
+      "nudgeEndLater": "Zamanlama - Bitişi biraz geri al",
       "playPause": "Oynatma - Oynat/duraklat",
-      "seekForward": "Oynatma - 5 sn ileri git",
-      "seekBackward": "Oynatma - 5 sn geri git",
+      "seekForward": "Oynatma - İleri git",
+      "seekBackward": "Oynatma - Geri git",
       "volumeUp": "Oynatma - Sesi aç",
       "volumeDown": "Oynatma - Sesi azalt",
       "playbackRateUp": "Oynatma - Hızı artır",
       "playbackRateDown": "Oynatma - Hızı azalt",
       "playbackRateReset": "Oynatma - Hızı sıfırla",
       "duplicatePaste": "Düzenle - Oynatma konumuna çoğalt",
-      "auditionSelectionBefore": "Spektrogram - Seçimi oynat (+0,5 sn önce)",
-      "auditionSelection": "Spektrogram - Seçimi oynat",
-      "auditionSelectionAfter": "Spektrogram - Seçimi oynat (+0,5 sn sonra)",
+      "auditionSelectionBefore": "Seçimi oynat (+0,5 sn önce)",
+      "auditionSelection": "Seçimi oynat",
+      "auditionSelectionAfter": "Seçimi oynat (+0,5 sn sonra)",
       "cancelTimelineEditing": "Spektrogram - Zaman çizelgesi düzenlemesini iptal et",
+      "exportTtml": "Şarkı sözlerini dışa aktar: TTML",
+      "exportLrc": "Şarkı sözlerini dışa aktar: LRC",
+      "exportEslrc": "Şarkı sözlerini dışa aktar: ESLRC",
+      "exportQrc": "Şarkı sözlerini dışa aktar: QRC",
+      "exportYrc": "Şarkı sözlerini dışa aktar: YRC",
+      "exportLys": "Şarkı sözlerini dışa aktar: Lyricify Syllable",
+      "exportAss": "Şarkı sözlerini dışa aktar: ASS altyazıları",
+      "newLyricLine": "Yeni şarkı sözü satırı",
+      "advancedRibbonControls": "Gelişmiş şerit denetimleri",
       "resetDefault": "Varsayılana sıfırla",
       "clear": "Temizle",
       "unbound": "Atanmamış",
@@ -1051,33 +1226,69 @@
         "View": "Görünüm",
         "Sync": "Zamanlama",
         "Audio": "Ses",
-        "Spectrogram": "Spektrogram"
+        "Spectrogram": "Spektrogram",
+        "Tools": "Araçlar",
+        "Help": "Yardım",
+        "Preview": "Önizleme"
       },
-      "autoSegmentOptions": "Otomatik bölme",
-      "autoSegmentDoublePress": "Çift basmayı gerektir",
-      "autoSegmentDoublePressDesc": "Hızlı otomatik bölmeyi yalnızca kısayoluna art arda iki kez basıldığında çalıştırır."
+      "showAll": "Tuşu olmayan eylemleri göster"
     },
     "tab": {
       "common": "Genel",
       "appearance": "Görünüm",
-      "audio": "Ses",
-      "keybindings": "Kısayollar",
-      "spectrogram": "Spektrogram",
+      "editing": "Düzenleme",
+      "syncing": "Senkronizasyon",
+      "preview": "Önizleme",
+      "audioSpectrogram": "Ses ve spektrogram",
+      "importFiles": "İçe aktarma ve dosyalar",
       "backup": "Yedekleme",
-      "editor": "Düzenleyici ve senkronizasyon",
-      "files": "Dosyalar ve depolama"
-    },
-    "page": {
-      "generalDesc": "Dil, gizlilik ve uygulama genelindeki davranış.",
-      "editorDesc": "Zamanlama girişi, senkronizasyon davranışı ve görsel ipuçları.",
-      "filesDesc": "İçe aktarma temizliği, otomatik kayıt geçmişi ve taşınabilir yedekler.",
-      "audioDesc": "Oynatma, ekolayzer ve spektrogram görünümü."
+      "keybindings": "Kısayollar",
+      "changelog": "Değişiklik günlüğü"
     }
+  },
+  "keyboardView": {
+    "title": "Klavye",
+    "search": "Eylem ara",
+    "searchResults": "{count, plural, =0 {Eşleşen eylem yok} one {# eylem eşleşiyor} other {# eylem eşleşiyor}}",
+    "layout": "Klavye düzeni",
+    "layoutAuto": "Otomatik",
+    "layoutDetected": "Algılanan: {layout}",
+    "layoutUnavailable": "Düzen burada algılanamıyor, bu yüzden QWERTY gösteriliyor",
+    "layerHint": "Onu kullanan kısayolları görmek için Shift gibi bir değiştirici tuşa tıklayın.",
+    "category": {
+      "sync": "Senkron",
+      "edit": "Düzenleme",
+      "playback": "Oynatma",
+      "navigation": "Gezinme"
+    },
+    "free": "Boş",
+    "keyFree": "{key}: boş",
+    "keyActions": "{key}: {actions}",
+    "modifierLayer": "{key} ile kısayolları göster",
+    "freeKey": "{key} henüz hiçbir şey tarafından kullanılmıyor.",
+    "assignLabel": "Eylem",
+    "assignPlaceholder": "Bir eylem seçin...",
+    "assign": "{key} tuşuna ekle",
+    "changeKey": "Tuşu değiştir",
+    "addKey": "İkinci tuş ekle",
+    "removeKey": "{key} tuşunu kaldır",
+    "duplicateKey": "Bu tuş bu eylem için zaten ayarlı.",
+    "doublePress": "Çalıştırmak için iki kez bas",
+    "doublePressDesc": "Yalnızca tuşuna art arda iki kez basıldığında çalışır.",
+    "seekStep": "Atlama miktarı",
+    "seekStepDesc": "Her basışta ne kadar atlanır. Devam etmek için tuşu basılı tutun.",
+    "seekStepUnit": "sn",
+    "nudgeStep": "Kaydırma adımı",
+    "nudgeStepDesc": "Her basışın seçili kelimenin başlangıcını veya bitişini, Düzenleme modunda seçili satırları ne kadar kaydıracağı. Shift 10 kat daha fazla, Alt 1 ms kaydırır.",
+    "nudgeStepUnit": "ms",
+    "otherLayers": "Bu tuşta ayrıca",
+    "closePanel": "Kapat"
   },
   "autoSegmentApplied": "{engine} ile otomatik bölündü",
   "error": {
     "unsupportedFileFormat": "Desteklenmeyen dosya biçimi: {ext}",
     "openFileFailed": "Dosya açılamadı",
+    "noLyricsInFile": "{name} içinde söz bulunamadı",
     "linkedProjectInvalidPath": "Seçilen dosyalar bağlanamıyor. Yerel sürücüde bir .ttml dosyası ve bir ses dosyası seçin. Ağ paylaşımları desteklenmez.",
     "linkedProjectBackupFailed": "Orijinal TTML dosyası yedeklenemediği için üzerine yazılmadı",
     "linkedProjectNoBackup": "Bu proje için yedek bulunamadı",
@@ -1130,11 +1341,23 @@
     "volume": "Ses düzeyi",
     "playbackRate": "Oynatma hızı",
     "preservesPitch": "Ses perdesini koru",
-    "clickToLoadMusic": "Ses yüklemek için müzik simgesine tıklayın",
+    "audioMenu": "Ses ve oynatma",
+    "loadedAudio": "Yüklenen ses",
+    "replaceAudio": "Değiştir",
+    "resetSpeed": "1× değerine sıfırla",
     "playPause": "Müziği oynat/duraklat",
     "expandSpectrogram": "Spektrogramı genişlet/daralt"
   },
   "latencyTestDialog": {
+    "invalidOffset": "Tam milisaniye cinsinden bir kayma girin",
+    "precision": "Ortalama mutlak hata: {error} ms ({count} basış)",
+    "recommendationProgress": "Öneri almak için en az 20 kez basın ({count}/20)",
+    "recommendedOffset": "Önerilen senkronizasyon kayması: {offset} ms",
+    "tryRecommendation": "Önerilen kaymayı dene",
+    "trialOffsetHint": "Kaymayı kaydedene kadar değişiklikler bu pencerede kalır",
+    "saveOffset": "Kaymayı kaydet",
+    "useOffset": "Senkronizasyon kaymasını kullan",
+    "offsetNotice": "Sonuçlar {offset} ms senkronizasyon kaymanızı içerir.",
     "title": "Gecikme testi",
     "latencyDisplay": {
       "fastest": "En hızlı",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "Şarkı yazarları alınamadı",
-      "noSongwriters": "Bu şarkı için şarkı yazarı kaydı yok",
-      "findingRealName": "{name} için gerçek isim bulunuyor ({current}/{total})...",
-      "success": "Şarkı yazarları Genius'tan alındı",
       "setupTitle": "Genius erişim belirteci",
       "setupDesc": "Şarkı yazarlarını almak için Genius erişim belirtecinizi (Client Access Token) ekleyin. Belirteci oluşturabileceğiniz geliştirici portalı: ",
       "setupDescEnd": ".",
       "keyPlaceholder": "Genius erişim belirtecinizi yapıştırın",
-      "button": "Genius'tan şarkı yazarlarını al",
-      "tryFindRealNames": "Gerçek (resmî) adları ara",
       "searchError": "Arama yapılamadı: {error}",
       "fetchError": "Şarkı sözü alınamadı: {error}",
       "noLyricsError": "İçe aktarmak için şarkı sözü yok.",
       "howToGetKey": "Genius erişim belirteci nasıl alınır"
     },
-    "openLink": "Linki aç",
-    "duplicateMsg": "Yinelenen meta veri değerleri bulundu",
-    "addValue": "Ekle",
     "builtinOptions": {
       "musicName": "Şarkı adı",
       "artists": "Sanatçılar",
-      "artistsInvalidMsg": "Adları virgül veya eğik çizgiyle ayırmak yerine her sanatçı için ayrı bir giriş ekleyin. Sanatçının adında bu işaretlerden biri varsa bu uyarıyı yok sayın.",
-      "songwriter": "Şarkı yazarı",
-      "songwriterInvalidMsg": "Adları virgül veya eğik çizgiyle ayırmak yerine her şarkı yazarı için ayrı bir giriş ekleyin.",
       "album": "Albüm",
       "coverArt": "Kapak resmi URL'si"
     },
-    "title": "Meta veriler",
-    "key": "Anahtar",
-    "value": "Değer",
-    "empty": "Meta veri yok",
+    "title": "Meta verileri düzenle",
+    "description": "TTML dosyasına kaydedilen şarkı bilgileri.",
+    "songwriters": "Söz yazarları",
+    "songwritersReady": "Spicy Lyrics için hazır",
+    "songwritersNeeded": "Spicy Lyrics için gerekli",
+    "addName": "İsim ekle...",
+    "artistsHint": "Yayın hizmetlerinde yazıldığı gibi. Sanatçı başına bir isim.",
+    "songDetails": "Şarkı bilgileri (isteğe bağlı)",
+    "songDetailsHint": "Dosya adı, proje listesi ve Discord durumu için kullanılır. Spicy Lyrics bunlara ihtiyaç duymaz.",
+    "otherFields": "{count, plural, =0 {Özel alanlar} one {Özel alanlar (#)} other {Özel alanlar (#)}}",
+    "otherFieldsHint": "Dosyaya kaydedilen ek değerler. Spicy Lyrics bunları kullanmaz, bu yüzden çoğu şarkının bunlara ihtiyacı yoktur.",
+    "addValue": "Değer ekle...",
+    "removeField": "{key} alanını kaldır",
     "addKeyValue": "Alan ekle",
-    "customKey": "Özel alan",
-    "addPresets": "Tüm standart alanları ekle",
-    "clear": "Temizle"
+    "customKey": "Alan adı",
+    "clear": "Tümünü temizle...",
+    "clearTitle": "Tüm meta veriler temizlensin mi?",
+    "clearDescription": "Söz yazarları ve diğer alanlar dahil tüm alanları boşaltır.",
+    "clearConfirm": "Tümünü temizle",
+    "done": "Bitti"
+  },
+  "nameList": {
+    "editName": "{name} düzenle",
+    "removeName": "{name} kaldır",
+    "looksLikeSeveral": "{count, plural, one {Bu # isim gibi görünüyor.} other {Bu, tek alanda # isim gibi görünüyor.}}",
+    "split": "{count, plural, one {# isme böl} other {# isme böl}}"
+  },
+  "songwriterFinder": {
+    "open": "Söz yazarlarını bul",
+    "title": "Söz yazarlarını bul",
+    "description": "Şarkının yazar bilgilerini Genius ve MusicBrainz'de arar.",
+    "tokenWhy": "Bir token ile arama Genius'u da kontrol eder. MusicBrainz token olmadan çalışır.",
+    "addToken": "Genius token'ı ekle",
+    "songTitle": "Şarkı adı",
+    "artist": "Sanatçı",
+    "pickSong": "Senkronize ettiğin şarkıyı seç.",
+    "startTitle": "Şarkıyı ara",
+    "startHint": "Kimin yazdığını görmek için şarkı adını ve sanatçıyı gir.",
+    "noSongs": "Şarkı bulunamadı",
+    "noSongsHint": "Yazımı kontrol et ya da yalnızca şarkı adıyla ara.",
+    "notThisSong": "Bu şarkı değil mi?",
+    "lookingUp": "Söz yazarları aranıyor...",
+    "foundOn": "Bulunduğu yer: {sources}.",
+    "and": " ve ",
+    "sourceEmpty": "{source} bu şarkı için bilgi içermiyor.",
+    "sourceFailed": "{source} yanıt vermedi.",
+    "checkNames": "Eklemeden önce isimleri kontrol et.",
+    "noCredits": "Söz yazarı bulunamadı",
+    "manualGuide": "Elle bul",
+    "alreadyAdded": "Zaten eklendi",
+    "creditedAs": "{name} olarak geçiyor.",
+    "legalName": "Gerçek adı: {name}.",
+    "useCredited": "Geçen adı kullan",
+    "useLegal": "Gerçek adı kullan",
+    "oneSource": "Bu ismi yalnızca bir kaynak listeliyor.",
+    "add": "{count, plural, =0 {Söz yazarlarını ekle} one {# söz yazarı ekle} other {# söz yazarı ekle}}",
+    "added": "{count, plural, one {# söz yazarı eklendi} other {# söz yazarı eklendi}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "Söz yazarları rehberini aç"
   },
   "lrclib": {
     "placeholder": "Şarkı adı ve sanatçı…",
-    "notFound": "Sonuç yok. Farklı anahtar kelimeler deneyin.",
-    "noResult": "Aramak için şarkı veya sanatçı adı yazın",
     "matchesAudio": "Ses dosyanızla eşleşiyor"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "Buradan başlayarak {total} zamanlamadan {applied} tanesini uygula",
     "timingsApplied": "{count, plural, one {# satıra} other {# satıra}} zamanlama uygulandı.",
     "partialTimingCopy": "Şarkı sözlerinin sonuna kadar {total} kaynak zamanlamasından yalnızca {applied} tanesi sığıyor.",
+    "timingCopyOriginalTimes": "Yukarıda zamanlanmış satır yok, bu yüzden kopyalanan satırlar özgün zamanlarını korudu.",
     "wordTimingMismatch": "{count, plural, one {# satırda kelime sayısı farklıydı; yalnızca eşleşen kelime konumları kopyalandı.} other {# satırda kelime sayısı farklıydı; yalnızca eşleşen kelime konumları kopyalandı.}}",
     "insertLine": "Buraya yeni satır ekle",
     "insertWord": "Buraya kelime ekle…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "Yazılan satırları kelimelere böl",
+    "splitTypedLinesDesc": "Bir satıra yazılan metin, boşluklarda ve kısa çizgilerde ve öğrenilmiş bölmelere göre kelimelere bölünür.",
+    "scrollMemoryTitle": "Düzenleme modu konumunu hatırla",
+    "scrollMemoryDesc": "Her projeyi Düzenleme modunda kaldığınız satırda açar.",
+    "swapDuetAll": "Ana ve düet satırlarını değiştir",
+    "swapDuetSelected": "Ana ve düeti değiştir"
+  },
   "lyricWordView": {
     "empty": "Boş",
-    "spaceCount": "Boşluk ×{count}",
-    "removeWord": "Yinelenen kelimeyi kaldır",
-    "editingWordTitle": "Kelime düzenleme",
-    "editingWordDesc": "Kelimeyi düzenleyin veya önerilen hızlı düzeltmeleri uygulayın.",
-    "correctedWordPlaceholder": "Düzeltilen kelimeyi yazın",
-    "noSuggestions": "Öneri yok"
+    "spaceCount": "Boşluk ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "Seçili {count, plural, one {# satırı} other {# satırı}} kategorilere ayır",
-    "categorizeTitle": "Seçili satırları kategorilere ayır",
-    "categorize": "Kategorilere ayır",
     "expand": "Bölümü genişlet",
     "collapse": "Bölümü daralt",
-    "editTitle": "Bölümü düzenle",
-    "vocalist": "Vokalist / rol",
-    "notes": "Notlar",
-    "manage": "Bölümleri yönet",
-    "goPrevious": "Önceki bölüme git",
-    "goNext": "Sonraki bölüme git",
-    "editMetadata": "Meta verileri düzenle",
-    "split": "Seçilen satırda böl",
     "mergePrevious": "Öncekiyle birleştir",
-    "mergeNext": "Sonrakiyle birleştir",
-    "moveUp": "Yukarı taşı",
-    "moveDown": "Aşağı taşı",
-    "linkPrevious": "Önceki {category} bölümüne bağla",
-    "unlinkRepeat": "Tekrarın bağlantısını kaldır",
-    "removeHeader": "Başlığı kaldır (şarkı sözlerini sakla)",
-    "addToPrevious": "Atanmamış satırları önceki bölüme ekle",
-    "addToNext": "Atanmamış satırları sonraki bölüme ekle",
-    "section": "Bölüm"
+    "removeHeader": "Başlığı kaldır (şarkı sözlerini sakla)"
+  },
+  "sectionEditing": {
+    "menu": "Bölüm eylemleri",
+    "startHere": "Bölümü buradan başlat",
+    "noSection": "Bölüm yok",
+    "rename": "Yeniden adlandır",
+    "renameHint": "Yeniden adlandır veya türünü değiştir",
+    "label": "Bölüm adı",
+    "type": "Bölüm türü",
+    "snapToPlayhead": "Oynatma konumuna hizala",
+    "applyTimings": "Zamanlamaları şuradan uygula...",
+    "applyTitle": "Zamanlamaları {name} bölümüne uygula",
+    "applyDesc": "Eşleşen sözcükler zamanlamayı seçtiğiniz bölümden alır. Diğerleri kendi zamanlamasını korur.",
+    "source": "Kopyalanacak bölüm",
+    "similarity": "%{percent} eşleşme",
+    "showMore": "{count, plural, one {# bölüm daha göster} other {# bölüm daha göster}}",
+    "noSources": "Henüz zamanlaması olan başka bölüm yok. Önce birini senkronize edin.",
+    "anchor": "Başlangıç noktası",
+    "anchorSection": "Bölüm başlangıcı ({time})",
+    "anchorPlayhead": "Oynatma konumu ({time})",
+    "anchorPlayheadOnly": "Oynatma konumundan başlar ({time}). Bu bölümün henüz zamanlaması yok.",
+    "refineNote": "Kopyalanan zamanlamalar yalnızca bir başlangıç noktasıdır. Bölümü oynatın ve uymayanları düzeltin.",
+    "apply": "Uygula",
+    "applied": "Zamanlamalar {total} satırdan {copied} tanesine kopyalandı. {untimed, plural, =0 {Tüm kelimelerin zamanlaması var.} one {# kelime zamanlamasız kaldı.} other {# kelime zamanlamasız kaldı.}}",
+    "nothingMatched": "Bu bölümdeki hiçbir satır diğer bölümle eşleşmiyor, bu yüzden hiçbir şey kopyalanmadı."
+  },
+  "sectionCategories": {
+    "intro": "Giriş",
+    "verse": "Kıta",
+    "pre-chorus": "Nakarat öncesi",
+    "chorus": "Nakarat",
+    "post-chorus": "Nakarat sonrası",
+    "refrain": "Tekrarlanan dize",
+    "hook": "Kanca",
+    "bridge": "Köprü",
+    "break": "Ara",
+    "interlude": "Ara bölüm",
+    "instrumental": "Enstrümantal",
+    "solo": "Solo",
+    "spoken": "Konuşma",
+    "skit": "Skeç",
+    "sample": "Örnek",
+    "outro": "Kapanış",
+    "other": "Diğer"
   },
   "touchSyncPanel": {
     "prevWord": "Önceki kelime",
@@ -1265,12 +1555,63 @@
     "applyToAll": "Tüm aynı kelimeleri değiştir",
     "caseSensitive": "Büyük/küçük harfe duyarlı"
   },
+  "replaceWordCombinationDialog": {
+    "title": "Kelime birleşimini değiştir",
+    "description": "Metnini düzenlemek için bir kelimeye tıklayın. Zamanlamalar aynı kalır.",
+    "word": "Kelime {index}",
+    "reorderWord": "Kelime {index} konumunu değiştir",
+    "reorderHint": "Sıralamak için tutamacı sürükleyin veya kelimeye odaklanıp Alt+Sol/Sağ tuşlarına basın.",
+    "position": "Konum {index}/{count}",
+    "applyToAll": "Eşleşen tüm birleşimleri değiştir",
+    "adjacentOnly": "Bir birleşimi değiştirmek için aynı satırda bitişik kelimeler veya heceler seçin."
+  },
   "replaceRomanizationDialog": {
     "title": "Latin harflerine çeviriyi değiştir",
     "description": "Yeni Latin harflerine çeviri:",
     "placeholder": "Yeni Latin harflerine çeviri",
     "applyToAll": "Tüm özdeş kelimelere uygula",
     "caseSensitive": "Büyük/küçük harfe duyarlı"
+  },
+  "romanizationPanel": {
+    "title": "Romanizasyon",
+    "description": "Romanizasyon açıkken Spicy Lyrics, sözlerin yerine her kelimenin romanizasyonunu gösterir.",
+    "open": "Romanizasyon...",
+    "ribbonButton": "Romanize et...",
+    "tooltip": "Tüm şarkı ya da seçili satırlar için romanizasyonu otomatik olarak veya romanize edilmiş bir şarkı sözü sayfasından doldurur.",
+    "coverage": "{total} satırın {romanized} tanesi romanize edildi",
+    "coverageLabel": "Romanize edilen satırlar",
+    "empty": "Romanize edilecek bir şey yok. Romanizasyon Japonca, Çince, Kantonca, Korece, Kiril alfabesi ve Yunanca sözlerde çalışır.",
+    "source": "Kaynak",
+    "sourceAuto": "Otomatik",
+    "sourceAutoDetail": "Bu cihazda",
+    "sourcePaste": "Bir şarkı sözü sayfasından",
+    "sourcePasteDetail": "Genius veya romanize edilmiş başka bir sayfa",
+    "language": "Dil",
+    "languageCyrillic": "Kiril (Rusça, Ukraynaca ve diğerleri)",
+    "languageGreek": "Yunanca",
+    "detected": "Algılanan: {language}. Başka bir yazıdaki satırlar kendi yazısını kullanır.",
+    "options": "Seçenekler",
+    "optionsSummary": "{language}, {lines}",
+    "scope": "Satırlar",
+    "scopeSong": "Tüm şarkı",
+    "scopeSelection": "{count, plural, one {# seçili satır} other {# seçili satır}}",
+    "pastePlaceholder": "Ya da romanize edilmiş bir söz sayfası yapıştırın. Satırlarının sizinkilerle aynı yerden bölünmesi gerekmez, [Bölüm] başlıkları eşlemeye yardım eder, (parantezler) arka plan satırlarına gider.",
+    "pasteLabel": "Romanize edilmiş şarkı sözü sayfası",
+    "geniusTitle": "Şarkı adı",
+    "geniusFind": "Genius'ta bul",
+    "geniusNone": "Romanize edilmiş sayfa bulunamadı. Adı Genius'un yazdığı gibi deneyin.",
+    "geniusFailed": "Genius yanıt vermedi: {message}",
+    "existing": "{count, plural, one {# kelimenin zaten romanizasyonu var} other {# kelimenin zaten romanizasyonu var}}",
+    "keepExisting": "Koru",
+    "replace": "Tümünü değiştir",
+    "pageMismatch": "Bu sayfa sözlerle eşleşmiyor. Aynı şarkı olduğunu kontrol edin.",
+    "check": "Bazı kelimeler tahmin edildi. {lines} numaralı satırları kontrol edin.",
+    "run": "{count, plural, one {# satırı romanize et} other {# satırı romanize et}}",
+    "runPaste": "Sayfadan romanize et",
+    "loadingDictionary": "Japonca sözlük yükleniyor. İlk seferinde biraz sürer.",
+    "done": "{count, plural, one {# satır romanize edildi.} other {# satır romanize edildi.}}",
+    "nothingChanged": "Hiçbir şey değişmedi: bu satırların zaten romanizasyonu var.",
+    "failed": "Romanizasyon yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "timeShiftDialog": {
     "title": "Zaman kaydırma",
@@ -1324,7 +1665,9 @@
     "notFound": "Sonuç bulunamadı. Farklı anahtar kelimeler deneyin.",
     "noResult": "Başlamak için şarkı veya sanatçı adı girin.",
     "howToGetKey": "Genius erişim belirteci nasıl alınır",
-    "changeKey": "Erişim belirtecini değiştir"
+    "changeKey": "Erişim belirtecini değiştir",
+    "lyricsBlocked": "Genius bu şarkı sözü isteğini engelledi, muhtemelen bir Cloudflare denetimi nedeniyle. Birazdan yeniden deneyin veya sözleri şarkı sayfasından kopyalayın.",
+    "openOnGenius": "Genius'ta aç"
   },
   "textImportDialog": {
     "processLyrics": "Şarkı sözlerini işle",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "Arka vokal satırı öneki",
     "duetLyricPrefix": "Düet satırı öneki"
   },
+  "joinedBackground": {
+    "title": "Birleştirilen ad-lib'leri kontrol et",
+    "description": "{count, plural, one {# satırda kelimelerin arasında ad-lib vardı.} other {# satırda kelimelerin arasında ad-lib vardı.}} Bunlar tek bir arka plan satırında birleştirildi ve ilkinden sonraki her parça küçük harfle başlıyor. İsimleri, büyük harfleri ve fazla virgülleri düzelt. Sondaki parantezler arka plan satırı olur.",
+    "keep": "İşlenmiş hâliyle bırak",
+    "apply": "Düzenlemeleri uygula"
+  },
   "sectionImportReview": {
     "title": "Algılanan bölümleri incele",
     "lineCount": "{count, plural, one {# şarkı sözü satırı} other {# şarkı sözü satırı}}"
   },
   "globalDragOverlay": {
     "title": "Yüklemek için bırakın"
+  },
+  "sessionRestore": {
+    "title": "Kaldığın yerden devam edilsin mi?",
+    "note": "Son otomatik kaydedilen söz metni hâlâ burada: {name}.",
+    "restore": "Geri yükle",
+    "dismiss": "Sıfırdan başla",
+    "always": "Her zaman otomatik geri yükle",
+    "audioNamed": "Söz metni geri geldi. Senkronize etmeye devam etmek için {name} dosyasını yeniden yükle.",
+    "audio": "Söz metni geri geldi. Senkronize etmeye devam etmek için sesi yeniden yükle.",
+    "chooseAudio": "Ses seç",
+    "later": "Sonra",
+    "auto": "Geçen seferki kaydedilmemiş çalışman geri yüklendi."
   },
   "historyRestoreDialog": {
     "loadError": "Geçmiş yüklenemedi",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "Eski anlık görüntüler",
     "untitledProjectName": "Adsız proje"
+  },
+  "didYouKnow": {
+    "title": "Biliyor muydunuz?",
+    "repeatedSection": "Tekrarlanan satırlar önceki zamanlamayı yeniden kullanabilir. Önceki satırları seçin, oynatma konumunu tekrarın başladığı yere getirin ve Oynatma konumunda çoğalt seçeneğini kullanın.",
+    "splitInTimeMode": "Zamanla modundan çıkmadan bir kelimeyi bölebilirsiniz: {modifier} tuşunu basılı tutup kelimeye çift tıklayın.",
+    "turnOff": "İpuçlarını gösterme",
+    "setting": "İpuçlarını göster",
+    "settingDesc": "Daha hızlı bir yolu olan bir işi elle yaptığınızda kısa bir ipucu gösterir. Her ipucu yalnızca bir kez gösterilir."
   },
   "time": {
     "daysAgo": "{count, plural, one {# gün önce} other {# gün önce}}",
@@ -1466,12 +1835,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML yapılacaklar listesi",
+    "title": "Zamanlanacak şarkılar",
     "description": "Daha sonra senkronize etmek istediğiniz şarkıları ve fikirleri takip edin.",
     "songPlaceholder": "Şarkı adı *",
     "artistPlaceholder": "Sanatçı (isteğe bağlı)",
     "notesPlaceholder": "Notlar, sürüm, kaynak veya zamanlama fikri (isteğe bağlı)",
-    "add": "Yapılacaklar listesine ekle",
+    "add": "Şarkı ekle",
     "save": "Kaydet",
     "cancel": "İptal",
     "empty": "Henüz planlanan TTML yok. Fikir aklınızdan uçmadan sıradaki şarkıyı ekleyin.",
@@ -1480,14 +1849,19 @@
     "hideCompleted": "Tamamlananları gizle",
     "markDone": "Bitti",
     "reopen": "Yeniden aç",
-    "edit": "Yapılacaklar listesi öğesini düzenle",
-    "delete": "Yapılacaklar listesi öğesini sil"
+    "edit": "Şarkıyı düzenle",
+    "delete": "Şarkıyı sil"
   },
   "autoSegmentDialog": {
     "title": "Otomatik bölme",
     "description": "Tüm şarkı sözü satırları için bir heceleme motoru seçin.",
     "suggested": "Şarkı sözlerine göre önerilen:",
-    "applyAll": "Tüm satırlara uygula"
+    "applyAll": "Tüm satırlara uygula",
+    "japanese": "Japonca",
+    "japaneseSound": "Sese göre",
+    "japaneseWords": "Kelimelere",
+    "japaneseSoundDesc": "Söylendiği gibi ses başına bir parça: koo|hii, is|sho.",
+    "japaneseWordsDesc": "Şarkı sözlerini işle gibi tam kelimeler: 君|の|名前|を. Sonra sese göre bölün."
   },
   "suggestedSplits": {
     "title": "Önerilen bölmeler",
@@ -1495,18 +1869,44 @@
     "apply": "Öneriyi uygula",
     "noSuggestions": "Bu içerik için otomatik bölme önerisi yok."
   },
+  "changelogScreen": {
+    "viewLabel": "Göster",
+    "viewAll": "Tümü",
+    "viewHighlights": "Öne çıkanlar",
+    "highlights": "Öne çıkanlar",
+    "latest": "En yeni",
+    "sectionNew": "Yeni",
+    "sectionChanged": "Değişti",
+    "sectionFixed": "Düzeltildi",
+    "empty": "Gösterilecek sürüm yok.",
+    "versions": "Sürümler",
+    "earlier": "Daha eski"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "Apple Music tarzı şarkı sözleri için kelime kelime TTML düzenleyicisi ve zamanlama aracı",
+    "description": "Spicy Lyrics için sözleri kelime kelime yazın ve senkronlayın",
     "maintainers": "Bakımcılar ve katkıda bulunanlar",
-    "maintainersDesc": "Projenin geliştiricileri ve bakımcıları:",
     "forkMaintainer": "Bakımcı ve katkıda bulunan",
     "visitWebsite": "Web sitesini aç",
     "credits": "Emeği geçenler ve üçüncü taraf bildirimleri",
+    "creditsShow": "Ayrıntıları göster",
+    "creditsHide": "Ayrıntıları gizle",
     "creditsIntro": "Bu proje aşağıdaki açık kaynaklı projelerden uyarlanan çalışmaları içermektedir.",
+    "creditRoles": {
+      "spicyLyrics": "Söz görüntüleyici ve yazı tipi, Spikerko ve katkıda bulunanlardan",
+      "fork": "Bu aracın çatallandığı düzenleyici",
+      "prosodic": "Hece bölme motoru ve sözlüğü",
+      "spring": "Yay animasyonu hesapları, Fraktality'den",
+      "kuromoji": "Romanizasyon için Japonca metni okur",
+      "ipadic": "kuromoji'nin kullandığı Japonca sözlük",
+      "kuroshiro": "Japoncayı Latin harfleriyle yazma kuralları",
+      "jyutping": "Kantonca romanizasyonu"
+    },
     "community": "Topluluk ve katkılar",
     "communityDesc": "Kodla katkıda bulunarak, sorunları bildirerek veya çeviri yaparak aracı geliştirmemize yardımcı olun.",
     "github": "GitHub'da yıldız ver",
+    "buildDetails": "Derleme ayrıntıları",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "Derleme tarihi: {date}",
     "gitCommit": "Git commit'i: {commit}",
     "platform": "Platform: {platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "{name} kullanıcısının GitHub profilini aç",
     "unknown": "Bilinmiyor"
   },
+  "reportDialog": {
+    "problemTitle": "Sorun bildir",
+    "suggestionTitle": "Bir şey öner",
+    "kind": "Ne gönderilecek",
+    "problem": "Sorun",
+    "suggestion": "Öneri",
+    "problemIntro": "GitHub'da bu bilgiler doldurulmuş bir hata raporu açar. Orada ne yaptığınızı ve neyin ters gittiğini anlatın.",
+    "suggestionIntro": "GitHub'da bu bilgiler doldurulmuş bir özellik isteği açar. Orada ne istediğinizi anlatın.",
+    "details": "Uygulamadan bilgiler",
+    "collecting": "Bilgiler toplanıyor...",
+    "hidden": "Anahtarlar, tokenler, bağlantı ayrıntıları ve kullanıcı klasörünüzün adı gizlenir.",
+    "discordHint": "GitHub hesabınız yok mu? Bilgileri kopyalayın ve Spicy Lyrics Discord'undaki #ttml-tool forumunda paylaşın.",
+    "openForum": "Forumu aç",
+    "copy": "Bilgileri kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı. Bilgileri seçip kendiniz kopyalayın.",
+    "tooLong": "Son hatalar bağlantıya sığmadı, bu yüzden tüm bilgiler panonuzda. Onları bildirime yapıştırın.",
+    "openGitHub": "GitHub'da aç"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "Ayrı şeritler",
+    "settingDesc": "Arka vokal satırlarını ana satırların altında kendi şeritlerinde göster. Şeritler yalnızca görüntü içindir: bir satırın rolünü Düzenle modunda değiştirin.",
+    "menu": "Şeritler",
+    "visibleLanes": "Şeritleri göster",
+    "duetLane": "Ayrı düet şeridi",
+    "lane": {
+      "main": "Ana",
+      "duet": "Düet",
+      "bg": "Arka vokal"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "Satırın ve son kelimenin sonu. Yalnızca birini taşımak için Alt ile sürükleyin.",
+    "wordEndHandle": "Son kelimenin sonu",
+    "lineEndHandle": "Satır sonu"
+  },
   "spectrogram": {
     "invalidEndTime": "Bu bitiş zamanı seçilemez",
     "noAudioLoaded": "Spektrogramı göstermek için ses dosyası yükleyin",
@@ -1525,13 +1961,29 @@
     "settings": "Spektrogram ayarları",
     "fftSize": "FFT boyutu",
     "resolution": "FFT çözünürlüğü",
-    "fftSizeOption": {
-      "512": "512 (en hızlı)",
-      "1024": "1024 (dengeli)",
-      "2048": "2048 (daha fazla frekans ayrıntısı)",
-      "4096": "4096 (en fazla ayrıntı)"
+    "height": "Görünüm yüksekliği",
+    "frequencyScale": "Frekans ölçeği",
+    "scale": {
+      "linear": "Doğrusal",
+      "log": "Log",
+      "mel": "Mel"
     },
-    "height": "Görünüm yüksekliği"
+    "topFrequency": "Üst frekans",
+    "top": {
+      "full": "Tam",
+      "voice": "Vokal"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "Oynatma imlecini takip et",
+    "shortcut": "Spektrogram - Oynatma imlecini takibi aç/kapat",
+    "setting": "Oynatma imlecini takip et",
+    "settingDesc": "Oynatma imleci görünür kalsın diye spektrogramı kaydırır. Kaydırmak veya sürüklemek, oynatmaya basana ya da bir süre bekleyene kadar takibi duraklatır.",
+    "style": "Takip biçimi",
+    "page": "Sayfa sayfa",
+    "pageDesc": "İmleç görünümden çıkınca ileri atlar.",
+    "continuous": "Sürekli",
+    "continuousDesc": "İmleçle birlikte kayar ve onu ortada tutar."
   },
   "export": {
     "recoveryUntimed": "Bu kurtarma dışa aktarımı zamanlanmamış sözler içeriyor. Göndermeden önce zamanlamayı kontrol edin.",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "TTML Tool'un yeni bir adresi var",
-      "description": "Projelerini ve ayarlarını şimdi oraya taşı. Bu adres yakında yönlendirmeye başlayacak ve tarayıcı verileri bir yönlendirmeyi takip edemez.",
-      "counts": "Bu adreste {projects, plural, one {# proje} other {# proje}} ve {settings, plural, one {# ayar} other {# ayar}} bulundu.",
       "backup": "Yedeği indir",
-      "later": "Sonra",
-      "move": "Verilerimi taşı"
+      "later": "Sonra"
+    },
+    "transfer": {
+      "counts": "{projects, plural, one {# proje} other {# proje}}, {settings, plural, one {# ayar} other {# ayar}}, {shortcuts, plural, one {# kısayol} other {# kısayol}}",
+      "includesToken": "Genius token'ınız dahil",
+      "includesAppearance": "Arka planınız, ön ayarlarınız ve yazı tipiniz dahil",
+      "ready": "Verilerinizi kopyalamaya hazır.",
+      "readFailed": "Bu sitedeki veriler okunamadı.",
+      "popupBlocked": "Tarayıcınız yeni pencereyi engelledi. Açılır pencerelere izin verip yeniden deneyin veya bir yedek indirin.",
+      "waiting": "Diğer sitenin açılması bekleniyor...",
+      "preparing": "Verileriniz hazırlanıyor...",
+      "finishThere": "Yeni pencerede kontrol edip tamamlayın.",
+      "done": "Kopyalandı. Bu sitedeki verileriniz değişmedi.",
+      "timedOut": "Diğer site zamanında yanıt vermedi. Bu sitedeki verileriniz değişmedi. Yeniden deneyin.",
+      "stopped": "Diğer pencere kopyalama bitmeden kapandı. Bu sitedeki verileriniz değişmedi.",
+      "failed": "Kopyalama başarısız oldu. Bu sitedeki verileriniz değişmedi.",
+      "sendTitle": "Verilerinizi {address} adresine kopyalayın",
+      "checking": "Verileriniz kontrol ediliyor...",
+      "copyNote": "Bu tek seferlik bir kopyadır, eşitleme değildir. Sonradan yaptığınız değişiklikler, onları yaptığınız sitede kalır.",
+      "private": "Verileriniz doğrudan iki tarayıcı penceresi arasında aktarılır ve asla karşıya yüklenmez.",
+      "copy": "Verilerimi kopyala",
+      "connecting": "Diğer siteye bağlanılıyor...",
+      "copyName": "{name} (kopya)",
+      "opening": "Kopyalandı. TTML Tool açılıyor...",
+      "applyFailed": "Kopyalanan veriler buraya kaydedilemedi. Diğer sitedeki veriler değişmedi.",
+      "invalidLink": "Bu sayfa yalnızca verilerinizin bulunduğu site açtığında çalışır. O siteden başlayın.",
+      "receiving": "Verileriniz alınıyor...",
+      "receiveFailed": "Veriler eksiksiz ulaşmadı. Verilerinizin bulunduğu siteden yeniden deneyin.",
+      "review": "Bu verilerin bir kısmı zaten burada. Neyi tutacağınızı seçin.",
+      "receiveTitle": "Verilerinizi alın",
+      "projectsKept": "Burada zaten olan projelerin üzerine asla yazılmaz. Diğer sitede daha yeni bir sürüm varsa sizinkinin yanına kopya olarak eklenir.",
+      "useSettings": "Farklı olan ayarlar için diğer sitenin değerini kullan",
+      "useShortcuts": "Farklı olduğu yerlerde diğer sitenin kısayollarını kullan",
+      "useToken": "Diğer sitenin Genius token'ını kullan",
+      "useAppearance": "Diğer sitenin arka planını, ön ayarlarını ve yazı tipini kullan",
+      "finish": "Kopyalamayı bitir",
+      "downloadReceived": "Alınan verileri indir",
+      "invalidTitle": "Bu sayfa burada kullanılamıyor",
+      "invalidBody": "Veri kopyalama yalnızca resmi TTML Tool siteleri arasında çalışır."
+    },
+    "beta": {
+      "offerTitle": "Kararlı sitede projeleriniz mi var?",
+      "note": "Buraya bir kopyasını getirebilirsiniz. Bu tek seferlik bir kopyadır, eşitleme değildir; bu yüzden iki site sonradan farklılaşır.",
+      "bring": "Verilerimi kararlı sürümden getir",
+      "copied": "Verileriniz buraya kopyalandı",
+      "reload": "Görmek için yeniden yükle",
+      "sectionTitle": "Kararlı siteden veriler",
+      "again": "Daha sonra yeniden kopyalayabilirsiniz. Siz seçmedikçe burada olan hiçbir şeyin üzerine yazılmaz."
     }
   }
 }

@@ -41,6 +41,13 @@ export const lyricWordFadeWidthAtom = atomWithStorage(
 	"lyricWordFadeWidth",
 	0.5,
 );
+/**
+ * Draws the Spicy preview this many ms ahead of the sound (negative: behind).
+ * The Spicy Lyrics extension runs about 100ms ahead of the player position, so
+ * +100 makes the preview look like it. Only the preview moves; audio, the
+ * spectrogram and exported timings do not.
+ */
+export const spicyPreviewOffsetAtom = atomWithStorage("spicyPreviewOffset", 0);
 export const vsyncAtom = atomWithStorage("vsync", false);
 export const showFpsCounterAtom = atomWithStorage("showFpsCounter", false);
 export const instantHighlightFadeAtom = atomWithStorage(
@@ -51,9 +58,12 @@ export const spicySimpleLyricsModeAtom = atomWithStorage(
 	"spicySimpleLyricsMode",
 	false,
 );
-export const spicyForceLineSyncedAtom = atomWithStorage(
-	"spicyForceLineSynced",
+/** Spicy Lyrics' "Join Split Words": show a word sung in syllables as one word. Off by default, as in Spicy. */
+export const spicyJoinSplitWordsAtom = atomWithStorage(
+	"spicyJoinSplitWords",
 	false,
+	undefined,
+	{ getOnInit: true },
 );
 export type SpicyBackgroundMode = "animated" | "color" | "static";
 export const spicyBackgroundModeAtom = atomWithStorage<SpicyBackgroundMode>(

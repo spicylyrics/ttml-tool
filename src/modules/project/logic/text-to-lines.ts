@@ -1,4 +1,9 @@
 import { getGeniusHeader } from "$/modules/lyric-editor/utils/genius-sections";
+import {
+	isGeniusPageTitle,
+	trimInvisible,
+} from "$/modules/lyric-editor/utils/section-system";
+import { loadedJapaneseWordFinder } from "$/modules/romanization/engines/japanese";
 import { type LyricLine, newLyricLine, newLyricWord } from "$/types/ttml";
 import { type LyricPrepOptions, prepareLyricLine } from "$/utils/lyric-prep";
 import { splitTextImportWords } from "./text-import-words";
@@ -19,21 +24,48 @@ export interface TextToLinesOptions {
 	swapTransAndRoman?: boolean;
 }
 
-/** Shared preprocessing for the editable text preview and online imports. */
+/** A source row whose background parts were joined, to show for review. */
+export interface JoinedBackgroundRow {
+	/** 0-based row in the source text. */
+	row: number;
+	source: string;
+	suggestion: string;
+}
+
+/**
+ * Shared preprocessing for the editable text preview and online imports.
+ * Rows whose background parts were joined go to `joined`, when given.
+ */
 export function prepareTextImport(
 	text: string,
 	keepSectionHeaders: boolean,
 	steps: Partial<LyricPrepOptions> = {},
+	joined?: JoinedBackgroundRow[],
 ): string {
+	// Kanji-only lines of a Japanese song split into words too.
+	const japaneseWords = loadedJapaneseWordFinder(text);
 	return text
 		.split(/\r\n|\r|\n/)
-		.flatMap((line) => {
-			if (/^\[.*\]$/.test(line.trim())) {
-				return keepSectionHeaders ? [line.trim()] : [];
+		.flatMap((line, row) => {
+			const trimmed = trimInvisible(line);
+			if (/^\[.*\]$/.test(trimmed)) {
+				return keepSectionHeaders && !isGeniusPageTitle(trimmed)
+					? [trimmed]
+					: [];
 			}
-			return prepareLyricLine(line, steps).split("\n");
+			return prepareLyricLine(line, steps, japaneseWords, (suggestion) =>
+				joined?.push({ row, source: trimmed, suggestion }),
+			).split("\n");
 		})
 		.filter((line) => line.trim().length > 0)
+		.join("\n");
+}
+
+/** Swaps whole rows of a text, by 0-based row. */
+export function replaceTextRows(text: string, edits: Map<number, string>) {
+	return text
+		.split(/\r\n|\r|\n/)
+		.map((row, index) => edits.get(index) ?? row)
 		.join("\n");
 }
 
@@ -76,11 +108,11 @@ export function textToLines(
 			subKeys.length && lineSeparatorMode === "same-line-separator"
 				? rows[index++].split(lineSeparator)
 				: [rows[index++]];
-		let original = parts[0].trim();
+		let original = trimInvisible(parts[0]);
 		if (sectionHeaders === "categorize") {
 			const header = getGeniusHeader(original);
 			if (header) {
-				geniusHeader = header;
+				if (!isGeniusPageTitle(header)) geniusHeader = header;
 				continue;
 			}
 		} else if (sectionHeaders === "discard" && /^\[.*\]$/.test(original)) {

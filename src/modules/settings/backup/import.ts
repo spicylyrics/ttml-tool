@@ -1,4 +1,8 @@
 import { restoreProjectsData } from "$/modules/project/autosave/autosave";
+import {
+	parseStoredString,
+	writeImportedFont,
+} from "$/modules/settings/fonts/importedFont";
 import { writeCustomBackgroundBlob } from "$/modules/settings/modals/customBackground";
 import { base64ToBlob } from "./binary";
 import { isDeniedKey, isSecretKey } from "./denylist";
@@ -110,8 +114,13 @@ export async function applyBackup(
 		}
 
 		if (c.assets.customFont) {
-			localStorage.setItem("customFontName", c.assets.customFont.name);
-			localStorage.setItem("customFontData", c.assets.customFont.data);
+			const name = parseStoredString(c.assets.customFont.name);
+			await writeImportedFont(
+				name,
+				parseStoredString(c.assets.customFont.data),
+			);
+			localStorage.setItem("customFontName", JSON.stringify(name));
+			localStorage.removeItem("customFontData");
 		}
 	}
 

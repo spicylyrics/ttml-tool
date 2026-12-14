@@ -5,8 +5,9 @@ import type {
 	LyricSectionCategory,
 	TTMLLyric,
 } from "$/types/ttml.ts";
+import { GENIUS_HEADER_WORDS } from "./genius-header-aliases.ts";
 
-const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
+const BASE_ALIASES: Record<string, LyricSectionCategory> = {
 	intro: "intro",
 	introduction: "intro",
 	verse: "verse",
@@ -21,7 +22,8 @@ const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
 	prerefren: "pre-chorus",
 	"pre refren": "pre-chorus",
 	chorus: "chorus",
-	refren: "refrain",
+	// The chorus wherever Genius uses it (Polish, Romanian, Serbo-Croatian).
+	refren: "chorus",
 	refrain: "refrain",
 	postchorus: "post-chorus",
 	"post chorus": "post-chorus",
@@ -39,6 +41,42 @@ const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
 	sample: "sample",
 	outro: "outro",
 };
+
+const ZWNJ = new RegExp(String.fromCharCode(0x200c), "g");
+const MAQAF = new RegExp(String.fromCharCode(0x05be), "g");
+
+/**
+ * The lookup form of a header type: lowercase, hyphens (Hebrew maqaf too) as
+ * spaces, and no zero-width non-joiners (Persian writes them inside words).
+ */
+const aliasKey = (type: string) =>
+	type
+		.normalize("NFKC")
+		.replace(ZWNJ, "")
+		.replace(MAQAF, "-")
+		.replace(/[-_–—]+/g, " ")
+		.replace(/\s+/g, " ")
+		.trim()
+		.toLowerCase();
+
+const CATEGORY_ALIASES: Record<string, LyricSectionCategory> = {
+	...Object.fromEntries(
+		Object.values(GENIUS_HEADER_WORDS).flatMap((words) =>
+			Object.entries(words).flatMap(([category, list]) =>
+				list.map((word) => [aliasKey(word), category as LyricSectionCategory]),
+			),
+		),
+	),
+	// The English names win where a language reuses one of them.
+	...BASE_ALIASES,
+};
+
+/**
+ * A trailing ordinal: a number, Roman numeral or English word after a space,
+ * or a number straight after a letter, as in `主歌1`.
+ */
+const ORDINAL_SUFFIX =
+	/(?:(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)|(?<=\p{L})(\d+))$/iu;
 
 const WORD_ORDINALS: Record<string, number> = {
 	one: 1,
@@ -85,10 +123,25 @@ export interface NormalizedSectionHeader {
 	normalizedKey: string;
 }
 
+// `trim()` keeps zero-width spaces, joiners, direction marks and BOMs, and
+// pasted pages (Genius among them) sometimes lead a row with one.
+const edgeInvisibles = /^[\s​-‏⁠﻿]+|[\s​-‏⁠﻿]+$/g;
+
+/** `trim()` that also drops invisible characters at both ends. */
+export const trimInvisible = (value: string) =>
+	value.replace(edgeInvisibles, "");
+
 export function getSectionHeader(value: string): string | undefined {
-	const trimmed = value.trim();
+	const trimmed = trimInvisible(value);
 	return /^\[[^[\]\r\n]+\]$/.test(trimmed) ? trimmed : undefined;
 }
+
+/**
+ * The page title row Genius puts above non-English lyrics, like
+ * `[米津玄師「Lemon」歌詞]`. It names the page, not a section.
+ */
+export const isGeniusPageTitle = (header: string) =>
+	/(?:歌詞|歌词|가사)\]$/.test(header);
 
 export function normalizeSectionHeader(
 	value: string,
@@ -103,23 +156,14 @@ export function normalizeSectionHeader(
 		.trim();
 	const [rawType, ...suffixParts] = inner.split(/\s*:\s*/);
 	const vocalist = suffixParts.join(": ").trim() || undefined;
-	const ordinalMatch = rawType.match(
-		/(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)$/i,
-	);
-	const ordinalToken = ordinalMatch?.[1]?.toLowerCase();
+	const ordinalMatch = rawType.match(ORDINAL_SUFFIX);
+	const ordinalToken = (ordinalMatch?.[1] ?? ordinalMatch?.[2])?.toLowerCase();
 	const ordinal = ordinalToken
 		? Number.parseInt(ordinalToken, 10) ||
 			WORD_ORDINALS[ordinalToken] ||
 			romanToNumber(ordinalToken)
 		: undefined;
-	const typeText = rawType
-		.replace(
-			/(?:\s+|^)(\d+|[ivxlcdm]+|one|first|two|second|three|third|four|fourth|five|fifth|six|sixth)$/i,
-			"",
-		)
-		.replace(/[-_]+/g, " ")
-		.trim()
-		.toLowerCase();
+	const typeText = aliasKey(rawType.replace(ORDINAL_SUFFIX, ""));
 	const category = CATEGORY_ALIASES[typeText] ?? "other";
 	const confidence = category === "other" ? 0.35 : 1;
 	return {
@@ -142,7 +186,6 @@ export function createSectionFromHeader(
 		label: normalized.label,
 		category: normalized.category,
 		ordinal: normalized.ordinal,
-		vocalist: normalized.vocalist,
 		confidence: normalized.confidence,
 	};
 }
@@ -175,6 +218,22 @@ export function migrateLegacySections(lyrics: TTMLLyric): TTMLLyric {
 		previousHeader = line.geniusHeader;
 	}
 	return lyrics;
+}
+
+/**
+ * What collapses together with this line: its section, or for lines outside
+ * any section, the stretch of them it belongs to (named by its first line).
+ */
+export function collapseKey(
+	lines: readonly Pick<LyricLine, "id" | "sectionId">[],
+	index: number,
+): string | undefined {
+	const line = lines[index];
+	if (!line) return undefined;
+	if (line.sectionId) return line.sectionId;
+	let start = index;
+	while (start > 0 && !lines[start - 1].sectionId) start--;
+	return `unsectioned:${lines[start].id}`;
 }
 
 export function getSectionBoundsById(lines: LyricLine[], sectionId: string) {
@@ -335,10 +394,12 @@ export function getOrderedSections(lyrics: TTMLLyric) {
 	return ordered;
 }
 
+// A word carries its own trailing space, so joining a line's words without a
+// separator reads "beau" + "ti" + "ful " as "beautiful", however it is split.
 const normalizedLyricsText = (lines: LyricLine[], sectionId: string) =>
 	lines
 		.filter((line) => line.sectionId === sectionId)
-		.flatMap((line) => line.words.map((word) => word.word))
+		.map((line) => line.words.map((word) => word.word).join(""))
 		.join(" ")
 		.normalize("NFKC")
 		.toLowerCase()
@@ -518,11 +579,20 @@ export function removeSectionMetadata(lyrics: TTMLLyric, sectionId: string) {
 	);
 }
 
-const sectionCategoryLabel = (category: LyricSectionCategory) =>
+export const sectionCategoryLabel = (category: LyricSectionCategory) =>
 	category
 		.split("-")
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
 		.join("-");
+
+/** The header the app writes for a new section. Only verses are numbered. */
+export const generatedSectionHeader = (
+	category: LyricSectionCategory,
+	ordinal: number,
+) =>
+	category === "verse"
+		? { label: `[Verse ${ordinal}]`, ordinal }
+		: { label: `[${sectionCategoryLabel(category)}]`, ordinal: undefined };
 
 /**
  * Adds sections for each contiguous block of unassigned selected lines.
@@ -565,9 +635,8 @@ export function createSectionsFromSelectedLines(
 		ordinal++;
 		const section: LyricSection = {
 			id: uid(),
-			label: `[${sectionCategoryLabel(category)} ${ordinal}]`,
+			...generatedSectionHeader(category, ordinal),
 			category,
-			ordinal,
 			confidence: 1,
 		};
 		lyrics.sections.push(section);

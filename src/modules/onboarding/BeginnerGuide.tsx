@@ -82,7 +82,7 @@ const GUIDE_COPY = {
 	},
 	songwriters: {
 		title: "Add songwriters",
-		text: "Open metadata and use Fetch Songwriters from Genius, or add one Songwriter value per real name. The guide detects when at least one is saved.",
+		text: "Open metadata and use Find songwriters, or type each songwriter's real name. The guide detects when at least one is saved.",
 	},
 	export: {
 		title: "Export the TTML",
@@ -156,6 +156,9 @@ export const BeginnerGuide = () => {
 		(event: ReactPointerEvent<HTMLElement>) => {
 			if ((event.target as HTMLElement).closest("button, a")) return;
 			event.preventDefault();
+			// Capture, so a release outside the window still ends the drag.
+			const handle = event.currentTarget;
+			handle.setPointerCapture(event.pointerId);
 			dragOffset.current = {
 				x: event.clientX - position.x,
 				y: event.clientY - position.y,
@@ -173,11 +176,15 @@ export const BeginnerGuide = () => {
 				});
 			};
 			const stop = () => {
-				window.removeEventListener("pointermove", move);
-				window.removeEventListener("pointerup", stop);
+				handle.removeEventListener("pointermove", move);
+				handle.removeEventListener("pointerup", stop);
+				handle.removeEventListener("pointercancel", stop);
+				handle.removeEventListener("lostpointercapture", stop);
 			};
-			window.addEventListener("pointermove", move);
-			window.addEventListener("pointerup", stop, { once: true });
+			handle.addEventListener("pointermove", move);
+			handle.addEventListener("pointerup", stop);
+			handle.addEventListener("pointercancel", stop);
+			handle.addEventListener("lostpointercapture", stop);
 		},
 		[position.x, position.y],
 	);
@@ -273,7 +280,7 @@ export const BeginnerGuide = () => {
 						: currentId === "sync"
 							? "Open Time mode and keep timing; this completes when every applicable word has a valid start and end."
 							: currentId === "songwriters"
-								? "Open metadata and add at least one non-empty Songwriter value."
+								? "Open metadata and add at least one songwriter."
 								: currentId === "export"
 									? "Choose Save TTML and complete the file picker."
 									: "Open the local testing instructions, verify the file in Spicy Lyrics, then finish the guide.";

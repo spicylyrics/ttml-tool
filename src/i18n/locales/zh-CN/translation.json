@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "更新日志与更新",
     "viewCommits": "在 GitHub 上查看提交"
+  },
+  "updatedToast": {
+    "message": "已更新到 v{version}",
+    "seeChanges": "查看更新内容",
+    "setting": "更新后显示更新内容",
+    "settingDesc": "新版本首次启动时，显示一条简短通知，并附带更新日志链接。"
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "最小化窗口",
       "maximize": "最大化窗口",
+      "restore": "还原窗口",
       "close": "关闭窗口"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, other {# 行尚未打轴}}",
     "jumpToUntimed": "为第一条未打轴的歌词行打轴"
+  },
+  "previewProblems": {
+    "count": "{count, plural, other {# 个词存在时间问题}}",
+    "jump": "选中第一个",
+    "untimed": "在已打轴的行中没有时间",
+    "untimedLine": "尚未打轴",
+    "endsBeforeStart": "结束时间早于开始时间",
+    "startsBeforeLine": "开始时间早于所在行",
+    "endsAfterLine": "结束时间晚于所在行"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "添加词曲作者",
-        "description": "打开元数据并使用“从 Genius 获取词曲作者”，或为每个真实姓名添加一个“词曲作者”值。至少保存一个后引导会检测到。",
-        "waiting": "打开元数据，并添加至少一个非空的“词曲作者”值。"
+        "description": "打开元数据并使用“查找词曲作者”，或输入每位词曲作者的真实姓名。至少保存一个后引导会检测到。",
+        "waiting": "打开元数据，并添加至少一位词曲作者。"
       },
       "export": {
         "title": "导出 TTML",
@@ -152,16 +167,21 @@
     "splitHint": "根据你的分词设置和已学习的拆分，用单词分隔符标记音节。导入前请在文本中修正标记。",
     "splitDone": "已标记音节。导入前请检查。",
     "splitNothing": "没有可拆分的内容。",
+    "processNothing": "没有需要更改的内容。",
+    "autoProcess": "粘贴或选取歌词时自动处理",
+    "autoProcessed": "歌词已处理。",
+    "undoProcess": "撤销",
     "restoreOriginal": "恢复原始文本",
     "sectionsTitle": "分段标题",
     "sectionsFound": "{count, plural, other {找到 # 个标题}}",
     "makeSections": "创建分段",
-    "makeSectionsHint": "每个标题开始一个分段。会开启 Genius 分段。",
+    "makeSectionsHint": "每个标题开始一个分段。",
     "removeHeaders": "移除",
     "removeHeadersHint": "从歌词中删除标题行。",
+    "findSongwriters": "从 MusicBrainz 和 Genius 添加词曲作者",
     "textFormat": "文本格式",
     "reviewSections": "检查分段",
-    "reviewHint": "修正猜错的类别。颜色、演唱者和备注可以稍后在分段菜单中设置。",
+    "reviewHint": "修正猜错的类型。之后可以在编辑器中点击分段名称来重命名。",
     "sectionLabel": "分段名称",
     "sectionCategory": "分段类别",
     "lowConfidence": "类别为猜测，请检查。",
@@ -181,8 +201,8 @@
       "emDashesHint": "把双连字符和单独的连字符转为长破折号。",
       "splitHyphens": "拆分带连字符的词",
       "splitHyphensHint": "在连字符后拆分 mm-hmm 这样的词。",
-      "splitCjk": "拆分 CJK 字符",
-      "splitCjkHint": "把中文、日文和韩文按字符以及文字切换处拆分。",
+      "splitCjk": "拆分中日韩文字",
+      "splitCjkHint": "日语按词拆分，中文和韩语按字拆分，并在文字切换处拆分。",
       "punctuationSpacing": "整理标点",
       "punctuationSpacingHint": "逗号后留一个空格，标点前不留空格，引号贴着所属的词。",
       "collapseSpaces": "合并空格",
@@ -210,7 +230,92 @@
       "dropped": "不会导入",
       "missingTranslation": "缺少翻译",
       "missingRomanization": "缺少罗马音"
+    },
+    "search": {
+      "label": "查找和替换",
+      "find": "查找",
+      "replace": "替换为",
+      "matchCase": "区分大小写",
+      "wholeWord": "全字匹配",
+      "regex": "使用模式（正则）",
+      "inSelection": "仅在选区内",
+      "showList": "列出所有匹配",
+      "listLabel": "匹配项",
+      "rows": "搜索的行",
+      "rowsAll": "所有行",
+      "rowsLyrics": "仅歌词",
+      "rowsTranslations": "翻译和音译",
+      "previous": "上一个匹配",
+      "next": "下一个匹配",
+      "toggleReplace": "显示替换",
+      "close": "关闭搜索",
+      "replaceOne": "替换",
+      "replaceAll": "全部替换",
+      "replaceThis": "替换此匹配",
+      "count": "{count, plural, other {# 个匹配}}",
+      "position": "第 {current} 个，共 {count} 个",
+      "noMatches": "无匹配",
+      "replaced": "{count, plural, other {已替换 # 个匹配}}",
+      "invalid": "模式无效"
     }
+  },
+  "copyAsText": {
+    "menu": "复制为文本...",
+    "title": "复制为文本",
+    "description": "将歌词复制为纯文本，按你要粘贴的地方排好格式。",
+    "textLabel": "要复制的文本",
+    "editHint": "如有需要，可以在复制前在这里编辑文本。",
+    "editedHint": "更改设置会重新生成文本，你的编辑将丢失。",
+    "style": "样式",
+    "styles": {
+      "plain": "纯文本",
+      "genius": "Genius",
+      "custom": "自定义"
+    },
+    "headers": "段落标题",
+    "sectionGaps": "段落之间空一行",
+    "voiceTags": "用斜体和粗体标记其他歌手",
+    "background": "和声",
+    "backgroundOptions": {
+      "inline": "接在所属行后",
+      "inlineHint": "用括号放在所属行的末尾",
+      "ownLine": "单独一行",
+      "ownLineHint": "用括号单独放一行",
+      "omit": "不包含"
+    },
+    "lines": "歌词行",
+    "linesOptions": {
+      "original": "原文",
+      "translation": "翻译",
+      "romanization": "罗马音"
+    },
+    "linesHint": "每行都会被替换，就像 Genius 的翻译页面。没有对应内容的行保持原样。",
+    "keepOriginal": "在每行上方保留原文",
+    "copied": "已复制歌词",
+    "copyFailed": "无法复制歌词"
+  },
+  "editAsText": {
+    "menuItem": "以文本编辑...",
+    "title": "以文本编辑",
+    "description": "将整首歌词作为纯文本编辑。未改动的词保留其时间轴。",
+    "textLabel": "歌词文本",
+    "toolsHint": "“处理歌词”和“拆分音节”作用于选中的行；未选中时作用于全部内容。",
+    "nothingToProcess": "没有需要更改的内容。",
+    "summaryTitle": "更改",
+    "unchanged": "{count, plural, other {# 行未更改}}",
+    "edited": "{count, plural, other {# 行已编辑}}",
+    "editedHint": "词语一致的地方保留时间轴。",
+    "moved": "{count, plural, other {# 行已移动}}",
+    "added": "{count, plural, other {# 行已添加}}",
+    "removed": "{count, plural, other {# 行已删除}}",
+    "noChanges": "暂无更改。",
+    "droppedTimings": "{count, plural, other {# 个已打轴的词将失去时间轴}}",
+    "lineNumber": "第 {line} 行",
+    "more": "{count, plural, other {另有 # 项}}",
+    "help": "新词不带时间轴。仅移动的行保留时间轴。应用可一步撤销。",
+    "apply": "应用",
+    "applied": "已应用文本。撤销可一步还原。",
+    "failed": "无法应用文本。请检查后重试。"
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "取消",
     "confirm": "确定",
+    "delete": {
+      "title": "删除“{name}”？",
+      "description": "此操作无法撤销。",
+      "confirm": "删除"
+    },
     "useMetadataName": {
       "title": "使用元数据命名？",
       "description": "是否使用“{name}”作为文件名？"
     },
     "newFile": {
       "title": "开始制作新歌词？",
-      "description": "当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？"
+      "description": "当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？",
+      "descriptionLoaded": "当前打开的歌词将被关闭。要新建歌词吗？"
     },
     "untimedLyrics": {
       "title": "检测到未打轴歌词",
@@ -257,6 +368,12 @@
       "title": "导入新歌词？",
       "description": "当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要导入歌词吗？"
     },
+    "discardTextEdits": {
+      "title": "放弃编辑？",
+      "description": "文本中有尚未应用的更改。现在关闭将丢失这些更改。",
+      "discard": "放弃",
+      "keepEditing": "继续编辑"
+    },
     "noSongwriter": {
       "description": "此歌曲未填写词曲作者。仍然保存？"
     },
@@ -265,31 +382,39 @@
       "description": "你有未保存的更改。继续操作将丢失这些更改。确定要创建新项目吗？"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "检测到 Genius 分段标题",
-      "dialogDesc": "歌词中有 [Verse]、[Chorus] 等分段标题。是否启用实验性的 Genius 分段功能来使用这些标题？",
-      "usageInfo": "分段标题会在编辑器中以独特样式显示。点击标题可使用“复制上一段时间”和“吸附到播放指针”等工具。",
-      "maybeLater": "以后再说",
-      "enableNow": "立即启用",
-      "title": "Genius 分段",
-      "snapToPlayhead": "吸附到播放指针",
-      "noPreviousFound": "未找到已打轴且匹配的先前分段。",
-      "noMatchingLines": "此段落中没有与之前段落匹配的行，因此未复制任何内容。",
-      "copyPrevious": "复制上一段时间"
+  "logoColor": {
+    "title": "Logo 颜色",
+    "description": "为标题栏和引导欢迎页中的 Logo 选择颜色。",
+    "descriptionDesktop": "为应用的窗口和任务栏图标选择颜色，在 Windows 上还包括桌面和开始菜单快捷方式。",
+    "colorLabel": "颜色",
+    "customLabel": "自定义 Logo 颜色",
+    "designNote": "Logo 仅在启用 Spicy Lyrics 设计时显示。",
+    "presets": {
+      "default": "默认",
+      "defaultDesc": "设计自带的颜色",
+      "lilac": "淡紫",
+      "lilacDesc": "来自 v3 Logo",
+      "purple": "紫色",
+      "purpleDesc": "来自多色 Logo",
+      "red": "红色",
+      "redDesc": "来自 v0.9 Logo",
+      "gold": "金色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "white": "白色",
+      "custom": "自定义",
+      "customDesc": "选择任意颜色"
     }
   },
   "common": {
     "close": "关闭",
     "autoDetect": "自动检测",
     "about": "关于",
-    "resultsFound": "{count, plural, other {找到 # 个结果}}",
     "cancel": "取消",
     "save": "保存",
     "search": "搜索",
     "success": "恢复成功",
     "error": "数据损坏或丢失",
-    "edit": "编辑",
     "apply": "应用",
     "confirm": "确定",
     "back": "返回",
@@ -297,7 +422,6 @@
     "time": "时间",
     "restore": "恢复",
     "loading": "加载中...",
-    "sync": "同步",
     "remove": "移除",
     "clickToSet": "点击设置 ",
     "move": "移动",
@@ -306,6 +430,7 @@
     "preview": "预览"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：每次请打开一个歌词文件和一个音频文件。",
     "createProjectPrompt": {
       "title": "创建一个项目？",
       "description": "将音频和歌词放在一个项目文件夹中。",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "选择包含项目的工作区文件夹"
     }
+  },
+  "commandPalette": {
+    "title": "命令面板",
+    "placeholder": "搜索命令和设置",
+    "noResults": "没有匹配的命令或设置",
+    "settingTag": "偏好设置",
+    "hint": "方向键移动，Enter 运行，Esc 关闭",
+    "notRunnable": "无法运行此命令。请在偏好设置中为它指定快捷键后重试。",
+    "menu": "命令面板...",
+    "shortcut": "视图 - 打开命令面板",
+    "shortcutAlternate": "视图 - 打开命令面板（备用快捷键）"
   },
   "projectsDialog": {
     "title": "项目",
@@ -378,10 +514,7 @@
       "newLyricLine": "在歌词末尾添加一个空行。",
       "bgLyric": "将所选行标记为背景人声。",
       "duetLyric": "将所选行标记为第二位歌手演唱。",
-      "ignoreSync": "打轴按键会跳过所选行，这些行不会被打轴。",
-      "romanizationLanguage": "罗马音语言",
-      "romanizationLanguageDesc": "所选歌词的语言。大多数歌曲用自动检测即可。",
-      "romanize": "为所选行或单词填写罗马音。"
+      "ignoreSync": "打轴按键会跳过所选行，这些行不会被打轴。"
     },
     "editMode": {
       "multipleValues": "多值…",
@@ -389,23 +522,12 @@
       "showTranslation": "显示译文行",
       "showRomanization": "显示罗马音行",
       "showWordRomanizationInput": "显示逐字罗马音输入框",
-      "phonetic": {
-        "noSelection": "请先选择行或字",
-        "success": "注音获取成功",
-        "error": "注音获取失败"
-      },
       "romanization": {
         "section": "罗马音",
-        "info": {
-          "title": "关于罗马音",
-          "canDo": "✓ 支持日语罗马音、普通话拼音、粤语粤拼和韩语罗马音，包括日语汉字。",
-          "cannotDo": "✗ 无法保证罕见汉字或姓名准确无误。仅支持中日韩语言，可能出现少量错误。"
-        },
         "ja": "日语（罗马音）",
         "zh": "普通话（拼音）",
         "yue": "粤语（粤拼）",
-        "ko": "韩语（修订罗马字）",
-        "autoFetch": "生成罗马音"
+        "ko": "韩语（修订罗马字）"
       },
       "new": "新建",
       "lyricLine": "歌词行",
@@ -433,9 +555,8 @@
       "mode": "模式",
       "standard": "Standard",
       "timing": "打轴",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "简洁歌词模式",
-      "forceLineRendering": "显示为逐行同步",
       "background": "背景",
       "backgroundAnimated": "动画",
       "backgroundColor": "颜色",
@@ -452,34 +573,22 @@
       "syncAdjustment": "偏移",
       "timeOffset": "打轴偏移",
       "commitOffset": "下一个键偏移",
-      "syncLevel": "打轴单位",
-      "syncLevelWord": "字",
-      "syncLevelLine": "行",
       "assistSettings": "打轴辅助",
-      "showTimestampUpdate": "显示时间戳更新",
       "touchSyncPanel": "触控打轴面板",
       "bgLyricSync": "背景人声行",
       "bgSyncInline": "随主行打轴",
       "bgSyncInlineDesc": "每行背景人声紧跟其主行打轴。",
       "bgSyncSeparate": "打轴时跳过",
       "bgSyncSeparateDesc": "G 和 H 只在主行间移动。点击一行背景人声即可单独为它们打轴。",
-      "quickFixes": "快速修复",
-      "manualTimestampEdit": "手动编辑时间戳",
       "doubleClickEdit": "双击编辑字内容",
       "displayOptions": "显示选项",
       "showTimestamps": "显示时间戳",
       "highlightActiveWord": "高亮当前字",
-      "enableGlowAnimation": "启用发光动画",
       "highlightErrors": "高亮错误",
       "showPerWordRomanization": "显示逐字罗马音",
       "startSync": "开始",
       "continuousSync": "下一个",
       "endSync": "结束",
-      "manageQuickFixExclusions": {
-        "title": "管理快速修复例外",
-        "description": "在快速修复中添加要忽略的单词。",
-        "placeholder": "输入要忽略的单词"
-      },
       "playbackTracking": "追踪",
       "autoScroll": "自动滚动",
       "highlightActiveLine": "高亮歌词行",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "在编辑、打轴和预览标签页之间切换时保持播放，并将当前歌词行居中。",
       "volume": "音乐音量",
       "playbackRate": "播放倍速",
+      "scrubAudio": "拖动时播放音频",
+      "scrubAudioDesc": "在音频栏或频谱图中拖动播放头时，播放其下方的歌曲。跟随保持音高设置。",
       "autosave": {
         "enable": "启用自动保存",
         "enableDesc": "每次修改几秒后保存歌词，并保留快照，可从“文件”菜单恢复。",
         "interval": "保存间隔（分钟）",
         "intervalDesc": "两次快照之间的最短间隔。最新的修改仍会在每次编辑后保存。",
         "limit": "保留快照数量",
-        "limitDesc": "每首歌保留的快照数量。超出时会先删除最早的快照。"
+        "limitDesc": "每首歌保留的快照数量。超出时会先删除最早的快照。",
+        "restoreAutomatically": "自动恢复未保存的工作",
+        "restoreAutomaticallyDesc": "启动时跳过提示，直接重新打开上次带着未保存更改关闭时的内容。"
       },
-      "customBackground": "自定义背景",
       "customBackgroundDesc": "选择一张图片作为背景。",
       "customBackgroundPick": "选择图片",
       "customBackgroundClear": "清除",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "模糊半径",
       "customBackgroundBrightness": "亮度",
       "customBackgroundEnabled": "背景已设置",
-      "customBackgroundManage": "设置",
       "discordRichPresence": "Discord 动态状态",
       "discordRichPresenceDesc": "向 Discord 桌面应用分享可自定义的项目与播放信息。",
       "discordCustomize": "自定义状态与闲置",
@@ -578,10 +689,22 @@
     "about": {
       "update": "更新",
       "newVersion": "新版本",
+      "checkForUpdates": "检查更新",
+      "checking": "正在检查更新...",
+      "upToDate": "已是最新版本",
+      "checkFailed": "无法检查更新。请检查网络连接后重试",
       "updateNow": "立即更新",
       "downloading": "正在下载更新...",
       "ready": "更新已就绪。重启应用程序使其生效。",
       "restart": "重启",
+      "betaUpdates": "Beta 更新",
+      "betaUpdatesDescription": "提前几天获取新版本，试用并报告问题。关闭后会保留当前版本，直到下一个稳定版比它更新。",
+      "downloadUpdateHint": "此副本无法自行更新。请从发布页面下载适合你系统的新版本。",
+      "openDownloadPage": "打开下载页面",
+      "aurUpdateHint": "此副本是从 AUR 构建的，请用你的 AUR 助手更新。",
+      "readOnlyUpdateHint": "macOS 正从只读位置（例如磁盘映像）运行此副本，所以它无法自行更新。请在访达中把应用移到“应用程序”文件夹，再从那里打开。",
+      "installFailed": "无法安装更新。请重试，或从发布页面下载。",
+      "retryUpdate": "重试",
       "websiteUpdate": "网站更新",
       "websiteUpdateDescription": "重新加载网站以获取最新版本。",
       "forceRefresh": "强制刷新",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "外观编辑器",
-        "labelDesc": "简洁布局包含主题、背景、缩放和字体。高级布局可单独设置各处颜色、间距和面板顺序。",
-        "basic": "简洁布局",
-        "advanced": "高级布局",
         "none": "无",
         "image": "图像",
         "gradient": "渐变"
       },
       "design": {
-        "title": "Spicy Lyrics 设计",
-        "description": "与 Spicy Lyrics 其他产品一致的深色薰衣草配色和 Geist 字体。它始终为深色，如需跟随系统的浅色或深色模式，请将其关闭。",
-        "accentNote": "Spicy Lyrics 设计自带薰衣草色强调色。如需使用其他颜色，请开启自定义强调色。",
-        "legacyDarkThemeNote": "开启 Spicy Lyrics 设计时此项无效。",
-        "fontNote": "Geist（来自 Spicy Lyrics 设计）"
+        "legacyDarkThemeNote": "开启 Spicy Lyrics 设计时此项无效。"
+      },
+      "effects": {
+        "title": "视觉效果",
+        "description": "“轻量”会关闭模糊、发光、对话框动画和预览的动态背景，让应用在这些效果渲染缓慢时依然流畅。它也会关闭玻璃模糊。",
+        "auto": "自动",
+        "full": "完整",
+        "lite": "轻量",
+        "autoLite": "正在使用“轻量”，因为 Linux 渲染这些效果较慢。",
+        "autoFull": "正在使用“完整”。"
       },
       "presets": {
         "missingBackground": "此预设的背景图像在此设备上不可用。当前图像被保留。",
-        "title": "外观预设",
-        "namePlaceholder": "主题名称...",
         "save": "保存当前",
-        "empty": "尚未保存预设。",
-        "active": "当前使用",
-        "load": "应用预设",
         "delete": "删除预设"
       },
-      "theme": "主题",
       "useCustomAccent": "自定义强调色",
-      "useCustomAccentDesc": "选择自己的强调色。",
-      "glass": "毛玻璃效果",
+      "useSystemAccent": "跟随系统强调色",
       "glassBlur": "毛玻璃强度",
       "glassBlurDesc": "调整毛玻璃元素的背景模糊效果。",
+      "glassNeedsBackground": "需要自定义背景",
+      "glassLite": "视觉效果为轻量时关闭",
+      "groups": {
+        "look": "外观",
+        "fineTune": "微调",
+        "fineTuneDesc": "为应用的每个部分设置颜色和尺寸",
+        "text": "文字",
+        "editor": "编辑器",
+        "playback": "播放",
+        "window": "窗口",
+        "resetFineTune": "重置微调",
+        "accent": "强调色",
+        "more": "更多"
+      },
+      "swatch": {
+        "default": "默认",
+        "hex": "十六进制颜色"
+      },
+      "fontPicker": {
+        "default": "默认",
+        "sans": "系统无衬线",
+        "serif": "系统衬线",
+        "mono": "系统等宽",
+        "search": "搜索或输入字体名称...",
+        "empty": "没有匹配的字体",
+        "useTyped": "使用“{name}”",
+        "removeImport": "移除导入的字体"
+      },
+      "looks": {
+        "classic": "经典",
+        "followsSystem": "跟随系统",
+        "custom": "自定义",
+        "yours": "我的",
+        "namePlaceholder": "名称",
+        "options": "{name} 的选项",
+        "applied": "已应用 {name}"
+      },
+      "accentNames": {
+        "red": "红色",
+        "orange": "橙色",
+        "amber": "琥珀色",
+        "grass": "绿色",
+        "teal": "青色",
+        "blue": "蓝色",
+        "indigo": "靛蓝色",
+        "violet": "紫罗兰色",
+        "pink": "粉色",
+        "gray": "灰色"
+      },
       "background": "背景",
-      "backgroundDesc": "在程序背后显示图片或渐变。",
-      "useCustomGradient": "自定义渐变颜色",
-      "useCustomGradientDesc": "从单一颜色生成渐变。",
-      "syncGradientToAccent": "将第一个颜色与强调色同步",
       "addGradientColor": "添加颜色",
+      "gradientPresets": "预设",
+      "gradientColors": "颜色",
+      "gradientColor": "颜色 {n}",
       "gradientType": "渐变类型",
       "type": {
         "linear": "线性",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "渐变不透明度",
       "gradientSize": "渐变缩放",
-      "gradientPositionSettings": "中心和角度",
       "gradientCenterX": "中心 X（水平）",
       "gradientCenterY": "中心 Y（垂直）",
       "gradientAngle": "角度",
       "font": "程序字体",
-      "currentFont": "当前字体",
-      "changeFont": "更改字体...",
       "advanced": {
         "resetToDefault": "重置为默认值",
-        "projectColors": "项目颜色",
         "primaryText": "主要文本颜色",
-        "primaryTextDesc": "覆盖整个应用的主要文本颜色。",
         "secondaryText": "辅助文本颜色",
-        "workspace": "工作区主题",
         "titlebarBackground": "标题栏背景",
-        "sidebarBackground": "侧边栏背景",
-        "activeItemHighlight": "当前项目高亮",
-        "menuHoverColor": "菜单悬停颜色",
-        "editor": "编辑器布局",
         "editorCanvas": "编辑器画布",
         "activeLineHighlight": "当前行高亮",
         "lineHoverEffect": "歌词行悬停效果",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "字卡片内边距（H）",
         "legacySpaceLabels": "旧版空格标签",
         "legacySpaceLabelsDesc": "显示“Space ×N”，而非紧凑的空格单元。",
-        "audioVisuals": "播放与视觉效果",
         "audioBarColor": "音频条颜色",
         "audioBarText": "音频栏文本",
         "waveformInactive": "未播放波形",
         "waveformProgress": "已播放波形",
-        "global": "全局设计系统",
         "legacyDarkTheme": "经典深色主题",
         "legacyDarkThemeDesc": "使用 Intonated Black 改版前较明亮的深色配色。",
-        "masterResetNote": "重置此页面上的所有高级自定义设置。",
-        "resetMaster": "重置所有高级设置",
         "scrollbarThumb": "滚动条滑块",
-        "dialogBackground": "对话框背景",
-        "dialogBorder": "对话框边框",
         "globalBorderRadius": "全局圆角",
         "globalBorderWidth": "全局边框宽度",
         "shadowIntensity": "阴影强度",
@@ -685,10 +834,8 @@
         "translationText": "译文文本",
         "geniusHeaderColor": "Genius 分段标题颜色"
       },
-      "secondaryDesc": "译文和元数据。",
       "layout": {
         "title": "应用布局",
-        "order": "元素顺序",
         "orderDesc": "拖动以调整元素顺序。某些位置可能受限。",
         "titlebar": "标题栏",
         "ribbonbar": "工具栏（功能区）",
@@ -696,7 +843,7 @@
         "audio": "音频控制"
       },
       "fontImportSuccess": "字体已导入",
-      "fontLibrary": "字体库",
+      "fontImportFailed": "无法导入该字体",
       "fontWeight": "字重",
       "weight": {
         "regular": "标准",
@@ -712,7 +859,6 @@
       "defaultFonts": "标准字体族",
       "systemFonts": "系统字体",
       "googleFonts": "Google Fonts 字体库",
-      "fontDialogDescription": "从标准字体、系统字体或 Google Fonts 字体库中选择字体。",
       "interfaceScale": "界面缩放",
       "interfaceScaleDesc": "选择缩放比例后应用。也可以使用 Ctrl/Cmd +、- 或 0。",
       "resetTitle": "重置主题",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, other {# 个已保存值}}",
         "keybindings": "{count, plural, other {# 个快捷键}}",
-        "assetsSet": "已设置自定义背景图",
         "assetsNone": "无自定义资源",
         "presetsCount": "{count, plural, other {# 个预设}}",
         "backgroundSet": "自定义背景",
@@ -783,9 +928,7 @@
       "exportTitle": "导出",
       "exportDesc": "将设置和数据保存到文件，以便日后恢复或迁移到其他设备。",
       "exportButton": "导出备份",
-      "previewToggle": "预览内容",
       "previewLoading": "正在加载预览...",
-      "previewEmpty": "未选择要预览的内容",
       "previewCategoryEmpty": "此类别中没有可导出的内容",
       "previewMore": "另有 {count} 项",
       "previewTotal": "预计总大小",
@@ -806,7 +949,8 @@
       "palette": "调色板",
       "paletteCustom": "自定义",
       "gradientEditorDesc": "位置 0.0 对应最轻的声音，1.0 对应最响的声音。较高位置使用更亮的颜色通常更易辨认。",
-      "addStop": "添加色标"
+      "addStop": "添加色标",
+      "stopPosition": "色标位置"
     },
     "preview": {
       "vsync": "流畅预览（每帧更新）"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "在每个字上显示罗马音输入框。",
       "showTimestampsDesc": "在每个字上显示开始和结束时间。",
       "highlightActiveWordDesc": "高亮当前正在播放的字。",
-      "enableGlowAnimationDesc": "字播放时以发光效果逐渐填充。",
       "showPerWordRomanizationDesc": "在每个字下方显示其罗马音。",
       "previewPanelDesc": "在字列表旁显示实时歌词预览。",
       "bgLyricSyncDesc": "打轴时 G 和 H 如何处理背景人声行。",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "在预览中显示译文行。",
       "previewShowRomanDesc": "在预览中显示罗马音。",
       "simpleLyricsDesc": "模拟 Spicy Lyrics 的 Simple Lyrics 模式，单词动画更平缓。",
-      "forceLineRenderingDesc": "在 Spicy 预览中将所有行显示为逐行同步，不使用逐字时间。",
       "instantFadeDesc": "字结束后立即取消高亮，而非缓慢淡出。",
       "timingOverviewAutoScrollDesc": "让时间轴概览始终滚动到播放位置。",
       "vsyncDesc": "每帧更新 Standard 和 Toxi 预览，而不是每秒约 30 次。更流畅，但占用更多 CPU。",
       "showFpsDesc": "在预览上显示帧率计数器。",
-      "syncLevelDesc": "字：逐字打轴。行：为整行打轴，并均匀分配字时间，生成粗略时间轴，再到频谱图中微调。",
       "previewModeDesc": "选择预览标签页显示哪种预览。",
       "spicyBackgroundDesc": "Spicy 预览背后显示的内容。",
-      "fadeWidthDesc": "Standard 和 Toxi 预览中字高亮填充边缘的柔和程度。"
+      "fadeWidthDesc": "Standard 和 Toxi 预览中字高亮填充边缘的柔和程度。",
+      "spicyPreviewOffset": "Spicy 预览偏移",
+      "spicyPreviewOffsetDesc": "Spicy 预览比声音提前的毫秒数。Spicy Lyrics 扩展大约提前 100 毫秒，设为 100 即可让预览与其一致。"
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "按时间顺序",
     "orderTextual": "按文本顺序"
   },
+  "joinSplitWords": {
+    "label": "合并拆分的单词",
+    "description": "当单词各部分的时间分布均匀时，将分段演唱的单词显示为一个词，与 Spicy Lyrics 的 Join Split Words 设置相同。"
+  },
   "topBar": {
     "modeBtns": {
       "edit": "编辑",
@@ -869,6 +1016,7 @@
       "previewDesc": "按听众看到的样子播放歌词。"
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "撤销",
       "redo": "重做",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "复制 TTML 到剪贴板",
       "file": "文件",
       "helpDoc": "TTML 指南",
+      "reportProblem": "报告问题...",
+      "suggestSomething": "提出建议...",
       "help": "帮助",
       "segmentationTools": "分词工具",
       "autoSegment": "自动分词…",
       "advancedSegment": "高级分词...",
       "learnedSplits": "已学习的拆分…",
       "syncLineTimestamps": "将行时间与字时间对齐",
-      "ttmlChecklist": "TTML 检查清单",
+      "ttmlChecklist": "待打轴歌曲",
       "tool": "工具",
       "importLyric": {
         "import": "导入歌词..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "按鼠标位置打轴",
       "changelog": "更新日志与更新",
-      "projects": "项目"
+      "projects": "项目",
+      "keyboardShortcuts": "键盘快捷键"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "{count, plural, other {删除 # 个字}}",
     "bgLyric": "背景人声行",
     "duetLyric": "对唱行",
+    "lineRole": "行角色",
     "moveLineToPlayhead": "将行移至播放指针",
     "copyTimingsTo": "复制时间到…",
     "cancelCopyTimings": "取消复制时间",
@@ -977,8 +1129,7 @@
     "splitWord": "拆分字…",
     "autoSegmentWords": "{count, plural, other {自动拆分 # 个字}}",
     "autoSegmentWordsNothing": "所选单词中没有可拆分的内容。",
-    "noSyllablesFound": "未找到可拆分的音节。",
-    "splitIntoSyllables": "按音节拆分（罗马音）",
+    "replace": "替换",
     "replaceWord": "替换字…",
     "replaceRomanization": "替换罗马音…",
     "combineWords": "合并字",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "搜索设置",
     "clearSearch": "清除搜索",
-    "noSearchResults": "没有匹配的类别",
+    "matchCount": "匹配的设置：{count}",
+    "noResults": "没有与“{query}”匹配的设置",
+    "noResultsDesc": "换个词试试，或清除搜索。",
     "title": "偏好设置",
     "common": {
       "latencyTest": "音频/输入延迟测试"
     },
     "keybindings": {
+      "clearWordTiming": "打轴 - 清除单词/音节时间戳",
+      "sectionRename": "分段 - 重命名",
+      "sectionStartHere": "分段 - 从此处开始分段",
+      "sectionApplyTimings": "分段 - 应用来自以下分段的时间...",
+      "sectionSnapToPlayhead": "分段 - 吸附到播放指针",
+      "sectionMergePrevious": "分段 - 与上一分段合并",
+      "sectionRemove": "分段 - 删除标题（保留歌词）",
       "newFile": "新建文件",
       "openFile": "打开文件",
       "saveFile": "保存文件",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "重做（备用快捷键）",
       "selectAll": "全选",
       "unselectAll": "取消全选",
+      "findInLyrics": "在歌词中查找",
+      "replaceInLyrics": "在歌词中替换",
       "deleteSelection": "删除选择项",
       "autoSegment": "快速自动分词",
       "autoSegmentDialog": "自动分词…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "打轴 - 移至上一个字并播放",
       "moveNextWordAndPlay": "打轴 - 移至下一个字并播放",
       "syncStart": "打轴 - 开始",
-      "syncNext": "打轴 - 下一个",
+      "syncNext": "打轴 - 结束当前词并开始下一个",
       "syncEnd": "打轴 - 结束",
       "toggleWordHighlight": "打轴 - 切换当前字高亮",
       "urbanDictionary": "编辑 - 在 Urban Dictionary 中查找",
       "urbanDictionarySync": "打轴 - 在 Urban Dictionary 中查找",
       "moveFirstWordAndPlay": "打轴 - 移至首字并播放",
       "moveLastWordAndPlay": "打轴 - 移至末字并播放",
+      "nudgeEarlier": "打轴 - 开始时间微调提前",
+      "nudgeLater": "打轴 - 开始时间微调延后",
+      "nudgeEndEarlier": "打轴 - 结束时间微调提前",
+      "nudgeEndLater": "打轴 - 结束时间微调延后",
       "playPause": "播放 - 播放/暂停",
-      "seekForward": "播放 - 快进 5 秒",
-      "seekBackward": "播放 - 快退 5 秒",
+      "seekForward": "播放 - 快进",
+      "seekBackward": "播放 - 快退",
       "volumeUp": "播放 - 增大音量",
       "volumeDown": "播放 - 减小音量",
       "playbackRateUp": "播放 - 加快速度",
       "playbackRateDown": "播放 - 降低速度",
       "playbackRateReset": "播放 - 重置速度",
       "duplicatePaste": "编辑 - 在播放指针处复制",
-      "auditionSelectionBefore": "频谱图 - 试听选区（含前 0.5 秒）",
-      "auditionSelection": "频谱图 - 试听选区",
-      "auditionSelectionAfter": "频谱图 - 试听选区（含后 0.5 秒）",
+      "auditionSelectionBefore": "试听选区（含前 0.5 秒）",
+      "auditionSelection": "试听选区",
+      "auditionSelectionAfter": "试听选区（含后 0.5 秒）",
       "cancelTimelineEditing": "频谱图 - 取消时间线编辑",
+      "exportTtml": "导出歌词：TTML",
+      "exportLrc": "导出歌词：LRC",
+      "exportEslrc": "导出歌词：ESLRC",
+      "exportQrc": "导出歌词：QRC",
+      "exportYrc": "导出歌词：YRC",
+      "exportLys": "导出歌词：Lyricify Syllable",
+      "exportAss": "导出歌词：ASS 字幕",
+      "newLyricLine": "新建歌词行",
+      "advancedRibbonControls": "高级功能区控件",
       "resetDefault": "重置为默认值",
       "clear": "清除",
       "unbound": "未设置",
@@ -1051,33 +1226,69 @@
         "View": "视图",
         "Sync": "打轴",
         "Audio": "音频",
-        "Spectrogram": "频谱图"
+        "Spectrogram": "频谱图",
+        "Tools": "工具",
+        "Help": "帮助",
+        "Preview": "预览"
       },
-      "autoSegmentOptions": "自动分词",
-      "autoSegmentDoublePress": "需要按两次",
-      "autoSegmentDoublePressDesc": "只有快速连按两次快捷键才执行快速自动分词。"
+      "showAll": "显示没有按键的操作"
     },
     "tab": {
       "common": "通用",
       "appearance": "外观",
-      "audio": "音频",
-      "keybindings": "快捷键",
-      "spectrogram": "频谱图",
+      "editing": "编辑",
+      "syncing": "打轴",
+      "preview": "预览",
+      "audioSpectrogram": "音频与频谱图",
+      "importFiles": "导入与文件",
       "backup": "备份",
-      "editor": "编辑与打轴",
-      "files": "文件与存储"
-    },
-    "page": {
-      "generalDesc": "语言、隐私及应用全局行为。",
-      "editorDesc": "时间输入、打轴行为与视觉提示。",
-      "filesDesc": "导入清理、自动保存历史与可移植备份。",
-      "audioDesc": "播放、均衡器和频谱图显示。"
+      "keybindings": "快捷键",
+      "changelog": "更新日志"
     }
+  },
+  "keyboardView": {
+    "title": "键盘",
+    "search": "搜索操作",
+    "searchResults": "{count, plural, =0 {没有匹配的操作} other {# 个操作匹配}}",
+    "layout": "键盘布局",
+    "layoutAuto": "自动",
+    "layoutDetected": "已检测：{layout}",
+    "layoutUnavailable": "此处无法检测布局，因此显示 QWERTY",
+    "layerHint": "点击 Shift 等修饰键，查看使用它的快捷键。",
+    "category": {
+      "sync": "打轴",
+      "edit": "编辑",
+      "playback": "播放",
+      "navigation": "导航"
+    },
+    "free": "空闲",
+    "keyFree": "{key}：空闲",
+    "keyActions": "{key}：{actions}",
+    "modifierLayer": "显示含 {key} 的快捷键",
+    "freeKey": "还没有操作使用 {key}。",
+    "assignLabel": "操作",
+    "assignPlaceholder": "选择一个操作...",
+    "assign": "添加到 {key}",
+    "changeKey": "更改按键",
+    "addKey": "添加第二按键",
+    "removeKey": "移除 {key}",
+    "duplicateKey": "此按键已设置给该操作。",
+    "doublePress": "按两次才执行",
+    "doublePressDesc": "只有快速连按两次按键才执行。",
+    "seekStep": "跳转幅度",
+    "seekStepDesc": "每次按键跳转的时长。按住按键可持续跳转。",
+    "seekStepUnit": "秒",
+    "nudgeStep": "微调步长",
+    "nudgeStepDesc": "每次按键移动所选字的开始或结束时间，编辑模式下移动所选行。按住 Shift 移动 10 倍，按住 Alt 移动 1 毫秒。",
+    "nudgeStepUnit": "毫秒",
+    "otherLayers": "此按键上的其他快捷键",
+    "closePanel": "关闭"
   },
   "autoSegmentApplied": "已使用 {engine} 自动分词",
   "error": {
     "unsupportedFileFormat": "不支持的文件格式: {ext}",
     "openFileFailed": "打开文件失败",
+    "noLyricsInFile": "在 {name} 中未找到歌词",
     "linkedProjectInvalidPath": "无法链接所选文件。选择本地驱动器上的 .ttml 文件和音频文件。不支持网络共享。",
     "linkedProjectBackupFailed": "无法备份原始 TTML 文件，因此未被覆盖",
     "linkedProjectNoBackup": "找不到该项目的备份",
@@ -1130,11 +1341,23 @@
     "volume": "音量",
     "playbackRate": "播放速度",
     "preservesPitch": "保持音高",
-    "clickToLoadMusic": "点击音乐图标加载音频",
+    "audioMenu": "音频与播放",
+    "loadedAudio": "已加载的音频",
+    "replaceAudio": "替换",
+    "resetSpeed": "重置为 1×",
     "playPause": "播放 / 暂停音乐",
     "expandSpectrogram": "展开 / 收起频谱图"
   },
   "latencyTestDialog": {
+    "invalidOffset": "请输入整数毫秒的偏移值",
+    "precision": "平均绝对误差：{error} ms（{count} 次按键）",
+    "recommendationProgress": "至少按键 20 次以获取建议（{count}/20）",
+    "recommendedOffset": "建议打轴偏移：{offset} ms",
+    "tryRecommendation": "试用建议偏移",
+    "trialOffsetHint": "保存偏移前，更改仅在此对话框中生效",
+    "saveOffset": "保存偏移",
+    "useOffset": "使用打轴偏移",
+    "offsetNotice": "结果包含您设置的 {offset} ms 打轴偏移。",
     "title": "延迟测试",
     "latencyDisplay": {
       "fastest": "最快",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "获取词曲作者失败",
-      "noSongwriters": "未记录此歌曲的词曲作者信息",
-      "findingRealName": "正在查找 {name} 的真实姓名 ({current}/{total})...",
-      "success": "成功从 Genius 获取词曲作者",
       "setupTitle": "Genius 访问令牌",
       "setupDesc": "要获取词曲作者，请添加 Genius 访问令牌（Genius 将其称为 Client Access Token）。你可以前往",
       "setupDescEnd": " 开发者门户创建。",
       "keyPlaceholder": "粘贴 Genius 访问令牌",
-      "button": "从 Genius 获取词曲作者",
-      "tryFindRealNames": "查找真实（法定）姓名",
       "searchError": "搜索失败: {error}",
       "fetchError": "无法获取歌词: {error}",
       "noLyricsError": "没有可导入的歌词。",
       "howToGetKey": "如何获取 Genius 访问令牌"
     },
-    "openLink": "打开链接",
-    "duplicateMsg": "发现重复的元数据值",
-    "addValue": "添加",
     "builtinOptions": {
       "musicName": "歌曲名称",
       "artists": "歌手",
-      "artistsInvalidMsg": "每位歌手单独添加一项，不要用逗号或斜杠分隔姓名。若这些符号本就属于歌手姓名，可忽略此提示。",
-      "songwriter": "词曲作者",
-      "songwriterInvalidMsg": "每位词曲作者单独添加一项，不要用逗号或斜杠分隔姓名。",
       "album": "专辑",
       "coverArt": "封面图片 URL"
     },
-    "title": "元数据",
-    "key": "键",
-    "value": "值",
-    "empty": "无元数据",
+    "title": "编辑元数据",
+    "description": "保存在 TTML 文件中的歌曲信息。",
+    "songwriters": "词曲作者",
+    "songwritersReady": "已满足 Spicy Lyrics 要求",
+    "songwritersNeeded": "Spicy Lyrics 需要此项",
+    "addName": "添加名字...",
+    "artistsHint": "按流媒体平台上的署名填写。每位歌手一个名字。",
+    "songDetails": "歌曲信息（可选）",
+    "songDetailsHint": "用于文件名、项目列表和 Discord 状态。Spicy Lyrics 不需要这些信息。",
+    "otherFields": "{count, plural, =0 {自定义字段} other {自定义字段（#）}}",
+    "otherFieldsHint": "保存在文件中的额外值。Spicy Lyrics 不使用它们，大多数歌曲都不需要。",
+    "addValue": "添加值...",
+    "removeField": "移除 {key}",
     "addKeyValue": "添加字段",
-    "customKey": "自定义字段",
-    "addPresets": "添加所有标准字段",
-    "clear": "清除"
+    "customKey": "字段名",
+    "clear": "全部清空...",
+    "clearTitle": "清空所有元数据？",
+    "clearDescription": "这会清空所有字段，包括词曲作者和其他字段。",
+    "clearConfirm": "全部清空",
+    "done": "完成"
+  },
+  "nameList": {
+    "editName": "编辑 {name}",
+    "removeName": "移除 {name}",
+    "looksLikeSeveral": "{count, plural, other {这看起来是 # 个名字写在了一起。}}",
+    "split": "{count, plural, other {拆分为 # 个名字}}"
+  },
+  "songwriterFinder": {
+    "open": "查找词曲作者",
+    "title": "查找词曲作者",
+    "description": "在 Genius 和 MusicBrainz 上查找这首歌的创作者信息。",
+    "tokenWhy": "添加令牌后也会查询 Genius。MusicBrainz 无需令牌。",
+    "addToken": "添加 Genius 令牌",
+    "songTitle": "歌曲名",
+    "artist": "歌手",
+    "pickSong": "选择你正在同步的歌曲。",
+    "startTitle": "搜索歌曲",
+    "startHint": "输入歌曲名和歌手，查看是谁写的。",
+    "noSongs": "未找到歌曲",
+    "noSongsHint": "检查拼写，或只用歌曲名搜索。",
+    "notThisSong": "不是这首歌？",
+    "lookingUp": "正在查找词曲作者...",
+    "foundOn": "来源：{sources}。",
+    "and": "和",
+    "sourceEmpty": "{source} 没有这首歌的创作者信息。",
+    "sourceFailed": "{source} 没有响应。",
+    "checkNames": "添加前请核对名字。",
+    "noCredits": "未找到词曲作者",
+    "manualGuide": "手动查找",
+    "alreadyAdded": "已添加",
+    "creditedAs": "署名为 {name}。",
+    "legalName": "真名：{name}。",
+    "useCredited": "使用署名",
+    "useLegal": "使用真名",
+    "oneSource": "只有一个来源列出了这个名字。",
+    "add": "{count, plural, =0 {添加词曲作者} other {添加 # 位词曲作者}}",
+    "added": "{count, plural, other {已添加 # 位词曲作者}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "打开词曲作者指南"
   },
   "lrclib": {
     "placeholder": "歌曲名称和歌手…",
-    "notFound": "未找到结果，请尝试不同的关键词",
-    "noResult": "输入歌曲或歌手进行搜索",
     "matchesAudio": "与音频匹配"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "从此处开始应用 {total} 组时间中的 {applied} 组",
     "timingsApplied": "{count, plural, other {已为 # 行应用时间。}}",
     "partialTimingCopy": "到歌词结尾只能容纳 {total} 组源时间中的 {applied} 组。",
+    "timingCopyOriginalTimes": "上方没有已打轴的行，因此复制的行保留了原来的时间。",
     "wordTimingMismatch": "{count, plural, other {# 行的字数不同，因此只复制了对应位置的字时间。}}",
     "insertLine": "在此处插入新行",
     "insertWord": "在此处插入字…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "将输入的行拆分为单词",
+    "splitTypedLinesDesc": "在行中输入的文本会在空格和连字符处拆分为单词，并应用已学习的拆分。",
+    "scrollMemoryTitle": "记住编辑模式位置",
+    "scrollMemoryDesc": "重新打开项目时回到上次在编辑模式中所在的行。",
+    "swapDuetAll": "互换主唱行与对唱行",
+    "swapDuetSelected": "互换主唱与对唱"
+  },
   "lyricWordView": {
     "empty": "空白",
-    "spaceCount": "空格 ×{count}",
-    "removeWord": "删除重复字",
-    "editingWordTitle": "编辑字",
-    "editingWordDesc": "编辑单词或应用建议的快速修复。",
-    "correctedWordPlaceholder": "输入更正的单词",
-    "noSuggestions": "无建议"
+    "spaceCount": "空格 ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "{count, plural, other {为选中的 # 行分类}}",
-    "categorizeTitle": "为选中行分类",
-    "categorize": "分类",
     "expand": "展开分段",
     "collapse": "收起分段",
-    "editTitle": "编辑分段",
-    "vocalist": "演唱者 / 角色",
-    "notes": "备注",
-    "manage": "管理分段",
-    "goPrevious": "转到上一分段",
-    "goNext": "转到下一分段",
-    "editMetadata": "编辑元数据",
-    "split": "在选中行处拆分",
     "mergePrevious": "与上一分段合并",
-    "mergeNext": "与下一分段合并",
-    "moveUp": "向上移动",
-    "moveDown": "下移",
-    "linkPrevious": "链接到上一个 {category}",
-    "unlinkRepeat": "解除重复分段链接",
-    "removeHeader": "删除标题（保留歌词）",
-    "addToPrevious": "将未分配行添加到上一分段",
-    "addToNext": "将未分配行添加到下一分段",
-    "section": "分段"
+    "removeHeader": "删除标题（保留歌词）"
+  },
+  "sectionEditing": {
+    "menu": "分段操作",
+    "startHere": "从此处开始分段",
+    "noSection": "无分段",
+    "rename": "重命名",
+    "renameHint": "重命名或更改类型",
+    "label": "分段名称",
+    "type": "分段类型",
+    "snapToPlayhead": "吸附到播放指针",
+    "applyTimings": "应用来自以下分段的时间...",
+    "applyTitle": "将时间应用到 {name}",
+    "applyDesc": "匹配的单词会使用你所选分段的时间，其余单词保留原有时间。",
+    "source": "复制自",
+    "similarity": "匹配度 {percent}%",
+    "showMore": "{count, plural, other {再显示 # 个分段}}",
+    "noSources": "其他分段都还没有时间。请先同步其中一个。",
+    "anchor": "起点位置",
+    "anchorSection": "分段开始（{time}）",
+    "anchorPlayhead": "播放指针（{time}）",
+    "anchorPlayheadOnly": "将从播放指针开始（{time}）。此分段还没有时间。",
+    "refineNote": "复制的时间只是起点。请播放该分段并修正不准的地方。",
+    "apply": "应用",
+    "applied": "已将时间复制到 {total} 行中的 {copied} 行。{untimed, plural, =0 {所有词语均有时间。} other {有 # 个词语未获得时间。}}",
+    "nothingMatched": "此分段中没有与该分段匹配的行，因此未复制任何内容。"
+  },
+  "sectionCategories": {
+    "intro": "前奏",
+    "verse": "主歌",
+    "pre-chorus": "预副歌",
+    "chorus": "副歌",
+    "post-chorus": "后副歌",
+    "refrain": "叠句",
+    "hook": "记忆点",
+    "bridge": "桥段",
+    "break": "间断",
+    "interlude": "间奏",
+    "instrumental": "器乐段",
+    "solo": "独奏",
+    "spoken": "念白",
+    "skit": "短剧",
+    "sample": "采样",
+    "outro": "尾奏",
+    "other": "其他"
   },
   "touchSyncPanel": {
     "prevWord": "上一个字",
@@ -1265,12 +1555,63 @@
     "applyToAll": "替换所有相同的字",
     "caseSensitive": "区分大小写"
   },
+  "replaceWordCombinationDialog": {
+    "title": "替换单词组合",
+    "description": "点击单词即可编辑文本，时间保持不变。",
+    "word": "单词 {index}",
+    "reorderWord": "移动单词 {index}",
+    "reorderHint": "拖动手柄以调整顺序，或聚焦单词后按 Alt+左/右方向键。",
+    "position": "第 {index} 个，共 {count} 个",
+    "applyToAll": "替换所有匹配的组合",
+    "adjacentOnly": "请选择同一行内相邻的单词或音节来替换组合。"
+  },
   "replaceRomanizationDialog": {
     "title": "替换罗马音",
     "description": "新罗马音：",
     "placeholder": "新罗马音",
     "applyToAll": "应用到所有相同的字",
     "caseSensitive": "区分大小写"
+  },
+  "romanizationPanel": {
+    "title": "罗马音",
+    "description": "开启罗马音后，Spicy Lyrics 会用每个词的罗马音代替歌词显示。",
+    "open": "罗马音...",
+    "ribbonButton": "罗马音...",
+    "tooltip": "为整首歌或所选行填写罗马音，可自动填写，也可从罗马音歌词页面填写。",
+    "coverage": "已为 {total} 行中的 {romanized} 行填写罗马音",
+    "coverageLabel": "已填写罗马音的行",
+    "empty": "没有需要罗马音的内容。罗马音适用于日语、中文、粤语、韩语、西里尔字母和希腊语歌词。",
+    "source": "来源",
+    "sourceAuto": "自动",
+    "sourceAutoDetail": "在本设备上",
+    "sourcePaste": "从歌词页面",
+    "sourcePasteDetail": "Genius 或其他罗马音页面",
+    "language": "语言",
+    "languageCyrillic": "西里尔字母（俄语、乌克兰语等）",
+    "languageGreek": "希腊语",
+    "detected": "检测结果：{language}。其他文字的行仍按自己的文字处理。",
+    "options": "选项",
+    "optionsSummary": "{language}，{lines}",
+    "scope": "行",
+    "scopeSong": "整首歌",
+    "scopeSelection": "{count, plural, other {所选的 # 行}}",
+    "pastePlaceholder": "或粘贴罗马音歌词页面。它的换行不必与你的一致，[段落] 标题有助于对齐，(括号) 中的内容会进入背景行。",
+    "pasteLabel": "罗马音歌词页面",
+    "geniusTitle": "歌曲名",
+    "geniusFind": "在 Genius 上查找",
+    "geniusNone": "未找到罗马音页面。请尝试 Genius 上的写法。",
+    "geniusFailed": "Genius 没有响应：{message}",
+    "existing": "{count, plural, other {# 个词已有罗马音}}",
+    "keepExisting": "保留",
+    "replace": "全部替换",
+    "pageMismatch": "此页面与歌词不匹配。请确认是同一首歌。",
+    "check": "部分词是推测的。请检查第 {lines} 行。",
+    "run": "{count, plural, other {为 # 行填写罗马音}}",
+    "runPaste": "从页面填写罗马音",
+    "loadingDictionary": "正在加载日语词典，第一次需要一点时间。",
+    "done": "{count, plural, other {已为 # 行填写罗马音。}}",
+    "nothingChanged": "没有变化：这些行已有罗马音。",
+    "failed": "罗马音加载失败。请检查网络连接后重试。"
   },
   "timeShiftDialog": {
     "title": "时间平移",
@@ -1324,7 +1665,9 @@
     "notFound": "未找到结果。请尝试不同的关键词。",
     "noResult": "输入歌曲名称或歌手以开始。",
     "howToGetKey": "如何获取 Genius 访问令牌",
-    "changeKey": "更换访问令牌"
+    "changeKey": "更换访问令牌",
+    "lyricsBlocked": "Genius 拦截了此歌词请求，可能是 Cloudflare 验证所致。请稍后重试，或从歌曲页面复制歌词。",
+    "openOnGenius": "在 Genius 上打开"
   },
   "textImportDialog": {
     "processLyrics": "处理歌词",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "背景人声行前缀",
     "duetLyricPrefix": "对唱行前缀"
   },
+  "joinedBackground": {
+    "title": "检查合并的和声",
+    "description": "{count, plural, other {有 # 行的词语之间夹着和声。}}这些和声已合并为一行背景歌词，第一段之后的每段都改成了小写开头。请修正人名、大小写和多余的逗号。末尾括号里的内容会成为背景歌词行。",
+    "keep": "保留处理结果",
+    "apply": "应用修改"
+  },
   "sectionImportReview": {
     "title": "检查识别出的分段",
     "lineCount": "{count, plural, other {# 行歌词}}"
   },
   "globalDragOverlay": {
     "title": "松开以加载"
+  },
+  "sessionRestore": {
+    "title": "从上次中断的地方继续？",
+    "note": "上次自动保存的歌词仍然保留：{name}。",
+    "restore": "恢复",
+    "dismiss": "重新开始",
+    "always": "始终自动恢复",
+    "audioNamed": "歌词已恢复。请重新加载 {name} 以继续同步。",
+    "audio": "歌词已恢复。请重新加载音频以继续同步。",
+    "chooseAudio": "选择音频",
+    "later": "稍后",
+    "auto": "已恢复上次未保存的工作。"
   },
   "historyRestoreDialog": {
     "loadError": "加载历史记录失败",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "旧版快照",
     "untitledProjectName": "未命名项目"
+  },
+  "didYouKnow": {
+    "title": "小提示",
+    "repeatedSection": "重复的歌词行可以沿用之前的时间轴。选中之前的歌词行，把播放指针移到重复开始的位置，然后使用“在播放指针处复制”。",
+    "splitInTimeMode": "无需离开打轴模式也能拆分单词：按住 {modifier} 并双击该单词。",
+    "turnOff": "不再显示提示",
+    "setting": "显示提示",
+    "settingDesc": "当你手动完成某件有更快捷方式的操作时，显示一条简短提示。每条提示只显示一次。"
   },
   "time": {
     "daysAgo": "{count, plural, other {# 天前}}",
@@ -1466,12 +1835,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML 检查清单",
+    "title": "待打轴歌曲",
     "description": "记录以后想打轴的歌曲和想法。",
     "songPlaceholder": "歌曲名称 *",
     "artistPlaceholder": "歌手（可选）",
     "notesPlaceholder": "备注、版本、来源或打轴想法（可选）",
-    "add": "添加到清单",
+    "add": "添加歌曲",
     "save": "保存",
     "cancel": "取消",
     "empty": "尚无待制作的 TTML。趁还记得，先添加下一首歌吧。",
@@ -1480,14 +1849,19 @@
     "hideCompleted": "隐藏已完成项目",
     "markDone": "完成",
     "reopen": "重新打开",
-    "edit": "编辑清单项目",
-    "delete": "删除清单项目"
+    "edit": "编辑歌曲",
+    "delete": "删除歌曲"
   },
   "autoSegmentDialog": {
     "title": "自动分词",
     "description": "为所有歌词行选择分音节引擎。",
     "suggested": "根据歌词建议：",
-    "applyAll": "应用到所有行"
+    "applyAll": "应用到所有行",
+    "japanese": "日语",
+    "japaneseSound": "按读音",
+    "japaneseWords": "按词",
+    "japaneseSoundDesc": "按唱出的读音每音一段：koo|hii、is|sho。",
+    "japaneseWordsDesc": "按整词拆分，与处理歌词相同：君|の|名前|を。之后再按读音拆分。"
   },
   "suggestedSplits": {
     "title": "拆分建议",
@@ -1495,18 +1869,44 @@
     "apply": "应用建议",
     "noSuggestions": "没有适用于此内容的自动拆分建议。"
   },
+  "changelogScreen": {
+    "viewLabel": "显示",
+    "viewAll": "全部",
+    "viewHighlights": "亮点",
+    "highlights": "亮点",
+    "latest": "最新",
+    "sectionNew": "新增",
+    "sectionChanged": "变更",
+    "sectionFixed": "修复",
+    "empty": "没有可显示的版本。",
+    "versions": "版本",
+    "earlier": "更早"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "用于制作 Apple Music 风格逐字歌词的 TTML 编辑与打轴工具",
+    "description": "为 Spicy Lyrics 编写并逐字同步歌词",
     "maintainers": "维护者与贡献者",
-    "maintainersDesc": "本项目由以下人员维护和开发：",
     "forkMaintainer": "维护者与贡献者",
     "visitWebsite": "访问网站",
     "credits": "致谢与第三方声明",
+    "creditsShow": "显示详情",
+    "creditsHide": "隐藏详情",
     "creditsIntro": "该项目包括改编自以下开源项目的工作。",
+    "creditRoles": {
+      "spicyLyrics": "歌词渲染器与字体，作者 Spikerko 及贡献者",
+      "fork": "本工具所基于的编辑器",
+      "prosodic": "音节拆分引擎与词典",
+      "spring": "弹簧动画算法，作者 Fraktality",
+      "kuromoji": "读取日语文本以进行罗马字转换",
+      "ipadic": "kuromoji 使用的日语词典",
+      "kuroshiro": "用拉丁字母书写日语的规则",
+      "jyutping": "粤语罗马字"
+    },
     "community": "社区与贡献",
     "communityDesc": "通过贡献代码、报告问题或提供翻译来帮助我们改进该工具。",
     "github": "在 GitHub 上点星",
+    "buildDetails": "构建信息",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "构建日期：{date}",
     "gitCommit": "Git 提交：{commit}",
     "platform": "平台：{platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "打开 {name} 的 GitHub 主页",
     "unknown": "未知"
   },
+  "reportDialog": {
+    "problemTitle": "报告问题",
+    "suggestionTitle": "提出建议",
+    "kind": "发送内容",
+    "problem": "问题",
+    "suggestion": "建议",
+    "problemIntro": "在 GitHub 上打开一个已填好这些信息的错误报告。请在那里描述你做了什么以及出了什么问题。",
+    "suggestionIntro": "在 GitHub 上打开一个已填好这些信息的功能请求。请在那里描述你想要什么。",
+    "details": "应用信息",
+    "collecting": "正在收集信息...",
+    "hidden": "密钥、令牌、链接参数和你的用户文件夹名称已隐藏。",
+    "discordHint": "没有 GitHub 账号？复制这些信息，发到 Spicy Lyrics Discord 的 #ttml-tool 论坛。",
+    "openForum": "打开论坛",
+    "copy": "复制信息",
+    "copied": "已复制",
+    "copyFailed": "无法复制。请选中信息后手动复制。",
+    "tooLong": "最近的错误放不进链接，所有信息已复制到剪贴板。请粘贴到报告中。",
+    "openGitHub": "在 GitHub 上打开"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "分轨显示",
+    "settingDesc": "将背景人声行显示在主歌词行下方的独立轨道中。轨道仅用于查看：请在编辑模式中更改行的角色。",
+    "menu": "轨道",
+    "visibleLanes": "显示轨道",
+    "duetLane": "对唱单独分轨",
+    "lane": {
+      "main": "主唱",
+      "duet": "对唱",
+      "bg": "背景人声"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "行尾与最后一个词的结尾。按住 Alt 拖动只移动其中一个。",
+    "wordEndHandle": "最后一个词的结尾",
+    "lineEndHandle": "行尾"
+  },
   "spectrogram": {
     "invalidEndTime": "不能选择此结束时间",
     "noAudioLoaded": "加载音频文件以显示频谱图",
@@ -1525,13 +1961,29 @@
     "settings": "频谱图设置",
     "fftSize": "FFT 尺寸",
     "resolution": "FFT 分辨率",
-    "fftSizeOption": {
-      "512": "512（最快）",
-      "1024": "1024（均衡）",
-      "2048": "2048（更多频率细节）",
-      "4096": "4096（最多细节）"
+    "height": "显示高度",
+    "frequencyScale": "频率刻度",
+    "scale": {
+      "linear": "线性",
+      "log": "对数",
+      "mel": "梅尔"
     },
-    "height": "显示高度"
+    "topFrequency": "最高频率",
+    "top": {
+      "full": "完整",
+      "voice": "人声"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "跟随播放头",
+    "shortcut": "频谱图 - 开关跟随播放头",
+    "setting": "跟随播放头",
+    "settingDesc": "滚动频谱图，让播放头保持在视野内。滚动或拖动会暂停跟随，直到你按下播放或停一会儿。",
+    "style": "跟随方式",
+    "page": "翻页",
+    "pageDesc": "播放头离开视野时向前跳转。",
+    "continuous": "连续",
+    "continuousDesc": "随播放头滚动并让它保持居中。"
   },
   "export": {
     "recoveryUntimed": "此恢复导出包含未打轴的歌词。提交前请检查时间轴。",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "TTML Tool 有了新地址",
-      "description": "请现在把你的项目和设置迁移过去。此地址很快将开始重定向，而浏览器数据无法随重定向迁移。",
-      "counts": "在此地址找到 {projects, plural, other {# 个项目}} 和 {settings, plural, other {# 项设置}}。",
       "backup": "下载备份",
-      "later": "稍后",
-      "move": "迁移我的数据"
+      "later": "稍后"
+    },
+    "transfer": {
+      "counts": "{projects, plural, other {# 个项目}}，{settings, plural, other {# 项设置}}，{shortcuts, plural, other {# 个快捷键}}",
+      "includesToken": "包括你的 Genius 令牌",
+      "includesAppearance": "包括你的背景、预设和字体",
+      "ready": "已准备好复制你的数据。",
+      "readFailed": "无法读取此网站上的数据。",
+      "popupBlocked": "浏览器阻止了新窗口。请允许弹出窗口后重试，或下载备份。",
+      "waiting": "正在等待另一个网站打开...",
+      "preparing": "正在准备你的数据...",
+      "finishThere": "请在新窗口中检查并完成。",
+      "done": "已复制。你在此网站上的数据没有变化。",
+      "timedOut": "另一个网站没有及时响应。你在此网站上的数据没有变化。请重试。",
+      "stopped": "复制完成前另一个窗口已关闭。你在此网站上的数据没有变化。",
+      "failed": "复制失败。你在此网站上的数据没有变化。",
+      "sendTitle": "将你的数据复制到 {address}",
+      "checking": "正在检查你的数据...",
+      "copyNote": "这是一次性复制，不是同步。之后所做的更改只保留在你进行更改的网站上。",
+      "private": "你的数据直接在两个浏览器窗口之间传输，绝不会上传。",
+      "copy": "复制我的数据",
+      "connecting": "正在连接另一个网站...",
+      "copyName": "{name}（副本）",
+      "opening": "已复制。正在打开 TTML Tool...",
+      "applyFailed": "无法在此保存复制的数据。另一个网站上的数据没有变化。",
+      "invalidLink": "此页面只有在存有你数据的网站打开时才能使用。请从该网站开始。",
+      "receiving": "正在接收你的数据...",
+      "receiveFailed": "数据未完整到达。请从存有你数据的网站重试。",
+      "review": "部分数据已存在于此。请选择要保留的内容。",
+      "receiveTitle": "接收你的数据",
+      "projectsKept": "这里已有的项目绝不会被覆盖。如果另一个网站有更新的版本，它会作为副本添加在你的项目旁边。",
+      "useSettings": "对不同的设置使用另一个网站的值",
+      "useShortcuts": "在不同之处使用另一个网站的快捷键",
+      "useToken": "使用另一个网站的 Genius 令牌",
+      "useAppearance": "使用另一个网站的背景、预设和字体",
+      "finish": "完成复制",
+      "downloadReceived": "下载收到的数据",
+      "invalidTitle": "此页面在这里不可用",
+      "invalidBody": "数据只能在官方 TTML Tool 网站之间复制。"
+    },
+    "beta": {
+      "offerTitle": "在稳定版网站上有项目吗？",
+      "note": "你可以把副本带到这里。这是一次性复制，不是同步，所以之后两个网站会逐渐不同。",
+      "bring": "从稳定版带来我的数据",
+      "copied": "你的数据已复制到这里",
+      "reload": "重新加载以查看",
+      "sectionTitle": "来自稳定版网站的数据",
+      "again": "你以后可以再次复制。除非你选择，否则这里已有的内容不会被覆盖。"
     }
   }
 }

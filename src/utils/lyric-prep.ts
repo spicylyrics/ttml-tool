@@ -45,7 +45,18 @@ export const DEFAULT_LYRIC_PREP_OPTIONS: LyricPrepOptions = {
 	splitWords: true,
 };
 
-const normalize = (value: string, options: LyricPrepOptions) => {
+/**
+ * Finds where Japanese words start in a text (UTF-16 offsets), when the
+ * dictionary is loaded. Process lyrics then splits Japanese into words, not
+ * characters.
+ */
+export type JapaneseWordFinder = (text: string) => Set<number>;
+
+const normalize = (
+	value: string,
+	options: LyricPrepOptions,
+	japaneseWords?: JapaneseWordFinder,
+) => {
 	const chars = Array.from(value);
 	let processed = "";
 	for (let index = 0; index < chars.length; index++) {
@@ -80,14 +91,20 @@ const normalize = (value: string, options: LyricPrepOptions) => {
 
 	if (options.splitCjk) {
 		const processedChars = Array.from(processed);
+		// Japanese splits into words when the dictionary can say where they
+		// are; Chinese, and Japanese without it, one character at a time.
+		const wordStarts = japaneseWords?.(processed);
 		let cjkProcessed = "";
+		let offset = 0;
 		for (let index = 0; index < processedChars.length; index++) {
 			const char = processedChars[index];
 			const nextChar = processedChars[index + 1] ?? "";
 			cjkProcessed += char;
+			offset += char.length;
+			const insideCjk = isCJKChar(char) && isCJKChar(nextChar);
 			if (
-				(isCJKChar(char) &&
-					(isCJKChar(nextChar) || isLatinAlphaNum(nextChar))) ||
+				(insideCjk && (!wordStarts || wordStarts.has(offset))) ||
+				(isCJKChar(char) && isLatinAlphaNum(nextChar)) ||
 				(isLatinAlphaNum(char) && isCJKChar(nextChar)) ||
 				(isComma(char) && (isCJKChar(nextChar) || isLatinAlphaNum(nextChar)))
 			) {
@@ -121,6 +138,27 @@ const capitalize = (text: string, options: LyricPrepOptions) =>
 		: text;
 
 /**
+ * Lowercases the first letter of a background part that joins an earlier one,
+ * so `(When you) ... (Ride it)` reads "When you, ride it". "I" and words in
+ * capitals (`OK`, `NYC`) keep their case.
+ */
+const lowercaseJoined = (text: string) => {
+	const first = text.match(/^[^\s,]+/u)?.[0] ?? "";
+	if (/^I(?![\p{L}])/u.test(first)) return text;
+	const letters = first.replace(/[^\p{L}]/gu, "");
+	if (letters.length > 1 && letters === letters.toUpperCase()) return text;
+	return text.charAt(0).toLowerCase() + text.slice(1);
+};
+
+/**
+ * Called when a line had more than one background part and they were joined
+ * into one background line. `suggestion` is the line as plain text with the
+ * joined parts in brackets at the end, ready for the user to correct and run
+ * through Process lyrics again.
+ */
+export type JoinedBackgroundHandler = (suggestion: string) => void;
+
+/**
  * Process one lyric line into the plain-text import representation.
  * Running it on its own output gives the same output: escaped spaces are read
  * back as spaces and existing split marks are kept.
@@ -128,6 +166,8 @@ const capitalize = (text: string, options: LyricPrepOptions) =>
 export const prepareLyricLine = (
 	line: string,
 	steps: Partial<LyricPrepOptions> = {},
+	japaneseWords?: JapaneseWordFinder,
+	onJoinedBackground?: JoinedBackgroundHandler,
 ) => {
 	const options = { ...DEFAULT_LYRIC_PREP_OPTIONS, ...steps };
 	const backgroundVocals: string[] = [];
@@ -156,11 +196,18 @@ export const prepareLyricLine = (
 		}
 	}
 
-	const main = normalize(mainLine, options);
-	const background = backgroundVocals
-		.map((vocal) => normalize(vocal, options))
+	const main = normalize(mainLine, options, japaneseWords);
+	const parts = backgroundVocals
+		.map((vocal) => normalize(vocal, options, japaneseWords))
 		.filter(Boolean)
-		.join(", ");
+		.map((part, index) =>
+			index > 0 && options.capitalizeBackground ? lowercaseJoined(part) : part,
+		);
+	const background = parts.join(", ");
+	if (parts.length > 1)
+		onJoinedBackground?.(
+			[main, `(${capitalize(background, options)})`].filter(Boolean).join(" "),
+		);
 	const output = background
 		? main
 			? `${main}\n<${capitalize(background, options)}`

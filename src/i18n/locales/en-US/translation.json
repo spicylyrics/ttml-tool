@@ -1,7 +1,12 @@
 {
   "changeNotes": {
-    "changelogTitle": "Changelog & updates",
     "viewCommits": "View Commits on GitHub"
+  },
+  "updatedToast": {
+    "message": "Updated to v{version}",
+    "seeChanges": "See what changed",
+    "setting": "Show what changed after an update",
+    "settingDesc": "The first time the app starts on a new version, show a short notice with a link to the changelog."
   },
   "app": {
     "error": {
@@ -23,6 +28,7 @@
     "window": {
       "minimize": "Minimize window",
       "maximize": "Maximize window",
+      "restore": "Restore window",
       "close": "Close window"
     }
   },
@@ -32,6 +38,15 @@
   "preview": {
     "untimedLines": "{count, plural, one {# line has no timing yet} other {# lines have no timing yet}}",
     "jumpToUntimed": "Time the first untimed line"
+  },
+  "previewProblems": {
+    "count": "{count, plural, one {# word has a timing problem} other {# words have timing problems}}",
+    "jump": "Select the first one",
+    "untimed": "No timing in a timed line",
+    "untimedLine": "Not synced yet",
+    "endsBeforeStart": "Ends before it starts",
+    "startsBeforeLine": "Starts before its line",
+    "endsAfterLine": "Ends after its line"
   },
   "beginnerGuide": {
     "empty": {
@@ -120,8 +135,8 @@
       },
       "songwriters": {
         "title": "Add songwriters",
-        "description": "Open metadata and use Fetch songwriters from Genius, or add one Songwriter value per real name. The guide detects when at least one is saved.",
-        "waiting": "Open metadata and add at least one non-empty Songwriter value."
+        "description": "Open metadata and use Find songwriters, or type each songwriter's real name. The guide detects when at least one is saved.",
+        "waiting": "Open metadata and add at least one songwriter."
       },
       "export": {
         "title": "Export the TTML",
@@ -152,16 +167,21 @@
     "splitHint": "Marks syllables with the word separator, using your segmentation settings and learned splits. Fix any marks in the text before importing.",
     "splitDone": "Syllables marked. Check them before importing.",
     "splitNothing": "Nothing to split.",
+    "processNothing": "Nothing to change.",
+    "autoProcess": "Process lyrics when you paste or pick them",
+    "autoProcessed": "Lyrics processed.",
+    "undoProcess": "Undo",
     "restoreOriginal": "Restore original text",
     "sectionsTitle": "Section headers",
     "sectionsFound": "{count, plural, one {# header found} other {# headers found}}",
     "makeSections": "Make sections",
-    "makeSectionsHint": "Each header starts a section. Turns on Genius sections.",
+    "makeSectionsHint": "Each header starts a section.",
     "removeHeaders": "Remove",
     "removeHeadersHint": "Drops the header rows from the lyrics.",
+    "findSongwriters": "Add songwriters from MusicBrainz and Genius",
     "textFormat": "Text format",
     "reviewSections": "Review sections",
-    "reviewHint": "Fix any category that was guessed wrong. Colors, vocalists and notes can be set later from the section menu.",
+    "reviewHint": "Fix any type that was guessed wrong. You can rename sections later by clicking their name in the editor.",
     "sectionLabel": "Section label",
     "sectionCategory": "Section category",
     "lowConfidence": "Category guessed. Check it.",
@@ -181,8 +201,8 @@
       "emDashesHint": "Turns double hyphens and stray hyphens into em dashes.",
       "splitHyphens": "Split hyphenated words",
       "splitHyphensHint": "Splits words like mm-hmm after the hyphen.",
-      "splitCjk": "Split CJK characters",
-      "splitCjkHint": "Splits Chinese, Japanese and Korean text into characters and at script changes.",
+      "splitCjk": "Split CJK text",
+      "splitCjkHint": "Splits Japanese into words, Chinese and Korean into characters, and text at script changes.",
       "punctuationSpacing": "Tidy punctuation",
       "punctuationSpacingHint": "One space after commas, none before punctuation, and quotes kept on their word.",
       "collapseSpaces": "Collapse spaces",
@@ -210,7 +230,92 @@
       "dropped": "Not imported",
       "missingTranslation": "Missing translation",
       "missingRomanization": "Missing romanization"
+    },
+    "search": {
+      "label": "Find and replace",
+      "find": "Find",
+      "replace": "Replace with",
+      "matchCase": "Match case",
+      "wholeWord": "Whole word",
+      "regex": "Use a pattern (regex)",
+      "inSelection": "Only in the selection",
+      "showList": "List every match",
+      "listLabel": "Matches",
+      "rows": "Rows to search",
+      "rowsAll": "All rows",
+      "rowsLyrics": "Lyrics only",
+      "rowsTranslations": "Translations and romanization",
+      "previous": "Previous match",
+      "next": "Next match",
+      "toggleReplace": "Show replace",
+      "close": "Close search",
+      "replaceOne": "Replace",
+      "replaceAll": "Replace all",
+      "replaceThis": "Replace this match",
+      "count": "{count, plural, one {# match} other {# matches}}",
+      "position": "{current} of {count}",
+      "noMatches": "No matches",
+      "replaced": "{count, plural, one {Replaced # match} other {Replaced # matches}}",
+      "invalid": "Pattern isn't valid"
     }
+  },
+  "copyAsText": {
+    "menu": "Copy as text...",
+    "title": "Copy as text",
+    "description": "Copy the lyrics as plain text, set up for where you paste them.",
+    "textLabel": "Text to copy",
+    "editHint": "Edit the text here before copying if you need to.",
+    "editedHint": "Changing a setting rebuilds the text and drops your edits.",
+    "style": "Style",
+    "styles": {
+      "plain": "Plain text",
+      "genius": "Genius",
+      "custom": "Custom"
+    },
+    "headers": "Section headers",
+    "sectionGaps": "Blank line between sections",
+    "voiceTags": "Italics and bold for other singers",
+    "background": "Background vocals",
+    "backgroundOptions": {
+      "inline": "After their line",
+      "inlineHint": "In parentheses at the end of the line they go with",
+      "ownLine": "On their own line",
+      "ownLineHint": "In parentheses on a line of their own",
+      "omit": "Leave out"
+    },
+    "lines": "Lines",
+    "linesOptions": {
+      "original": "Original",
+      "translation": "Translation",
+      "romanization": "Romanization"
+    },
+    "linesHint": "Each line is replaced, like a Genius translation page. Lines without one stay as they are.",
+    "keepOriginal": "Original line above each",
+    "copied": "Copied the lyrics",
+    "copyFailed": "Couldn't copy the lyrics"
+  },
+  "editAsText": {
+    "menuItem": "Edit as text...",
+    "title": "Edit as text",
+    "description": "Edit the whole lyrics as plain text. Words you don't change keep their timing.",
+    "textLabel": "Lyrics text",
+    "toolsHint": "Process lyrics and Split syllables work on the selected lines, or on everything when nothing is selected.",
+    "nothingToProcess": "Nothing to change.",
+    "summaryTitle": "Changes",
+    "unchanged": "{count, plural, one {# line unchanged} other {# lines unchanged}}",
+    "edited": "{count, plural, one {# line edited} other {# lines edited}}",
+    "editedHint": "Timings are kept where words match.",
+    "moved": "{count, plural, one {# line moved} other {# lines moved}}",
+    "added": "{count, plural, one {# line added} other {# lines added}}",
+    "removed": "{count, plural, one {# line removed} other {# lines removed}}",
+    "noChanges": "No changes yet.",
+    "droppedTimings": "{count, plural, one {# timed word loses its timing} other {# timed words lose their timing}}",
+    "lineNumber": "Line {line}",
+    "more": "{count, plural, one {and # more} other {and # more}}",
+    "help": "New words come in untimed. Lines that only moved keep their timing. Apply is one undo step.",
+    "apply": "Apply",
+    "applied": "Applied the text. Undo reverts it in one step.",
+    "failed": "Couldn't apply the text. Check it and try again."
   },
   "importChooser": {
     "options": {
@@ -231,13 +336,19 @@
   "confirmDialog": {
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "delete": {
+      "title": "Delete \"{name}\"?",
+      "description": "This can't be undone.",
+      "confirm": "Delete"
+    },
     "useMetadataName": {
       "title": "Use metadata name?",
       "description": "Use \"{name}\" as the file name?"
     },
     "newFile": {
       "title": "Start new lyrics?",
-      "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new file?"
+      "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new file?",
+      "descriptionLoaded": "This closes the lyrics that are open. Start new lyrics?"
     },
     "untimedLyrics": {
       "title": "Untimed lyrics found",
@@ -257,6 +368,12 @@
       "title": "Import new lyrics?",
       "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to import new lyrics?"
     },
+    "discardTextEdits": {
+      "title": "Discard your edits?",
+      "description": "The text has changes you haven't applied. Closing now loses them.",
+      "discard": "Discard",
+      "keepEditing": "Keep editing"
+    },
     "noSongwriter": {
       "description": "This song has no songwriters. Save anyway?"
     },
@@ -265,31 +382,39 @@
       "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new project?"
     }
   },
-  "experimentalFeatures": {
-    "geniusCategorization": {
-      "dialogTitle": "Genius section headers found",
-      "dialogDesc": "Your lyrics have section headers like [Verse] and [Chorus]. Turn on the experimental Genius sections feature to use them?",
-      "usageInfo": "Section headers then get their own style in the editor. Click one for tools like Copy previous timing and Snap to playhead.",
-      "maybeLater": "Maybe later",
-      "enableNow": "Enable now",
-      "title": "Genius sections",
-      "snapToPlayhead": "Snap to playhead",
-      "noPreviousFound": "No earlier matching section with timing found.",
-      "noMatchingLines": "No lines in this section match the earlier one, so nothing was copied.",
-      "copyPrevious": "Copy previous timing"
+  "logoColor": {
+    "title": "Logo color",
+    "description": "Pick a color for the logo in the title bar and on the guide's welcome screen.",
+    "descriptionDesktop": "Pick a color for the app's window and taskbar icon, and on Windows its desktop and Start menu shortcuts.",
+    "colorLabel": "Color",
+    "customLabel": "Custom logo color",
+    "designNote": "The logo only shows with the Spicy Lyrics design on.",
+    "presets": {
+      "default": "Default",
+      "defaultDesc": "The design's own color",
+      "lilac": "Lilac",
+      "lilacDesc": "From the v3 logo",
+      "purple": "Purple",
+      "purpleDesc": "From the multicolor logo",
+      "red": "Red",
+      "redDesc": "From the v0.9 logo",
+      "gold": "Gold",
+      "green": "Green",
+      "blue": "Blue",
+      "white": "White",
+      "custom": "Custom",
+      "customDesc": "Pick any color"
     }
   },
   "common": {
     "close": "Close",
     "autoDetect": "Auto-detect",
     "about": "About",
-    "resultsFound": "{count, plural, one {Found # result} other {Found # results}}",
     "cancel": "Cancel",
     "save": "Save",
     "search": "Search",
     "success": "Restored",
     "error": "The data is corrupted or missing",
-    "edit": "Edit",
     "apply": "Apply",
     "confirm": "Confirm",
     "back": "Back",
@@ -297,7 +422,6 @@
     "time": "Time",
     "restore": "Restore",
     "loading": "Loading…",
-    "sync": "Sync",
     "remove": "Remove",
     "clickToSet": "Click to set",
     "move": "Move",
@@ -306,6 +430,7 @@
     "preview": "Preview"
   },
   "dialog": {
+    "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file and one audio file at a time.",
     "createProjectPrompt": {
       "title": "Create a project?",
       "description": "Keep the audio and lyrics together in a project folder.",
@@ -331,6 +456,17 @@
     "openWorkspace": {
       "title": "Select a workspace folder containing projects"
     }
+  },
+  "commandPalette": {
+    "title": "Command palette",
+    "placeholder": "Search commands and settings",
+    "noResults": "No matching commands or settings",
+    "settingTag": "Preferences",
+    "hint": "Arrow keys to move, Enter to run, Esc to close",
+    "notRunnable": "Couldn't run this command. Give it a shortcut in Preferences, then try again.",
+    "menu": "Command palette...",
+    "shortcut": "View - Open command palette",
+    "shortcutAlternate": "View - Open command palette (alternate shortcut)"
   },
   "projectsDialog": {
     "title": "Projects",
@@ -378,10 +514,7 @@
       "newLyricLine": "Add an empty line at the end of the lyrics.",
       "bgLyric": "Mark the selected lines as background vocals.",
       "duetLyric": "Mark the selected lines as sung by the second singer.",
-      "ignoreSync": "Sync keys jump past the selected lines, so you don't time them.",
-      "romanizationLanguage": "Romanization language",
-      "romanizationLanguageDesc": "The language the selected lyrics are in. Auto-detect works for most songs.",
-      "romanize": "Fill in romanization for the selected lines or words."
+      "ignoreSync": "Sync keys jump past the selected lines, so you don't time them."
     },
     "editMode": {
       "multipleValues": "Multiple values…",
@@ -389,23 +522,12 @@
       "showTranslation": "Show translation line",
       "showRomanization": "Show romanization line",
       "showWordRomanizationInput": "Show per-word romanization",
-      "phonetic": {
-        "noSelection": "Select lines or words first",
-        "success": "Phonetics fetched successfully",
-        "error": "Failed to fetch phonetics"
-      },
       "romanization": {
         "section": "Romanization",
-        "info": {
-          "title": "About romanization",
-          "canDo": "✓ Can do: Japanese romaji, Mandarin pinyin, Cantonese jyutping and Korean romanization, including kanji.",
-          "cannotDo": "✗ Can't do: guarantee rare kanji or names are right. CJK only, so expect small mistakes."
-        },
         "ja": "Japanese (Romaji)",
         "zh": "Chinese (Pinyin)",
         "yue": "Cantonese (Jyutping)",
-        "ko": "Korean (Revised Romanization)",
-        "autoFetch": "Romanize"
+        "ko": "Korean (Revised Romanization)"
       },
       "new": "New",
       "lyricLine": "Lyric line",
@@ -433,9 +555,8 @@
       "mode": "Mode",
       "standard": "Standard",
       "timing": "Timing",
-      "spicy": "Spicy",
+      "spicy": "Spicy Lyrics",
       "simpleLyrics": "Simple Lyrics mode",
-      "forceLineRendering": "Show as line-synced",
       "background": "Background",
       "backgroundAnimated": "Animated",
       "backgroundColor": "Color",
@@ -452,34 +573,22 @@
       "syncAdjustment": "Offsets",
       "timeOffset": "Sync offset",
       "commitOffset": "Next key offset",
-      "syncLevel": "Sync by",
-      "syncLevelWord": "Word",
-      "syncLevelLine": "Line",
       "assistSettings": "Sync aids",
-      "showTimestampUpdate": "Show timestamp updates",
       "touchSyncPanel": "Touch sync panel",
       "bgLyricSync": "Background lines",
       "bgSyncInline": "Sync with main",
       "bgSyncInlineDesc": "Sync each background line right after its main line.",
       "bgSyncSeparate": "Skip while syncing",
       "bgSyncSeparateDesc": "G and H stay on main lines. Click a background line to sync them on their own.",
-      "quickFixes": "Quick fixes",
-      "manualTimestampEdit": "Manual timestamp editing",
       "doubleClickEdit": "Double-click word editing",
       "displayOptions": "Display options",
       "showTimestamps": "Show timestamps",
       "highlightActiveWord": "Highlight active word",
-      "enableGlowAnimation": "Enable glow animation",
       "highlightErrors": "Highlight errors",
       "showPerWordRomanization": "Show per-word romanization",
       "startSync": "Start",
       "continuousSync": "Next",
       "endSync": "End",
-      "manageQuickFixExclusions": {
-        "title": "Manage quick fix exclusions",
-        "description": "Add words to ignore in quick fixes.",
-        "placeholder": "Enter word to ignore"
-      },
       "playbackTracking": "Tracking",
       "autoScroll": "Auto-scroll",
       "highlightActiveLine": "Highlight line",
@@ -526,15 +635,18 @@
       "syncTabPositionDesc": "Keeps playback going and the active line centered when you switch between Edit, Time and Preview.",
       "volume": "Music volume",
       "playbackRate": "Playback speed",
+      "scrubAudio": "Hear audio while dragging",
+      "scrubAudioDesc": "Plays the song under the playhead as you drag it in the audio bar or spectrogram. Follows Preserve pitch.",
       "autosave": {
         "enable": "Enable autosave",
         "enableDesc": "Saves your lyrics a few seconds after each change and keeps snapshots you can restore from the File menu.",
         "interval": "Save every (minutes)",
         "intervalDesc": "Minimum time between snapshots. Your latest changes are still saved after every edit.",
         "limit": "Snapshots to keep",
-        "limitDesc": "How many snapshots to keep for each song. The oldest are deleted first."
+        "limitDesc": "How many snapshots to keep for each song. The oldest are deleted first.",
+        "restoreAutomatically": "Restore unsaved work automatically",
+        "restoreAutomaticallyDesc": "Skip the prompt on launch and reopen what you had when you last closed with unsaved changes."
       },
-      "customBackground": "Custom background",
       "customBackgroundDesc": "Choose an image to use as the background.",
       "customBackgroundPick": "Choose image",
       "customBackgroundClear": "Clear",
@@ -544,7 +656,6 @@
       "customBackgroundBlur": "Blur radius",
       "customBackgroundBrightness": "Brightness",
       "customBackgroundEnabled": "Background set",
-      "customBackgroundManage": "Settings",
       "discordRichPresence": "Discord Rich Presence",
       "discordRichPresenceDesc": "Share customizable project and playback details with the Discord desktop app.",
       "discordCustomize": "Customize presence and inactivity",
@@ -578,10 +689,22 @@
     "about": {
       "update": "Update",
       "newVersion": "New version",
+      "checkForUpdates": "Check for updates",
+      "checking": "Checking for updates...",
+      "upToDate": "You have the newest version",
+      "checkFailed": "Couldn't check for updates. Check your connection and try again",
       "updateNow": "Update now",
       "downloading": "Downloading update…",
       "ready": "Update is ready. Restart the application for it to take effect.",
       "restart": "Restart",
+      "betaUpdates": "Beta updates",
+      "betaUpdatesDescription": "Get new versions a few days early to try them out and report problems. Turning this off keeps your version until the next stable one is newer.",
+      "downloadUpdateHint": "This copy can't update itself. Download the new version for your system from the release page.",
+      "openDownloadPage": "Open download page",
+      "aurUpdateHint": "This copy was built from the AUR, so update it with your AUR helper.",
+      "readOnlyUpdateHint": "macOS is running this copy from a read-only place, like the disk image, so it can't update itself. In Finder, move the app to your Applications folder and open it from there.",
+      "installFailed": "Couldn't install the update. Try again, or download it from the release page.",
+      "retryUpdate": "Try again",
       "websiteUpdate": "Website update",
       "websiteUpdateDescription": "Reload the website to get the latest version.",
       "forceRefresh": "Force refresh",
@@ -591,43 +714,85 @@
     },
     "appearance": {
       "mode": {
-        "label": "Appearance editor",
-        "labelDesc": "Simple covers theme, background, scale and font. Advanced sets individual colors, spacing and the panel order.",
-        "basic": "Simple layout",
-        "advanced": "Advanced layout",
         "none": "None",
         "image": "Image",
         "gradient": "Gradient"
       },
       "design": {
-        "title": "Spicy Lyrics design",
-        "description": "The dark lavender look and Geist type from the rest of Spicy Lyrics. It is always dark, so turn it off to follow your system's light or dark mode.",
-        "accentNote": "The Spicy Lyrics design brings its own lavender accent. Turn on a custom accent color to use a different one.",
-        "legacyDarkThemeNote": "Has no effect while the Spicy Lyrics design is on.",
-        "fontNote": "Geist, from the Spicy Lyrics design"
+        "legacyDarkThemeNote": "Has no effect while the Spicy Lyrics design is on."
+      },
+      "effects": {
+        "title": "Visual effects",
+        "description": "Lighter drops blur, glows, dialog animations and the moving preview background, so the app stays smooth where they render slowly. It also turns off glass blur.",
+        "auto": "Automatic",
+        "full": "Full",
+        "lite": "Lighter",
+        "autoLite": "Using Lighter, because Linux renders these effects slowly.",
+        "autoFull": "Using Full."
       },
       "presets": {
         "missingBackground": "This preset's background image is unavailable on this device. The current image was kept.",
-        "title": "Appearance presets",
-        "namePlaceholder": "Theme name…",
         "save": "Save current",
-        "empty": "No saved presets yet.",
-        "active": "Active",
-        "load": "Apply preset",
         "delete": "Delete preset"
       },
-      "theme": "Theme",
       "useCustomAccent": "Custom accent color",
-      "useCustomAccentDesc": "Pick your own accent color.",
-      "glass": "Glassmorphism",
+      "useSystemAccent": "Follow the system accent",
       "glassBlur": "Glass intensity",
       "glassBlurDesc": "Adjust the background blur effect for glassmorphic elements.",
+      "glassNeedsBackground": "Needs a custom background",
+      "glassLite": "Off while visual effects are Lighter",
+      "groups": {
+        "look": "Look",
+        "fineTune": "Fine-tune",
+        "fineTuneDesc": "Colors and sizes for each part of the app",
+        "text": "Text",
+        "editor": "Editor",
+        "playback": "Playback",
+        "window": "Window",
+        "resetFineTune": "Reset fine-tune",
+        "accent": "Accent color",
+        "more": "More"
+      },
+      "swatch": {
+        "default": "Default",
+        "hex": "Hex color"
+      },
+      "fontPicker": {
+        "default": "Default",
+        "sans": "System sans",
+        "serif": "System serif",
+        "mono": "System mono",
+        "search": "Search or type a font name...",
+        "empty": "No fonts match",
+        "useTyped": "Use \"{name}\"",
+        "removeImport": "Remove imported font"
+      },
+      "looks": {
+        "classic": "Classic",
+        "followsSystem": "Follows your system",
+        "custom": "Custom",
+        "yours": "Yours",
+        "namePlaceholder": "Name",
+        "options": "Options for {name}",
+        "applied": "Applied {name}"
+      },
+      "accentNames": {
+        "red": "Red",
+        "orange": "Orange",
+        "amber": "Amber",
+        "grass": "Green",
+        "teal": "Teal",
+        "blue": "Blue",
+        "indigo": "Indigo",
+        "violet": "Violet",
+        "pink": "Pink",
+        "gray": "Gray"
+      },
       "background": "Background",
-      "backgroundDesc": "Show an image or a gradient behind the app.",
-      "useCustomGradient": "Custom gradient color",
-      "useCustomGradientDesc": "Generate a gradient from a single color.",
-      "syncGradientToAccent": "Sync first color with Accent",
       "addGradientColor": "Add color",
+      "gradientPresets": "Presets",
+      "gradientColors": "Colors",
+      "gradientColor": "Color {n}",
       "gradientType": "Gradient type",
       "type": {
         "linear": "Linear",
@@ -636,25 +801,15 @@
       },
       "gradientOpacity": "Gradient opacity",
       "gradientSize": "Gradient scale",
-      "gradientPositionSettings": "Center & angle",
       "gradientCenterX": "Center X (horizontal)",
       "gradientCenterY": "Center Y (vertical)",
       "gradientAngle": "Angle",
       "font": "Application font",
-      "currentFont": "Current font",
-      "changeFont": "Change font…",
       "advanced": {
         "resetToDefault": "Reset to default",
-        "projectColors": "Project colors",
         "primaryText": "Primary text color",
-        "primaryTextDesc": "Overrides the main text color everywhere.",
         "secondaryText": "Secondary text color",
-        "workspace": "Workspace theme",
         "titlebarBackground": "Titlebar background",
-        "sidebarBackground": "Sidebar background",
-        "activeItemHighlight": "Active item highlight",
-        "menuHoverColor": "Menu hover color",
-        "editor": "Editor layout",
         "editorCanvas": "Editor canvas",
         "activeLineHighlight": "Active line highlight",
         "lineHoverEffect": "Line hover effect",
@@ -665,19 +820,13 @@
         "chipPaddingHorizontal": "Chip padding (H)",
         "legacySpaceLabels": "Legacy space labels",
         "legacySpaceLabelsDesc": "Show “Space ×N” instead of compact empty space cells.",
-        "audioVisuals": "Playback & visuals",
         "audioBarColor": "Audio bar color",
         "audioBarText": "Audio bar text",
         "waveformInactive": "Waveform inactive",
         "waveformProgress": "Waveform progress",
-        "global": "Global design system",
         "legacyDarkTheme": "Classic dark theme",
         "legacyDarkThemeDesc": "Use the lighter dark palette from before the Intonated Black redesign.",
-        "masterResetNote": "Resets every advanced override on this page.",
-        "resetMaster": "Reset all advanced overrides",
         "scrollbarThumb": "Scrollbar thumb",
-        "dialogBackground": "Dialog background",
-        "dialogBorder": "Dialog border",
         "globalBorderRadius": "Global border radius",
         "globalBorderWidth": "Global border width",
         "shadowIntensity": "Shadow intensity",
@@ -685,10 +834,8 @@
         "translationText": "Translation text",
         "geniusHeaderColor": "Genius header color"
       },
-      "secondaryDesc": "Translations and metadata.",
       "layout": {
         "title": "Application layout",
-        "order": "Element order",
         "orderDesc": "Drag to reorder elements. Some positions may be limited by constraints.",
         "titlebar": "Title bar",
         "ribbonbar": "Toolbar (ribbon)",
@@ -696,7 +843,7 @@
         "audio": "Audio controls"
       },
       "fontImportSuccess": "Font imported",
-      "fontLibrary": "Font library",
+      "fontImportFailed": "Couldn't import that font",
       "fontWeight": "Font weight",
       "weight": {
         "regular": "Regular",
@@ -712,7 +859,6 @@
       "defaultFonts": "Standard font stacks",
       "systemFonts": "System fonts",
       "googleFonts": "Google Fonts library",
-      "fontDialogDescription": "Choose a standard, system or Google font.",
       "interfaceScale": "Interface scale",
       "interfaceScaleDesc": "Choose a scale, then apply it. You can also use Ctrl/Cmd +, -, or 0.",
       "resetTitle": "Reset theme",
@@ -766,7 +912,6 @@
       "hint": {
         "settings": "{count, plural, one {# stored value} other {# stored values}}",
         "keybindings": "{count, plural, one {# shortcut} other {# shortcuts}}",
-        "assetsSet": "Custom background image set",
         "assetsNone": "No custom assets",
         "presetsCount": "{count, plural, one {# preset} other {# presets}}",
         "backgroundSet": "Custom background",
@@ -783,9 +928,7 @@
       "exportTitle": "Export",
       "exportDesc": "Save your settings and data to a file you can restore later or move to another device.",
       "exportButton": "Export backup",
-      "previewToggle": "Preview contents",
       "previewLoading": "Loading preview…",
-      "previewEmpty": "Nothing selected to preview",
       "previewCategoryEmpty": "Nothing to export in this category",
       "previewMore": "+{count} more",
       "previewTotal": "Estimated total size",
@@ -806,7 +949,8 @@
       "palette": "Color palette",
       "paletteCustom": "Custom",
       "gradientEditorDesc": "A position of 0.0 is the quietest part and 1.0 the loudest. Brighter colors at higher positions usually read best.",
-      "addStop": "Add color stop"
+      "addStop": "Add color stop",
+      "stopPosition": "Stop position"
     },
     "preview": {
       "vsync": "Smooth preview (every frame)"
@@ -824,7 +968,6 @@
       "showWordRomanizationInputDesc": "Show a romanization field on each word.",
       "showTimestampsDesc": "Show start and end times on each word.",
       "highlightActiveWordDesc": "Highlight the word that is playing right now.",
-      "enableGlowAnimationDesc": "Fill each word with a glow as it plays.",
       "showPerWordRomanizationDesc": "Show each word's romanization under it.",
       "previewPanelDesc": "Show a live lyric preview next to the word list.",
       "bgLyricSyncDesc": "How G and H treat background lines while syncing.",
@@ -833,15 +976,15 @@
       "previewShowTranslationDesc": "Show translation lines in the preview.",
       "previewShowRomanDesc": "Show romanization in the preview.",
       "simpleLyricsDesc": "Match Spicy Lyrics' Simple Lyrics mode, with calmer word animations.",
-      "forceLineRenderingDesc": "Show every line in the Spicy preview as line-synced, without word timing.",
       "instantFadeDesc": "Drop a word's highlight as soon as it ends instead of fading it out slowly.",
       "timingOverviewAutoScrollDesc": "Keep the timing overview scrolled to the playhead.",
       "vsyncDesc": "Update the Standard and Toxi previews every frame instead of about 30 times per second. Smoother, but uses more CPU.",
       "showFpsDesc": "Show a frame rate counter on the preview.",
-      "syncLevelDesc": "Word: time each word as you go. Line: time whole lines and spread their words out evenly, for a rough sync you fine-tune in the spectrogram.",
       "previewModeDesc": "Choose which preview the Preview tab shows.",
       "spicyBackgroundDesc": "What shows behind the Spicy preview.",
-      "fadeWidthDesc": "How soft the edge of the highlight is as a word fills in the Standard and Toxi previews."
+      "fadeWidthDesc": "How soft the edge of the highlight is as a word fills in the Standard and Toxi previews.",
+      "spicyPreviewOffset": "Spicy preview offset",
+      "spicyPreviewOffsetDesc": "Milliseconds the Spicy preview runs ahead of the sound. The Spicy Lyrics extension runs about 100 ms ahead, so 100 makes the preview look like it."
     }
   },
   "timingOverview": {
@@ -859,6 +1002,10 @@
     "orderChronological": "Chronological",
     "orderTextual": "Textual"
   },
+  "joinSplitWords": {
+    "label": "Join split words",
+    "description": "Show a word sung in parts as one word when the parts line up evenly, like Spicy Lyrics' Join Split Words setting."
+  },
   "topBar": {
     "modeBtns": {
       "edit": "Edit",
@@ -869,6 +1016,7 @@
       "previewDesc": "Play the lyrics back the way listeners will see them."
     },
     "appName": "TTML Tool",
+    "betaBadge": "Beta",
     "menu": {
       "undo": "Undo",
       "redo": "Redo",
@@ -886,13 +1034,15 @@
       "saveLyricToClipboard": "Copy TTML to clipboard",
       "file": "File",
       "helpDoc": "TTML guides",
+      "reportProblem": "Report a problem...",
+      "suggestSomething": "Suggest something...",
       "help": "Help",
       "segmentationTools": "Segmentation tools",
       "autoSegment": "Auto segment…",
       "advancedSegment": "Advanced segmentation…",
       "learnedSplits": "Learned splits…",
       "syncLineTimestamps": "Fit lines to their words",
-      "ttmlChecklist": "TTML checklist",
+      "ttmlChecklist": "Songs to sync",
       "tool": "Tools",
       "importLyric": {
         "import": "Import lyrics..."
@@ -909,7 +1059,8 @@
       },
       "spectrogramHoverSync": "Sync at mouse position",
       "changelog": "Changelog & updates",
-      "projects": "Projects"
+      "projects": "Projects",
+      "keyboardShortcuts": "Keyboard shortcuts"
     }
   },
   "transcription": {
@@ -962,6 +1113,7 @@
     "deleteWords": "{count, plural, one {Delete # word} other {Delete # words}}",
     "bgLyric": "Background line",
     "duetLyric": "Duet line",
+    "lineRole": "Line role",
     "moveLineToPlayhead": "Move line to playhead",
     "copyTimingsTo": "Copy timings to…",
     "cancelCopyTimings": "Cancel timing copy",
@@ -977,8 +1129,7 @@
     "splitWord": "Split word…",
     "autoSegmentWords": "{count, plural, one {Auto-segment word} other {Auto-segment # words}}",
     "autoSegmentWordsNothing": "Nothing to split in the selected words.",
-    "noSyllablesFound": "No syllables found to split.",
-    "splitIntoSyllables": "Split into syllables (romanized)",
+    "replace": "Replace",
     "replaceWord": "Replace word…",
     "replaceRomanization": "Replace romanization…",
     "combineWords": "Combine words",
@@ -988,12 +1139,21 @@
   "settingsDialog": {
     "search": "Search settings",
     "clearSearch": "Clear search",
-    "noSearchResults": "No matching categories",
+    "matchCount": "Matching settings: {count}",
+    "noResults": "No settings match \"{query}\"",
+    "noResultsDesc": "Try another word, or clear the search.",
     "title": "Preferences",
     "common": {
       "latencyTest": "Audio/input latency test"
     },
     "keybindings": {
+      "clearWordTiming": "Timing - Clear word/syllable timestamps",
+      "sectionRename": "Section - Rename",
+      "sectionStartHere": "Section - Start section here",
+      "sectionApplyTimings": "Section - Apply timings from...",
+      "sectionSnapToPlayhead": "Section - Snap to playhead",
+      "sectionMergePrevious": "Section - Merge with previous",
+      "sectionRemove": "Section - Remove header (keep lyrics)",
       "newFile": "New file",
       "openFile": "Open file",
       "saveFile": "Save file",
@@ -1002,6 +1162,8 @@
       "redoAlternate": "Redo (alternate shortcut)",
       "selectAll": "Select all",
       "unselectAll": "Deselect all",
+      "findInLyrics": "Find in lyrics",
+      "replaceInLyrics": "Replace in lyrics",
       "deleteSelection": "Delete selection",
       "autoSegment": "Quick auto segment",
       "autoSegmentDialog": "Auto segment…",
@@ -1020,26 +1182,39 @@
       "movePrevWordAndPlay": "Timing - Move to previous word and play",
       "moveNextWordAndPlay": "Timing - Move to next word and play",
       "syncStart": "Timing - Start",
-      "syncNext": "Timing - Next",
+      "syncNext": "Timing - End word and start the next",
       "syncEnd": "Timing - End",
       "toggleWordHighlight": "Timing - Toggle active word highlight",
       "urbanDictionary": "Edit - Look up in Urban Dictionary",
       "urbanDictionarySync": "Timing - Look up in Urban Dictionary",
       "moveFirstWordAndPlay": "Timing - Move to first word and play",
       "moveLastWordAndPlay": "Timing - Move to last word and play",
+      "nudgeEarlier": "Timing - Nudge start earlier",
+      "nudgeLater": "Timing - Nudge start later",
+      "nudgeEndEarlier": "Timing - Nudge end earlier",
+      "nudgeEndLater": "Timing - Nudge end later",
       "playPause": "Playback - Play/pause",
-      "seekForward": "Playback - Seek forward 5s",
-      "seekBackward": "Playback - Seek backward 5s",
+      "seekForward": "Playback - Seek forward",
+      "seekBackward": "Playback - Seek backward",
       "volumeUp": "Playback - Volume up",
       "volumeDown": "Playback - Volume down",
       "playbackRateUp": "Playback - Increase speed",
       "playbackRateDown": "Playback - Decrease speed",
       "playbackRateReset": "Playback - Reset speed",
       "duplicatePaste": "Edit - Duplicate at playhead",
-      "auditionSelectionBefore": "Spectrogram - Play selection (+0.5 s before)",
-      "auditionSelection": "Spectrogram - Play selection",
-      "auditionSelectionAfter": "Spectrogram - Play selection (+0.5 s after)",
+      "auditionSelectionBefore": "Play selection (+0.5 s before)",
+      "auditionSelection": "Play selection",
+      "auditionSelectionAfter": "Play selection (+0.5 s after)",
       "cancelTimelineEditing": "Spectrogram - Cancel timeline editing",
+      "exportTtml": "Export lyrics: TTML",
+      "exportLrc": "Export lyrics: LRC",
+      "exportEslrc": "Export lyrics: ESLRC",
+      "exportQrc": "Export lyrics: QRC",
+      "exportYrc": "Export lyrics: YRC",
+      "exportLys": "Export lyrics: Lyricify Syllable",
+      "exportAss": "Export lyrics: ASS subtitles",
+      "newLyricLine": "New lyric line",
+      "advancedRibbonControls": "Advanced ribbon controls",
       "resetDefault": "Reset to default",
       "clear": "Clear",
       "unbound": "Not set",
@@ -1051,33 +1226,69 @@
         "View": "View",
         "Sync": "Timing",
         "Audio": "Audio",
-        "Spectrogram": "Spectrogram"
+        "Spectrogram": "Spectrogram",
+        "Tools": "Tools",
+        "Help": "Help",
+        "Preview": "Preview"
       },
-      "autoSegmentOptions": "Auto segment",
-      "autoSegmentDoublePress": "Require double press",
-      "autoSegmentDoublePressDesc": "Only run quick auto segment when you press its shortcut twice quickly."
+      "showAll": "Show actions without a key"
     },
     "tab": {
       "common": "General",
       "appearance": "Appearance",
-      "audio": "Audio",
-      "keybindings": "Shortcuts",
-      "spectrogram": "Spectrogram",
+      "editing": "Editing",
+      "syncing": "Syncing",
+      "preview": "Preview",
+      "audioSpectrogram": "Audio & spectrogram",
+      "importFiles": "Import & files",
       "backup": "Backup",
-      "editor": "Editor & sync",
-      "files": "Files & storage"
-    },
-    "page": {
-      "generalDesc": "Language, privacy, and app-wide behavior.",
-      "editorDesc": "Timing input, synchronization behavior, and visual cues.",
-      "filesDesc": "Import cleanup, autosave history, and portable backups.",
-      "audioDesc": "Playback, equalizer, and spectrogram display."
+      "keybindings": "Shortcuts",
+      "changelog": "Changelog"
     }
+  },
+  "keyboardView": {
+    "title": "Keyboard",
+    "search": "Search actions",
+    "searchResults": "{count, plural, =0 {No actions match} one {# action matches} other {# actions match}}",
+    "layout": "Keyboard layout",
+    "layoutAuto": "Automatic",
+    "layoutDetected": "Detected: {layout}",
+    "layoutUnavailable": "Can't detect the layout here, so QWERTY is shown",
+    "layerHint": "Click a modifier key, such as Shift, to see the shortcuts that use it.",
+    "category": {
+      "sync": "Sync",
+      "edit": "Edit",
+      "playback": "Playback",
+      "navigation": "Navigation"
+    },
+    "free": "Free",
+    "keyFree": "{key}: free",
+    "keyActions": "{key}: {actions}",
+    "modifierLayer": "Show shortcuts with {key}",
+    "freeKey": "Nothing uses {key} yet.",
+    "assignLabel": "Action",
+    "assignPlaceholder": "Choose an action...",
+    "assign": "Add to {key}",
+    "changeKey": "Change key",
+    "addKey": "Add second key",
+    "removeKey": "Remove {key}",
+    "duplicateKey": "That key is already set for this action.",
+    "doublePress": "Press twice to run",
+    "doublePressDesc": "Runs only when you press its key twice quickly.",
+    "seekStep": "Seek by",
+    "seekStepDesc": "How far each press jumps. Hold the key to keep seeking.",
+    "seekStepUnit": "s",
+    "nudgeStep": "Nudge by",
+    "nudgeStepDesc": "How far each press moves the selected word's start or end, or the selected lines in Edit mode. Shift moves 10 times as far, Alt 1 ms.",
+    "nudgeStepUnit": "ms",
+    "otherLayers": "Also on this key",
+    "closePanel": "Close"
   },
   "autoSegmentApplied": "Auto-segmented with {engine}",
   "error": {
     "unsupportedFileFormat": "Unsupported file format: {ext}",
     "openFileFailed": "Failed to open file",
+    "noLyricsInFile": "No lyrics found in {name}",
     "linkedProjectInvalidPath": "The selected files cannot be linked. Choose a .ttml file and an audio file on a local drive. Network shares are not supported.",
     "linkedProjectBackupFailed": "Could not back up the original TTML file, so it was not overwritten",
     "linkedProjectNoBackup": "No backup found for this project",
@@ -1130,11 +1341,23 @@
     "volume": "Volume",
     "playbackRate": "Playback speed",
     "preservesPitch": "Preserve pitch",
-    "clickToLoadMusic": "Click the music icon to load audio",
+    "audioMenu": "Audio and playback",
+    "loadedAudio": "Loaded audio",
+    "replaceAudio": "Replace",
+    "resetSpeed": "Reset to 1×",
     "playPause": "Play / pause music",
     "expandSpectrogram": "Expand / collapse spectrogram"
   },
   "latencyTestDialog": {
+    "invalidOffset": "Enter an offset in whole milliseconds",
+    "precision": "Average absolute error: {error} ms ({count} taps)",
+    "recommendationProgress": "Tap at least 20 times for a recommendation ({count}/20)",
+    "recommendedOffset": "Recommended sync offset: {offset} ms",
+    "tryRecommendation": "Try recommended offset",
+    "trialOffsetHint": "Changes stay in this dialog until you save the offset",
+    "saveOffset": "Save offset",
+    "useOffset": "Use sync offset",
+    "offsetNotice": "Results include your sync offset of {offset} ms.",
     "title": "Latency test",
     "latencyDisplay": {
       "fastest": "Fastest",
@@ -1155,46 +1378,84 @@
   },
   "metadataDialog": {
     "fetchSongwriters": {
-      "error": "Failed to fetch songwriters",
-      "noSongwriters": "No songwriting credits recorded for this song",
-      "findingRealName": "Finding real name for {name} ({current}/{total})…",
-      "success": "Fetched songwriters from Genius",
       "setupTitle": "Genius access token",
       "setupDesc": "To fetch songwriters, add your Genius access token (Genius calls it the Client Access Token). You can create one in the ",
       "setupDescEnd": " developer portal.",
       "keyPlaceholder": "Paste your Genius access token",
-      "button": "Fetch songwriters from Genius",
-      "tryFindRealNames": "Look up real (legal) names",
       "searchError": "Search failed: {error}",
       "fetchError": "Could not fetch lyrics: {error}",
       "noLyricsError": "No lyrics to import.",
       "howToGetKey": "How to get a Genius access token"
     },
-    "openLink": "Open link",
-    "duplicateMsg": "Some metadata values are duplicated",
-    "addValue": "Add",
     "builtinOptions": {
       "musicName": "Song title",
       "artists": "Artists",
-      "artistsInvalidMsg": "Add one entry per artist instead of separating names with commas or slashes. Ignore this if an artist's name really contains one.",
-      "songwriter": "Songwriter",
-      "songwriterInvalidMsg": "Add one entry per songwriter instead of separating names with commas or slashes.",
       "album": "Album",
       "coverArt": "Cover image URL"
     },
-    "title": "Metadata",
-    "key": "Key",
-    "value": "Value",
-    "empty": "No metadata",
+    "title": "Edit metadata",
+    "description": "Song details saved in the TTML file.",
+    "songwriters": "Songwriters",
+    "songwritersReady": "Ready for Spicy Lyrics",
+    "songwritersNeeded": "Needed for Spicy Lyrics",
+    "addName": "Add a name...",
+    "artistsHint": "As credited on streaming services. One name per artist.",
+    "songDetails": "Song details (optional)",
+    "songDetailsHint": "Used for the file name, your project list and Discord status. Spicy Lyrics doesn't need them.",
+    "otherFields": "{count, plural, =0 {Custom fields} one {Custom fields (#)} other {Custom fields (#)}}",
+    "otherFieldsHint": "Extra values saved in the file. Spicy Lyrics doesn't use them, so most songs need none.",
+    "addValue": "Add a value...",
+    "removeField": "Remove {key}",
     "addKeyValue": "Add field",
-    "customKey": "Custom field",
-    "addPresets": "Add all standard fields",
-    "clear": "Clear"
+    "customKey": "Field name",
+    "clear": "Clear all...",
+    "clearTitle": "Clear all metadata?",
+    "clearDescription": "This empties every field, including songwriters and other fields.",
+    "clearConfirm": "Clear all",
+    "done": "Done"
+  },
+  "nameList": {
+    "editName": "Edit {name}",
+    "removeName": "Remove {name}",
+    "looksLikeSeveral": "{count, plural, one {This looks like # name.} other {This looks like # names in one.}}",
+    "split": "{count, plural, one {Split into # name} other {Split into # names}}"
+  },
+  "songwriterFinder": {
+    "open": "Find songwriters",
+    "title": "Find songwriters",
+    "description": "Searches Genius and MusicBrainz for the song's writing credits.",
+    "tokenWhy": "With a token, the finder also checks Genius. MusicBrainz works without one.",
+    "addToken": "Add a Genius token",
+    "songTitle": "Song title",
+    "artist": "Artist",
+    "pickSong": "Pick the song you're syncing.",
+    "startTitle": "Search for the song",
+    "startHint": "Enter the title and artist to look up who wrote it.",
+    "noSongs": "No songs found",
+    "noSongsHint": "Check the spelling, or search with just the title.",
+    "notThisSong": "Not this song?",
+    "lookingUp": "Looking up songwriters...",
+    "foundOn": "Found on {sources}.",
+    "and": " and ",
+    "sourceEmpty": "{source} has no credits for it.",
+    "sourceFailed": "{source} didn't answer.",
+    "checkNames": "Check the names before adding them.",
+    "noCredits": "No songwriters found",
+    "manualGuide": "Find them by hand",
+    "alreadyAdded": "Already added",
+    "creditedAs": "Credited as {name}.",
+    "legalName": "Real name: {name}.",
+    "useCredited": "Use credited name",
+    "useLegal": "Use real name",
+    "oneSource": "Only one source lists this name.",
+    "add": "{count, plural, =0 {Add songwriters} one {Add # songwriter} other {Add # songwriters}}",
+    "added": "{count, plural, one {Added # songwriter} other {Added # songwriters}}"
+  },
+  "helpText": {
+    "openSongwritersGuide": "Open the songwriters guide"
   },
   "lrclib": {
     "placeholder": "Song title and artist…",
-    "notFound": "No results. Try different keywords.",
-    "noResult": "Type a song or artist to search",
     "matchesAudio": "Matches your audio"
   },
   "lyricEditor": {
@@ -1209,43 +1470,72 @@
     "applyPartialTimingsHere": "Apply {applied} of {total} timings starting here",
     "timingsApplied": "{count, plural, one {Applied timing to # line.} other {Applied timing to # lines.}}",
     "partialTimingCopy": "Only {applied} of {total} source timings fit before the end of the lyrics.",
+    "timingCopyOriginalTimes": "Nothing above is timed, so the copied lines kept their original times.",
     "wordTimingMismatch": "{count, plural, one {# line had a different word count, so only matching word positions were copied.} other {# lines had different word counts, so only matching word positions were copied.}}",
     "insertLine": "Insert new line here",
     "insertWord": "Insert word here…"
   },
+  "editModeTools": {
+    "splitTypedLinesTitle": "Split typed lines into words",
+    "splitTypedLinesDesc": "Text typed into a line is split into words at spaces and hyphens, and with your learned splits.",
+    "scrollMemoryTitle": "Remember Edit mode position",
+    "scrollMemoryDesc": "Reopen each project at the line you were on in Edit mode.",
+    "swapDuetAll": "Swap main and duet lines",
+    "swapDuetSelected": "Swap main and duet"
+  },
   "lyricWordView": {
     "empty": "Empty",
-    "spaceCount": "Space ×{count}",
-    "removeWord": "Remove duplicate word",
-    "editingWordTitle": "Editing word",
-    "editingWordDesc": "Edit the word or apply suggested quick fixes.",
-    "correctedWordPlaceholder": "Type the corrected word",
-    "noSuggestions": "No suggestions"
+    "spaceCount": "Space ×{count}"
   },
   "sectionActions": {
-    "categorizeSelected": "Categorize selected {count, plural, one {line} other {lines}}",
-    "categorizeTitle": "Categorize selected lines",
-    "categorize": "Categorize",
     "expand": "Expand section",
     "collapse": "Collapse section",
-    "editTitle": "Edit section",
-    "vocalist": "Vocalist / role",
-    "notes": "Notes",
-    "manage": "Manage sections",
-    "goPrevious": "Go to previous section",
-    "goNext": "Go to next section",
-    "editMetadata": "Edit metadata",
-    "split": "Split at selected line",
     "mergePrevious": "Merge with previous",
-    "mergeNext": "Merge with next",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
-    "linkPrevious": "Link to previous {category}",
-    "unlinkRepeat": "Unlink repeat",
-    "removeHeader": "Remove header (keep lyrics)",
-    "addToPrevious": "Add unassigned lines to previous section",
-    "addToNext": "Add unassigned lines to next section",
-    "section": "Section"
+    "removeHeader": "Remove header (keep lyrics)"
+  },
+  "sectionEditing": {
+    "menu": "Section actions",
+    "startHere": "Start section here",
+    "noSection": "No section",
+    "rename": "Rename",
+    "renameHint": "Rename or change type",
+    "label": "Section name",
+    "type": "Section type",
+    "snapToPlayhead": "Snap to playhead",
+    "applyTimings": "Apply timings from...",
+    "applyTitle": "Apply timings to {name}",
+    "applyDesc": "Words that match get their timing from the section you pick. The rest keep theirs.",
+    "source": "Copy from",
+    "similarity": "{percent}% match",
+    "showMore": "{count, plural, one {Show # more section} other {Show # more sections}}",
+    "noSources": "No other section has timings yet. Sync one first.",
+    "anchor": "Start at",
+    "anchorSection": "Section start ({time})",
+    "anchorPlayhead": "Playhead ({time})",
+    "anchorPlayheadOnly": "Starts at the playhead ({time}). This section has no timing yet.",
+    "refineNote": "Copied timings are a starting point. Play the section back and fix what's off.",
+    "apply": "Apply",
+    "applied": "Copied timings to {copied} of {total} lines. {untimed, plural, =0 {Every word has timing.} one {# word was left untimed.} other {# words were left untimed.}}",
+    "nothingMatched": "No lines in this section match that one, so nothing was copied."
+  },
+  "sectionCategories": {
+    "intro": "Intro",
+    "verse": "Verse",
+    "pre-chorus": "Pre-chorus",
+    "chorus": "Chorus",
+    "post-chorus": "Post-chorus",
+    "refrain": "Refrain",
+    "hook": "Hook",
+    "bridge": "Bridge",
+    "break": "Break",
+    "interlude": "Interlude",
+    "instrumental": "Instrumental",
+    "solo": "Solo",
+    "spoken": "Spoken",
+    "skit": "Skit",
+    "sample": "Sample",
+    "outro": "Outro",
+    "other": "Other"
   },
   "touchSyncPanel": {
     "prevWord": "Previous word",
@@ -1265,12 +1555,63 @@
     "applyToAll": "Replace all identical words",
     "caseSensitive": "Match case"
   },
+  "replaceWordCombinationDialog": {
+    "title": "Replace word combination",
+    "description": "Click a token to edit its text. Timing stays the same.",
+    "word": "Word {index}",
+    "reorderWord": "Reorder word {index}",
+    "reorderHint": "Drag a handle to reorder, or focus a token and press Alt+Left/Right.",
+    "position": "Position {index} of {count}",
+    "applyToAll": "Replace all matching combinations",
+    "adjacentOnly": "Select adjacent words or syllables in one line to replace a combination."
+  },
   "replaceRomanizationDialog": {
     "title": "Replace romanization",
     "description": "New romanization:",
     "placeholder": "New romanization",
     "applyToAll": "Apply to all identical words",
     "caseSensitive": "Match case"
+  },
+  "romanizationPanel": {
+    "title": "Romanization",
+    "description": "With romanization on, Spicy Lyrics shows each word's romanization in place of the lyrics.",
+    "open": "Romanization...",
+    "ribbonButton": "Romanize...",
+    "tooltip": "Fill romanization for the whole song or the selected lines, automatically or from a romanized lyric page.",
+    "coverage": "{romanized} of {total} lines romanized",
+    "coverageLabel": "Lines romanized",
+    "empty": "Nothing to romanize. Romanization works for Japanese, Chinese, Cantonese, Korean, Cyrillic and Greek lyrics.",
+    "source": "Source",
+    "sourceAuto": "Automatic",
+    "sourceAutoDetail": "On this device",
+    "sourcePaste": "From a lyric page",
+    "sourcePasteDetail": "Genius or any romanized page",
+    "language": "Language",
+    "languageCyrillic": "Cyrillic (Russian, Ukrainian and others)",
+    "languageGreek": "Greek",
+    "detected": "Detected: {language}. Lines in another script still use their own.",
+    "options": "Options",
+    "optionsSummary": "{language}, {lines}",
+    "scope": "Lines",
+    "scopeSong": "Whole song",
+    "scopeSelection": "{count, plural, one {# selected line} other {# selected lines}}",
+    "pastePlaceholder": "Or paste a romanized lyric page. Its lines don't have to break where yours do, [Section] headers help it line up, and (parentheses) go to background lines.",
+    "pasteLabel": "Romanized lyric page",
+    "geniusTitle": "Song title",
+    "geniusFind": "Find on Genius",
+    "geniusNone": "No romanized page found. Try the title as Genius writes it.",
+    "geniusFailed": "Genius didn't answer: {message}",
+    "existing": "{count, plural, one {# word already has romanization} other {# words already have romanization}}",
+    "keepExisting": "Keep them",
+    "replace": "Replace all",
+    "pageMismatch": "This page doesn't match the lyrics. Check that it's the same song.",
+    "check": "Some words were guessed. Check lines {lines}.",
+    "run": "{count, plural, one {Romanize # line} other {Romanize # lines}}",
+    "runPaste": "Romanize from page",
+    "loadingDictionary": "Loading the Japanese dictionary. The first time takes a moment.",
+    "done": "{count, plural, one {Romanized # line.} other {Romanized # lines.}}",
+    "nothingChanged": "Nothing changed: those lines already have romanization.",
+    "failed": "Romanization didn't load. Check your connection and try again."
   },
   "timeShiftDialog": {
     "title": "Time Shift",
@@ -1324,7 +1665,9 @@
     "notFound": "No results found. Try different keywords.",
     "noResult": "Enter a song name or artist to start.",
     "howToGetKey": "How to get a Genius access token",
-    "changeKey": "Change access token"
+    "changeKey": "Change access token",
+    "lyricsBlocked": "Genius blocked this lyrics request, likely a Cloudflare check. Try again in a moment, or copy the lyrics from the song page.",
+    "openOnGenius": "Open on Genius"
   },
   "textImportDialog": {
     "processLyrics": "Process lyrics",
@@ -1348,12 +1691,30 @@
     "bgLyricPrefix": "Background line prefix",
     "duetLyricPrefix": "Duet line prefix"
   },
+  "joinedBackground": {
+    "title": "Check joined ad-libs",
+    "description": "{count, plural, one {# line had ad-libs between its words.} other {# lines had ad-libs between their words.}} They were joined into one background line, with every part after the first in lowercase. Fix names, capitals and extra commas. Brackets at the end become the background line.",
+    "keep": "Keep as processed",
+    "apply": "Apply edits"
+  },
   "sectionImportReview": {
     "title": "Review detected sections",
     "lineCount": "{count, plural, one {# lyric line} other {# lyric lines}}"
   },
   "globalDragOverlay": {
     "title": "Release to load"
+  },
+  "sessionRestore": {
+    "title": "Pick up where you left off?",
+    "note": "Your last autosaved lyrics are still here: {name}.",
+    "restore": "Restore",
+    "dismiss": "Start fresh",
+    "always": "Always restore automatically",
+    "audioNamed": "Your lyrics are back. Load {name} again to keep syncing.",
+    "audio": "Your lyrics are back. Load the audio again to keep syncing.",
+    "chooseAudio": "Choose audio",
+    "later": "Later",
+    "auto": "Restored your unsaved work from last time."
   },
   "historyRestoreDialog": {
     "loadError": "Failed to load history",
@@ -1376,6 +1737,14 @@
   "autosave": {
     "legacyProjectName": "Legacy snapshots",
     "untitledProjectName": "Untitled project"
+  },
+  "didYouKnow": {
+    "title": "Did you know?",
+    "repeatedSection": "Repeated lines can reuse earlier timing. Select the earlier lines, put the playhead where the repeat starts, and use Duplicate at playhead.",
+    "splitInTimeMode": "You can split a word without leaving Time mode: hold {modifier} and double-click it.",
+    "turnOff": "Don't show tips",
+    "setting": "Show tips",
+    "settingDesc": "After you do something by hand that has a faster way, show a short tip about it. Each tip shows once."
   },
   "time": {
     "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
@@ -1466,12 +1835,12 @@
     }
   },
   "ttmlChecklist": {
-    "title": "TTML checklist",
+    "title": "Songs to sync",
     "description": "Keep track of songs and ideas you want to sync later.",
     "songPlaceholder": "Song title *",
     "artistPlaceholder": "Artist (optional)",
     "notesPlaceholder": "Notes, version, source, or timing idea (optional)",
-    "add": "Add to checklist",
+    "add": "Add song",
     "save": "Save",
     "cancel": "Cancel",
     "empty": "No future TTMLs yet. Add the next song before the idea disappears.",
@@ -1480,14 +1849,19 @@
     "hideCompleted": "Hide completed",
     "markDone": "Done",
     "reopen": "Reopen",
-    "edit": "Edit checklist item",
-    "delete": "Delete checklist item"
+    "edit": "Edit song",
+    "delete": "Delete song"
   },
   "autoSegmentDialog": {
     "title": "Auto segment",
     "description": "Choose a syllabification engine for all lyric lines.",
     "suggested": "Suggested from lyrics:",
-    "applyAll": "Apply to all lines"
+    "applyAll": "Apply to all lines",
+    "japanese": "Japanese",
+    "japaneseSound": "By sound",
+    "japaneseWords": "Into words",
+    "japaneseSoundDesc": "One part per sound as it's sung: koo|hii, is|sho.",
+    "japaneseWordsDesc": "Whole words, like Process lyrics: 君|の|名前|を. Split them by sound later."
   },
   "suggestedSplits": {
     "title": "Suggested splits",
@@ -1495,18 +1869,44 @@
     "apply": "Apply suggestion",
     "noSuggestions": "No automated split suggestions available for this content."
   },
+  "changelogScreen": {
+    "viewLabel": "Show",
+    "viewAll": "Everything",
+    "viewHighlights": "Highlights",
+    "highlights": "Highlights",
+    "latest": "Latest",
+    "sectionNew": "New",
+    "sectionChanged": "Changed",
+    "sectionFixed": "Fixed",
+    "empty": "No releases to show.",
+    "versions": "Versions",
+    "earlier": "Earlier"
+  },
   "aboutModal": {
     "appName": "Spicy Lyrics TTML Tool",
-    "description": "A word-by-word TTML editor and timing tool for Apple Music-like lyrics",
+    "description": "Write and sync word-by-word lyrics for Spicy Lyrics",
     "maintainers": "Maintainers & contributors",
-    "maintainersDesc": "Maintained and developed by:",
     "forkMaintainer": "Maintainer & contributor",
     "visitWebsite": "Visit website",
     "credits": "Credits & third-party notices",
+    "creditsShow": "Show details",
+    "creditsHide": "Hide details",
     "creditsIntro": "This project includes work adapted from the following open-source projects.",
+    "creditRoles": {
+      "spicyLyrics": "Lyrics renderer and font, by Spikerko and contributors",
+      "fork": "The editor this tool is forked from",
+      "prosodic": "Syllable splitting engine and dictionary",
+      "spring": "Spring animation math, by Fraktality",
+      "kuromoji": "Reads Japanese text for romanization",
+      "ipadic": "The Japanese dictionary kuromoji reads with",
+      "kuroshiro": "Rules for writing Japanese in Latin letters",
+      "jyutping": "Cantonese romanization"
+    },
     "community": "Community & contributions",
     "communityDesc": "Help us make the tool better by contributing code, reporting issues, or providing translations.",
     "github": "Star on GitHub",
+    "buildDetails": "Build details",
+    "betaVersion": "{version} Beta {number}",
     "buildDate": "Build date: {date}",
     "gitCommit": "Git commit: {commit}",
     "platform": "Platform: {platform}",
@@ -1517,6 +1917,42 @@
     "openContributorProfile": "Open {name}'s GitHub profile",
     "unknown": "Unknown"
   },
+  "reportDialog": {
+    "problemTitle": "Report a problem",
+    "suggestionTitle": "Suggest something",
+    "kind": "What to send",
+    "problem": "Problem",
+    "suggestion": "Suggestion",
+    "problemIntro": "Opens a bug report on GitHub with these details already filled in. Describe what you did and what went wrong there.",
+    "suggestionIntro": "Opens a feature request on GitHub with these details already filled in. Describe what you'd like there.",
+    "details": "Details from the app",
+    "collecting": "Collecting details...",
+    "hidden": "Keys, tokens, link details and your user folder name are hidden.",
+    "discordHint": "No GitHub account? Copy the details and post them in the #ttml-tool forum on the Spicy Lyrics Discord.",
+    "openForum": "Open the forum",
+    "copy": "Copy details",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the details and copy them yourself.",
+    "tooLong": "The recent errors didn't fit in the link, so all the details are on your clipboard. Paste them into the issue.",
+    "openGitHub": "Open on GitHub"
+  },
+  "spectrogramLanes": {
+    "settingTitle": "Separate lanes",
+    "settingDesc": "Draw background lines in their own row under the main lines. Lanes are view-only: change a line's role in Edit mode.",
+    "menu": "Lanes",
+    "visibleLanes": "Show lanes",
+    "duetLane": "Separate duet lane",
+    "lane": {
+      "main": "Main",
+      "duet": "Duet",
+      "bg": "Background"
+    }
+  },
+  "spectrogramLineEnds": {
+    "mergedHandle": "Line and last word end. Alt-drag to move only one.",
+    "wordEndHandle": "Last word end",
+    "lineEndHandle": "Line end"
+  },
   "spectrogram": {
     "invalidEndTime": "Cannot select this end time",
     "noAudioLoaded": "Load an audio file to show the spectrogram",
@@ -1525,13 +1961,29 @@
     "settings": "Spectrogram settings",
     "fftSize": "FFT size",
     "resolution": "FFT resolution",
-    "fftSizeOption": {
-      "512": "512 (fastest)",
-      "1024": "1024 (balanced)",
-      "2048": "2048 (more frequency detail)",
-      "4096": "4096 (most detail)"
+    "height": "Display height",
+    "frequencyScale": "Frequency scale",
+    "scale": {
+      "linear": "Linear",
+      "log": "Log",
+      "mel": "Mel"
     },
-    "height": "Display height"
+    "topFrequency": "Top frequency",
+    "top": {
+      "full": "Full",
+      "voice": "Voice"
+    }
+  },
+  "spectrogramFollow": {
+    "toggle": "Follow playhead",
+    "shortcut": "Spectrogram - Follow playhead on/off",
+    "setting": "Follow the playhead",
+    "settingDesc": "Scrolls the spectrogram to keep the playhead in view. Scrolling or dragging pauses it until you press play or leave it for a moment.",
+    "style": "Follow style",
+    "page": "Page",
+    "pageDesc": "Jumps ahead when the playhead leaves the view.",
+    "continuous": "Continuous",
+    "continuousDesc": "Scrolls with the playhead and keeps it centered."
   },
   "export": {
     "recoveryUntimed": "This recovery export contains untimed lyrics. Check timing before submitting.",
@@ -1539,12 +1991,55 @@
   },
   "domainMigration": {
     "notice": {
-      "title": "The TTML Tool has a new address",
-      "description": "Move your projects and settings there now. This address will start redirecting soon, and browser data can't follow a redirect.",
-      "counts": "Found {projects, plural, one {# project} other {# projects}} and {settings, plural, one {# setting} other {# settings}} on this address.",
       "backup": "Download backup",
-      "later": "Later",
-      "move": "Move my data"
+      "later": "Later"
+    },
+    "transfer": {
+      "counts": "{projects, plural, one {# project} other {# projects}}, {settings, plural, one {# setting} other {# settings}}, {shortcuts, plural, one {# shortcut} other {# shortcuts}}",
+      "includesToken": "Includes your Genius token",
+      "includesAppearance": "Includes your background, presets and font",
+      "ready": "Ready to copy your data.",
+      "readFailed": "Could not read the data on this site.",
+      "popupBlocked": "Your browser blocked the new window. Allow popups and try again, or download a backup.",
+      "waiting": "Waiting for the other site to open...",
+      "preparing": "Preparing your data...",
+      "finishThere": "Check and finish in the new window.",
+      "done": "Copied. Your data on this site hasn't changed.",
+      "timedOut": "The other site didn't answer in time. Your data on this site hasn't changed. Try again.",
+      "stopped": "The other window closed before the copy finished. Your data on this site hasn't changed.",
+      "failed": "The copy failed. Your data on this site hasn't changed.",
+      "sendTitle": "Copy your data to {address}",
+      "checking": "Checking your data...",
+      "copyNote": "This is a one-time copy, not a sync. Changes you make afterwards stay on the site where you make them.",
+      "private": "Your data goes directly between the two browser windows and is never uploaded.",
+      "copy": "Copy my data",
+      "connecting": "Connecting to the other site...",
+      "copyName": "{name} (copy)",
+      "opening": "Copied. Opening the TTML Tool...",
+      "applyFailed": "Could not save the copied data here. The other site's data hasn't changed.",
+      "invalidLink": "This page only works when the site with your data opens it. Start from that site.",
+      "receiving": "Receiving your data...",
+      "receiveFailed": "The data didn't arrive complete. Try again from the site with your data.",
+      "review": "Some of this data is already here. Choose what to keep.",
+      "receiveTitle": "Receive your data",
+      "projectsKept": "Projects already here are never overwritten. If the other site has a newer version, it's added next to yours as a copy.",
+      "useSettings": "Use the other site's value for settings that differ",
+      "useShortcuts": "Use the other site's shortcuts where they differ",
+      "useToken": "Use the other site's Genius token",
+      "useAppearance": "Use the other site's background, presets and font",
+      "finish": "Finish copying",
+      "downloadReceived": "Download the received data",
+      "invalidTitle": "This page isn't available here",
+      "invalidBody": "Copying data only works between the official TTML Tool sites."
+    },
+    "beta": {
+      "offerTitle": "Have projects on the stable site?",
+      "note": "You can bring a copy here. It's a one-time copy, not a sync, so the two sites drift apart afterwards.",
+      "bring": "Bring my data from stable",
+      "copied": "Your data was copied here",
+      "reload": "Reload to see it",
+      "sectionTitle": "Data from the stable site",
+      "again": "You can copy again later. Nothing already here gets overwritten unless you choose it."
     }
   }
 }

@@ -1,15 +1,19 @@
+import { TextTRegular } from "@fluentui/react-icons";
 import { ContextMenu } from "@radix-ui/themes";
 import { type Atom, atom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
+import { MenuIconRow } from "$/components/MenuIconRow";
+import { SlIcon } from "$/components/SlIcon";
 import { segmentationEngineAtom } from "$/modules/segmentation/states";
 import { segmentSelectedWords } from "$/modules/segmentation/utils/segmentation";
 import { useSegmentationConfig } from "$/modules/segmentation/utils/useSegmentationConfig";
 import {
 	combineWordsDialogAtom,
 	replaceRomanizationDialogAtom,
+	replaceWordCombinationDialogAtom,
 	replaceWordDialogAtom,
 	splitWordDialogAtom,
 } from "$/states/dialogs";
@@ -19,22 +23,13 @@ import {
 	selectedLinesAtom,
 	selectedWordsAtom,
 } from "$/states/main";
-import {
-	type LyricLine,
-	type LyricWord,
-	newLyricLine,
-	newLyricWord,
-} from "$/types/ttml";
-import { getPhoneticSyllables } from "$/utils/phonetic";
+import { type LyricLine, type LyricWord, newLyricLine } from "$/types/ttml";
 import {
 	combineWordsApplyToAllAtom,
 	combineWordsIgnoreCaseAtom,
 } from "../tools/combine-words-options";
-import {
-	combineMatchingWordSequences,
-	combineSelectedWords,
-	getCombineWordSelection,
-} from "../utils/combine-words";
+import { getWordCombinationSelection } from "../tools/replace-word-combination";
+import { applyCombine } from "../utils/apply-combine";
 import {
 	deleteWordsFromLines,
 	normalizeLineTime,
@@ -61,6 +56,9 @@ export const LyricWordMenu = ({
 	const editLyricLines = useSetImmerAtom(lyricLinesAtom);
 	const setOpenSplitWordDialog = useSetAtom(splitWordDialogAtom);
 	const setOpenReplaceWordDialog = useSetAtom(replaceWordDialogAtom);
+	const setReplaceWordCombinationDialog = useSetAtom(
+		replaceWordCombinationDialogAtom,
+	);
 	const setReplaceRomanizationDialog = useSetAtom(
 		replaceRomanizationDialogAtom,
 	);
@@ -73,6 +71,15 @@ export const LyricWordMenu = ({
 	const segmentationEngine = useAtomValue(segmentationEngineAtom);
 	const { config: segmentationConfig, isLoading: segmentationLoading } =
 		useSegmentationConfig();
+	// Read when the menu renders: words on different lines or with gaps can't
+	// be replaced as one combination, so the item greys out instead of opening.
+	const wordCombination =
+		selectedWordsSize > 1
+			? getWordCombinationSelection(
+					store.get(lyricLinesAtom).lyricLines,
+					store.get(selectedWordsAtom),
+				)
+			: null;
 
 	return (
 		<>
@@ -120,107 +127,52 @@ export const LyricWordMenu = ({
 					defaultValue: "Auto-segment selected words",
 				})}
 			</ContextMenu.Item>
-			{/[\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF\u4E00-\u9FA5]/.test(
-				word.word,
-			) && (
-				<ContextMenu.Item
-					disabled={selectedWordsSize !== 1 || word.word.length <= 1}
-					onSelect={async () => {
-						try {
-							// Detect project-level language priority for context
-							const allLines = store.get(lyricLinesAtom).lyricLines;
-							const fullProjectText = allLines
-								.map((l) => l.words.map((w) => w.word).join(""))
-								.join("");
-							let projectLangPriority: "ja" | "zh" | "ko" | "auto" = "auto";
-
-							if (/[\u3040-\u309F\u30A0-\u30FF]/.test(fullProjectText))
-								projectLangPriority = "ja";
-							else if (/[\uAC00-\uD7AF]/.test(fullProjectText))
-								projectLangPriority = "ko";
-							else if (/[\u4E00-\u9FA5]/.test(fullProjectText))
-								projectLangPriority = "zh";
-
-							const syllables = await getPhoneticSyllables(
-								word.word,
-								projectLangPriority,
-							);
-							if (syllables.length <= 1) {
-								toast.info(
-									t(
-										"contextMenu.noSyllablesFound",
-										"No syllables found to split.",
-									),
-								);
-								return;
-							}
-
-							editLyricLines((state) => {
-								const line = state.lyricLines[lineIndex];
-								if (!line) return;
-
-								const targetWordIndex = line.words.findIndex(
-									(w) => w.id === word.id,
-								);
-								if (targetWordIndex === -1) return;
-
-								const originalWord = line.words[targetWordIndex];
-								const duration = originalWord.endTime - originalWord.startTime;
-								const syllDuration = Math.floor(duration / syllables.length);
-
-								const newWords: LyricWord[] = syllables.map((syll, i) => {
-									const nw = newLyricWord();
-									nw.word = word.word[i];
-									nw.romanWord = syll;
-									nw.startTime = originalWord.startTime + i * syllDuration;
-									nw.endTime =
-										i === syllables.length - 1
-											? originalWord.endTime
-											: originalWord.startTime + (i + 1) * syllDuration;
-									return nw;
-								});
-
-								line.words.splice(targetWordIndex, 1, ...newWords);
+			{/* One row for both replaces, like Line role: the word (or the
+			    selected words together) and its romanization. */}
+			<MenuIconRow label={t("contextMenu.replace", "Replace")}>
+				{selectedWordsSize > 1 ? (
+					<MenuIconRow.Action
+						icon={<TextTRegular />}
+						label={t(
+							"replaceWordCombinationDialog.title",
+							"Replace word combination",
+						)}
+						disabled={!wordCombination}
+						onSelect={() => {
+							setReplaceWordCombinationDialog({
+								open: true,
+								selection: wordCombination,
 							});
-						} catch (e) {
-							console.error("Failed to split syllables", e);
-							toast.error(
-								t("common.error", "The data is corrupted or missing"),
-							);
-						}
+						}}
+					/>
+				) : (
+					<MenuIconRow.Action
+						icon={<TextTRegular />}
+						label={t("contextMenu.replaceWord", "替换单词…")}
+						disabled={selectedWordsSize !== 1}
+						onSelect={() => {
+							setEditingWordState({
+								wordIndex,
+								lineIndex,
+								word: word.word,
+							});
+							setOpenReplaceWordDialog(true);
+						}}
+					/>
+				)}
+				<MenuIconRow.Action
+					icon={<SlIcon name="romanization" />}
+					label={t("contextMenu.replaceRomanization", "Replace Romanization…")}
+					disabled={selectedWordsSize !== 1}
+					onSelect={() => {
+						setReplaceRomanizationDialog({
+							open: true,
+							lineIndex,
+							wordIndex,
+						});
 					}}
-				>
-					{t(
-						"contextMenu.splitIntoSyllables",
-						"Split into syllables (romanized)",
-					)}
-				</ContextMenu.Item>
-			)}
-			<ContextMenu.Item
-				disabled={selectedWordsSize !== 1}
-				onSelect={() => {
-					setEditingWordState({
-						wordIndex,
-						lineIndex,
-						word: word.word,
-					});
-					setOpenReplaceWordDialog(true);
-				}}
-			>
-				{t("contextMenu.replaceWord", "替换单词…")}
-			</ContextMenu.Item>
-			<ContextMenu.Item
-				disabled={selectedWordsSize !== 1}
-				onSelect={() => {
-					setReplaceRomanizationDialog({
-						open: true,
-						lineIndex,
-						wordIndex,
-					});
-				}}
-			>
-				{t("contextMenu.replaceRomanization", "Replace Romanization…")}
-			</ContextMenu.Item>
+				/>
+			</MenuIconRow>
 			<ContextMenu.Item
 				disabled={!(selectedWordsSize > 1 && selectedLinesSize === 1)}
 				onPointerDown={(event) => {
@@ -233,31 +185,9 @@ export const LyricWordMenu = ({
 					const combineImmediately = combineShiftClickRef.current;
 					combineShiftClickRef.current = false;
 					if (combineImmediately) {
-						editLyricLines((state) => {
-							const sourceLine = state.lyricLines[lineIndex];
-							if (!sourceLine) return;
-
-							const selectedWordIds = store.get(selectedWordsAtom);
-							const selection = getCombineWordSelection(
-								sourceLine.words,
-								selectedWordIds,
-							);
-							if (!selection) return;
-
-							if (combineApplyToAll && selection.isContiguous) {
-								for (const line of state.lyricLines) {
-									line.words = combineMatchingWordSequences(
-										line.words,
-										selection.words,
-										combineIgnoreCase,
-									);
-								}
-							} else {
-								sourceLine.words = combineSelectedWords(
-									sourceLine.words,
-									selectedWordIds,
-								);
-							}
+						applyCombine(store, lineIndex, {
+							applyToAll: combineApplyToAll,
+							ignoreCase: combineIgnoreCase,
 						});
 						return;
 					}

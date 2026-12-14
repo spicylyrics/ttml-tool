@@ -1,5 +1,6 @@
 import { atom, type ExtractAtomValue } from "jotai";
-import { atomWithStorage } from "jotai/utils";
+import { atomWithStorage, createJSONStorage } from "jotai/utils";
+import { type EffectsMode, usesLiteEffects } from "../logic/effects-mode";
 import { clampGlassBlur } from "../logic/glass-blur";
 import { atomWithMigratedStorage } from "./migrated-storage";
 
@@ -39,13 +40,23 @@ export const showLineRomanizationAtom = atomWithStorage(
 	true,
 );
 
-export const generateNameFromMetadataAtom = atomWithStorage(
-	"generateNameFromMetadata",
+export const autosaveEnabledAtom = atomWithStorage(
+	"autosaveEnabled",
 	true,
+	undefined,
+	{
+		getOnInit: true,
+	},
 );
-
-export const autosaveEnabledAtom = atomWithStorage("autosaveEnabled", true);
 export const autosaveIntervalAtom = atomWithStorage("autosaveInterval", 10);
+/** Desktop: skip the restore prompt and reopen the unsaved session on launch. */
+export const restoreSessionAutomaticallyAtom = atomWithStorage(
+	"restoreSessionAutomatically",
+	false,
+	undefined,
+	// Read once at launch before anything subscribes, so it must not start at the default.
+	{ getOnInit: true },
+);
 export const autosaveLimitAtom = atomWithStorage("autosaveLimit", 10);
 export const folderProjectsEnabledAtom = atomWithStorage(
 	"folderProjectsEnabled",
@@ -100,11 +111,6 @@ export const highlightActiveWordAtom = atomWithStorage(
 	true,
 );
 
-export const enableSyncGlowAnimationAtom = atomWithStorage(
-	"enableSyncGlowAnimation",
-	false,
-);
-
 export const highlightErrorsAtom = atomWithStorage("highlightErrors", true);
 
 export const smartLastWordAtom = atomWithStorage("smartLastWord", false);
@@ -152,9 +158,45 @@ export const useCustomAccentAtom = atomWithStorage<boolean>(
 	false,
 );
 
+/** Lavender, so a fresh custom accent doesn't read as an error. */
+export const DEFAULT_CUSTOM_ACCENT = "#b19eef";
+/** The old default, kept for people who turned the custom accent on without picking a color. */
+const LEGACY_CUSTOM_ACCENT = "#e5484d";
+
+/** Picks the stored custom accent, or the old red for someone who enabled it without picking one. */
+export function resolveStoredCustomAccent(
+	storage: Pick<Storage, "getItem">,
+): string {
+	const raw = storage.getItem("customAccentColor");
+	if (raw === null) {
+		return storage.getItem("useCustomAccent") === "true"
+			? LEGACY_CUSTOM_ACCENT
+			: DEFAULT_CUSTOM_ACCENT;
+	}
+	try {
+		const parsed: unknown = JSON.parse(raw);
+		if (typeof parsed === "string") return parsed;
+	} catch {
+		// Fall through to the default.
+	}
+	return DEFAULT_CUSTOM_ACCENT;
+}
+
 export const customAccentColorAtom = atomWithStorage<string>(
 	"customAccentColor",
-	"#e5484d",
+	DEFAULT_CUSTOM_ACCENT,
+	{
+		...createJSONStorage<string>(),
+		getItem: () => {
+			try {
+				return resolveStoredCustomAccent(window.localStorage);
+			} catch {
+				// Storage can be unavailable in private browsing.
+				return DEFAULT_CUSTOM_ACCENT;
+			}
+		},
+	},
+	{ getOnInit: true },
 );
 
 export const useCustomGradientAtom = atomWithStorage<boolean>(
@@ -201,10 +243,8 @@ export const appFontAtom = atomWithStorage<string>("appFont", DEFAULT_APP_FONT);
 export const SPICY_LYRICS_FONT_STACK =
 	'"Geist Variable", "MiSans", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Microsoft YaHei UI", "PingFang SC", "Malgun Gothic", sans-serif';
 
-export const customFontDataAtom = atomWithStorage<string | null>(
-	"customFontData",
-	null,
-);
+/** Loaded from IndexedDB at startup; see fonts/importedFont. */
+export const customFontDataAtom = atom<string | null>(null);
 export const customFontNameAtom = atomWithStorage<string | null>(
 	"customFontName",
 	null,
@@ -281,6 +321,18 @@ export const spicyLyricsDesignAtom = atomWithStorage<boolean>(
 	{ getOnInit: true },
 );
 
+// Read on init so the first paint already skips the expensive effects.
+export const effectsModeAtom = atomWithStorage<EffectsMode>(
+	"effectsMode",
+	"auto",
+	undefined,
+	{ getOnInit: true },
+);
+
+export const liteEffectsAtom = atom((get) =>
+	usesLiteEffects(get(effectsModeAtom), import.meta.env.TAURI_ENV_PLATFORM),
+);
+
 export const advancedWaveformColorAtom = atomWithStorage<string>(
 	"advancedWaveformColor",
 	"",
@@ -303,6 +355,8 @@ export const advancedSecondaryTextColorAtom = atomWithStorage<string>(
 
 // --- 20+ Advanced Workspace Customizations ---
 export const advTitlebarBgAtom = atomWithStorage("advTitlebarBg", "");
+// No longer read, shown or saved (see appearance-slots.ts). Kept so the stored
+// values and old presets and backups still load.
 export const advSidebarBgAtom = atomWithStorage("advSidebarBg", "");
 export const advSidebarActiveAtom = atomWithStorage("advSidebarActive", "");
 export const advMenuHoverBgAtom = atomWithStorage("advMenuHoverBg", "");
@@ -346,6 +400,7 @@ export const advAudioBarBgAtom = atomWithStorage("advAudioBarBg", "");
 export const advAudioBarTextAtom = atomWithStorage("advAudioBarText", "");
 
 export const advScrollbarColorAtom = atomWithStorage("advScrollbarColor", "");
+// No longer read, shown or saved, like the sidebar ones above.
 export const advDialogBgAtom = atomWithStorage("advDialogBg", "");
 export const advDialogBorderAtom = atomWithStorage("advDialogBorder", "");
 
@@ -385,7 +440,8 @@ export interface AppearancePresetSettings {
 	appFontWeight: string;
 	appFontStyle: string;
 	customFontName: string | null;
-	customFontData: string | null;
+	/** Only in themes saved while font files lived in localStorage. */
+	customFontData?: string | null;
 	interfaceScale: number;
 	customBackgroundImageKey: string | null;
 	customBackgroundOpacity: number;
@@ -397,9 +453,12 @@ export interface AppearancePresetSettings {
 	advPrimaryText: string;
 	advSecondaryText: string;
 	vTitlebarBg: string;
-	vSidebarBg: string;
-	vSidebarActive: string;
-	vMenuHover: string;
+	/** Old presets only; nothing reads it. */
+	vSidebarBg?: string;
+	/** Old presets only; nothing reads it. */
+	vSidebarActive?: string;
+	/** Old presets only; nothing reads it. */
+	vMenuHover?: string;
 	vEditorBg: string;
 	vActiveLine: string;
 	vLineHover: string;
@@ -414,16 +473,21 @@ export interface AppearancePresetSettings {
 	vAudioBarBg: string;
 	vAudioBarText: string;
 	vScrollbar: string;
-	vDialogBg: string;
-	vDialogBorder: string;
+	/** Old presets only; nothing reads it. */
+	vDialogBg?: string;
+	/** Old presets only; nothing reads it. */
+	vDialogBorder?: string;
 	vGlobalRadius: number;
 	vGlobalBorderWidth: number;
 	vShadow: number;
 	vBackdrop: number;
 	layoutOrder: string[];
 	legacyDarkTheme: boolean;
-	legacySpaceLabels: boolean;
+	/** Old presets only: an Editing setting now, so loading a preset skips it. */
+	legacySpaceLabels?: boolean;
 	spicyLyricsDesign: boolean;
+	logoColorPreset: string;
+	logoColorCustom: string;
 }
 
 export interface AppearancePreset {
@@ -437,14 +501,16 @@ export const appearancePresetsAtom = atomWithStorage<AppearancePreset[]>(
 	[],
 );
 
-export const geniusCategorizationEnabledAtom = atomWithStorage<boolean>(
-	"geniusCategorizationEnabled",
-	false,
+/** Where Apply timings from... starts the copied timings, remembered between uses. */
+export const sectionTimingsAnchorAtom = atomWithStorage<"section" | "playhead">(
+	"sectionTimingsAnchor",
+	"section",
 );
 
-export const geniusHeaderDetectionDialogShownAtom = atomWithStorage<boolean>(
-	"geniusHeaderDetectionDialogShown",
-	false,
+/** Show "Updated to vX.Y.Z" the first time the app starts on a new version. */
+export const showUpdatedToastAtom = atomWithStorage(
+	"showUpdatedToast",
+	true,
+	undefined,
+	{ getOnInit: true },
 );
-
-export const geniusHeaderDetectionDialogOpenAtom = atom(false);

@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { newLyricLine, newLyricWord, type TTMLLyric } from "$/types/ttml";
+import { GENIUS_HEADER_WORDS } from "./genius-header-aliases";
 import {
 	applyReviewedSections,
 	assignHighConfidenceRepeatGroups,
+	collapseKey,
 	createSectionsFromSelectedLines,
 	duplicateLinesWithSections,
 	getOrderedSections,
+	getSectionHeader,
 	insertLinesInSection,
+	isGeniusPageTitle,
 	mergeSectionWithAdjacent,
 	mergeUnassignedBlock,
 	migrateLegacySections,
@@ -39,11 +43,65 @@ describe("section header normalization", () => {
 		});
 	});
 
+	it.each([
+		["[Coro]", "chorus", undefined],
+		["[Verso 2: Bad Bunny]", "verse", 2],
+		["[Pré-Refrão]", "pre-chorus", undefined],
+		["[Pre-Ritornello]", "pre-chorus", undefined],
+		["[Refren]", "chorus", undefined],
+		["[Куплет 1]", "verse", 1],
+		["[Припев]", "chorus", undefined],
+		["[Ön Nakarat]", "pre-chorus", undefined],
+		["[主歌1]", "verse", 1],
+		["[副歌２]", "chorus", 2],
+		["[קדם־פזמון]", "pre-chorus", undefined],
+		[`[پیش هم${String.fromCharCode(0x200c)}خوان]`, "pre-chorus", undefined],
+		["[코러스: 아이유]", "chorus", undefined],
+	])("reads the non-English header %s", (header, category, ordinal) => {
+		expect(normalizeSectionHeader(header)).toMatchObject({
+			category,
+			ordinal,
+			confidence: 1,
+		});
+	});
+
+	it("reads every header on Genius's language list as its own part", () => {
+		const misread = Object.entries(GENIUS_HEADER_WORDS).flatMap(
+			([language, words]) =>
+				Object.entries(words).flatMap(([category, list]) =>
+					list
+						.filter(
+							(word) =>
+								normalizeSectionHeader(`[${word} 2]`)?.category !== category,
+						)
+						.map((word) => `${language}: ${word}`),
+				),
+		);
+		expect(misread).toEqual([]);
+	});
+
 	it("preserves unknown labels as other", () => {
 		expect(normalizeSectionHeader("[Massive Drop]")).toMatchObject({
 			category: "other",
 			confidence: 0.35,
 		});
+	});
+
+	it.each([
+		0x200b, 0x200c, 0x200d, 0x200e, 0x2060, 0xfeff,
+	])("reads a header wrapped in invisible code point %d", (codePoint) => {
+		const invisible = String.fromCodePoint(codePoint);
+		expect(getSectionHeader(`${invisible}[Chorus]${invisible} `)).toBe(
+			"[Chorus]",
+		);
+	});
+
+	it("recognizes Genius page title rows", () => {
+		expect(isGeniusPageTitle("[米津玄師「Lemon」歌詞]")).toBe(true);
+		expect(isGeniusPageTitle("[周杰倫「晴天」歌词]")).toBe(true);
+		expect(isGeniusPageTitle("[아이유「밤편지」가사]")).toBe(true);
+		expect(isGeniusPageTitle("[Chorus]")).toBe(false);
+		expect(isGeniusPageTitle("[歌詞 Verse]")).toBe(false);
 	});
 });
 
@@ -59,7 +117,7 @@ describe("first-class sections", () => {
 		} as TTMLLyric;
 
 		applyReviewedSections(lyrics, [
-			{ occurrence: 0, notes: "quiet", vocalist: "Lead" },
+			{ occurrence: 0, category: "bridge", confidence: 1 },
 		]);
 
 		expect(lyrics.sections).toHaveLength(2);
@@ -68,9 +126,8 @@ describe("first-class sections", () => {
 			lyrics.lyricLines[0].sectionId,
 		);
 		expect(lyrics.sections?.[0]).toMatchObject({
-			category: "verse",
-			notes: "quiet",
-			vocalist: "Lead",
+			category: "bridge",
+			confidence: 1,
 		});
 	});
 
@@ -308,5 +365,25 @@ describe("editing lines inside a section", () => {
 		);
 		expect(lyrics.lyricLines[3].sectionId).toBeUndefined();
 		expect(lyrics.sections).toHaveLength(2);
+	});
+});
+
+describe("collapseKey", () => {
+	it("keys a line by its section, or by the first line of its unsectioned stretch", () => {
+		const lines = [
+			{ id: "a", sectionId: "verse" },
+			{ id: "b" },
+			{ id: "c" },
+			{ id: "d", sectionId: "chorus" },
+			{ id: "e" },
+		];
+		expect(lines.map((_, index) => collapseKey(lines, index))).toEqual([
+			"verse",
+			"unsectioned:b",
+			"unsectioned:b",
+			"chorus",
+			"unsectioned:e",
+		]);
+		expect(collapseKey(lines, 9)).toBeUndefined();
 	});
 });

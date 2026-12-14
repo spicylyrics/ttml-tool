@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { uid } from "uid";
 import { useFileOpener } from "$/hooks/useFileOpener.ts";
+import { useLoadAudio } from "$/hooks/useLoadAudio.ts";
 import { deleteWordsFromLines } from "$/modules/lyric-editor/utils/normalize-line-time";
 import { getGuideUrl } from "$/modules/onboarding/logic";
 import {
@@ -64,7 +65,6 @@ import {
 	startFreshLyricDocumentAtom,
 	undoLyricLinesAtom,
 } from "$/states/main.ts";
-import { openFileWithDialog } from "$/utils/fileDialog.ts";
 import { error, log } from "$/utils/logging.ts";
 import { createHistoryActionGate } from "./history-action-gate";
 
@@ -97,6 +97,7 @@ export const useTopMenuActions = () => {
 	const setTimeStretchDialog = useSetAtom(timeStretchDialogAtom);
 	const setTTMLChecklistDialog = useSetAtom(ttmlChecklistDialogAtom);
 	const { openFile } = useFileOpener();
+	const { pickFiles } = useLoadAudio();
 	const setProjectId = useSetAtom(projectIdAtom);
 	const { config: segmentationConfig } = useSegmentationConfig();
 	const newFileKey = useAtomValue(keyNewFileAtom);
@@ -125,14 +126,22 @@ export const useTopMenuActions = () => {
 			setSaveFileName("lyric.ttml");
 		};
 
-		if (isDirty) {
+		// Starting over clears the undo history too, so ask whenever lyrics are
+		// loaded, not only when they have unsaved changes.
+		const hasLyrics = store.get(lyricLinesAtom).lyricLines.length > 0;
+		if (isDirty || hasLyrics) {
 			setConfirmDialog({
 				open: true,
 				title: t("confirmDialog.newFile.title", "Start new lyrics?"),
-				description: t(
-					"confirmDialog.newFile.description",
-					"当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？",
-				),
+				description: isDirty
+					? t(
+							"confirmDialog.newFile.description",
+							"当前文件有未保存的更改。如果继续，这些更改将会丢失。确定要新建文件吗？",
+						)
+					: t(
+							"confirmDialog.newFile.descriptionLoaded",
+							"This closes the lyrics that are open. Start new lyrics?",
+						),
 				onConfirm: action,
 			});
 		} else {
@@ -148,33 +157,9 @@ export const useTopMenuActions = () => {
 		store,
 	]);
 
-	const onOpenFile = useCallback(async () => {
-		const file = await openFileWithDialog({
-			multiple: false,
-			filters: [
-				{
-					name: "Lyric/Audio files",
-					extensions: [
-						"ttml",
-						"lrc",
-						"qrc",
-						"eslrc",
-						"lys",
-						"yrc",
-						"mp3",
-						"flac",
-						"wav",
-						"ogg",
-						"m4a",
-						"opus",
-						"webm",
-					],
-				},
-			],
-		});
-		if (!file || Array.isArray(file)) return;
-		openFile(file);
-	}, [openFile]);
+	// Takes lyrics, audio or one of each, like Load audio, but remembers its
+	// own folder.
+	const onOpenFile = useCallback(() => pickFiles("openFile"), [pickFiles]);
 
 	const onOpenFileFromClipboard = useCallback(async () => {
 		try {
