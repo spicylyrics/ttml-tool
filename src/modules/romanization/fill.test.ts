@@ -140,6 +140,25 @@ describe("filling romanization", () => {
 			"no",
 		]);
 		expect(capitalizeLine(["", "hashi"], ["Oh ", "走"])).toEqual(["", "hashi"]);
+		// An unread word and lone punctuation still count, copied in or not.
+		expect(capitalizeLine(["", "neo"], ["բարև ", "너"])).toEqual(["", "neo"]);
+		expect(capitalizeLine(["na ", "", "neo"], ["나 ", "? ", "너"])).toEqual([
+			"Na ",
+			"",
+			"Neo",
+		]);
+	});
+
+	it("keeps a given romanization of a script it can't read", () => {
+		const korean = line(["사랑 ", ""], ["سلام", "salam"]);
+		const [first, second] = korean.words;
+		const result = mergeLineRomanization(
+			korean,
+			{ [first.id]: "sarang ", [second.id]: "سلام" },
+			"replace",
+		);
+		expect(result?.romanWords[second.id]).toBe("salam");
+		expect(result?.romanLyric).toBe("sarang salam");
 	});
 
 	it("keeps Latin words of a mixed line in its romanization", async () => {
