@@ -1091,6 +1091,16 @@
       "tab": "Tabulação dentro da linha",
       "noTitle": "Falta o cabeçalho com o título no topo"
     },
+    "views": {
+      "label": "Qual texto",
+      "original": "Original",
+      "romanization": "Romanização",
+      "translation": "Tradução",
+      "romanize": "Romanizar",
+      "nothingToRomanize": "Não há nada para romanizar.",
+      "romanizeFailed": "Não foi possível romanizar o texto.",
+      "empty": "Escreva o original primeiro. As seções e linhas dele aparecem aqui."
+    },
     "singers": {
       "title": "Cantores",
       "add": "Adicionar cantor",

@@ -1091,6 +1091,16 @@
       "tab": "Tabulator wewnątrz wiersza",
       "noTitle": "Brakuje na górze nagłówka z tytułem utworu"
     },
+    "views": {
+      "label": "Który tekst",
+      "original": "Oryginał",
+      "romanization": "Romanizacja",
+      "translation": "Tłumaczenie",
+      "romanize": "Zromanizuj",
+      "nothingToRomanize": "Nie ma nic do romanizacji.",
+      "romanizeFailed": "Nie udało się zromanizować tekstu.",
+      "empty": "Najpierw napisz oryginał. Jego sekcje i wiersze pojawią się tutaj."
+    },
     "singers": {
       "title": "Wokaliści",
       "add": "Dodaj wokalistę",

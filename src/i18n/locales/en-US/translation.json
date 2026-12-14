@@ -1091,6 +1091,16 @@
       "tab": "Tab inside the line",
       "noTitle": "No song title header on top"
     },
+    "views": {
+      "label": "Which text",
+      "original": "Original",
+      "romanization": "Romanization",
+      "translation": "Translation",
+      "romanize": "Romanize",
+      "nothingToRomanize": "Nothing to romanize.",
+      "romanizeFailed": "Couldn't romanize the text.",
+      "empty": "Write the original first. Its sections and lines show up here."
+    },
     "singers": {
       "title": "Singers",
       "add": "Add singer",

@@ -1091,6 +1091,16 @@
       "tab": "Tabulazione dentro la riga",
       "noTitle": "Manca in cima l'intestazione con il titolo"
     },
+    "views": {
+      "label": "Quale testo",
+      "original": "Originale",
+      "romanization": "Romanizzazione",
+      "translation": "Traduzione",
+      "romanize": "Romanizza",
+      "nothingToRomanize": "Niente da romanizzare.",
+      "romanizeFailed": "Impossibile romanizzare il testo.",
+      "empty": "Scrivi prima l'originale. Le sue sezioni e righe compaiono qui."
+    },
     "singers": {
       "title": "Cantanti",
       "add": "Aggiungi cantante",

@@ -1091,6 +1091,16 @@
       "tab": "Ada tab di dalam baris",
       "noTitle": "Judul lagu belum ada di bagian atas"
     },
+    "views": {
+      "label": "Teks yang mana",
+      "original": "Asli",
+      "romanization": "Romanisasi",
+      "translation": "Terjemahan",
+      "romanize": "Romanisasikan",
+      "nothingToRomanize": "Tidak ada yang perlu diromanisasi.",
+      "romanizeFailed": "Tidak bisa meromanisasi teks.",
+      "empty": "Tulis teks aslinya dulu. Bagian dan barisnya akan muncul di sini."
+    },
     "singers": {
       "title": "Penyanyi",
       "add": "Tambah penyanyi",

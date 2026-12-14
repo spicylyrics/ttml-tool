@@ -1091,6 +1091,16 @@
       "tab": "Tabulator inde i linjen",
       "noTitle": "Overskriften med sangtitlen mangler øverst"
     },
+    "views": {
+      "label": "Hvilken tekst",
+      "original": "Original",
+      "romanization": "Romanisering",
+      "translation": "Oversættelse",
+      "romanize": "Romaniser",
+      "nothingToRomanize": "Der er intet at romanisere.",
+      "romanizeFailed": "Teksten kunne ikke romaniseres.",
+      "empty": "Skriv originalen først. Dens sektioner og linjer vises her."
+    },
     "singers": {
       "title": "Sangere",
       "add": "Tilføj sanger",

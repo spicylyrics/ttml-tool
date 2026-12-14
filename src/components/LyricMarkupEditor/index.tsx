@@ -1,4 +1,4 @@
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { EditorView, placeholder as placeholderText } from "@codemirror/view";
 import { SearchRegular, TextWordCountRegular } from "@fluentui/react-icons";
 import {
@@ -86,6 +86,8 @@ export function LyricMarkupEditor({
 	placeholder,
 	tools,
 	textOnly = false,
+	leading,
+	extensions = [],
 }: {
 	value: string;
 	onChange: (value: string) => void;
@@ -95,6 +97,10 @@ export function LyricMarkupEditor({
 	tools?: LyricMarkupTool[];
 	/** Text that never goes back into lines: no role or syllable buttons, no hint. */
 	textOnly?: boolean;
+	/** Shown in the toolbar after the line tools. */
+	leading?: ReactNode;
+	/** More CodeMirror extensions, swapped when the value changes. */
+	extensions?: Extension;
 }) {
 	const { t } = useTranslation();
 	const wrapperRef = useRef<HTMLDivElement>(null);
@@ -107,6 +113,7 @@ export function LyricMarkupEditor({
 		format: new Compartment(),
 		labels: new Compartment(),
 		attributes: new Compartment(),
+		extra: new Compartment(),
 	}).current;
 	const [menu, setMenu] = useState<{ line: number; rect: DOMRect } | null>(
 		null,
@@ -209,6 +216,7 @@ export function LyricMarkupEditor({
 					compartments.attributes.of(attributes),
 					callbacksFacet.of(callbacks),
 					lyricMarkupExtensions,
+					compartments.extra.of(extensions),
 					EditorView.updateListener.of((update) => {
 						if (
 							searchOpen.current &&
@@ -255,6 +263,15 @@ export function LyricMarkupEditor({
 			effects: compartments.attributes.reconfigure(attributes),
 		});
 	}, [attributes, compartments]);
+	// The default is a new array each render, so only a passed one reconfigures.
+	const extra = useRef(extensions);
+	useEffect(() => {
+		if (extensions === extra.current) return;
+		extra.current = extensions;
+		viewRef.current?.dispatch({
+			effects: compartments.extra.reconfigure(extensions),
+		});
+	}, [extensions, compartments]);
 
 	// A shortcut or the command palette asked from outside the editor. After
 	// the effect that creates the view, so a request made before it opened lands.
@@ -381,6 +398,7 @@ export function LyricMarkupEditor({
 				>
 					<SearchRegular />
 				</IconButton>
+				{leading}
 				{!textOnly && (
 					<Text size="1" className={styles.hint}>
 						{t(

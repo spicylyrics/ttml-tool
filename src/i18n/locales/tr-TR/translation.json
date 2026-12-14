@@ -1091,6 +1091,16 @@
       "tab": "Satır içinde sekme var",
       "noTitle": "En üstte şarkı adı başlığı yok"
     },
+    "views": {
+      "label": "Hangi metin",
+      "original": "Özgün",
+      "romanization": "Latin harfleriyle",
+      "translation": "Çeviri",
+      "romanize": "Latin harflerine çevir",
+      "nothingToRomanize": "Latin harflerine çevrilecek bir şey yok.",
+      "romanizeFailed": "Metin Latin harflerine çevrilemedi.",
+      "empty": "Önce özgün metni yazın. Bölümleri ve satırları burada görünür."
+    },
     "singers": {
       "title": "Şarkıcılar",
       "add": "Şarkıcı ekle",

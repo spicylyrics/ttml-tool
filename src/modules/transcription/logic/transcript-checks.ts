@@ -103,10 +103,14 @@ function headerProblem(
 	return fixed === header ? undefined : { kind, fixed };
 }
 
-/** `song` is what the title header is written from. */
+/**
+ * `song` is what the title header is written from. Only the original has one,
+ * so `title` is off for the other texts.
+ */
 export function findProblems(
 	text: string,
 	song?: TitleSong,
+	{ title = true }: { title?: boolean } = {},
 ): TranscriptProblem[] {
 	const rows = text.split("\n");
 	const parsed = parseMarkup(text, PLAIN_TEXT_MARKUP);
@@ -152,6 +156,7 @@ export function findProblems(
 
 	const first = rows.find((row) => row.trim()) ?? "";
 	const language =
+		title &&
 		!isTitleHeader(first) &&
 		titleLanguage(
 			rows.filter((row, index) => row.trim() && !headers.has(index)),

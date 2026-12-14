@@ -1091,6 +1091,16 @@
       "tab": "Tab midden in de regel",
       "noTitle": "Kop met de songtitel ontbreekt bovenaan"
     },
+    "views": {
+      "label": "Welke tekst",
+      "original": "Origineel",
+      "romanization": "Romanisering",
+      "translation": "Vertaling",
+      "romanize": "Romaniseren",
+      "nothingToRomanize": "Niets om te romaniseren.",
+      "romanizeFailed": "Kon de tekst niet romaniseren.",
+      "empty": "Schrijf eerst het origineel. De secties en regels verschijnen hier."
+    },
     "singers": {
       "title": "Zangers",
       "add": "Zanger toevoegen",

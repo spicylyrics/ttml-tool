@@ -29,15 +29,30 @@ export interface Singer {
 	roman: string;
 }
 
+/** A text that follows the original row for row. */
+export interface ParallelText {
+	text: string;
+	/** The original it was last matched to. */
+	base: string;
+}
+
+export type TranscriptView = "original" | "romanization" | "translation";
+
 /** Everything kept for one song. */
 export interface TranscriptDoc {
 	original: string;
 	singers: Singer[];
+	romanization?: ParallelText;
+	translation?: ParallelText;
 }
 
 export const emptyDoc = (): TranscriptDoc => ({ original: "", singers: [] });
 
-const isEmpty = (doc: TranscriptDoc) => !doc.original && !doc.singers.length;
+const isEmpty = (doc: TranscriptDoc) =>
+	!doc.original &&
+	!doc.singers.length &&
+	!doc.romanization?.text &&
+	!doc.translation?.text;
 
 /**
  * Which song a transcript belongs to: its tags, so another copy of the same
@@ -83,6 +98,13 @@ const isSinger = (value: unknown): value is Singer =>
 	typeof (value as Singer)?.name === "string" &&
 	typeof (value as Singer).roman === "string";
 
+const parallelOf = (value: unknown): ParallelText | undefined => {
+	const { text, base } = (value ?? {}) as ParallelText;
+	return typeof text === "string" && typeof base === "string"
+		? { text, base }
+		: undefined;
+};
+
 export function readDoc(
 	storage: TextStorage,
 	id: string | undefined,
@@ -95,6 +117,8 @@ export function readDoc(
 			return {
 				original: doc.original,
 				singers: Array.isArray(doc.singers) ? doc.singers.filter(isSinger) : [],
+				romanization: parallelOf(doc.romanization),
+				translation: parallelOf(doc.translation),
 			};
 	} catch {}
 	// Saved before an entry held more than the text.

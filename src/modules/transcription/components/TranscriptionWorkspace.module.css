@@ -23,6 +23,14 @@
 	min-height: 0;
 }
 
+/* The original on a row still to be written: drawn over it, not part of it. */
+.ghost {
+	color: var(--gray-11);
+	opacity: 0.8;
+	user-select: none;
+	pointer-events: none;
+}
+
 .side {
 	display: flex;
 	flex-direction: column;

@@ -1091,6 +1091,16 @@
       "tab": "Tabulation dans la ligne",
       "noTitle": "Il manque l'en-tête du titre en haut"
     },
+    "views": {
+      "label": "Quel texte",
+      "original": "Original",
+      "romanization": "Romanisation",
+      "translation": "Traduction",
+      "romanize": "Romaniser",
+      "nothingToRomanize": "Rien à romaniser.",
+      "romanizeFailed": "Impossible de romaniser le texte.",
+      "empty": "Écrivez d'abord l'original. Ses sections et ses lignes apparaîtront ici."
+    },
     "singers": {
       "title": "Interprètes",
       "add": "Ajouter un interprète",

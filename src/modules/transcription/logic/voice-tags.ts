@@ -8,6 +8,13 @@ import { getSectionHeader } from "$/modules/lyric-editor/utils/section-system";
 export const ITALIC = 1;
 export const BOLD = 2;
 
+/** The one formatting all of a line's letters share; undefined when mixed. */
+export function lineVoice(line: string): number | undefined {
+	const { plain, marks } = readVoices(line);
+	const voices = new Set(marks.filter((_, index) => !/\s/.test(plain[index])));
+	return voices.size === 1 ? [...voices][0] : undefined;
+}
+
 const TAG = /^<(\/?)([ib])>/i;
 
 /** Text without its voice tags, and the formatting of each character. */

@@ -1091,6 +1091,16 @@
       "tab": "Tabulator în interiorul rândului",
       "noTitle": "Lipsește sus antetul cu titlul piesei"
     },
+    "views": {
+      "label": "Care text",
+      "original": "Original",
+      "romanization": "Romanizare",
+      "translation": "Traducere",
+      "romanize": "Romanizează",
+      "nothingToRomanize": "Nimic de romanizat.",
+      "romanizeFailed": "Textul nu a putut fi romanizat.",
+      "empty": "Scrie întâi originalul. Secțiunile și rândurile lui apar aici."
+    },
     "singers": {
       "title": "Soliști",
       "add": "Adaugă solist",

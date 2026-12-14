@@ -1091,6 +1091,16 @@
       "tab": "Tabulátor uvnitř řádku",
       "noTitle": "Nahoře chybí nadpis s názvem skladby"
     },
+    "views": {
+      "label": "Který text",
+      "original": "Originál",
+      "romanization": "Přepis do latinky",
+      "translation": "Překlad",
+      "romanize": "Přepsat do latinky",
+      "nothingToRomanize": "Není co přepisovat do latinky.",
+      "romanizeFailed": "Text se nepodařilo přepsat do latinky.",
+      "empty": "Nejdřív napište originál. Jeho sekce a řádky se zobrazí tady."
+    },
     "singers": {
       "title": "Zpěváci",
       "add": "Přidat zpěváka",

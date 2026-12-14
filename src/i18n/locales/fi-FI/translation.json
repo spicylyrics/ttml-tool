@@ -1091,6 +1091,16 @@
       "tab": "Sarkain rivin sisällä",
       "noTitle": "Kappaleen nimiotsikko puuttuu ylhäältä"
     },
+    "views": {
+      "label": "Mikä teksti",
+      "original": "Alkuperäinen",
+      "romanization": "Romanisointi",
+      "translation": "Käännös",
+      "romanize": "Romanisoi",
+      "nothingToRomanize": "Ei mitään romanisoitavaa.",
+      "romanizeFailed": "Tekstiä ei voitu romanisoida.",
+      "empty": "Kirjoita ensin alkuperäinen teksti. Sen osat ja rivit näkyvät täällä."
+    },
     "singers": {
       "title": "Laulajat",
       "add": "Lisää laulaja",

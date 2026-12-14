@@ -4,6 +4,7 @@ import {
 	ArrowDownloadRegular,
 	CheckmarkCircleRegular,
 	CopyRegular,
+	TranslateRegular,
 } from "@fluentui/react-icons";
 import { Badge, Button, Flex, Kbd, Text } from "@radix-ui/themes";
 import { atom, useAtomValue, useSetAtom, useStore } from "jotai";
@@ -25,6 +26,7 @@ import {
 } from "$/components/LyricMarkupEditor";
 import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
 import { lineChanges } from "$/components/LyricMarkupEditor/text-changes";
+import { OptionPicker } from "$/components/OptionPicker";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import { loadedAudioAtom, seekStepAtom } from "$/modules/audio/states";
 import { commandPaletteOpenAtom } from "$/modules/command-palette/states";
@@ -63,8 +65,12 @@ import { error } from "$/utils/logging";
 import {
 	hasLyricsToPullAtom,
 	hasTranscriptTextAtom,
+	originalViewAtom,
 	singerCountAtom,
 } from "../command-state";
+import { guideLines } from "../logic/guide-lines";
+import { originalRows, syncParallel } from "../logic/parallel";
+import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { assignSinger } from "../logic/singers";
 import {
 	findProblems,
@@ -77,6 +83,7 @@ import {
 	type Singer,
 	type TranscriptDoc,
 	type TranscriptSong,
+	type TranscriptView,
 	transcriptSong,
 	writeDoc,
 } from "../logic/transcript-store";
@@ -155,10 +162,14 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	// Read by saves, which can come twice before the next render.
 	const docRef = useRef(doc);
 	const { singers } = doc;
-	const text = doc.original;
+	const [view, setView] = useState<TranscriptView>("original");
+	const isOriginal = view === "original";
+	const text = isOriginal ? doc.original : (doc[view]?.text ?? "");
 	const hasText = !!text.trim();
 	const setHasText = useSetAtom(hasTranscriptTextAtom);
 	useEffect(() => setHasText(hasText), [hasText, setHasText]);
+	const setOriginalView = useSetAtom(originalViewAtom);
+	useEffect(() => setOriginalView(isOriginal), [isOriginal, setOriginalView]);
 	const setSingerCount = useSetAtom(singerCountAtom);
 	useEffect(
 		() => setSingerCount(singers.length),
@@ -176,7 +187,78 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		},
 		[song?.id],
 	);
-	const change = useCallback((original: string) => save({ original }), [save]);
+	const change = useCallback(
+		(next: string) => {
+			if (view === "original") return save({ original: next });
+			const { original, [view]: saved } = docRef.current;
+			save({ [view]: { base: saved?.base ?? original, text: next } });
+		},
+		[save, view],
+	);
+
+	// The other texts are brought up to date with the original on the way in.
+	const show = useCallback(
+		(next: TranscriptView) => {
+			if (next !== "original") {
+				const { original, singers, [next]: saved } = docRef.current;
+				const synced = syncParallel(
+					original,
+					saved?.text ?? "",
+					saved?.base ?? "",
+					singers,
+				);
+				save({
+					[next]: { text: synced, base: original || (saved?.base ?? "") },
+				});
+			}
+			setView(next);
+		},
+		[save],
+	);
+
+	const [romanizing, setRomanizing] = useState(false);
+	// A draft for the empty rows; what is already written stays.
+	const romanize = useCallback(async () => {
+		setRomanizing(true);
+		try {
+			const { romanizeSyllables } = await import(
+				"$/modules/romanization/engines"
+			);
+			const { original, romanization } = docRef.current;
+			const current = romanization?.text ?? "";
+			const originals = originalRows(current, original);
+			const filled = await romanizeEmptyRows(
+				current,
+				originals,
+				songLanguage(original.split("\n")),
+				async (run, language) =>
+					(await romanizeSyllables([run], language))[0] ?? "",
+			);
+			const lines = new Map(
+				[...filled].map(([row, line]) => [originals[row], line]),
+			);
+			// Rows typed or moved while this ran are left alone.
+			const latest = docRef.current.romanization;
+			if (!latest || !lines.size) {
+				toast.info(
+					t("transcription.views.nothingToRomanize", "Nothing to romanize."),
+				);
+				return;
+			}
+			const now = originalRows(latest.text, docRef.current.original);
+			const rows = latest.text
+				.split("\n")
+				.map((row, i) => row || (lines.get(now[i]) ?? ""));
+			save({ romanization: { ...latest, text: rows.join("\n") } });
+		} catch (e) {
+			error("Failed to romanize the transcript", e);
+			toast.error(
+				t("transcription.views.romanizeFailed", "Couldn't romanize the text."),
+			);
+		} finally {
+			setRomanizing(false);
+		}
+	}, [save, t]);
 
 	const titleSong = useMemo(
 		() =>
@@ -187,8 +269,8 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	);
 	const deferredText = useDeferredValue(text);
 	const problems = useMemo(
-		() => findProblems(deferredText, titleSong),
-		[deferredText, titleSong],
+		() => findProblems(deferredText, titleSong, { title: isOriginal }),
+		[deferredText, titleSong, isOriginal],
 	);
 
 	const fix = useCallback(
@@ -220,28 +302,62 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[t],
 	);
 
-	const tools = useMemo<LyricMarkupTool[]>(
-		() => [
-			{
+	const tools = useMemo<LyricMarkupTool[]>(() => {
+		const list: LyricMarkupTool[] = [];
+		if (view === "original")
+			list.push({
 				key: "pull",
 				icon: <ArrowDownloadRegular />,
 				label: t("transcription.pull", "Pull from lyrics"),
 				disabled: !hasLyrics,
 				// Replaces the whole text, selection or not. Ctrl+Z brings it back.
 				run: pullText,
-			},
-			{
-				key: "copy",
-				icon: <CopyRegular />,
-				label: t("common.copy", "Copy"),
-				disabled: !hasText,
+			});
+		if (view === "romanization")
+			list.push({
+				key: "romanize",
+				icon: <TranslateRegular />,
+				label: t("transcription.views.romanize", "Romanize"),
+				disabled: romanizing || !hasText,
 				run: (current) => {
-					copyText(current);
+					void romanize();
 					return current;
 				},
+			});
+		list.push({
+			key: "copy",
+			icon: <CopyRegular />,
+			label: t("common.copy", "Copy"),
+			disabled: !hasText,
+			run: (current) => {
+				copyText(current);
+				return current;
+			},
+		});
+		return list;
+	}, [view, hasLyrics, hasText, romanizing, romanize, pullText, copyText, t]);
+
+	const viewOptions = useMemo(
+		() => [
+			{
+				value: "original" as const,
+				label: t("transcription.views.original", "Original"),
+			},
+			{
+				value: "romanization" as const,
+				label: t("transcription.views.romanization", "Romanization"),
+			},
+			{
+				value: "translation" as const,
+				label: t("transcription.views.translation", "Translation"),
 			},
 		],
-		[hasLyrics, hasText, pullText, copyText, t],
+		[t],
+	);
+	// The original, dimmed, on the rows still to be written.
+	const extensions = useMemo(
+		() => (view === "original" ? [] : guideLines(doc.original, styles.ghost)),
+		[view, doc.original],
 	);
 
 	const editorView = useCallback(() => {
@@ -259,6 +375,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			const result = assignSinger(before, from, to, singer, {
 				add,
 				singers: docRef.current.singers,
+				kind: isOriginal ? "name" : "roman",
 			});
 			if (result === "noHeader")
 				toast.info(
@@ -283,7 +400,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					),
 				);
 		},
-		[editorView, t],
+		[editorView, isOriginal, t],
 	);
 
 	// Italic or bold on the selection, or the cursor's row, as one undo step.
@@ -311,7 +428,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const runs = useMemo(() => {
 		// Pull and Copy are no-ops when their buttons are greyed out.
 		const pull = () => {
-			if (store.get(hasLyricsToPullAtom)) change(pullText());
+			if (isOriginal && store.get(hasLyricsToPullAtom)) change(pullText());
 		};
 		const copy = () => {
 			if (hasText) copyText(text);
@@ -344,6 +461,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		copyText,
 		format,
 		hasText,
+		isOriginal,
 		pullText,
 		store,
 		text,
@@ -410,16 +528,35 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					className={styles.editor}
 					onKeyDownCapture={onKeyDownCapture}
 				>
+					{/* An editor per text, so undo never brings another one's back. */}
 					<LyricMarkupEditor
+						key={view}
 						value={text}
 						onChange={change}
 						format={PLAIN_TEXT_MARKUP}
 						ariaLabel={t("transcription.textLabel", "Transcript")}
-						placeholder={t(
-							"transcription.placeholder",
-							"Type the lyrics as you hear them, one line per row. Put section headers like [Verse 1] on their own row.",
-						)}
+						placeholder={
+							isOriginal
+								? t(
+										"transcription.placeholder",
+										"Type the lyrics as you hear them, one line per row. Put section headers like [Verse 1] on their own row.",
+									)
+								: t(
+										"transcription.views.empty",
+										"Write the original first. Its sections and lines show up here.",
+									)
+						}
 						tools={tools}
+						leading={
+							<OptionPicker
+								variant="segmented"
+								label={t("transcription.views.label", "Which text")}
+								value={view}
+								options={viewOptions}
+								onValueChange={show}
+							/>
+						}
+						extensions={extensions}
 						textOnly
 					/>
 				</div>
