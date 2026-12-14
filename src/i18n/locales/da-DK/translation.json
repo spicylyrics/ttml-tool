@@ -274,7 +274,7 @@
     },
     "headers": "Afsnitsoverskrifter",
     "sectionGaps": "Tom linje mellem afsnit",
-    "voiceTags": "Fed skrift til duetlinjer, kursiv til baggrundsvokal",
+    "voiceTags": "Kursiv og fed til de andre sangere",
     "background": "Baggrundsvokal",
     "backgroundOptions": {
       "inline": "Efter deres linje",

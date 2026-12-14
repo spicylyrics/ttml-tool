@@ -274,7 +274,7 @@
     },
     "headers": "Nagłówki sekcji",
     "sectionGaps": "Pusta linia między sekcjami",
-    "voiceTags": "Linie w duecie pogrubione, wokale w tle kursywą",
+    "voiceTags": "Kursywa i pogrubienie dla pozostałych wokalistów",
     "background": "Wokale w tle",
     "backgroundOptions": {
       "inline": "Po swojej linii",

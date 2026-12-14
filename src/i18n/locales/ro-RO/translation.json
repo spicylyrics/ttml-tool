@@ -274,7 +274,7 @@
     },
     "headers": "Titluri de secțiune",
     "sectionGaps": "Rând gol între secțiuni",
-    "voiceTags": "Rândurile în duet îngroșate, vocile de fundal cursiv",
+    "voiceTags": "Cursiv și aldin pentru ceilalți soliști",
     "background": "Voci de fundal",
     "backgroundOptions": {
       "inline": "După rândul lor",

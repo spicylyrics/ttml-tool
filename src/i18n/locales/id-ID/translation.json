@@ -274,7 +274,7 @@
     },
     "headers": "Judul bagian",
     "sectionGaps": "Baris kosong di antara bagian",
-    "voiceTags": "Baris duet tebal, vokal latar miring",
+    "voiceTags": "Miring dan tebal untuk penyanyi lain",
     "background": "Vokal latar",
     "backgroundOptions": {
       "inline": "Setelah barisnya",

@@ -24,6 +24,7 @@ import {
 	type LyricsTextOptions,
 	type LyricsTextStyle,
 	lyricsToText,
+	resolveOptions,
 	STYLE_KEYS,
 	styleOf,
 } from "$/modules/project/logic/lyrics-text";
@@ -75,8 +76,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 		romanization: lyrics.lyricLines.some((line) => !!line.romanLyric.trim()),
 	}));
 	const current = useMemo(() => {
-		// Older saved options may miss a field added since.
-		const merged = { ...LYRICS_TEXT_STYLES.plain, ...options };
+		const merged = resolveOptions(options);
 		// A text this song doesn't have falls back to the original.
 		if (merged.lines !== "original" && !available[merged.lines])
 			merged.lines = "original";
@@ -217,10 +217,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 							)}
 							{toggle(
 								"voiceTags",
-								t(
-									"copyAsText.voiceTags",
-									"Bold duet lines, italic background vocals",
-								),
+								t("copyAsText.voiceTags", "Italics and bold for other singers"),
 							)}
 						</Flex>
 						<Flex direction="column" gap="2" align="start">

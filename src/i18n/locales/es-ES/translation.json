@@ -274,7 +274,7 @@
     },
     "headers": "Encabezados de sección",
     "sectionGaps": "Línea en blanco entre secciones",
-    "voiceTags": "Negrita para líneas a dúo, cursiva para voces de fondo",
+    "voiceTags": "Cursiva y negrita para los demás cantantes",
     "background": "Voces de fondo",
     "backgroundOptions": {
       "inline": "Tras su línea",

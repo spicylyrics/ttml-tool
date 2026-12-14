@@ -274,7 +274,7 @@
     },
     "headers": "Cabeçalhos de seção",
     "sectionGaps": "Linha em branco entre seções",
-    "voiceTags": "Linhas em dueto em negrito, vocais de fundo em itálico",
+    "voiceTags": "Itálico e negrito para os outros cantores",
     "background": "Vocais de fundo",
     "backgroundOptions": {
       "inline": "Depois da linha deles",

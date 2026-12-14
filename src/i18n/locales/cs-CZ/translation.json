@@ -274,7 +274,7 @@
     },
     "headers": "Záhlaví sekcí",
     "sectionGaps": "Prázdný řádek mezi sekcemi",
-    "voiceTags": "Tučně duetní řádky, kurzívou doprovodné vokály",
+    "voiceTags": "Kurzíva a tučné písmo pro další zpěváky",
     "background": "Doprovodné vokály",
     "backgroundOptions": {
       "inline": "Za svým řádkem",

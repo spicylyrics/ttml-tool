@@ -274,7 +274,7 @@
     },
     "headers": "Section headers",
     "sectionGaps": "Blank line between sections",
-    "voiceTags": "Bold duet lines, italic background vocals",
+    "voiceTags": "Italics and bold for other singers",
     "background": "Background vocals",
     "backgroundOptions": {
       "inline": "After their line",

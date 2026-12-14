@@ -274,7 +274,7 @@
     },
     "headers": "En-têtes de section",
     "sectionGaps": "Ligne vide entre les sections",
-    "voiceTags": "Lignes en duo en gras, chœurs en italique",
+    "voiceTags": "Italique et gras pour les autres voix",
     "background": "Chœurs",
     "backgroundOptions": {
       "inline": "Après leur ligne",

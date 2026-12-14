@@ -274,7 +274,7 @@
     },
     "headers": "段落标题",
     "sectionGaps": "段落之间空一行",
-    "voiceTags": "对唱行加粗，和声用斜体",
+    "voiceTags": "用斜体和粗体标记其他歌手",
     "background": "和声",
     "backgroundOptions": {
       "inline": "接在所属行后",

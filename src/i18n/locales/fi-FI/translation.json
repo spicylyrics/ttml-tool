@@ -274,7 +274,7 @@
     },
     "headers": "Osioiden otsikot",
     "sectionGaps": "Tyhjä rivi osioiden välissä",
-    "voiceTags": "Duettorivit lihavoituina, taustalaulu kursiivilla",
+    "voiceTags": "Kursiivi ja lihavointi muille laulajille",
     "background": "Taustalaulu",
     "backgroundOptions": {
       "inline": "Oman rivinsä perässä",

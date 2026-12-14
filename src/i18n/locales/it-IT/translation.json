@@ -274,7 +274,7 @@
     },
     "headers": "Intestazioni delle sezioni",
     "sectionGaps": "Riga vuota tra le sezioni",
-    "voiceTags": "Righe in duetto in grassetto, cori in corsivo",
+    "voiceTags": "Corsivo e grassetto per gli altri cantanti",
     "background": "Cori",
     "backgroundOptions": {
       "inline": "Dopo la loro riga",

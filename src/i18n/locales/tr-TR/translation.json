@@ -274,7 +274,7 @@
     },
     "headers": "Bölüm başlıkları",
     "sectionGaps": "Bölümler arasında boş satır",
-    "voiceTags": "Düet satırları kalın, arka vokaller italik",
+    "voiceTags": "Diğer şarkıcılar için italik ve kalın",
     "background": "Arka vokaller",
     "backgroundOptions": {
       "inline": "Kendi satırlarından sonra",

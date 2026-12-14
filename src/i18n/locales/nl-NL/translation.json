@@ -274,7 +274,7 @@
     },
     "headers": "Sectiekoppen",
     "sectionGaps": "Lege regel tussen secties",
-    "voiceTags": "Duetregels vet, achtergrondzang cursief",
+    "voiceTags": "Cursief en vet voor andere zangers",
     "background": "Achtergrondzang",
     "backgroundOptions": {
       "inline": "Na hun regel",
