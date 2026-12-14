@@ -477,49 +477,49 @@ export const cmdTranscribePlayPause = transcribeCommand(
 	"transcribePlayPause",
 	// Most desktops keep Alt+Space for the window menu.
 	["Escape"],
-	t("settingsDialog.keybindings.playPause"),
+	t("settingsDialog.keybindings.transcribePlayPause"),
 );
 
 export const cmdTranscribeSeekBackward = transcribeCommand(
 	"transcribeSeekBackward",
 	["Alt", "ArrowLeft"],
-	t("settingsDialog.keybindings.seekBackward"),
+	t("settingsDialog.keybindings.transcribeSeekBackward"),
 );
 
 export const cmdTranscribeSeekForward = transcribeCommand(
 	"transcribeSeekForward",
 	["Alt", "ArrowRight"],
-	t("settingsDialog.keybindings.seekForward"),
+	t("settingsDialog.keybindings.transcribeSeekForward"),
 );
 
 export const cmdTranscribeSlower = transcribeCommand(
 	"transcribeSlower",
 	["Alt", "BracketLeft"],
-	t("settingsDialog.keybindings.playbackRateDown"),
+	t("settingsDialog.keybindings.transcribeSlower"),
 );
 
 export const cmdTranscribeFaster = transcribeCommand(
 	"transcribeFaster",
 	["Alt", "BracketRight"],
-	t("settingsDialog.keybindings.playbackRateUp"),
+	t("settingsDialog.keybindings.transcribeFaster"),
 );
 
 export const cmdTranscribeResetSpeed = transcribeCommand(
 	"transcribeResetSpeed",
 	["Alt", "Quote"],
-	t("settingsDialog.keybindings.playbackRateReset"),
+	t("settingsDialog.keybindings.transcribeResetSpeed"),
 );
 
 export const cmdTranscribeVolumeDown = transcribeCommand(
 	"transcribeVolumeDown",
 	["Alt", "ArrowDown"],
-	t("settingsDialog.keybindings.volumeDown"),
+	t("settingsDialog.keybindings.transcribeVolumeDown"),
 );
 
 export const cmdTranscribeVolumeUp = transcribeCommand(
 	"transcribeVolumeUp",
 	["Alt", "ArrowUp"],
-	t("settingsDialog.keybindings.volumeUp"),
+	t("settingsDialog.keybindings.transcribeVolumeUp"),
 );
 
 export const cmdTranscribePull = transcribeCommand(
