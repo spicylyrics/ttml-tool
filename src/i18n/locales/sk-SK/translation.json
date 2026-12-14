@@ -1088,7 +1088,8 @@
       "hook": "Genius používa [Chorus], nie [Hook]",
       "headerNumber": "Číslujú sa len slohy",
       "onlyVerseNumber": "Jediná sloha sa nečísluje",
-      "tab": "Tabulátor vnútri riadka"
+      "tab": "Tabulátor vnútri riadka",
+      "noTitle": "Hore chýba nadpis s názvom skladby"
     },
     "singers": {
       "title": "Speváci",

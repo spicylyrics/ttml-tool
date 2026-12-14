@@ -1088,7 +1088,8 @@
       "hook": "Genius 使用 [Chorus]，不用 [Hook]",
       "headerNumber": "只有主歌需要编号",
       "onlyVerseNumber": "唯一的主歌不编号",
-      "tab": "行内有制表符"
+      "tab": "行内有制表符",
+      "noTitle": "顶部缺少歌曲标题行"
     },
     "singers": {
       "title": "歌手",

@@ -7,6 +7,7 @@
 
 import { getSectionHeader } from "$/modules/lyric-editor/utils/section-system";
 import { splitHeader } from "$/modules/project/logic/genius-text";
+import { isTitleHeader } from "./title-header";
 import type { Singer } from "./transcript-store";
 import { BOLD, ITALIC, readVoices, writeVoices } from "./voice-tags";
 
@@ -147,7 +148,8 @@ export function assignSinger(
 	for (const index of chosen) {
 		let row = rowOf(index);
 		while (row >= 0 && !isHeader[row]) row--;
-		if (row < 0) return "noHeader";
+		// The title header names the song, so it takes no singers.
+		if (row < 0 || isTitleHeader(rows[row])) return "noHeader";
 		sections.add(row);
 	}
 

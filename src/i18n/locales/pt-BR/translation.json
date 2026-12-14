@@ -1088,7 +1088,8 @@
       "hook": "O Genius usa [Chorus], não [Hook]",
       "headerNumber": "Só as estrofes são numeradas",
       "onlyVerseNumber": "Uma estrofe única não é numerada",
-      "tab": "Tabulação dentro da linha"
+      "tab": "Tabulação dentro da linha",
+      "noTitle": "Falta o cabeçalho com o título no topo"
     },
     "singers": {
       "title": "Cantores",

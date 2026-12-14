@@ -178,18 +178,28 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	);
 	const change = useCallback((original: string) => save({ original }), [save]);
 
+	const titleSong = useMemo(
+		() =>
+			song?.title && song.artist
+				? { title: song.title, artist: song.artist }
+				: undefined,
+		[song?.title, song?.artist],
+	);
 	const deferredText = useDeferredValue(text);
-	const problems = useMemo(() => findProblems(deferredText), [deferredText]);
+	const problems = useMemo(
+		() => findProblems(deferredText, titleSong),
+		[deferredText, titleSong],
+	);
 
 	const fix = useCallback(
 		(problem: TranscriptProblem) => {
-			change(fixProblem(text, problem));
+			change(fixProblem(text, problem, titleSong));
 			// Back to the text, where Ctrl+Z undoes the fix.
 			editorRef.current
 				?.querySelector<HTMLElement>(".cm-content")
 				?.focus({ preventScroll: true });
 		},
-		[change, text],
+		[change, text, titleSong],
 	);
 
 	const pullText = useCallback(
@@ -457,6 +467,7 @@ function Problems({
 }) {
 	const { t } = useTranslation();
 	const messages: Record<ProblemKind, string> = {
+		noTitle: t("transcription.problem.noTitle", "No song title header on top"),
 		lineStart: t(
 			"transcription.problem.lineStart",
 			"Starts with a lowercase letter",
@@ -515,21 +526,25 @@ function Problems({
 									{messages[problem.kind]}
 								</Text>
 								{/* Wraps: cut off, the preview could hide what Fix changes. */}
-								<Text as="div" size="1" color="gray">
-									{/* The arrow marks what Fix will leave in that row. */}
-									{problem.line !== undefined &&
-										`${t("transcription.lineNumber", "Line {line}", { line: problem.line })} `}
-									→ {problem.fixed.trim()}
-								</Text>
+								{problem.fixed && (
+									<Text as="div" size="1" color="gray">
+										{/* The arrow marks what Fix will leave in that row. */}
+										{problem.line !== undefined &&
+											`${t("transcription.lineNumber", "Line {line}", { line: problem.line })} `}
+										→ {problem.fixed.trim()}
+									</Text>
+								)}
 							</div>
-							<Button
-								size="1"
-								variant="soft"
-								color="gray"
-								onClick={() => onFix(problem)}
-							>
-								{t("transcription.fix", "Fix")}
-							</Button>
+							{problem.fixed && (
+								<Button
+									size="1"
+									variant="soft"
+									color="gray"
+									onClick={() => onFix(problem)}
+								>
+									{t("transcription.fix", "Fix")}
+								</Button>
+							)}
 						</li>
 					))}
 				</ul>

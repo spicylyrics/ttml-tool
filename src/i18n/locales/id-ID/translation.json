@@ -1088,7 +1088,8 @@
       "hook": "Genius memakai [Chorus], bukan [Hook]",
       "headerNumber": "Hanya verse yang diberi nomor",
       "onlyVerseNumber": "Satu-satunya verse tidak diberi nomor",
-      "tab": "Ada tab di dalam baris"
+      "tab": "Ada tab di dalam baris",
+      "noTitle": "Judul lagu belum ada di bagian atas"
     },
     "singers": {
       "title": "Penyanyi",

@@ -13,8 +13,16 @@ import {
 	splitHeader,
 	straightQuotes,
 } from "$/modules/project/logic/genius-text";
+import {
+	isTitleHeader,
+	type TitleSong,
+	titleHeader,
+	titleLanguage,
+} from "./title-header";
 
 export type ProblemKind =
+	/** Lyrics that aren't in English, without their title header. */
+	| "noTitle"
 	/** A row starts with a lowercase letter. */
 	| "lineStart"
 	/** An ad-lib in parentheses does. */
@@ -36,7 +44,10 @@ export interface TranscriptProblem {
 	row: number;
 	/** The number the editor shows next to a lyric row. Headers have none. */
 	line?: number;
-	/** The row as it is, and as its fix leaves it. */
+	/**
+	 * The row as it is, and as its fix leaves it. Empty when there is no fix;
+	 * for `noTitle` it is the header the fix adds above the text.
+	 */
 	text: string;
 	fixed: string;
 }
@@ -92,7 +103,11 @@ function headerProblem(
 	return fixed === header ? undefined : { kind, fixed };
 }
 
-export function findProblems(text: string): TranscriptProblem[] {
+/** `song` is what the title header is written from. */
+export function findProblems(
+	text: string,
+	song?: TitleSong,
+): TranscriptProblem[] {
 	const rows = text.split("\n");
 	const parsed = parseMarkup(text, PLAIN_TEXT_MARKUP);
 	const headers = new Set(
@@ -107,7 +122,10 @@ export function findProblems(text: string): TranscriptProblem[] {
 		if (headers.has(index)) {
 			const header = row.trim();
 			const quoted = straightQuotes(header);
-			const found = headerProblem(header, onlyVerse);
+			// The title header names a song, which may well end in a number.
+			const found = isTitleHeader(header)
+				? undefined
+				: headerProblem(header, onlyVerse);
 			if (found)
 				problems.push({
 					kind: found.kind,
@@ -131,6 +149,20 @@ export function findProblems(text: string): TranscriptProblem[] {
 				problems.push({ kind, row: index, line, text: row, fixed });
 		}
 	});
+
+	const first = rows.find((row) => row.trim()) ?? "";
+	const language =
+		!isTitleHeader(first) &&
+		titleLanguage(
+			rows.filter((row, index) => row.trim() && !headers.has(index)),
+		);
+	if (language)
+		problems.unshift({
+			kind: "noTitle",
+			row: 0,
+			text: rows[0],
+			fixed: (song && titleHeader(language, song)) || "",
+		});
 	return problems;
 }
 
@@ -138,11 +170,14 @@ export function findProblems(text: string): TranscriptProblem[] {
 export function fixProblem(
 	text: string,
 	{ kind, row }: Pick<TranscriptProblem, "kind" | "row">,
+	song?: TitleSong,
 ): string {
-	const current = findProblems(text).find(
+	const current = findProblems(text, song).find(
 		(problem) => problem.kind === kind && problem.row === row,
 	);
-	if (!current) return text;
+	if (!current?.fixed) return text;
+	if (kind === "noTitle")
+		return `${current.fixed}\n\n${text.replace(/^\s*\n/, "")}`;
 	const rows = text.split("\n");
 	rows[row] = current.fixed;
 	return rows.join("\n");

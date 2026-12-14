@@ -17,6 +17,9 @@ export interface TranscriptSong {
 	id: string;
 	/** What to call it on screen. */
 	name: string;
+	/** The tags, when the file has both. */
+	title?: string;
+	artist?: string;
 }
 
 /** Someone who sings, as written on the original and on a romanized page. */
@@ -52,6 +55,8 @@ export function transcriptSong(
 		return {
 			id: `tags:${JSON.stringify([artist.toLowerCase(), title.toLowerCase()])}`,
 			name: `${artist} - ${title}`,
+			title,
+			artist,
 		};
 	const fileName = audio instanceof File ? audio.name : "";
 	return {

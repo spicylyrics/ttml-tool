@@ -1088,7 +1088,8 @@
       "hook": "Genius używa [Chorus], nie [Hook]",
       "headerNumber": "Numeruje się tylko zwrotki",
       "onlyVerseNumber": "Jedynej zwrotki się nie numeruje",
-      "tab": "Tabulator wewnątrz wiersza"
+      "tab": "Tabulator wewnątrz wiersza",
+      "noTitle": "Brakuje na górze nagłówka z tytułem utworu"
     },
     "singers": {
       "title": "Wokaliści",

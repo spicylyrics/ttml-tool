@@ -1088,7 +1088,8 @@
       "hook": "Genius utilise [Chorus], pas [Hook]",
       "headerNumber": "Seuls les couplets sont numérotés",
       "onlyVerseNumber": "Un couplet unique n'est pas numéroté",
-      "tab": "Tabulation dans la ligne"
+      "tab": "Tabulation dans la ligne",
+      "noTitle": "Il manque l'en-tête du titre en haut"
     },
     "singers": {
       "title": "Interprètes",

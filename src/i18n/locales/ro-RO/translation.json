@@ -1088,7 +1088,8 @@
       "hook": "Genius folosește [Chorus], nu [Hook]",
       "headerNumber": "Se numerotează doar strofele",
       "onlyVerseNumber": "O singură strofă nu se numerotează",
-      "tab": "Tabulator în interiorul rândului"
+      "tab": "Tabulator în interiorul rândului",
+      "noTitle": "Lipsește sus antetul cu titlul piesei"
     },
     "singers": {
       "title": "Soliști",

@@ -1088,7 +1088,8 @@
       "hook": "Genius bruger [Chorus], ikke [Hook]",
       "headerNumber": "Kun vers nummereres",
       "onlyVerseNumber": "Et enkelt vers nummereres ikke",
-      "tab": "Tabulator inde i linjen"
+      "tab": "Tabulator inde i linjen",
+      "noTitle": "Overskriften med sangtitlen mangler øverst"
     },
     "singers": {
       "title": "Sangere",

@@ -1088,7 +1088,8 @@
       "hook": "Genius käyttää [Chorus], ei [Hook]",
       "headerNumber": "Vain säkeistöt numeroidaan",
       "onlyVerseNumber": "Ainoaa säkeistöä ei numeroida",
-      "tab": "Sarkain rivin sisällä"
+      "tab": "Sarkain rivin sisällä",
+      "noTitle": "Kappaleen nimiotsikko puuttuu ylhäältä"
     },
     "singers": {
       "title": "Laulajat",

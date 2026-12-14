@@ -1088,7 +1088,8 @@
       "hook": "Genius uses [Chorus], not [Hook]",
       "headerNumber": "Only verses are numbered",
       "onlyVerseNumber": "A single verse isn't numbered",
-      "tab": "Tab inside the line"
+      "tab": "Tab inside the line",
+      "noTitle": "No song title header on top"
     },
     "singers": {
       "title": "Singers",

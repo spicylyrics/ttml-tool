@@ -1088,7 +1088,8 @@
       "hook": "Genius gebruikt [Chorus], niet [Hook]",
       "headerNumber": "Alleen coupletten krijgen een nummer",
       "onlyVerseNumber": "Het enige couplet krijgt geen nummer",
-      "tab": "Tab midden in de regel"
+      "tab": "Tab midden in de regel",
+      "noTitle": "Kop met de songtitel ontbreekt bovenaan"
     },
     "singers": {
       "title": "Zangers",

@@ -1088,7 +1088,8 @@
       "hook": "Genius usa [Chorus], non [Hook]",
       "headerNumber": "Si numerano solo le strofe",
       "onlyVerseNumber": "Un'unica strofa non si numera",
-      "tab": "Tabulazione dentro la riga"
+      "tab": "Tabulazione dentro la riga",
+      "noTitle": "Manca in cima l'intestazione con il titolo"
     },
     "singers": {
       "title": "Cantanti",

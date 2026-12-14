@@ -1088,7 +1088,8 @@
       "hook": "Genius [Hook] değil [Chorus] kullanır",
       "headerNumber": "Yalnızca kıtalar numaralanır",
       "onlyVerseNumber": "Tek kıta numaralanmaz",
-      "tab": "Satır içinde sekme var"
+      "tab": "Satır içinde sekme var",
+      "noTitle": "En üstte şarkı adı başlığı yok"
     },
     "singers": {
       "title": "Şarkıcılar",
