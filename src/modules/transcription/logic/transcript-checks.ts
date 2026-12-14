@@ -1,0 +1,143 @@
+/*
+ * The Genius rules as a list of problems in the typed text, each with a fix
+ * that rewrites one row. Nothing here merges, splits or reorders rows.
+ */
+import { parseMarkup } from "$/components/LyricMarkupEditor/markup";
+import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
+import { normalizeSectionHeader } from "$/modules/lyric-editor/utils/section-system";
+import {
+	capitalizeAdLibs,
+	capitalizeStart,
+	geniusHeader,
+	singleExclamation,
+	splitHeader,
+	straightQuotes,
+} from "$/modules/project/logic/genius-text";
+
+export type ProblemKind =
+	/** A row starts with a lowercase letter. */
+	| "lineStart"
+	/** An ad-lib in parentheses does. */
+	| "adLib"
+	| "curlyQuotes"
+	| "exclamations"
+	/** `[Hook]`, which Genius writes as `[Chorus]`. */
+	| "hook"
+	/** A number on a section that isn't a verse. */
+	| "headerNumber"
+	/** A number on the only verse. */
+	| "onlyVerseNumber";
+
+export interface TranscriptProblem {
+	kind: ProblemKind;
+	/** 0-based row of the text. */
+	row: number;
+	/** The number the editor shows next to a lyric row. Headers have none. */
+	line?: number;
+	/** The row as it is, and as its fix leaves it. */
+	text: string;
+	fixed: string;
+}
+
+const HEADER_NUMBER = /\s+(\d+|[IVX]+)$/;
+
+const lyricFixes: [ProblemKind, (row: string) => string][] = [
+	// An ad-lib that opens its row is reported once, as an ad-lib.
+	[
+		"lineStart",
+		(row) =>
+			capitalizeStart(capitalizeAdLibs(row)) === capitalizeAdLibs(row)
+				? row
+				: capitalizeStart(row),
+	],
+	["adLib", capitalizeAdLibs],
+	["curlyQuotes", straightQuotes],
+	["exclamations", singleExclamation],
+];
+
+/** How many different verses there are; a repeated one counts once. */
+function verseCount(rows: string[], headers: ReadonlySet<number>) {
+	const verses = new Set<string>();
+	for (const start of headers) {
+		const header = rows[start].trim();
+		if (normalizeSectionHeader(header)?.category !== "verse") continue;
+		const body: string[] = [];
+		for (let row = start + 1; row < rows.length && !headers.has(row); row++)
+			if (rows[row].trim()) body.push(rows[row].trim());
+		// A verse with nothing under it yet is told apart by its header.
+		verses.add(body.join("\n") || header);
+	}
+	return verses.size;
+}
+
+function headerProblem(
+	header: string,
+	onlyVerse: boolean,
+): { kind: ProblemKind; fixed: string } | undefined {
+	const parts = splitHeader(header);
+	const category = normalizeSectionHeader(header)?.category;
+	if (!parts || !category) return;
+	if (/^hook\b/i.test(parts.type))
+		return { kind: "hook", fixed: geniusHeader(header, false) };
+	if (!HEADER_NUMBER.test(parts.type)) return;
+	const kind = category === "verse" ? "onlyVerseNumber" : "headerNumber";
+	if (kind === "onlyVerseNumber" && !onlyVerse) return;
+	const fixed = geniusHeader(header, onlyVerse);
+	return fixed === header ? undefined : { kind, fixed };
+}
+
+export function findProblems(text: string): TranscriptProblem[] {
+	const rows = text.split("\n");
+	const parsed = parseMarkup(text, PLAIN_TEXT_MARKUP);
+	const headers = new Set(
+		parsed.flatMap((line, row) => (line.kind === "section" ? [row] : [])),
+	);
+	const onlyVerse = verseCount(rows, headers) === 1;
+	const problems: TranscriptProblem[] = [];
+	let line = 0;
+
+	rows.forEach((row, index) => {
+		if (!row.trim()) return;
+		if (headers.has(index)) {
+			const header = row.trim();
+			const quoted = straightQuotes(header);
+			const found = headerProblem(header, onlyVerse);
+			if (found)
+				problems.push({
+					kind: found.kind,
+					row: index,
+					text: row,
+					fixed: row.replace(header, () => found.fixed),
+				});
+			if (quoted !== header)
+				problems.push({
+					kind: "curlyQuotes",
+					row: index,
+					text: row,
+					fixed: straightQuotes(row),
+				});
+			return;
+		}
+		line++;
+		for (const [kind, fix] of lyricFixes) {
+			const fixed = fix(row);
+			if (fixed !== row)
+				problems.push({ kind, row: index, line, text: row, fixed });
+		}
+	});
+	return problems;
+}
+
+/** The text with one problem fixed, or unchanged if it's already gone. */
+export function fixProblem(
+	text: string,
+	{ kind, row }: Pick<TranscriptProblem, "kind" | "row">,
+): string {
+	const current = findProblems(text).find(
+		(problem) => problem.kind === kind && problem.row === row,
+	);
+	if (!current) return text;
+	const rows = text.split("\n");
+	rows[row] = current.fixed;
+	return rows.join("\n");
+}

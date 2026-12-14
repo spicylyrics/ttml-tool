@@ -68,63 +68,72 @@ export const TitleBar: FC = () => {
 		<WindowControls
 			startChildren={<TopMenu />}
 			titleChildren={
-				<SegmentedControl.Root
-					value={toolMode}
-					onValueChange={(v) => switchMode(v as ToolMode)}
-					// size="1"
-				>
-					{/* The tooltip goes inside the item: wrapping the item itself would
-					    break the control's active indicator. */}
-					<SegmentedControl.Item value={ToolMode.Edit}>
-						<ActionTooltip
-							label={t("topBar.modeBtns.edit", "编辑")}
-							description={t(
-								"topBar.modeBtns.editDesc",
-								"Type, split and mark up the lyrics.",
-							)}
-							shortcut={keySwitchEditModeAtom}
-						>
-							{t("topBar.modeBtns.edit", "编辑")}
-						</ActionTooltip>
-					</SegmentedControl.Item>
-					<SegmentedControl.Item value={ToolMode.Sync}>
-						<ActionTooltip
-							label={t("topBar.modeBtns.sync", "打轴")}
-							description={t(
-								"topBar.modeBtns.syncDesc",
-								"Time each word to the audio.",
-							)}
-							shortcut={keySwitchSyncModeAtom}
-						>
-							{t("topBar.modeBtns.sync", "打轴")}
-						</ActionTooltip>
-					</SegmentedControl.Item>
-					<SegmentedControl.Item value={ToolMode.Preview}>
-						<ActionTooltip
-							label={t("topBar.modeBtns.preview", "预览")}
-							description={t(
-								"topBar.modeBtns.previewDesc",
-								"Play the lyrics back the way listeners will see them.",
-							)}
-							shortcut={keySwitchPreviewModeAtom}
-						>
-							{t("topBar.modeBtns.preview", "预览")}
-						</ActionTooltip>
-					</SegmentedControl.Item>
+				<Flex align="center" gap="4">
+					{/* Its own control, set apart: the other three are views of the
+					    TTML and this is a separate text. */}
 					{transcriptionEnabled && (
-						<SegmentedControl.Item value={ToolMode.Transcribe}>
+						<SegmentedControl.Root
+							value={toolMode}
+							onValueChange={(v) => switchMode(v as ToolMode)}
+						>
+							<SegmentedControl.Item value={ToolMode.Transcribe}>
+								<ActionTooltip
+									label={t("transcription.modeBtn", "Transcribe")}
+									description={t(
+										"transcription.modeBtnDesc",
+										"Type the lyrics as plain text while the song plays.",
+									)}
+								>
+									{t("transcription.modeBtn", "Transcribe")}
+								</ActionTooltip>
+							</SegmentedControl.Item>
+						</SegmentedControl.Root>
+					)}
+					<SegmentedControl.Root
+						value={toolMode}
+						onValueChange={(v) => switchMode(v as ToolMode)}
+						// size="1"
+					>
+						{/* The tooltip goes inside the item: wrapping the item itself
+						    would break the control's active indicator. */}
+						<SegmentedControl.Item value={ToolMode.Edit}>
 							<ActionTooltip
-								label={t("transcription.modeBtn", "Transcribe")}
+								label={t("topBar.modeBtns.edit", "编辑")}
 								description={t(
-									"transcription.modeBtnDesc",
-									"Type the lyrics as plain text while the song plays.",
+									"topBar.modeBtns.editDesc",
+									"Type, split and mark up the lyrics.",
 								)}
+								shortcut={keySwitchEditModeAtom}
 							>
-								{t("transcription.modeBtn", "Transcribe")}
+								{t("topBar.modeBtns.edit", "编辑")}
 							</ActionTooltip>
 						</SegmentedControl.Item>
-					)}
-				</SegmentedControl.Root>
+						<SegmentedControl.Item value={ToolMode.Sync}>
+							<ActionTooltip
+								label={t("topBar.modeBtns.sync", "打轴")}
+								description={t(
+									"topBar.modeBtns.syncDesc",
+									"Time each word to the audio.",
+								)}
+								shortcut={keySwitchSyncModeAtom}
+							>
+								{t("topBar.modeBtns.sync", "打轴")}
+							</ActionTooltip>
+						</SegmentedControl.Item>
+						<SegmentedControl.Item value={ToolMode.Preview}>
+							<ActionTooltip
+								label={t("topBar.modeBtns.preview", "预览")}
+								description={t(
+									"topBar.modeBtns.previewDesc",
+									"Play the lyrics back the way listeners will see them.",
+								)}
+								shortcut={keySwitchPreviewModeAtom}
+							>
+								{t("topBar.modeBtns.preview", "预览")}
+							</ActionTooltip>
+						</SegmentedControl.Item>
+					</SegmentedControl.Root>
+				</Flex>
 			}
 			endChildren={
 				(IS_BETA_BUILD || !import.meta.env.TAURI_ENV_PLATFORM) && (

@@ -618,7 +618,7 @@ function App() {
 						<SessionRestoreOffer />
 						<GlobalDragOverlay />
 						{toolMode === ToolMode.Sync && <SyncKeyBinding />}
-						{toolMode !== ToolMode.Preview && <NudgeKeyBinding />}
+						{showsLyricLines && <NudgeKeyBinding />}
 						<UrbanDictionaryKeybinding />
 						<DarkThemeDetector />
 						<LogoColorStyle />

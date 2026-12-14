@@ -1,40 +1,67 @@
-export type TranscriptionKeyAction =
+/*
+ * The playback shortcuts while typing. Plain keys type, so each one is the
+ * user's own playback binding with Alt added.
+ */
+import {
+	getShortcutKey,
+	type KeyBindingsConfig,
+	shortcutKeyFromEvent,
+} from "$/utils/keybindings";
+
+export type PlaybackAction =
 	| "playPause"
 	| "seekBackward"
 	| "seekForward"
+	| "volumeUp"
+	| "volumeDown"
 	| "slower"
 	| "faster"
 	| "resetSpeed";
 
-/** How far the seek keys jump, in seconds. */
-export const TRANSCRIPTION_SEEK_SECONDS = 3;
+/** A binding that already holds one of these, or is a function key, types nothing. */
+const CHORD_KEYS = /^(Control|Meta|Alt|F\d{1,2})$/;
+
+/** The chord to press in the text box for a binding. */
+export function typingBinding(binding: KeyBindingsConfig): KeyBindingsConfig {
+	if (binding.length === 0 || binding.some((key) => CHORD_KEYS.test(key)))
+		return binding;
+	return ["Alt", ...binding];
+}
 
 type KeyLike = Pick<
 	KeyboardEvent,
-	"code" | "altKey" | "ctrlKey" | "metaKey" | "shiftKey" | "isComposing"
+	| "code"
+	| "key"
+	| "altKey"
+	| "ctrlKey"
+	| "metaKey"
+	| "shiftKey"
+	| "isComposing"
+	| "getModifierState"
 >;
 
-// Matched by physical key so layouts and macOS Option characters don't matter.
-const ALT_KEYS: Record<string, TranscriptionKeyAction> = {
-	KeyK: "playPause",
-	KeyJ: "seekBackward",
-	KeyL: "seekForward",
-	Comma: "slower",
-	Period: "faster",
-	Slash: "resetSpeed",
-};
-
 /**
- * The transport keys that work while typing in the transcript. Esc or Alt+K
- * plays and pauses, Alt+J / Alt+L seek, Alt+, / Alt+. change the speed and
- * Alt+/ resets it. Ctrl and Meta must be up: AltGr reports Ctrl+Alt on
- * Windows and types letters on many layouts.
+ * The playback action a key press in the text box asks for. Esc also plays and
+ * pauses: most desktops keep Alt+Space for the window menu.
  */
-export function transcriptionKeyAction(
+export function typingShortcut(
 	event: KeyLike,
-): TranscriptionKeyAction | null {
-	if (event.isComposing || event.ctrlKey || event.metaKey || event.shiftKey)
-		return null;
-	if (!event.altKey) return event.code === "Escape" ? "playPause" : null;
-	return ALT_KEYS[event.code] ?? null;
+	bindings: Record<PlaybackAction, KeyBindingsConfig>,
+): PlaybackAction | null {
+	// AltGr types letters and brackets on many layouts.
+	if (event.isComposing || event.getModifierState("AltGraph")) return null;
+	const modifiers = [
+		event.ctrlKey && "Control",
+		event.metaKey && "Meta",
+		event.altKey && "Alt",
+		event.shiftKey && "Shift",
+	].filter((key): key is string => !!key);
+	if (modifiers.length === 0 && event.code === "Escape") return "playPause";
+	const pressed = getShortcutKey([...modifiers, shortcutKeyFromEvent(event)]);
+	for (const [action, binding] of Object.entries(bindings)) {
+		const chord = typingBinding(binding);
+		if (chord.length > 0 && getShortcutKey(chord) === pressed)
+			return action as PlaybackAction;
+	}
+	return null;
 }

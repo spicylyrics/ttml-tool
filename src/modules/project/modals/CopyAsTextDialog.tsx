@@ -12,10 +12,8 @@ import { atomWithStorage } from "jotai/utils";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-	LyricMarkupEditor,
-	type LyricMarkupFormat,
-} from "$/components/LyricMarkupEditor";
+import { LyricMarkupEditor } from "$/components/LyricMarkupEditor";
+import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
 import { OptionPicker } from "$/components/OptionPicker";
 import {
 	type BackgroundPlacement,
@@ -39,19 +37,6 @@ const copyAsTextOptionsAtom = atomWithStorage<LyricsTextOptions>(
 	undefined,
 	{ getOnInit: true },
 );
-
-/** Headers as pills, everything else as plain rows: no prefixes, no splits. */
-const PREVIEW_FORMAT: LyricMarkupFormat = {
-	mode: "lyric",
-	lineSeparatorMode: "interleaved-line",
-	lineSeparator: "|",
-	swapTransAndRoman: false,
-	wordSeparator: "",
-	enableSpecialPrefix: false,
-	bgLyricPrefix: "",
-	duetLyricPrefix: "",
-	makeSections: true,
-};
 
 export const CopyAsTextDialog = () => {
 	const [open, setOpen] = useAtom(copyAsTextDialogAtom);
@@ -152,7 +137,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 					<LyricMarkupEditor
 						value={text}
 						onChange={setText}
-						format={PREVIEW_FORMAT}
+						format={PLAIN_TEXT_MARKUP}
 						ariaLabel={t("copyAsText.textLabel", "Text to copy")}
 						textOnly
 					/>
