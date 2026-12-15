@@ -24,6 +24,44 @@ describe("stripLineEnd", () => {
 		);
 	});
 
+	it("takes the full stops and commas of other scripts", () => {
+		for (const mark of ["。", "｡", "．", "।", "॥", "۔", "։", "።"])
+			expect(stripLineEnd(`歌う${mark}`)).toBe("歌う");
+		for (const mark of ["、", "､", "，", "،", "﹐"])
+			expect(stripLineEnd(`歌う${mark}`)).toBe("歌う");
+		expect(stripLineEnd("夜を駆ける⋯")).toBe("夜を駆ける");
+		expect(stripLineEnd("夜を駆ける。。。")).toBe("夜を駆ける");
+		expect(stripLineEnd("夜を駆ける……")).toBe("夜を駆ける");
+		expect(stripLineEnd("夜を駆ける、 ")).toBe("夜を駆ける");
+	});
+
+	it("steps over closing brackets and quotes", () => {
+		expect(stripLineEnd("「歌う。」")).toBe("「歌う」");
+		expect(stripLineEnd("『歌う、』")).toBe("『歌う』");
+		expect(stripLineEnd("歌う（はい。）")).toBe("歌う（はい）");
+		expect(stripLineEnd("歌う【はい、】")).toBe("歌う【はい】");
+		expect(stripLineEnd("「歌う」。")).toBe("「歌う」");
+		expect(stripLineEnd("He said “go,”")).toBe("He said “go”");
+		expect(stripLineEnd("Don’t,’")).toBe("Don’t’");
+		expect(stripLineEnd('He said "go."')).toBe('He said "go"');
+	});
+
+	it("leaves a question or exclamation mark alone, in any width", () => {
+		expect(stripLineEnd("歌う？")).toBe("歌う？");
+		expect(stripLineEnd("歌う！")).toBe("歌う！");
+		expect(stripLineEnd("歌う！。")).toBe("歌う！");
+		expect(stripLineEnd("「歌う？」、")).toBe("「歌う？」");
+		// Greek `;` and Arabic `؟` are question marks.
+		expect(stripLineEnd("Γιατί;")).toBe("Γιατί;");
+		expect(stripLineEnd("لماذا؟")).toBe("لماذا؟");
+	});
+
+	it("keeps the Latin abbreviation exception to Latin text", () => {
+		expect(stripLineEnd("Also known as a.k.a.")).toBe("Also known as a.k.a.");
+		expect(stripLineEnd("и т.е.")).toBe("и т.е");
+		expect(stripLineEnd("歌う。")).toBe("歌う");
+	});
+
 	it("leaves a question or exclamation mark alone", () => {
 		expect(stripLineEnd("Hold me?")).toBe("Hold me?");
 		expect(stripLineEnd("Hold me!")).toBe("Hold me!");
