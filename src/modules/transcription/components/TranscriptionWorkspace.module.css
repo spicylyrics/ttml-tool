@@ -245,3 +245,125 @@
 		border-color: var(--gray-a8);
 	}
 }
+
+/*
+ * What the text box draws over the typed text: marks and one line class, so the
+ * text, the cursor and the layout stay as they were. Nothing moves or changes
+ * size here, since it all follows typing.
+ */
+.bracket {
+	color: var(--gray-11);
+}
+
+/* `Verse 1` in a header, apart from the names after it. */
+.type {
+	color: var(--gray-12);
+	font-weight: 600;
+}
+
+/* The `<i>` and `<b>` tags: still there to edit, out of the way to read. */
+.tag {
+	color: var(--gray-11);
+}
+
+/*
+ * The page turns font synthesis off, and Geist has no italic of its own, so
+ * italic would draw upright without this.
+ */
+.italic,
+.boldItalic,
+.look[data-look="italic"],
+.look[data-look="boldItalic"],
+.ghost {
+	font-synthesis-style: auto;
+}
+
+.bold,
+.boldItalic,
+.look[data-look="bold"],
+.look[data-look="boldItalic"] {
+	font-synthesis-weight: auto;
+}
+
+.italic {
+	font-style: italic;
+}
+
+.bold {
+	font-weight: 700;
+}
+
+.boldItalic {
+	font-style: italic;
+	font-weight: 700;
+}
+
+.name {
+	color: var(--voice-ink, var(--gray-12));
+}
+
+/* Names in a header that Genius's format can't read, and that are left alone. */
+.notReadable {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+/* A thin edge on the lines a singer has; a fill would sit over the selection. */
+.voiceLine {
+	box-shadow: inset 2px 0 0 var(--voice-ink);
+}
+
+.unison {
+	--voice-ink: var(--gray-11);
+}
+
+/* One colour per singer, from the Radix scales so both looks keep them readable. */
+.hue0 {
+	--voice-ink: var(--teal-11);
+}
+
+.hue1 {
+	--voice-ink: var(--amber-11);
+}
+
+.hue2 {
+	--voice-ink: var(--pink-11);
+}
+
+.hue3 {
+	--voice-ink: var(--blue-11);
+}
+
+.hue4 {
+	--voice-ink: var(--grass-11);
+}
+
+.hue5 {
+	--voice-ink: var(--orange-11);
+}
+
+/* The colour beside a name in the panel; the name itself still says who. */
+.dot {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 0.6em;
+	height: 0.6em;
+	margin-inline-end: var(--space-2);
+	border-radius: 50%;
+	background-color: var(--voice-ink);
+}
+
+@media (prefers-contrast: more) {
+	.bracket,
+	.tag {
+		color: var(--gray-12);
+	}
+
+	.voiceLine {
+		box-shadow: inset 3px 0 0 var(--voice-ink, var(--gray-12));
+	}
+
+	.unison {
+		--voice-ink: var(--gray-12);
+	}
+}

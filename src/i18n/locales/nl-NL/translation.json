@@ -1088,6 +1088,7 @@
       "headerNumber": "Alleen coupletten krijgen een nummer",
       "onlyVerseNumber": "Het enige couplet hoort geen nummer te krijgen",
       "tab": "Tab midden in de regel",
+      "singerHeader": "De zangers in deze kop volgen het Genius-formaat niet en blijven daarom ongewijzigd",
       "noTitle": "Kop met de songtitel ontbreekt bovenaan"
     },
     "pasteSection": "De eerdere {section} plakken",

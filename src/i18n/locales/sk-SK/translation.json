@@ -1088,6 +1088,7 @@
       "headerNumber": "Číslujú sa len slohy",
       "onlyVerseNumber": "Jediná sloha by sa nemala číslovať",
       "tab": "Tabulátor vnútri riadka",
+      "singerHeader": "Speváci v tomto nadpise nie sú vo formáte Genius, preto zostávajú bez zmeny",
       "noTitle": "Hore chýba nadpis s názvom skladby"
     },
     "pasteSection": "Vložiť skorší {section}",

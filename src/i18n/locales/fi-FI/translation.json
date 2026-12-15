@@ -1088,6 +1088,7 @@
       "headerNumber": "Vain säkeistöt numeroidaan",
       "onlyVerseNumber": "Ainoaa säkeistöä ei pitäisi numeroida",
       "tab": "Sarkain rivin sisällä",
+      "singerHeader": "Tämän otsikon laulajat eivät ole Geniuksen muodossa, joten ne jätetään ennalleen",
       "noTitle": "Kappaleen nimiotsikko puuttuu ylhäältä"
     },
     "pasteSection": "Liitä aiempi {section}",

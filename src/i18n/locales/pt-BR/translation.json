@@ -1088,6 +1088,7 @@
       "headerNumber": "Só as estrofes são numeradas",
       "onlyVerseNumber": "Uma estrofe única não deve ser numerada",
       "tab": "Tabulação dentro da linha",
+      "singerHeader": "Os cantores deste cabeçalho não seguem o formato do Genius, então ficam como estão",
       "noTitle": "Falta o cabeçalho com o título no topo"
     },
     "pasteSection": "Colar o {section} anterior",

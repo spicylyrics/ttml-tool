@@ -21,24 +21,130 @@ export type NameKind = "name" | "roman";
 export const singerName = (singer: Singer, kind: NameKind) =>
 	(kind === "roman" && singer.roman) || singer.name;
 
-/** The names a legend entry holds, known ones kept whole even with a `&`. */
-function namesIn(text: string, known: readonly string[]): string[] {
-	const found: [number, string][] = [];
-	let rest = text;
+const SEPARATOR = /[,&、，＆]/;
+
+interface NameSpan {
+	name: string;
+	start: number;
+	end: number;
+}
+
+/** The names in `plain[from, to)`, known ones kept whole even with a `&`. */
+function nameSpans(
+	plain: string,
+	from: number,
+	to: number,
+	known: readonly string[],
+): NameSpan[] {
+	const spans: NameSpan[] = [];
+	const covered = new Array<boolean>(to).fill(false);
+	const edge = (index: number) =>
+		index < from || index >= to || /[\s,&、，＆]/.test(plain[index]);
 	for (const name of [...known].sort((a, b) => b.length - a.length)) {
-		const at = rest.indexOf(name);
-		if (!name || at < 0) continue;
-		found.push([at, name]);
-		rest =
-			rest.slice(0, at) +
-			" ".repeat(name.length) +
-			rest.slice(at + name.length);
+		if (!name) continue;
+		for (
+			let at = plain.indexOf(name, from);
+			at >= 0 && at + name.length <= to;
+			at = plain.indexOf(name, at + name.length)
+		) {
+			const end = at + name.length;
+			if (!edge(at - 1) || !edge(end)) continue;
+			if (covered.slice(at, end).some(Boolean)) continue;
+			covered.fill(true, at, end);
+			spans.push({ name, start: at, end });
+		}
 	}
-	for (const match of rest.matchAll(/[^,&、]+/g)) {
-		const name = match[0].trim();
-		if (name) found.push([match.index, name]);
+	let start = -1;
+	const close = (end: number) => {
+		if (start < 0) return;
+		let a = start;
+		let b = end;
+		while (a < b && /\s/.test(plain[a])) a++;
+		while (b > a && /\s/.test(plain[b - 1])) b--;
+		if (b > a) spans.push({ name: plain.slice(a, b), start: a, end: b });
+		start = -1;
+	};
+	for (let index = from; index < to; index++) {
+		if (covered[index] || SEPARATOR.test(plain[index])) close(index);
+		else if (start < 0) start = index;
 	}
-	return found.sort((a, b) => a[0] - b[0]).map(([, name]) => name);
+	close(to);
+	return spans.sort((a, b) => a.start - b.start);
+}
+
+export interface HeaderVoice {
+	/** Plain, italic, bold or both, as in `STYLES`. */
+	style: number;
+	names: string[];
+	/** Where the names sit in the header's own text, for colouring. */
+	spans: NameSpan[];
+}
+
+export interface HeaderLegend {
+	/** `Verse 1`, the part before the colon. */
+	type: string;
+	voices: HeaderVoice[];
+	/** Whether each voice is written once, in a way Genius reads. */
+	valid: boolean;
+}
+
+/**
+ * A header's legend as groups of names, each in one look. Names joined with a
+ * `&` in the same look are sung together; anything else starts another group,
+ * and a look can hold only one. Null for a header with no names in it. A
+ * header that breaks this (the same look twice, a name half in one look) comes
+ * back `valid: false`, and nothing should rewrite it.
+ */
+export function parseHeader(
+	header: string,
+	known: readonly string[] = [],
+): HeaderLegend | null {
+	const { plain, marks } = readVoices(header.trim());
+	const colon = plain.search(/[:：]/);
+	if (colon < 0 || !plain.endsWith("]")) return null;
+	const spans = nameSpans(plain, colon + 1, plain.length - 1, known);
+	if (!spans.length) return null;
+	const type = plain.slice(1, colon).trim();
+	const look = (span: NameSpan) => {
+		const seen = new Set<number>();
+		for (let index = span.start; index < span.end; index++)
+			if (!/\s/.test(plain[index])) seen.add(marks[index]);
+		return seen.size === 1 ? [...seen][0] : undefined;
+	};
+	let valid = true;
+	const voices: HeaderVoice[] = [];
+	let previous: NameSpan | undefined;
+	for (const span of spans) {
+		const style = look(span);
+		if (style === undefined) {
+			valid = false;
+			continue;
+		}
+		const last = voices[voices.length - 1];
+		const between = previous ? plain.slice(previous.end, span.start) : "";
+		const together =
+			last?.style === style &&
+			/^\s*[&＆]\s*$/.test(between) &&
+			// A `&` inside a look's tag carries that look.
+			[...between].every(
+				(char, index) =>
+					/\s/.test(char) || marks[(previous?.end ?? 0) + index] === style,
+			);
+		if (last && together) {
+			last.names.push(span.name);
+			last.spans.push(span);
+		} else {
+			voices.push({ style, names: [span.name], spans: [span] });
+		}
+		previous = span;
+	}
+	const styles = voices.map((voice) => voice.style);
+	if (new Set(styles).size !== styles.length || voices.length > MAX_VOICES)
+		valid = false;
+	for (const voice of voices)
+		if (new Set(voice.names).size !== voice.names.length) valid = false;
+	voices.sort((a, b) => a.style - b.style);
+	return { type, voices, valid };
 }
 
 /** The header's names by the formatting they are written in. */
@@ -47,18 +153,11 @@ export function readLegend(
 	known: readonly string[] = [],
 ): Map<number, string[]> {
 	const legend = new Map<number, string[]>();
-	const { plain, marks } = readVoices(header.trim());
-	const colon = plain.search(/[:：]/);
-	if (colon < 0 || !plain.endsWith("]")) return legend;
-	const end = plain.length - 1;
-	for (const style of STYLES) {
-		// Other styles are blanked, so names on both sides stay apart.
-		let text = "";
-		for (let index = colon + 1; index < end; index++)
-			text += marks[index] === style ? plain[index] : ",";
-		const names = namesIn(text, known);
-		if (names.length) legend.set(style, names);
-	}
+	for (const voice of parseHeader(header, known)?.voices ?? [])
+		legend.set(voice.style, [
+			...(legend.get(voice.style) ?? []),
+			...voice.names,
+		]);
 	return legend;
 }
 
@@ -340,7 +439,7 @@ export function assignSinger(
 		singers = [singer],
 		kind = "name",
 	}: { add?: boolean; singers?: readonly Singer[]; kind?: NameKind } = {},
-): SingerEdit | "noHeader" | "nothing" {
+): SingerEdit | "noHeader" | "badHeader" | "nothing" {
 	const L = layout(text);
 	const context = contextFor(singers, kind);
 	const current = singerName(singer, kind);
@@ -367,6 +466,10 @@ export function assignSinger(
 		if (header < 0) return "noHeader";
 		sections.add(header);
 	}
+	// A header that doesn't follow the rules is never rebuilt from a guess.
+	for (const header of sections)
+		if (parseHeader(L.source[header], context.known)?.valid === false)
+			return "badHeader";
 
 	const done = rewrite(L, sections, context, (index, names, section) => {
 		if (chosen.has(index))
@@ -401,10 +504,12 @@ export function sectionVoices(
 	const L = layout(text);
 	const header = headerOf(L, L.rowOf(L.at[Math.min(position, text.length)]));
 	if (header < 0) return [];
-	const context = contextFor(singers, "name");
-	return [...readLegend(L.source[header], context.known)]
-		.map(([style, names]) => ({ style, names }))
-		.sort((a, b) => a.style - b.style);
+	const legend = parseHeader(
+		L.source[header],
+		contextFor(singers, "name").known,
+	);
+	if (!legend?.valid) return [];
+	return legend.voices.map(({ style, names }) => ({ style, names }));
 }
 
 /**
@@ -419,11 +524,13 @@ export function makePlain(
 		singers = [],
 		kind = "name",
 	}: { singers?: readonly Singer[]; kind?: NameKind } = {},
-): SingerEdit | undefined {
+): SingerEdit | "badHeader" | undefined {
 	const L = layout(text);
 	const header = headerOf(L, L.rowOf(L.at[Math.min(position, text.length)]));
 	if (header < 0) return;
 	const context = contextFor(singers, kind);
+	if (parseHeader(L.source[header], context.known)?.valid === false)
+		return "badHeader";
 	const done = rewrite(
 		L,
 		[header],
@@ -433,4 +540,49 @@ export function makePlain(
 	);
 	const anchor = place(L, done, L.at[Math.min(position, text.length)], "end");
 	return { text: done.out.join("\n"), anchor, head: anchor, tooMany: false };
+}
+
+/** The legend of each section header of a text, in order; null where none reads. */
+function sectionLegends(text: string, known: readonly string[]) {
+	const legends: (HeaderLegend | null)[] = [];
+	for (const row of text.split("\n")) {
+		const header = row.trim();
+		if (!getSectionHeader(header) || isTitleHeader(header)) continue;
+		const legend = parseHeader(header, known);
+		legends.push(legend?.valid ? legend : null);
+	}
+	return legends;
+}
+
+/**
+ * The singers a text already names in its headers, in the order they first
+ * appear (the plain voice of a section first). The other texts give each one
+ * their romanized name, matched by section and look.
+ */
+export function discoverSingers(
+	original: string,
+	others: readonly string[] = [],
+	known: readonly string[] = [],
+): Singer[] {
+	const found: Singer[] = [];
+	const base = sectionLegends(original, known);
+	for (const legend of base)
+		for (const voice of legend?.voices ?? [])
+			for (const name of voice.names)
+				if (!found.some((singer) => singer.name === name))
+					found.push({ name, roman: "" });
+	for (const other of others) {
+		sectionLegends(other, known).forEach((legend, index) => {
+			for (const voice of base[index]?.voices ?? []) {
+				const own = legend?.voices.find(({ style }) => style === voice.style);
+				if (own?.names.length !== voice.names.length) continue;
+				voice.names.forEach((name, at) => {
+					const singer = found.find((item) => item.name === name);
+					if (singer && !singer.roman && own.names[at] !== name)
+						singer.roman = own.names[at];
+				});
+			}
+		});
+	}
+	return found;
 }

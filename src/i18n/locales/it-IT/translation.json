@@ -1088,6 +1088,7 @@
       "headerNumber": "Si numerano solo le strofe",
       "onlyVerseNumber": "Un'unica strofa non andrebbe numerata",
       "tab": "Tabulazione dentro la riga",
+      "singerHeader": "I cantanti di questo titolo non seguono il formato di Genius, quindi restano come sono",
       "noTitle": "Manca in cima l'intestazione con il titolo"
     },
     "pasteSection": "Incolla il {section} precedente",

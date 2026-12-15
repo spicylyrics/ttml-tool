@@ -1088,6 +1088,7 @@
       "headerNumber": "Seuls les couplets sont numérotés",
       "onlyVerseNumber": "Un couplet unique ne devrait pas être numéroté",
       "tab": "Tabulation dans la ligne",
+      "singerHeader": "Les chanteurs de ce titre ne suivent pas le format de Genius, ils sont donc laissés tels quels",
       "noTitle": "Il manque l'en-tête du titre en haut"
     },
     "pasteSection": "Coller le {section} précédent",

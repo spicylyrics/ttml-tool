@@ -5,4 +5,4 @@ highlight: false
 ---
 Transcribe tab for writing lyrics while the song plays
 
-A text per song with Genius checks, a singers helper, romanization and translation, and Alt+P to play or pause
+A text per song with Genius checks, a singers helper that reads your headers, romanization, translation and Alt+P

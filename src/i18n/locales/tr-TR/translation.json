@@ -1088,6 +1088,7 @@
       "headerNumber": "Yalnızca kıtalar numaralanır",
       "onlyVerseNumber": "Tek kıta numaralanmamalı",
       "tab": "Satır içinde sekme var",
+      "singerHeader": "Bu başlıktaki sanatçılar Genius biçiminde değil, bu yüzden olduğu gibi bırakıldı",
       "noTitle": "En üstte şarkı adı başlığı yok"
     },
     "pasteSection": "Önceki {section} bölümünü yapıştır",

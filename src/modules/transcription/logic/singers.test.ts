@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { assignSinger, makePlain, readLegend, sectionVoices } from "./singers";
+import {
+	assignSinger,
+	discoverSingers,
+	makePlain,
+	parseHeader,
+	readLegend,
+	sectionVoices,
+} from "./singers";
+import { findProblems } from "./transcript-checks";
 
 const A = { name: "A", roman: "" };
 const B = { name: "B", roman: "" };
@@ -82,10 +90,16 @@ describe("assignSinger", () => {
 		const result = makePlain(text, text.indexOf("two"), "B", {
 			singers: SINGERS,
 		});
-		expect(result?.text).toBe("[Verse: B & <i>A</i>]\n<i>one</i>\ntwo");
+		expect(result).toMatchObject({
+			text: "[Verse: B & <i>A</i>]\n<i>one</i>\ntwo",
+		});
 		// Plain is already theirs: nothing changes.
-		expect(makePlain(text, 0, "A", { singers: SINGERS })?.text).toBe(text);
-		expect(makePlain("[Verse]\none", 0, "A")?.text).toBe("[Verse]\none");
+		expect(makePlain(text, 0, "A", { singers: SINGERS })).toMatchObject({
+			text,
+		});
+		expect(makePlain("[Verse]\none", 0, "A")).toMatchObject({
+			text: "[Verse]\none",
+		});
 	});
 
 	it("lists the voices of the section under the cursor", () => {
@@ -181,5 +195,111 @@ describe("readLegend", () => {
 				[1, ["B"]],
 			]),
 		);
+	});
+});
+
+// The header of an import that came in with its singers named but without the
+// formatting that tells their groups apart.
+const IMPORTED = "[Verse 1: 重音テト, 初音ミク, 重音テト & 初音ミク]";
+const TETO = { name: "重音テト", roman: "" };
+const MIKU = { name: "初音ミク", roman: "" };
+
+describe("parseHeader", () => {
+	it("reads groups by look, with & joining a group", () => {
+		const legend = parseHeader("[Verse 1: A, <i>B</i> & <b>A & B</b>]");
+		expect(legend?.valid).toBe(true);
+		expect(legend?.type).toBe("Verse 1");
+		expect(legend?.voices.map(({ style, names }) => [style, names])).toEqual([
+			[0, ["A"]],
+			[1, ["B"]],
+			[2, ["A", "B"]],
+		]);
+		expect(parseHeader("[Verse: A & B]")?.voices[0].names).toEqual(["A", "B"]);
+		expect(parseHeader("[Verse 1]")).toBeNull();
+	});
+
+	it("accepts the Japanese names and a header written in any order", () => {
+		const legend = parseHeader("[Verse 1: 重音テト & <i>初音ミク</i>]");
+		expect(legend?.valid).toBe(true);
+		expect(parseHeader("[Verse: <i>B</i> & A]")?.valid).toBe(true);
+	});
+
+	it("marks a header that names the same look twice as not valid", () => {
+		expect(parseHeader(IMPORTED)?.valid).toBe(false);
+		expect(parseHeader("[Verse: A, B]")?.valid).toBe(false);
+		expect(parseHeader("[Verse: A, <i>B</i> & C]")?.valid).toBe(false);
+		expect(parseHeader("[Verse: <i>A</i> & <i>B</i>]")?.valid).toBe(false);
+		expect(parseHeader("[Verse: A & A]")?.valid).toBe(false);
+		expect(parseHeader("[Verse: <i>A</i>B]")?.valid).toBe(false);
+	});
+});
+
+describe("headers that already name singers", () => {
+	it("finds the singers of an import, plain voice first", () => {
+		const text = "[Verse 1: 重音テト & <i>初音ミク</i>]\nうた\n<i>うた</i>";
+		expect(discoverSingers(text)).toEqual([TETO, MIKU]);
+		// Names are read once, wherever they come back.
+		expect(
+			discoverSingers(`${text}\n\n[Chorus: <i>初音ミク</i> & 重音テト]\nうた`),
+		).toEqual([TETO, MIKU]);
+	});
+
+	it("takes the romanized names from the other texts, section by section", () => {
+		const original = "[Verse 1: 重音テト & <i>初音ミク</i>]\nうた";
+		const roman = "[Verse 1: Kasane Teto & <i>Hatsune Miku</i>]\nUta";
+		expect(discoverSingers(original, [roman, ""])).toEqual([
+			{ name: "重音テト", roman: "Kasane Teto" },
+			{ name: "初音ミク", roman: "Hatsune Miku" },
+		]);
+	});
+
+	it("skips the title header and headers that don't read", () => {
+		const text = `[米津玄師「Lemon」歌詞]\n\n${IMPORTED}\nうた`;
+		expect(discoverSingers(text)).toEqual([]);
+		// A header with no names, and one that reads, are told apart.
+		expect(discoverSingers("[Verse 1]\nうた\n\n[Chorus: A]\nx")).toEqual([
+			{ name: "A", roman: "" },
+		]);
+	});
+
+	it("leaves an odd header untouched instead of gluing a name on", () => {
+		const text = `${IMPORTED}\nうた\nうた\nうた\nうた`;
+		const at = text.split("\n").slice(0, 3).join("\n").length;
+		const singers = [TETO, MIKU];
+		expect(assignSinger(text, at, at, MIKU, { singers, kind: "name" })).toBe(
+			"badHeader",
+		);
+		expect(makePlain(text, at, "初音ミク", { singers })).toBe("badHeader");
+		expect(sectionVoices(text, at, singers)).toEqual([]);
+	});
+
+	it("goes from an import to Alt+2 on a line", () => {
+		const text =
+			"[Verse 1: 重音テト & <i>初音ミク</i>]\nうた1\n<i>うた2</i>\nうた3";
+		const singers = [TETO, MIKU];
+		const at = text.indexOf("うた3");
+		const result = assignSinger(text, at, at, MIKU, { singers });
+		if (typeof result === "string") throw new Error(result);
+		expect(result.text).toBe(
+			"[Verse 1: 重音テト & <i>初音ミク</i>]\nうた1\n<i>うた2</i>\n<i>うた3</i>",
+		);
+		// Giving a line to a singer who is already both: unison, no repeated names.
+		const both = assignSinger(result.text, at, at, TETO, {
+			singers,
+			add: true,
+		});
+		if (typeof both === "string") throw new Error(both);
+		expect(both.text.split("\n")[0]).toBe(
+			"[Verse 1: 重音テト, <i>初音ミク</i> & <b>重音テト & 初音ミク</b>]",
+		);
+	});
+
+	it("reads the same singers from findProblems and flags the odd header", () => {
+		const kinds = (text: string) =>
+			findProblems(text, undefined, { title: false })
+				.filter(({ kind }) => kind === "singerHeader")
+				.map(({ row, fixed }) => [row, fixed]);
+		expect(kinds(`${IMPORTED}\nうた`)).toEqual([[0, ""]]);
+		expect(kinds("[Verse 1: 重音テト & <i>初音ミク</i>]\nうた")).toEqual([]);
 	});
 });

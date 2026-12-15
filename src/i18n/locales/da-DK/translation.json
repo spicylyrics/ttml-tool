@@ -1088,6 +1088,7 @@
       "headerNumber": "Kun vers nummereres",
       "onlyVerseNumber": "Et enkelt vers bør ikke nummereres",
       "tab": "Tabulator inde i linjen",
+      "singerHeader": "Sangerne i denne overskrift følger ikke Genius' format, så de lades uændrede",
       "noTitle": "Overskriften med sangtitlen mangler øverst"
     },
     "pasteSection": "Indsæt den tidligere {section}",

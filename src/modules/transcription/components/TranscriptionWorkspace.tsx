@@ -74,13 +74,19 @@ import { guideLines } from "../logic/guide-lines";
 import { originalRows, syncParallel } from "../logic/parallel";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
-import { assignSinger, makePlain, sectionVoices } from "../logic/singers";
+import {
+	assignSinger,
+	discoverSingers,
+	makePlain,
+	sectionVoices,
+} from "../logic/singers";
 import {
 	findProblems,
 	fixProblem,
 	type ProblemKind,
 	type TranscriptProblem,
 } from "../logic/transcript-checks";
+import { type MarkClasses, transcriptMarks } from "../logic/transcript-marks";
 import {
 	openDoc,
 	type Singer,
@@ -94,6 +100,27 @@ import { typingShortcut } from "../logic/transcription-keys";
 import { BOLD, ITALIC, toggleVoice } from "../logic/voice-tags";
 import { Singers } from "./Singers";
 import styles from "./TranscriptionWorkspace.module.css";
+
+const MARK_CLASSES: MarkClasses = {
+	bracket: styles.bracket,
+	type: styles.type,
+	tag: styles.tag,
+	italic: styles.italic,
+	bold: styles.bold,
+	boldItalic: styles.boldItalic,
+	name: styles.name,
+	notReadable: styles.notReadable,
+	line: styles.voiceLine,
+	unison: styles.unison,
+	hues: [
+		styles.hue0,
+		styles.hue1,
+		styles.hue2,
+		styles.hue3,
+		styles.hue4,
+		styles.hue5,
+	],
+};
 
 /** Every shortcut the text box answers to, the command palette's included. */
 const TYPING_COMMANDS = [
@@ -198,6 +225,52 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		},
 		[song?.id],
 	);
+
+	// Singers the headers already name (imported lyrics, a pasted song) join
+	// the list. A name is added when it first shows up, so removing one from
+	// the list isn't undone while its header is still there.
+	const named = useRef(new Set<string>());
+	const romanText = doc.romanization?.text;
+	const translationText = doc.translation?.text;
+	const loaded = useRef(false);
+	useEffect(() => {
+		const read = () => {
+			const { singers: now } = docRef.current;
+			const found = discoverSingers(
+				doc.original,
+				[romanText ?? "", translationText ?? ""],
+				now.flatMap((singer) => [singer.name, singer.roman]).filter(Boolean),
+			);
+			const fresh = found.filter((singer) => !named.current.has(singer.name));
+			named.current = new Set(found.map((singer) => singer.name));
+			const next = [...now];
+			let changed = false;
+			for (const singer of found) {
+				const own = next.findIndex(
+					(item) => item.name === singer.name || item.roman === singer.name,
+				);
+				if (own >= 0) {
+					if (!next[own].roman && singer.roman) {
+						next[own] = { ...next[own], roman: singer.roman };
+						changed = true;
+					}
+				} else if (fresh.includes(singer)) {
+					next.push(singer);
+					changed = true;
+				}
+			}
+			if (changed) save({ singers: next });
+		};
+		// Opening a song reads at once; typing a header waits until it rests,
+		// so half a name isn't taken for a singer.
+		if (!loaded.current) {
+			loaded.current = true;
+			read();
+			return;
+		}
+		const timer = setTimeout(read, 700);
+		return () => clearTimeout(timer);
+	}, [doc.original, romanText, translationText, save]);
 	const changeIn = useCallback(
 		(target: TranscriptView) => (next: string) => {
 			if (target === "original") return save({ original: next });
@@ -294,8 +367,12 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	);
 	const deferredText = useDeferredValue(text);
 	const problems = useMemo(
-		() => findProblems(deferredText, titleSong, { title: isOriginal }),
-		[deferredText, titleSong, isOriginal],
+		() =>
+			findProblems(deferredText, titleSong, {
+				title: isOriginal,
+				known: singers.flatMap((s) => [s.name, s.roman]).filter(Boolean),
+			}),
+		[deferredText, titleSong, isOriginal, singers],
 	);
 
 	const fix = useCallback(
@@ -431,13 +508,23 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			translation: watch("translation"),
 		};
 	}, []);
+	// Headers are plain text here; this only colours and styles what is typed.
+	const marks = useMemo(() => {
+		const notReadable = t(
+			"transcription.problem.singerHeader",
+			"This header's singers aren't in Genius's format, so they're left alone",
+		);
+		const make = (kind: "name" | "roman") =>
+			transcriptMarks({ singers, kind, classes: MARK_CLASSES, notReadable });
+		return { original: make("name"), other: make("roman") };
+	}, [singers, t]);
 	const extensionsFor = useMemo(
 		() => ({
-			original: [offer, track.original],
-			romanization: [offer, guide, track.romanization],
-			translation: [offer, guide, track.translation],
+			original: [offer, marks.original, track.original],
+			romanization: [offer, guide, marks.other, track.romanization],
+			translation: [offer, guide, marks.other, track.translation],
 		}),
-		[offer, guide, track],
+		[offer, guide, marks, track],
 	);
 	const voices = useMemo(
 		() => sectionVoices(deferredText, cursors[view], singers),
@@ -451,6 +538,17 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		);
 		return dom ? EditorView.findFromDOM(dom) : null;
 	}, []);
+
+	const badHeader = useCallback(
+		() =>
+			toast.info(
+				t(
+					"transcription.problem.singerHeader",
+					"This header's singers aren't in Genius's format, so they're left alone",
+				),
+			),
+		[t],
+	);
 
 	// The line, or the selection, sung by one of the singers.
 	const assign = useCallback(
@@ -471,6 +569,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						"Put a section header like [Verse 1] above these lines first.",
 					),
 				);
+			if (result === "badHeader") badHeader();
 			if (typeof result === "string") return;
 			view.dispatch({
 				changes: lineChanges(before, result.text),
@@ -487,7 +586,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					),
 				);
 		},
-		[editorView, isOriginal, t],
+		[editorView, isOriginal, t, badHeader],
 	);
 
 	// Makes one singer the plain voice of the section the cursor is in.
@@ -500,6 +599,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				singers: docRef.current.singers,
 				kind: isOriginal ? "name" : "roman",
 			});
+			if (edit === "badHeader") return badHeader();
 			if (!edit || edit.text === before) return;
 			view.dispatch({
 				changes: lineChanges(before, edit.text),
@@ -509,7 +609,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			});
 			view.focus();
 		},
-		[editorView, isOriginal],
+		[editorView, isOriginal, badHeader],
 	);
 
 	// Italic or bold on the selection, or the cursor's row, as one undo step.
@@ -772,6 +872,10 @@ function Problems({
 			"A single verse isn't numbered",
 		),
 		tab: t("transcription.problem.tab", "Tab inside the line"),
+		singerHeader: t(
+			"transcription.problem.singerHeader",
+			"This header's singers aren't in Genius's format, so they're left alone",
+		),
 	};
 	return (
 		<section
@@ -813,6 +917,12 @@ function Problems({
 										{problem.line !== undefined &&
 											`${t("transcription.lineNumber", "Line {line}", { line: problem.line })} `}
 										→ {problem.fixed.trim()}
+									</Text>
+								)}
+								{/* No fix to show: show the row that has to be changed by hand. */}
+								{!problem.fixed && problem.kind === "singerHeader" && (
+									<Text as="div" size="1" color="gray">
+										{problem.text.trim()}
 									</Text>
 								)}
 							</div>

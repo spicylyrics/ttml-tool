@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { type HeaderLegend, parseHeader } from "./singers";
+import { HUES, hueOf, lineSingers, markLine } from "./transcript-marks";
+
+/** The text each mark covers, to read a test at a glance. */
+const covered = (line: string, legend?: HeaderLegend | null) =>
+	markLine(line, legend).map(({ from, to, kind }) => [
+		kind,
+		line.slice(from, to),
+	]);
+
+describe("markLine", () => {
+	it("styles what the tags wrap and dims the tags", () => {
+		expect(covered("a <i>b</i> <b>c</b> <i><b>d</b></i>")).toEqual(
+			expect.arrayContaining([
+				["tag", "<i>"],
+				["italic", "b"],
+				["tag", "</i>"],
+				["tag", "<b>"],
+				["bold", "c"],
+				["boldItalic", "d"],
+			]),
+		);
+	});
+
+	it("leaves a line without tags alone", () => {
+		expect(markLine("plain words")).toEqual([]);
+	});
+
+	it("marks the brackets, the type and each singer in a header", () => {
+		const header = "[Verse 1: 重音テト & <i>初音ミク</i>]";
+		const legend = parseHeader(header);
+		const marks = markLine(header, legend, (name) =>
+			name === "重音テト" ? 0 : 1,
+		);
+		expect(marks.filter(({ kind }) => kind === "bracket")).toHaveLength(2);
+		expect(
+			marks
+				.filter(({ kind }) => kind === "type" || kind === "name")
+				.map(({ from, to, kind, singer }) => [
+					kind,
+					header.slice(from, to),
+					singer,
+				]),
+		).toEqual([
+			["type", "Verse 1", undefined],
+			["name", "重音テト", 0],
+			["name", "初音ミク", 1],
+		]);
+	});
+
+	it("marks a header with only a type, and one indented by spaces", () => {
+		expect(covered("[Chorus]", parseHeader("[Chorus]"))).toEqual(
+			expect.arrayContaining([["type", "Chorus"]]),
+		);
+		expect(covered("  [Chorus: A]", parseHeader("[Chorus: A]"))).toEqual(
+			expect.arrayContaining([
+				["type", "Chorus"],
+				["name", "A"],
+			]),
+		);
+	});
+
+	it("flags the legend of a header that can't be read, with no names coloured", () => {
+		const header = "[Verse 1: 重音テト, 初音ミク, 重音テト & 初音ミク]";
+		const marks = markLine(header, parseHeader(header));
+		expect(marks.some(({ kind }) => kind === "name")).toBe(false);
+		expect(
+			marks
+				.filter(({ kind }) => kind === "notReadable")
+				.map(({ from, to }) => header.slice(from, to)),
+		).toEqual([" 重音テト, 初音ミク, 重音テト & 初音ミク"]);
+	});
+
+	it("does not treat a row that isn't a header as one", () => {
+		expect(markLine("Verse 1: A", null)).toEqual([]);
+	});
+});
+
+describe("lineSingers", () => {
+	const legend = parseHeader("[Verse: A & <i>B</i> & <b>C</b>]");
+	const both = parseHeader("[Verse: A, <i>B</i> & <b>A & B</b>]");
+
+	it("tells whose line it is by its formatting", () => {
+		expect(lineSingers(legend, "plain")).toEqual(["A"]);
+		expect(lineSingers(legend, "<i>slanted</i>")).toEqual(["B"]);
+		expect(lineSingers(legend, "<b>heavy</b>")).toEqual(["C"]);
+	});
+
+	it("gives a unison line all of its names", () => {
+		expect(lineSingers(both, "<b>together</b>")).toEqual(["A", "B"]);
+	});
+
+	it("says nothing for headers, blank rows, mixed rows and unreadable legends", () => {
+		expect(lineSingers(legend, "[Chorus]")).toBeUndefined();
+		expect(lineSingers(legend, "  ")).toBeUndefined();
+		expect(lineSingers(legend, "one <i>two</i>")).toBeUndefined();
+		expect(lineSingers(parseHeader("[Verse: A, B]"), "plain")).toBeUndefined();
+		expect(lineSingers(null, "plain")).toBeUndefined();
+	});
+});
+
+describe("hueOf", () => {
+	it("gives each singer a stable colour and starts over after the last", () => {
+		expect(hueOf(0)).toBe(0);
+		expect(hueOf(HUES)).toBe(0);
+		expect(hueOf(HUES + 2)).toBe(2);
+	});
+});

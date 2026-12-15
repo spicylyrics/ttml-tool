@@ -1088,6 +1088,7 @@
       "headerNumber": "Solo se numeran las estrofas",
       "onlyVerseNumber": "La única estrofa no debería llevar número",
       "tab": "Tabulación dentro de la línea",
+      "singerHeader": "Los cantantes de este encabezado no siguen el formato de Genius, así que se dejan como están",
       "noTitle": "Falta arriba el encabezado con el título"
     },
     "pasteSection": "Pegar el {section} anterior",

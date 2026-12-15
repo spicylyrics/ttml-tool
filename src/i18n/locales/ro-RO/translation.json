@@ -1088,6 +1088,7 @@
       "headerNumber": "Se numerotează doar strofele",
       "onlyVerseNumber": "O singură strofă nu ar trebui numerotată",
       "tab": "Tabulator în interiorul rândului",
+      "singerHeader": "Cântăreții din acest titlu nu respectă formatul Genius, așa că rămân neschimbați",
       "noTitle": "Lipsește sus antetul cu titlul piesei"
     },
     "pasteSection": "Lipește {section} de mai sus",

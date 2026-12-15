@@ -1088,6 +1088,7 @@
       "headerNumber": "Numeruje się tylko zwrotki",
       "onlyVerseNumber": "Jedynej zwrotki nie powinno się numerować",
       "tab": "Tabulator wewnątrz wiersza",
+      "singerHeader": "Wykonawcy w tym nagłówku nie mają formatu Genius, więc zostają bez zmian",
       "noTitle": "Brakuje na górze nagłówka z tytułem utworu"
     },
     "pasteSection": "Wklej wcześniejszy {section}",

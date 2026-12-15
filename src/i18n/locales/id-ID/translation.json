@@ -1088,6 +1088,7 @@
       "headerNumber": "Hanya verse yang diberi nomor",
       "onlyVerseNumber": "Satu-satunya verse sebaiknya tidak diberi nomor",
       "tab": "Ada tab di dalam baris",
+      "singerHeader": "Penyanyi di judul ini tidak sesuai format Genius, jadi dibiarkan apa adanya",
       "noTitle": "Judul lagu belum ada di bagian atas"
     },
     "pasteSection": "Tempel {section} sebelumnya",

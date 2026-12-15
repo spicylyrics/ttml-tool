@@ -1088,6 +1088,7 @@
       "headerNumber": "Only verses are numbered",
       "onlyVerseNumber": "A single verse shouldn't be numbered",
       "tab": "Tab inside the line",
+      "singerHeader": "This header's singers aren't in Genius's format, so they're left alone",
       "noTitle": "No song title header on top"
     },
     "pasteSection": "Paste the earlier {section}",

@@ -14,6 +14,7 @@ import {
 	straightQuotes,
 } from "$/modules/project/logic/genius-text";
 import { stripLineEnd } from "./line-end";
+import { parseHeader } from "./singers";
 import {
 	isTitleHeader,
 	type TitleSong,
@@ -38,6 +39,8 @@ export type ProblemKind =
 	| "headerNumber"
 	/** A number on the only verse. */
 	| "onlyVerseNumber"
+	/** Singers in a header that Genius's format can't read; has no fix. */
+	| "singerHeader"
 	/** A stray tab, usually from pasting. */
 	| "tab";
 
@@ -114,7 +117,10 @@ function headerProblem(
 export function findProblems(
 	text: string,
 	song?: TitleSong,
-	{ title = true }: { title?: boolean } = {},
+	{
+		title = true,
+		known = [],
+	}: { title?: boolean; known?: readonly string[] } = {},
 ): TranscriptProblem[] {
 	const rows = text.split("\n");
 	const parsed = parseMarkup(text, PLAIN_TEXT_MARKUP);
@@ -140,6 +146,15 @@ export function findProblems(
 					row: index,
 					text: row,
 					fixed: row.replace(header, () => found.fixed),
+				});
+			// Singers that break Genius's format are only reported: guessing which
+			// name sings in which look would mangle the header.
+			if (!isTitleHeader(header) && parseHeader(header, known)?.valid === false)
+				problems.push({
+					kind: "singerHeader",
+					row: index,
+					text: row,
+					fixed: "",
 				});
 			if (quoted !== header)
 				problems.push({

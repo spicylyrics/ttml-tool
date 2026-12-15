@@ -11,8 +11,19 @@ import { type FormEvent, type KeyboardEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { singerName, type Voice } from "../logic/singers";
+import { hueOf } from "../logic/transcript-marks";
 import type { Singer } from "../logic/transcript-store";
 import styles from "./TranscriptionWorkspace.module.css";
+
+/** The singer's colour in the text, here beside their name (which says it too). */
+export function Dot({ index }: { index: number }) {
+	return index < 0 ? null : (
+		<span
+			aria-hidden="true"
+			className={`${styles.dot} ${styles[`hue${hueOf(index)}` as "hue0"]}`}
+		/>
+	);
+}
 
 /** How each of a section's voices is written: none, italic, bold, both. */
 const LOOKS = ["plain", "italic", "bold", "boldItalic"] as const;
@@ -184,6 +195,7 @@ export function Singers({
 						);
 						return (
 							<li key={singer.name} className={styles.singer}>
+								<Dot index={index} />
 								{/* Keeps focus, and the selection, in the text. */}
 								<button
 									type="button"
@@ -287,7 +299,17 @@ export function Singers({
 											{looks[LOOKS[voice.style] ?? "plain"]}
 										</Text>
 										<Text size="2" className={styles.voiceName}>
-											{who}
+											{voice.names.map((name, at) => (
+												<span key={name}>
+													{at > 0 && " & "}
+													<Dot
+														index={singers.findIndex(
+															(s) => s.name === name || s.roman === name,
+														)}
+													/>
+													{name}
+												</span>
+											))}
 										</Text>
 										{voice.style !== 0 && voice.names.length === 1 && (
 											<Button
