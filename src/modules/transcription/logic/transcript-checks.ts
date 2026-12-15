@@ -13,6 +13,7 @@ import {
 	splitHeader,
 	straightQuotes,
 } from "$/modules/project/logic/genius-text";
+import { changedRanges, type Span } from "./diff-span";
 import { stripLineEnd } from "./line-end";
 import { parseHeader } from "./singers";
 import {
@@ -56,6 +57,23 @@ export interface TranscriptProblem {
 	 */
 	text: string;
 	fixed: string;
+	/** Where in the row the problem is, as offsets, for underlining it. */
+	spans: Span[];
+}
+
+/** The singers of a header, after its colon: the part Genius can't read. */
+function singersSpan(row: string): Span[] {
+	const colon = row.search(/[:：]/);
+	const close = row.lastIndexOf("]");
+	return colon >= 0 && close > colon + 1 ? [[colon + 1, close]] : [];
+}
+
+/** The text that is wrong in a row, from what its fix would change. */
+function spansOf(problem: Omit<TranscriptProblem, "spans">): Span[] {
+	if (problem.kind === "singerHeader") return singersSpan(problem.text);
+	if (problem.kind === "noTitle")
+		return problem.text.trim() ? [[0, problem.text.length]] : [];
+	return changedRanges(problem.text, problem.fixed);
 }
 
 const HEADER_NUMBER = /\s+(\d+|[IVX]+)$/;
@@ -128,7 +146,7 @@ export function findProblems(
 		parsed.flatMap((line, row) => (line.kind === "section" ? [row] : [])),
 	);
 	const onlyVerse = verseCount(rows, headers) === 1;
-	const problems: TranscriptProblem[] = [];
+	const problems: Omit<TranscriptProblem, "spans">[] = [];
 	let line = 0;
 
 	rows.forEach((row, index) => {
@@ -187,7 +205,7 @@ export function findProblems(
 			text: rows[0],
 			fixed: (song && titleHeader(language, song)) || "",
 		});
-	return problems;
+	return problems.map((problem) => ({ ...problem, spans: spansOf(problem) }));
 }
 
 /** The text with one problem fixed, or unchanged if it's already gone. */

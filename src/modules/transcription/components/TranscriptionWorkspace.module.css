@@ -360,48 +360,64 @@
 	font-weight: 700;
 }
 
-.name {
-	color: var(--voice-ink, var(--gray-12));
+/*
+ * The text a singer has, behind the text and nothing else: it moves no
+ * layout, and as a soft alpha it lets the selection show through and keeps
+ * the ink at its own contrast. A group that sings together gets a band of
+ * each singer's tint (set inline, from the --tint-N below).
+ */
+.tint {
+	background-color: var(--voice-tint, transparent);
+	border-radius: 3px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
-/* Names in a header that Genius's format can't read, and that are left alone. */
-.notReadable {
-	text-decoration: underline dotted;
+/* What is wrong, on the exact text: dotted and red, and the list says it too. */
+.wrongText {
+	text-decoration: underline dotted var(--red-11);
+	text-decoration-thickness: 1.5px;
 	text-underline-offset: 3px;
 }
 
-/* A thin edge on the lines a singer has; a fill would sit over the selection. */
-.voiceLine {
-	box-shadow: inset 2px 0 0 var(--voice-ink);
-}
-
-.unison {
-	--voice-ink: var(--gray-11);
-}
-
 /* One colour per singer, from the Radix scales so both looks keep them readable. */
+.workspace {
+	--tint-0: var(--teal-a4);
+	--tint-1: var(--amber-a4);
+	--tint-2: var(--pink-a4);
+	--tint-3: var(--blue-a4);
+	--tint-4: var(--grass-a4);
+	--tint-5: var(--orange-a4);
+}
+
 .hue0 {
 	--voice-ink: var(--teal-11);
+	--voice-tint: var(--tint-0);
 }
 
 .hue1 {
 	--voice-ink: var(--amber-11);
+	--voice-tint: var(--tint-1);
 }
 
 .hue2 {
 	--voice-ink: var(--pink-11);
+	--voice-tint: var(--tint-2);
 }
 
 .hue3 {
 	--voice-ink: var(--blue-11);
+	--voice-tint: var(--tint-3);
 }
 
 .hue4 {
 	--voice-ink: var(--grass-11);
+	--voice-tint: var(--tint-4);
 }
 
 .hue5 {
 	--voice-ink: var(--orange-11);
+	--voice-tint: var(--tint-5);
 }
 
 /* The colour beside a name in the panel; the name itself still says who. */
@@ -421,11 +437,18 @@
 		color: var(--gray-12);
 	}
 
-	.voiceLine {
-		box-shadow: inset 3px 0 0 var(--voice-ink, var(--gray-12));
+	/* Softer behind the text, so the ink stays as far from it as it can. */
+	.workspace {
+		--tint-0: var(--teal-a3);
+		--tint-1: var(--amber-a3);
+		--tint-2: var(--pink-a3);
+		--tint-3: var(--blue-a3);
+		--tint-4: var(--grass-a3);
+		--tint-5: var(--orange-a3);
 	}
 
-	.unison {
-		--voice-ink: var(--gray-12);
+	.wrongText {
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--red-12);
 	}
 }

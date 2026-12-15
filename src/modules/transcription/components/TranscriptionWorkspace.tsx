@@ -89,7 +89,11 @@ import {
 	type ProblemKind,
 	type TranscriptProblem,
 } from "../logic/transcript-checks";
-import { type MarkClasses, transcriptMarks } from "../logic/transcript-marks";
+import {
+	type MarkClasses,
+	setProblemMarks,
+	transcriptMarks,
+} from "../logic/transcript-marks";
 import {
 	openDoc,
 	type Singer,
@@ -111,10 +115,8 @@ const MARK_CLASSES: MarkClasses = {
 	italic: styles.italic,
 	bold: styles.bold,
 	boldItalic: styles.boldItalic,
-	name: styles.name,
-	notReadable: styles.notReadable,
-	line: styles.voiceLine,
-	unison: styles.unison,
+	tint: styles.tint,
+	problem: styles.wrongText,
 	hues: [
 		styles.hue0,
 		styles.hue1,
@@ -517,14 +519,10 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	}, []);
 	// Headers are plain text here; this only colours and styles what is typed.
 	const marks = useMemo(() => {
-		const notReadable = t(
-			"transcription.problem.singerHeader",
-			"This header's singers aren't in Genius's format, so they're left alone",
-		);
 		const make = (kind: "name" | "roman") =>
-			transcriptMarks({ singers, kind, classes: MARK_CLASSES, notReadable });
+			transcriptMarks({ singers, kind, classes: MARK_CLASSES });
 		return { original: make("name"), other: make("roman") };
-	}, [singers, t]);
+	}, [singers]);
 	const extensionsFor = useMemo(
 		() => ({
 			original: [offer, marks.original, track.original],
@@ -555,6 +553,23 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		);
 		return dom ? EditorView.findFromDOM(dom) : null;
 	}, []);
+
+	// Underlines what is wrong, in the text that is shown. Another text gets
+	// its own when it is opened.
+	const problemMessages = useProblemMessages();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `view` is when another text is the shown editor, even if its problems are the same as before.
+	useEffect(() => {
+		const marks = problems.flatMap((problem) =>
+			problem.spans.map(([from, to]) => ({
+				row: problem.row,
+				text: problem.text,
+				from,
+				to,
+				title: problemMessages[problem.kind],
+			})),
+		);
+		editorView()?.dispatch({ effects: setProblemMarks.of(marks) });
+	}, [problems, problemMessages, editorView, view]);
 
 	const badHeader = useCallback(
 		() =>
@@ -892,6 +907,51 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	);
 }
 
+/** What each problem says, in the list and when hovering it in the text. */
+function useProblemMessages(): Record<ProblemKind, string> {
+	const { t } = useTranslation();
+	return useMemo(
+		() => ({
+			noTitle: t(
+				"transcription.problem.noTitle",
+				"No song title header on top",
+			),
+			lineStart: t(
+				"transcription.problem.lineStart",
+				"Starts with a lowercase letter",
+			),
+			adLib: t(
+				"transcription.problem.adLib",
+				"Ad-lib starts with a lowercase letter",
+			),
+			curlyQuotes: t("transcription.problem.curlyQuotes", "Curly quotes"),
+			exclamations: t(
+				"transcription.problem.exclamations",
+				"More than one exclamation mark",
+			),
+			lineEnd: t(
+				"transcription.problem.lineEnd",
+				"Comma, period or ellipsis at the end of the line",
+			),
+			hook: t("transcription.problem.hook", "Genius uses [Chorus], not [Hook]"),
+			headerNumber: t(
+				"transcription.problem.headerNumber",
+				"Only verses are numbered",
+			),
+			onlyVerseNumber: t(
+				"transcription.problem.onlyVerseNumber",
+				"A single verse isn't numbered",
+			),
+			tab: t("transcription.problem.tab", "Tab inside the line"),
+			singerHeader: t(
+				"transcription.problem.singerHeader",
+				"This header's singers aren't in Genius's format, so they're left alone",
+			),
+		}),
+		[t],
+	);
+}
+
 function Problems({
 	problems,
 	onFix,
@@ -900,40 +960,7 @@ function Problems({
 	onFix: (problem: TranscriptProblem) => void;
 }) {
 	const { t } = useTranslation();
-	const messages: Record<ProblemKind, string> = {
-		noTitle: t("transcription.problem.noTitle", "No song title header on top"),
-		lineStart: t(
-			"transcription.problem.lineStart",
-			"Starts with a lowercase letter",
-		),
-		adLib: t(
-			"transcription.problem.adLib",
-			"Ad-lib starts with a lowercase letter",
-		),
-		curlyQuotes: t("transcription.problem.curlyQuotes", "Curly quotes"),
-		exclamations: t(
-			"transcription.problem.exclamations",
-			"More than one exclamation mark",
-		),
-		lineEnd: t(
-			"transcription.problem.lineEnd",
-			"Comma, period or ellipsis at the end of the line",
-		),
-		hook: t("transcription.problem.hook", "Genius uses [Chorus], not [Hook]"),
-		headerNumber: t(
-			"transcription.problem.headerNumber",
-			"Only verses are numbered",
-		),
-		onlyVerseNumber: t(
-			"transcription.problem.onlyVerseNumber",
-			"A single verse isn't numbered",
-		),
-		tab: t("transcription.problem.tab", "Tab inside the line"),
-		singerHeader: t(
-			"transcription.problem.singerHeader",
-			"This header's singers aren't in Genius's format, so they're left alone",
-		),
-	};
+	const messages = useProblemMessages();
 	return (
 		<section
 			className={`${styles.panel} ${styles.problems}`}

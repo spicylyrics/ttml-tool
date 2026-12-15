@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type HeaderLegend, parseHeader } from "./singers";
-import {
-	HUES,
-	hueOf,
-	lineSingers,
-	looksOf,
-	markLine,
-} from "./transcript-marks";
+import { HUES, hueOf, markLine } from "./transcript-marks";
 
 /** The text each mark covers, to read a test at a glance. */
 const covered = (line: string, legend?: HeaderLegend | null) =>
@@ -67,15 +61,10 @@ describe("markLine", () => {
 		);
 	});
 
-	it("flags the legend of a header that can't be read, with no names coloured", () => {
+	it("tints no names in a header that can't be read", () => {
 		const header = "[Verse 1: 重音テト, 初音ミク, 重音テト & 初音ミク]";
 		const marks = markLine(header, parseHeader(header));
 		expect(marks.some(({ kind }) => kind === "name")).toBe(false);
-		expect(
-			marks
-				.filter(({ kind }) => kind === "notReadable")
-				.map(({ from, to }) => header.slice(from, to)),
-		).toEqual([" 重音テト, 初音ミク, 重音テト & 初音ミク"]);
 	});
 
 	it("does not treat a row that isn't a header as one", () => {
@@ -83,51 +72,54 @@ describe("markLine", () => {
 	});
 });
 
-describe("lineSingers", () => {
-	const legend = parseHeader("[Verse: A & <i>B</i> & <b>C</b>]");
-	const both = parseHeader("[Verse: A, <i>B</i>, <b>A & B</b>]");
+/** What a lyric line tints: the text, and who sings it. */
+const tints = (line: string, header: string) =>
+	markLine(line, parseHeader(header), (name) => "ABC".indexOf(name))
+		.filter(({ kind }) => kind === "tint")
+		.map(({ from, to, names }) => [line.slice(from, to), names]);
 
-	it("tells whose line it is by its formatting", () => {
-		const names = (line: string) => lineSingers(legend, line)?.names;
-		expect(names("plain")).toEqual(["A"]);
-		expect(names("<i>slanted</i>")).toEqual(["B"]);
-		expect(names("<b>heavy</b>")).toEqual(["C"]);
-		// Punctuation left outside the tags doesn't change whose line it is.
-		expect(names("<i>slanted</i>,")).toEqual(["B"]);
-		expect(names("(<b>heavy</b>)")).toEqual(["C"]);
-		expect(lineSingers(legend, "<i>slanted</i>,")?.mixed).toBe(false);
+describe("tinting a lyric line by its section", () => {
+	const three = "[Verse: A, <i>B</i>, <b>C</b>]";
+
+	it("tints each look with the singer written in it", () => {
+		expect(tints("plain", three)).toEqual([["plain", ["A"]]]);
+		expect(tints("<i>slanted</i>", three)).toEqual([["slanted", ["B"]]]);
+		expect(tints("<b>heavy</b>", three)).toEqual([["heavy", ["C"]]]);
 	});
 
-	it("gives a unison line all of its names", () => {
-		expect(lineSingers(both, "<b>together</b>")).toEqual({
-			names: ["A", "B"],
-			mixed: false,
-		});
+	it("tints a line that several sing a segment at a time", () => {
+		expect(tints("one <i>two</i> <b>three</b>", three)).toEqual([
+			["one", ["A"]],
+			["two", ["B"]],
+			["three", ["C"]],
+		]);
+		// A line sung by one who stays in the same look has just the one segment.
+		expect(tints("<i>one</i> <i>two</i>", three)).toEqual([
+			["one", ["B"]],
+			["two", ["B"]],
+		]);
 	});
 
-	it("names every look of a line written in several", () => {
-		expect(lineSingers(legend, "one <i>two</i>")).toEqual({
-			names: ["A", "B"],
-			mixed: true,
-		});
-		expect(lineSingers(legend, "<i>one</i> <b>two</b>")?.mixed).toBe(true);
+	it("leaves out the spaces and punctuation around a segment", () => {
+		expect(tints("(<b>oh</b>), ", three)).toEqual([["oh", ["C"]]]);
+		expect(tints("<b>...</b>", three)).toEqual([]);
 	});
 
-	it("says nothing for headers, blank rows and unreadable legends", () => {
-		expect(lineSingers(legend, "[Chorus]")).toBeUndefined();
-		expect(lineSingers(legend, "  ")).toBeUndefined();
-		expect(lineSingers(parseHeader("[Verse: A, B]"), "plain")).toBeUndefined();
-		expect(lineSingers(null, "plain")).toBeUndefined();
+	it("tints a group that sings together with all of its names", () => {
+		expect(
+			tints("<b>together</b>", "[Verse: A, <i>B</i>, <b>A & B</b>]"),
+		).toEqual([["together", ["A", "B"]]]);
 	});
-});
 
-describe("looksOf", () => {
-	it("goes by letters and digits, falling back to anything else", () => {
-		expect(looksOf("<i>a</i>, b")).toEqual([1, 0]);
-		expect(looksOf("<i>a</i>,")).toEqual([1]);
-		expect(looksOf("<b>...</b> a")).toEqual([0]);
-		expect(looksOf("<b>...</b>")).toEqual([2]);
-		expect(looksOf("")).toEqual([]);
+	it("tints nothing in a section with one voice, or one that can't be read", () => {
+		expect(tints("plain", "[Verse: A]")).toEqual([]);
+		expect(tints("plain", "[Verse]")).toEqual([]);
+		expect(tints("plain", "[Verse: A, B]")).toEqual([]);
+		expect(markLine("plain", null)).toEqual([]);
+	});
+
+	it("says nothing for a look the header doesn't name", () => {
+		expect(tints("<b>heavy</b>", "[Verse: A, <i>B</i>]")).toEqual([]);
 	});
 });
 

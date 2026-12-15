@@ -1,12 +1,19 @@
 /*
  * What the Transcribe editor draws on top of the plain text, and nothing it
- * changes: headers stay ordinary text you type into, with their brackets muted
- * and their singers coloured; `<i>` and `<b>` show their effect while the tags
- * stay in the text, dimmed; a line gets a thin tint of the singer who has it.
- * Everything here is a mark or a line class, so the text, the cursor and the
+ * changes: headers stay ordinary text you type into, with their brackets muted;
+ * `<i>` and `<b>` show their effect while the tags stay in the text, hidden
+ * except where the cursor is; the text each singer has is tinted, a segment at
+ * a time, since one line can hold several singers; and what is wrong is
+ * underlined. Everything here is a mark, so the text, the cursor and the
  * layout behave as they do without it.
  */
-import type { Extension, Range } from "@codemirror/state";
+import {
+	type Extension,
+	type Range,
+	StateEffect,
+	StateField,
+	type Text,
+} from "@codemirror/state";
 import {
 	Decoration,
 	type DecorationSet,
@@ -36,8 +43,10 @@ export type MarkKind =
 	| "italic"
 	| "bold"
 	| "boldItalic"
+	/** A singer's name in a header. */
 	| "name"
-	| "notReadable";
+	/** A stretch of a lyric line sung by one singer or a group. */
+	| "tint";
 
 export interface MarkSpan {
 	/** Offsets in the line. */
@@ -46,6 +55,9 @@ export interface MarkSpan {
 	kind: MarkKind;
 	/** The singer a name belongs to, as an index into the list; -1 for none. */
 	singer?: number;
+	/** For a `tint`: who sings it, as places in the list, and by name. */
+	singers?: number[];
+	names?: string[];
 }
 
 /** Where each character of the voice-free text sits in the source. */
@@ -121,15 +133,9 @@ function headerSpans(
 			to: lead + source[typeEnd - 1] + 1,
 			kind: "type",
 		});
-	if (colon < 0 || !legend) return spans;
-	if (!legend.valid) {
-		spans.push({
-			from: lead + source[colon] + 1,
-			to: lead + header.length - 1,
-			kind: "notReadable",
-		});
-		return spans;
-	}
+	// A header that can't be read has no singers to tint; it is underlined as a
+	// problem instead.
+	if (colon < 0 || !legend?.valid) return spans;
 	for (const voice of legend.voices)
 		for (const span of voice.spans)
 			spans.push({
@@ -137,13 +143,60 @@ function headerSpans(
 				to: lead + source[span.end - 1] + 1,
 				kind: "name",
 				singer: singerOf(span.name),
+				singers: [singerOf(span.name)],
+				names: [span.name],
 			});
 	return spans;
 }
 
 /**
- * The marks of one line, as offsets in it. A header passes its legend, read
- * with the names the list knows.
+ * The stretches of a lyric line to tint, by the section's header: each run in
+ * one look gets the singer, or the group, written in that look. Spaces and
+ * punctuation around a run are left out, and so are runs with no letter or
+ * digit, so `(<b>oh</b>)` tints the `oh` only. A section with one voice
+ * tints nothing: whose line is it, if not theirs.
+ */
+function tintSpans(
+	line: string,
+	legend: HeaderLegend,
+	singerOf: (name: string) => number,
+): MarkSpan[] {
+	if (!legend.valid || legend.voices.length < 2) return [];
+	const { plain, marks } = readVoices(line);
+	const source = sourceOf(line);
+	const spans: MarkSpan[] = [];
+	let start = 0;
+	const close = (end: number) => {
+		let from = start;
+		let to = end;
+		while (from < to && /[\s\p{P}]/u.test(plain[from])) from++;
+		while (to > from && /[\s\p{P}]/u.test(plain[to - 1])) to--;
+		if (to <= from || !/[\p{L}\p{N}]/u.test(plain.slice(from, to))) return;
+		const voice = legend.voices.find(({ style }) => style === marks[from]);
+		if (!voice) return;
+		spans.push({
+			from: source[from],
+			to: source[to - 1] + 1,
+			kind: "tint",
+			singers: voice.names.map(singerOf),
+			names: voice.names,
+		});
+	};
+	for (let index = 1; index <= plain.length; index++) {
+		const joined =
+			index < plain.length &&
+			marks[index] === marks[index - 1] &&
+			source[index] === source[index - 1] + 1;
+		if (joined) continue;
+		close(index);
+		start = index;
+	}
+	return spans;
+}
+
+/**
+ * The marks of one line, as offsets in it. A header passes its own legend; a
+ * lyric line passes the legend of the section it is in.
  */
 export function markLine(
 	line: string,
@@ -151,8 +204,11 @@ export function markLine(
 	singerOf: (name: string) => number = () => -1,
 ): MarkSpan[] {
 	const spans = voiceSpans(line);
-	if (legend !== undefined && getSectionHeader(line))
-		spans.push(...headerSpans(line, legend, singerOf));
+	if (legend !== undefined) {
+		if (getSectionHeader(line))
+			spans.push(...headerSpans(line, legend, singerOf));
+		else if (legend) spans.push(...tintSpans(line, legend, singerOf));
+	}
 	return spans.sort((a, b) => a.from - b.from || b.to - a.to);
 }
 
@@ -163,72 +219,86 @@ export interface MarkClasses {
 	italic: string;
 	bold: string;
 	boldItalic: string;
-	name: string;
-	notReadable: string;
-	/** The line a singer has, and the one sung together. */
-	line: string;
-	unison: string;
+	/** The tint behind a singer's text; its colour comes from one of `hues`. */
+	tint: string;
+	/** What is wrong: a dotted red underline. */
+	problem: string;
 	/** One per colour, `HUES` of them. */
 	hues: readonly string[];
 }
 
-/**
- * The looks a line is written in, in order, judged by its letters and digits:
- * a comma or a bracket left outside the tags doesn't make it another look.
- */
-export function looksOf(line: string): number[] {
-	const { plain, marks } = readVoices(line);
-	const looks: number[] = [];
-	for (const only of [/[\p{L}\p{N}]/u, /\S/]) {
-		for (let index = 0; index < plain.length; index++)
-			if (only.test(plain[index]) && !looks.includes(marks[index]))
-				looks.push(marks[index]);
-		if (looks.length) break;
-	}
-	return looks;
-}
-
-export interface LineSingers {
-	/** Who sings the line; every look's names, one after the other, when mixed. */
-	names: string[];
-	/** Whether the line is written in more than one look. */
-	mixed: boolean;
-}
-
-/**
- * Who sings a line, by the header above it. A line in one look belongs to that
- * look's singer or group. A line in several (`<i>one</i> two`) has no single
- * singer, so it is left uncoloured and names everyone it uses.
- */
-export function lineSingers(
-	legend: HeaderLegend | null | undefined,
-	line: string,
-): LineSingers | undefined {
-	if (!legend?.valid || !line.trim() || getSectionHeader(line)) return;
-	const names = looksOf(line).flatMap(
-		(look) => legend.voices.find(({ style }) => style === look)?.names ?? [],
-	);
-	if (!names.length) return;
-	return { names, mixed: looksOf(line).length > 1 };
-}
-
 /** The colour of the singer at a place in the list. */
 export const hueOf = (index: number) => index % HUES;
+
+/**
+ * Where something is wrong, in a row of the text: the row as it was read, so
+ * a mark isn't put on a row that has changed since.
+ */
+export interface ProblemMark {
+	row: number;
+	text: string;
+	from: number;
+	to: number;
+	title: string;
+}
+
+/** Tells an editor where its text is wrong. */
+export const setProblemMarks = StateEffect.define<readonly ProblemMark[]>();
+
+function problemDecorations(
+	doc: Text,
+	marks: readonly ProblemMark[],
+	className: string,
+): DecorationSet {
+	// Two problems on the same stretch share one hover.
+	const stretches = new Map<
+		string,
+		{ from: number; to: number; titles: string[] }
+	>();
+	for (const mark of marks) {
+		if (mark.row >= doc.lines) continue;
+		const line = doc.line(mark.row + 1);
+		if (line.text !== mark.text) continue;
+		const from = line.from + Math.max(0, mark.from);
+		const to = line.from + Math.min(line.length, mark.to);
+		if (to <= from) continue;
+		const key = `${from}:${to}`;
+		const entry = stretches.get(key) ?? { from, to, titles: [] };
+		if (!entry.titles.includes(mark.title)) entry.titles.push(mark.title);
+		stretches.set(key, entry);
+	}
+	return Decoration.set(
+		[...stretches.values()].map(({ from, to, titles }) =>
+			Decoration.mark({
+				class: className,
+				attributes: { title: titles.join("\n") },
+			}).range(from, to),
+		),
+		true,
+	);
+}
 
 export interface TranscriptMarksOptions {
 	singers: readonly Singer[];
 	/** Which of a singer's names this text uses. */
 	kind: NameKind;
 	classes: MarkClasses;
-	/** What a header whose singers can't be read says when hovered. */
-	notReadable: string;
+}
+
+/** The background of a group: a band of each singer's tint, top to bottom. */
+function bands(hues: number[]): string {
+	const size = 100 / hues.length;
+	const stops = hues.map(
+		(hue, index) =>
+			`var(--tint-${hue}) ${index * size}% ${(index + 1) * size}%`,
+	);
+	return `background-image: linear-gradient(to bottom, ${stops.join(", ")})`;
 }
 
 export function transcriptMarks({
 	singers,
 	kind,
 	classes,
-	notReadable,
 }: TranscriptMarksOptions): Extension {
 	const known = singers.flatMap((s) => [s.name, s.roman]).filter(Boolean);
 	const singerOf = (name: string) =>
@@ -243,8 +313,26 @@ export function transcriptMarks({
 		italic: classes.italic,
 		bold: classes.bold,
 		boldItalic: classes.boldItalic,
-		name: classes.name,
-		notReadable: classes.notReadable,
+		name: classes.tint,
+		tint: classes.tint,
+	};
+
+	/** The decoration for a tinted stretch, or none when nobody in it is known. */
+	const tintMark = (span: MarkSpan) => {
+		const hues = [
+			...new Set((span.singers ?? []).filter((i) => i >= 0).map(hueOf)),
+		];
+		if (!hues.length) return;
+		const title = (span.names ?? []).join(" & ");
+		return hues.length === 1
+			? Decoration.mark({
+					class: `${classes.tint} ${classes.hues[hues[0]]}`,
+					attributes: { title },
+				})
+			: Decoration.mark({
+					class: classes.tint,
+					attributes: { title, style: bands(hues) },
+				});
 	};
 
 	const build = (view: EditorView) => {
@@ -285,55 +373,24 @@ export function transcriptMarks({
 			if (header) legend = read(header);
 			if (number < first) continue;
 			if (!line.text) continue;
-			const spans = markLine(line.text, header ? legend : undefined, singerOf);
+			const spans = markLine(line.text, legend, singerOf);
 			for (const span of spans) {
 				if (span.to <= span.from) continue;
+				const from = line.from + span.from;
+				const to = line.from + span.to;
 				if (span.kind === "tag" && !touched.has(number)) {
 					// No widget: the characters are still there, just without a width.
-					const gone = Decoration.replace({}).range(
-						line.from + span.from,
-						line.from + span.to,
-					);
+					const gone = Decoration.replace({}).range(from, to);
 					hidden.push(gone);
 					out.push(gone);
 					continue;
 				}
-				const names = [markClass[span.kind]];
-				if (
-					span.kind === "name" &&
-					span.singer !== undefined &&
-					span.singer >= 0
-				)
-					names.push(classes.hues[hueOf(span.singer)]);
-				out.push(
-					Decoration.mark({
-						class: names.join(" "),
-						attributes:
-							span.kind === "notReadable" ? { title: notReadable } : undefined,
-					}).range(line.from + span.from, line.from + span.to),
-				);
+				const mark =
+					span.kind === "name" || span.kind === "tint"
+						? tintMark(span)
+						: Decoration.mark({ class: markClass[span.kind] });
+				if (mark) out.push(mark.range(from, to));
 			}
-			if (header) continue;
-			const who = lineSingers(legend, line.text);
-			if (!who) continue;
-			const owner =
-				!who.mixed && who.names.length === 1 ? singerOf(who.names[0]) : -1;
-			// One singer's line takes their colour; a group's, or a line in several
-			// looks, gets the neutral edge, and the hover says who.
-			const tint =
-				owner >= 0
-					? classes.hues[hueOf(owner)]
-					: who.mixed || who.names.length > 1
-						? classes.unison
-						: "";
-			out.push(
-				Decoration.line({
-					class: tint ? `${classes.line} ${tint}` : "",
-					attributes: {
-						title: who.names.join(who.mixed ? ", " : " & "),
-					},
-				}).range(line.from),
-			);
 		}
 		return {
 			all: Decoration.set(out, true),
@@ -341,8 +398,25 @@ export function transcriptMarks({
 		};
 	};
 
+	const problems = StateField.define<DecorationSet>({
+		create: () => Decoration.none,
+		update(value, transaction) {
+			let next = value.map(transaction.changes);
+			for (const effect of transaction.effects)
+				if (effect.is(setProblemMarks))
+					next = problemDecorations(
+						transaction.state.doc,
+						effect.value,
+						classes.problem,
+					);
+			return next;
+		},
+		provide: (field) => EditorView.decorations.from(field),
+	});
+
 	return [
 		plainHeaders.of(true),
+		problems,
 		ViewPlugin.fromClass(
 			class {
 				decorations: DecorationSet;
