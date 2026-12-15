@@ -55,9 +55,11 @@ const press = (
 describe("typingShortcut", () => {
 	it("matches the default keys", () => {
 		const alt = { altKey: true };
-		expect(typingShortcut(press("Escape"), bindings)).toBe(
+		expect(typingShortcut(press("KeyP", { key: "π", ...alt }), bindings)).toBe(
 			"transcribePlayPause",
 		);
+		// Esc is left to the text box, which closes the find panel with it.
+		expect(typingShortcut(press("Escape"), bindings)).toBeNull();
 		expect(typingShortcut(press("ArrowLeft", alt), bindings)).toBe(
 			"transcribeSeekBackward",
 		);
@@ -69,7 +71,7 @@ describe("typingShortcut", () => {
 			typingShortcut(press("BracketRight", { key: "+", ...alt }), bindings),
 		).toBe("transcribeFaster");
 		expect(
-			typingShortcut(press("Escape", { shiftKey: true }), bindings),
+			typingShortcut(press("KeyP", { shiftKey: true, ...alt }), bindings),
 		).toBeNull();
 	});
 
@@ -109,7 +111,10 @@ describe("typingShortcut", () => {
 			),
 		).toBeNull();
 		expect(
-			typingShortcut(press("Escape", { isComposing: true }), bindings),
+			typingShortcut(
+				press("KeyP", { altKey: true, isComposing: true }),
+				bindings,
+			),
 		).toBeNull();
 	});
 });

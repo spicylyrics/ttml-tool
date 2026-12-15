@@ -1086,7 +1086,7 @@
       "lineEnd": "Komma, punt of beletselteken aan het einde van de regel",
       "hook": "Genius gebruikt [Chorus], niet [Hook]",
       "headerNumber": "Alleen coupletten krijgen een nummer",
-      "onlyVerseNumber": "Het enige couplet krijgt geen nummer",
+      "onlyVerseNumber": "Het enige couplet hoort geen nummer te krijgen",
       "tab": "Tab midden in de regel",
       "noTitle": "Kop met de songtitel ontbreekt bovenaan"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Zangers",
       "add": "Zanger toevoegen",
-      "empty": "Voeg toe wie er zingt, dan worden sectiekoppen en opmaak voor je geschreven.",
-      "give": "{name} zingt dit",
-      "also": "{name} zingt dit ook",
-      "remove": "{name} verwijderen",
+      "give": "Geef {name} de regel of de geselecteerde regels",
+      "also": "{name} zingt dit ook, samen met wie het al zingt",
+      "alsoLabel": "Ook",
+      "remove": "{name} uit de zangers verwijderen",
+      "removed": "{name} verwijderd",
+      "undo": "Ongedaan maken",
       "name": "Naam",
       "roman": "Naam in Latijns schrift (optioneel)",
       "noHeader": "Zet eerst een sectiekop zoals [Verse 1] boven deze regels.",
-      "tooMany": "Genius toont hooguit vier stemmen per sectie, dus de namen zijn weggelaten."
+      "tooMany": "Genius toont hooguit vier stemmen per sectie, dus de namen zijn weggelaten.",
+      "cancel": "Annuleren",
+      "hint": "Klik op een naam om die de regel onder de cursor of de geselecteerde regels te geven.",
+      "step": {
+        "add": "Voeg toe wie er zingt",
+        "pick": "Zet de cursor op een regel, of selecteer er meerdere",
+        "give": "Klik op de naam",
+        "giveKey": "Klik op de naam of druk op {key}"
+      },
+      "voices": "In deze sectie",
+      "look": {
+        "plain": "Gewoon",
+        "italic": "Cursief",
+        "bold": "Vet",
+        "boldItalic": "Vet cursief"
+      },
+      "makePlain": "Gewoon maken",
+      "makePlainLabel": "Maak {name} de gewone stem"
     },
     "keys": {
       "label": "Sneltoetsen in het tekstvak",

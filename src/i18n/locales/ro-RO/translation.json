@@ -1086,7 +1086,7 @@
       "lineEnd": "Virgulă, punct sau puncte de suspensie la sfârșitul rândului",
       "hook": "Genius folosește [Chorus], nu [Hook]",
       "headerNumber": "Se numerotează doar strofele",
-      "onlyVerseNumber": "O singură strofă nu se numerotează",
+      "onlyVerseNumber": "O singură strofă nu ar trebui numerotată",
       "tab": "Tabulator în interiorul rândului",
       "noTitle": "Lipsește sus antetul cu titlul piesei"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Soliști",
       "add": "Adaugă solist",
-      "empty": "Adaugă cine cântă, iar titlurile secțiunilor și formatarea se scriu singure.",
-      "give": "Cântă {name}",
-      "also": "Cântă și {name}",
-      "remove": "Elimină {name}",
+      "give": "Dă-i lui {name} rândul sau rândurile selectate",
+      "also": "Cântă și {name} aceste rânduri, împreună cu cine le cântă deja",
+      "alsoLabel": "Și",
+      "remove": "Elimină {name} dintre cântăreți",
+      "removed": "{name} eliminat",
+      "undo": "Anulează",
       "name": "Nume",
       "roman": "Nume romanizat (opțional)",
       "noHeader": "Pune mai întâi un titlu de secțiune, ca [Verse 1], deasupra acestor rânduri.",
-      "tooMany": "Genius deosebește cel mult patru voci într-o secțiune, așa că numele au fost omise."
+      "tooMany": "Genius deosebește cel mult patru voci într-o secțiune, așa că numele au fost omise.",
+      "cancel": "Anulează",
+      "hint": "Fă clic pe un nume ca să-i dai rândul de sub cursor sau rândurile selectate.",
+      "step": {
+        "add": "Adaugă cine cântă",
+        "pick": "Pune cursorul pe un rând sau selectează mai multe",
+        "give": "Fă clic pe numele lui",
+        "giveKey": "Fă clic pe numele lui sau apasă {key}"
+      },
+      "voices": "În această secțiune",
+      "look": {
+        "plain": "Normal",
+        "italic": "Cursiv",
+        "bold": "Aldin",
+        "boldItalic": "Aldin cursiv"
+      },
+      "makePlain": "Fă-l normal",
+      "makePlainLabel": "Fă din {name} vocea normală"
     },
     "keys": {
       "label": "Comenzi rapide în caseta de text",

@@ -148,6 +148,51 @@
 	outline: 2px solid var(--focus-8);
 }
 
+.steps {
+	margin: 0;
+	color: var(--gray-11);
+	font-size: var(--font-size-1);
+	padding: var(--space-2) var(--space-3) var(--space-1) var(--space-6);
+}
+
+/* Who is plain, italic or bold in the section, each written the way it looks. */
+.voices {
+	padding: var(--space-2) var(--space-3) var(--space-1);
+	border-top: 1px solid var(--gray-a4);
+}
+
+.voice {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-1) 0;
+}
+
+.look {
+	flex-shrink: 0;
+	min-width: 5.5em;
+	color: var(--gray-11);
+}
+
+.look[data-look="italic"] {
+	font-style: italic;
+}
+
+.look[data-look="bold"] {
+	font-weight: 700;
+}
+
+.look[data-look="boldItalic"] {
+	font-style: italic;
+	font-weight: 700;
+}
+
+.voiceName {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
 .addSinger {
 	display: flex;
 	flex-direction: column;

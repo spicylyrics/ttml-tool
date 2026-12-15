@@ -1086,7 +1086,7 @@
       "lineEnd": "Coma, punto o puntos suspensivos al final de la línea",
       "hook": "Genius usa [Chorus], no [Hook]",
       "headerNumber": "Solo se numeran las estrofas",
-      "onlyVerseNumber": "La única estrofa no lleva número",
+      "onlyVerseNumber": "La única estrofa no debería llevar número",
       "tab": "Tabulación dentro de la línea",
       "noTitle": "Falta arriba el encabezado con el título"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Cantantes",
       "add": "Añadir cantante",
-      "empty": "Añade quién canta y los encabezados y el formato se escriben solos.",
-      "give": "Canta {name}",
-      "also": "También canta {name}",
-      "remove": "Quitar a {name}",
+      "give": "Dar a {name} la línea o las líneas seleccionadas",
+      "also": "{name} también canta estas, junto con quien ya las canta",
+      "alsoLabel": "También",
+      "remove": "Quitar a {name} de los cantantes",
+      "removed": "Se quitó a {name}",
+      "undo": "Deshacer",
       "name": "Nombre",
       "roman": "Nombre romanizado (opcional)",
       "noHeader": "Primero pon un encabezado como [Verse 1] encima de estas líneas.",
-      "tooMany": "Genius distingue como máximo cuatro voces por sección, así que se han omitido los nombres."
+      "tooMany": "Genius distingue como máximo cuatro voces por sección, así que se han omitido los nombres.",
+      "cancel": "Cancelar",
+      "hint": "Haz clic en un nombre para darle la línea bajo el cursor o las líneas seleccionadas.",
+      "step": {
+        "add": "Añade quién canta",
+        "pick": "Pon el cursor en una línea o selecciona varias",
+        "give": "Haz clic en su nombre",
+        "giveKey": "Haz clic en su nombre o pulsa {key}"
+      },
+      "voices": "En esta sección",
+      "look": {
+        "plain": "Normal",
+        "italic": "Cursiva",
+        "bold": "Negrita",
+        "boldItalic": "Negrita cursiva"
+      },
+      "makePlain": "Hacer normal",
+      "makePlainLabel": "Hacer de {name} la voz normal"
     },
     "keys": {
       "label": "Atajos en el cuadro de texto",

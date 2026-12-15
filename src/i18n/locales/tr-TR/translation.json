@@ -1086,7 +1086,7 @@
       "lineEnd": "Satır sonunda virgül, nokta veya üç nokta",
       "hook": "Genius [Hook] değil [Chorus] kullanır",
       "headerNumber": "Yalnızca kıtalar numaralanır",
-      "onlyVerseNumber": "Tek kıta numaralanmaz",
+      "onlyVerseNumber": "Tek kıta numaralanmamalı",
       "tab": "Satır içinde sekme var",
       "noTitle": "En üstte şarkı adı başlığı yok"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Şarkıcılar",
       "add": "Şarkıcı ekle",
-      "empty": "Kimin söylediğini ekleyin; bölüm başlıkları ve biçimlendirme sizin için yazılsın.",
-      "give": "{name} söylüyor",
-      "also": "{name} de söylüyor",
-      "remove": "{name} adlı şarkıcıyı kaldır",
+      "give": "{name} adlı kişiye satırı veya seçili satırları ver",
+      "also": "{name} bunları da söylüyor, zaten söyleyenlerle birlikte",
+      "alsoLabel": "Ayrıca",
+      "remove": "{name} adlı şarkıcıyı şarkıcılardan kaldır",
+      "removed": "{name} kaldırıldı",
+      "undo": "Geri al",
       "name": "Ad",
       "roman": "Latin harfleriyle ad (isteğe bağlı)",
       "noHeader": "Önce bu satırların üstüne [Verse 1] gibi bir bölüm başlığı koyun.",
-      "tooMany": "Genius bir bölümde en fazla dört sesi ayırır, bu yüzden adlar yazılmadı."
+      "tooMany": "Genius bir bölümde en fazla dört sesi ayırır, bu yüzden adlar yazılmadı.",
+      "cancel": "İptal",
+      "hint": "İmlecin altındaki satırı veya seçtiğiniz satırları vermek için bir ada tıklayın.",
+      "step": {
+        "add": "Kimin söylediğini ekleyin",
+        "pick": "İmleci bir satıra koyun veya birkaçını seçin",
+        "give": "Adına tıklayın",
+        "giveKey": "Adına tıklayın veya {key} tuşuna basın"
+      },
+      "voices": "Bu bölümde",
+      "look": {
+        "plain": "Düz",
+        "italic": "İtalik",
+        "bold": "Kalın",
+        "boldItalic": "Kalın italik"
+      },
+      "makePlain": "Düz yap",
+      "makePlainLabel": "{name} düz ses olsun"
     },
     "keys": {
       "label": "Metin kutusundaki kısayollar",

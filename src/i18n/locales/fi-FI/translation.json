@@ -1086,7 +1086,7 @@
       "lineEnd": "Pilkku, piste tai kolme pistettä rivin lopussa",
       "hook": "Genius käyttää [Chorus], ei [Hook]",
       "headerNumber": "Vain säkeistöt numeroidaan",
-      "onlyVerseNumber": "Ainoaa säkeistöä ei numeroida",
+      "onlyVerseNumber": "Ainoaa säkeistöä ei pitäisi numeroida",
       "tab": "Sarkain rivin sisällä",
       "noTitle": "Kappaleen nimiotsikko puuttuu ylhäältä"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Laulajat",
       "add": "Lisää laulaja",
-      "empty": "Lisää laulajat, niin osien otsikot ja muotoilut kirjoitetaan puolestasi.",
-      "give": "{name} laulaa tämän",
-      "also": "Myös {name} laulaa tämän",
-      "remove": "Poista {name}",
+      "give": "Anna {name} rivi tai valitut rivit",
+      "also": "Myös {name} laulaa nämä, yhdessä niiden kanssa, jotka jo laulavat",
+      "alsoLabel": "Myös",
+      "remove": "Poista {name} laulajista",
+      "removed": "{name} poistettu",
+      "undo": "Kumoa",
       "name": "Nimi",
       "roman": "Nimi latinalaisin kirjaimin (valinnainen)",
       "noHeader": "Lisää ensin näiden rivien yläpuolelle osan otsikko, esimerkiksi [Verse 1].",
-      "tooMany": "Genius erottaa osassa enintään neljä ääntä, joten nimet jätettiin pois."
+      "tooMany": "Genius erottaa osassa enintään neljä ääntä, joten nimet jätettiin pois.",
+      "cancel": "Peruuta",
+      "hint": "Napsauta nimeä antaaksesi sille kohdistimen alla olevan rivin tai valitut rivit.",
+      "step": {
+        "add": "Lisää laulajat",
+        "pick": "Aseta kohdistin riville tai valitse useita",
+        "give": "Napsauta heidän nimeään",
+        "giveKey": "Napsauta heidän nimeään tai paina {key}"
+      },
+      "voices": "Tässä osassa",
+      "look": {
+        "plain": "Tavallinen",
+        "italic": "Kursivoitu",
+        "bold": "Lihavoitu",
+        "boldItalic": "Lihavoitu kursiivi"
+      },
+      "makePlain": "Tee tavalliseksi",
+      "makePlainLabel": "Tee {name} tavalliseksi ääneksi"
     },
     "keys": {
       "label": "Pikanäppäimet tekstikentässä",

@@ -74,7 +74,7 @@ import { guideLines } from "../logic/guide-lines";
 import { originalRows, syncParallel } from "../logic/parallel";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
-import { assignSinger } from "../logic/singers";
+import { assignSinger, makePlain, sectionVoices } from "../logic/singers";
 import {
 	findProblems,
 	fixProblem,
@@ -410,13 +410,38 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			}, styles.offer),
 		[pasteKey, t],
 	);
+	// Where each text's cursor is, to show who sings the section it is in.
+	const [cursors, setCursors] = useState<Record<TranscriptView, number>>({
+		original: 0,
+		romanization: 0,
+		translation: 0,
+	});
+	const track = useMemo(() => {
+		const watch = (target: TranscriptView) =>
+			EditorView.updateListener.of((update) => {
+				if (!update.selectionSet && !update.docChanged) return;
+				const head = update.state.selection.main.head;
+				setCursors((now) =>
+					now[target] === head ? now : { ...now, [target]: head },
+				);
+			});
+		return {
+			original: watch("original"),
+			romanization: watch("romanization"),
+			translation: watch("translation"),
+		};
+	}, []);
 	const extensionsFor = useMemo(
 		() => ({
-			original: [offer],
-			romanization: [offer, guide],
-			translation: [offer, guide],
+			original: [offer, track.original],
+			romanization: [offer, guide, track.romanization],
+			translation: [offer, guide, track.translation],
 		}),
-		[offer, guide],
+		[offer, guide, track],
+	);
+	const voices = useMemo(
+		() => sectionVoices(deferredText, cursors[view], singers),
+		[deferredText, cursors, view, singers],
 	);
 
 	const editorView = useCallback(() => {
@@ -463,6 +488,28 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				);
 		},
 		[editorView, isOriginal, t],
+	);
+
+	// Makes one singer the plain voice of the section the cursor is in.
+	const plainVoice = useCallback(
+		(name: string) => {
+			const view = editorView();
+			if (!view) return;
+			const before = view.state.doc.toString();
+			const edit = makePlain(before, view.state.selection.main.head, name, {
+				singers: docRef.current.singers,
+				kind: isOriginal ? "name" : "roman",
+			});
+			if (!edit || edit.text === before) return;
+			view.dispatch({
+				changes: lineChanges(before, edit.text),
+				selection: { anchor: edit.anchor },
+				annotations: isolateHistory.of("full"),
+				userEvent: "input.singer",
+			});
+			view.focus();
+		},
+		[editorView, isOriginal],
 	);
 
 	// Italic or bold on the selection, or the cursor's row, as one undo step.
@@ -660,8 +707,10 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 								?.find((list) => list.length > 0);
 							return keys ? formatKeyBindingsAsArray(keys).join("+") : "";
 						})}
+						voices={voices}
 						onChange={(next) => save({ singers: next })}
 						onAssign={assign}
+						onMakePlain={plainVoice}
 					/>
 					<Problems problems={problems} onFix={fix} />
 				</div>

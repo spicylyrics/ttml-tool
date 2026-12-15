@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assignSinger, readLegend } from "./singers";
+import { assignSinger, makePlain, readLegend, sectionVoices } from "./singers";
 
 const A = { name: "A", roman: "" };
 const B = { name: "B", roman: "" };
@@ -36,12 +36,68 @@ describe("assignSinger", () => {
 		);
 	});
 
-	it("keeps lines nobody has named plain", () => {
+	it("gives the first singer of a section the lines nobody has", () => {
+		// The plain voice is always named, whichever line was clicked first.
 		const first = give("[Verse]\none\ntwo", 2, 2, A).text;
-		expect(first).toBe("[Verse: <i>A</i>]\none\n<i>two</i>");
+		expect(first).toBe("[Verse: A]\none\ntwo");
 		expect(give(first, 1, 1, B).text).toBe(
-			"[Verse: B & <i>A</i>]\none\n<i>two</i>",
+			"[Verse: A & <i>B</i>]\n<i>one</i>\ntwo",
 		);
+	});
+
+	it("never leaves a header with the plain voice unnamed", () => {
+		for (const text of ["[Verse]\none\ntwo\nthree", "[Verse 1]\none"]) {
+			const result = give(text, 1, 1, B).text;
+			expect(readLegend(result.split("\n")[0]).get(0)).toEqual(["B"]);
+		}
+	});
+
+	it("keeps each voice's look when somebody else is added", () => {
+		// B is plain and A italic; giving a line to B or a third must not swap them.
+		const text = "[Verse: B & <i>A</i>]\none\n<i>two</i>\nthree";
+		expect(give(text, 3, 3, B).text).toBe(text);
+		const three = { name: "C", roman: "" };
+		expect(give(text, 3, 3, three, { singers: [A, B, three] }).text).toBe(
+			"[Verse: B, <i>A</i> & <b>C</b>]\none\n<i>two</i>\n<b>three</b>",
+		);
+	});
+
+	it("takes every selected row whole, even from the middle of a line", () => {
+		const text = "[Verse: A]\nhold on\ntight now\nlet go";
+		const result = assignSinger(
+			text,
+			text.indexOf("on"),
+			text.indexOf("now"),
+			B,
+			{ singers: SINGERS },
+		);
+		if (typeof result === "string") throw new Error(result);
+		expect(result.text).toBe(
+			"[Verse: A & <i>B</i>]\n<i>hold on</i>\n<i>tight now</i>\nlet go",
+		);
+	});
+
+	it("makes another singer the plain voice", () => {
+		const text = "[Verse: A & <i>B</i>]\none\n<i>two</i>";
+		const result = makePlain(text, text.indexOf("two"), "B", {
+			singers: SINGERS,
+		});
+		expect(result?.text).toBe("[Verse: B & <i>A</i>]\n<i>one</i>\ntwo");
+		// Plain is already theirs: nothing changes.
+		expect(makePlain(text, 0, "A", { singers: SINGERS })?.text).toBe(text);
+		expect(makePlain("[Verse]\none", 0, "A")?.text).toBe("[Verse]\none");
+	});
+
+	it("lists the voices of the section under the cursor", () => {
+		const text = "[Verse: A & <i>B</i>]\none\n\n[Chorus: B]\ntwo";
+		expect(sectionVoices(text, text.indexOf("one"), SINGERS)).toEqual([
+			{ style: 0, names: ["A"] },
+			{ style: 1, names: ["B"] },
+		]);
+		expect(sectionVoices(text, text.indexOf("two"), SINGERS)).toEqual([
+			{ style: 0, names: ["B"] },
+		]);
+		expect(sectionVoices("one", 0)).toEqual([]);
 	});
 
 	it("writes unison for a singer added to a line", () => {

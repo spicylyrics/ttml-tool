@@ -1086,7 +1086,7 @@
       "lineEnd": "Virgule, point ou points de suspension en fin de ligne",
       "hook": "Genius utilise [Chorus], pas [Hook]",
       "headerNumber": "Seuls les couplets sont numérotés",
-      "onlyVerseNumber": "Un couplet unique n'est pas numéroté",
+      "onlyVerseNumber": "Un couplet unique ne devrait pas être numéroté",
       "tab": "Tabulation dans la ligne",
       "noTitle": "Il manque l'en-tête du titre en haut"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Interprètes",
       "add": "Ajouter un interprète",
-      "empty": "Ajoutez qui chante : les titres de section et la mise en forme s'écrivent pour vous.",
-      "give": "{name} chante ceci",
-      "also": "{name} chante aussi ceci",
-      "remove": "Retirer {name}",
+      "give": "Donner à {name} la ligne ou les lignes sélectionnées",
+      "also": "{name} chante aussi ces lignes, avec ceux qui les chantent déjà",
+      "alsoLabel": "Aussi",
+      "remove": "Retirer {name} des chanteurs",
+      "removed": "{name} retiré",
+      "undo": "Annuler",
       "name": "Nom",
       "roman": "Nom romanisé (facultatif)",
       "noHeader": "Placez d'abord un titre de section comme [Verse 1] au-dessus de ces lignes.",
-      "tooMany": "Genius distingue au plus quatre voix par section, les noms ont donc été retirés."
+      "tooMany": "Genius distingue au plus quatre voix par section, les noms ont donc été retirés.",
+      "cancel": "Annuler",
+      "hint": "Cliquez sur un nom pour lui donner la ligne sous le curseur ou les lignes sélectionnées.",
+      "step": {
+        "add": "Ajoutez qui chante",
+        "pick": "Placez le curseur sur une ligne, ou sélectionnez-en plusieurs",
+        "give": "Cliquez sur son nom",
+        "giveKey": "Cliquez sur son nom ou appuyez sur {key}"
+      },
+      "voices": "Dans cette section",
+      "look": {
+        "plain": "Normale",
+        "italic": "Italique",
+        "bold": "Gras",
+        "boldItalic": "Gras italique"
+      },
+      "makePlain": "Mettre en normal",
+      "makePlainLabel": "Faire de {name} la voix normale"
     },
     "keys": {
       "label": "Raccourcis dans la zone de texte",

@@ -1086,7 +1086,7 @@
       "lineEnd": "Przecinek, kropka lub wielokropek na końcu wiersza",
       "hook": "Genius używa [Chorus], nie [Hook]",
       "headerNumber": "Numeruje się tylko zwrotki",
-      "onlyVerseNumber": "Jedynej zwrotki się nie numeruje",
+      "onlyVerseNumber": "Jedynej zwrotki nie powinno się numerować",
       "tab": "Tabulator wewnątrz wiersza",
       "noTitle": "Brakuje na górze nagłówka z tytułem utworu"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Wokaliści",
       "add": "Dodaj wokalistę",
-      "empty": "Dodaj, kto śpiewa, a nagłówki sekcji i formatowanie napiszą się same.",
-      "give": "Śpiewa {name}",
-      "also": "Śpiewa też {name}",
-      "remove": "Usuń: {name}",
+      "give": "Daj {name} wiersz lub zaznaczone wiersze",
+      "also": "{name} też to śpiewa, razem z tymi, którzy już śpiewają",
+      "alsoLabel": "Też",
+      "remove": "Usuń {name} z wokalistów",
+      "removed": "Usunięto: {name}",
+      "undo": "Cofnij",
       "name": "Imię lub pseudonim",
       "roman": "Zapis łaciński (opcjonalnie)",
       "noHeader": "Najpierw dodaj nad tymi wierszami nagłówek sekcji, np. [Verse 1].",
-      "tooMany": "Genius rozróżnia najwyżej cztery głosy w sekcji, więc pominięto imiona."
+      "tooMany": "Genius rozróżnia najwyżej cztery głosy w sekcji, więc pominięto imiona.",
+      "cancel": "Anuluj",
+      "hint": "Kliknij imię, aby dać mu wiersz pod kursorem lub zaznaczone wiersze.",
+      "step": {
+        "add": "Dodaj, kto śpiewa",
+        "pick": "Ustaw kursor w wierszu albo zaznacz kilka",
+        "give": "Kliknij jego imię",
+        "giveKey": "Kliknij jego imię lub naciśnij {key}"
+      },
+      "voices": "W tej sekcji",
+      "look": {
+        "plain": "Zwykły",
+        "italic": "Kursywa",
+        "bold": "Pogrubiony",
+        "boldItalic": "Pogrubiona kursywa"
+      },
+      "makePlain": "Ustaw jako zwykły",
+      "makePlainLabel": "Ustaw {name} jako zwykły głos"
     },
     "keys": {
       "label": "Skróty w polu tekstowym",

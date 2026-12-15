@@ -1086,7 +1086,7 @@
       "lineEnd": "Virgola, punto o puntini di sospensione a fine riga",
       "hook": "Genius usa [Chorus], non [Hook]",
       "headerNumber": "Si numerano solo le strofe",
-      "onlyVerseNumber": "Un'unica strofa non si numera",
+      "onlyVerseNumber": "Un'unica strofa non andrebbe numerata",
       "tab": "Tabulazione dentro la riga",
       "noTitle": "Manca in cima l'intestazione con il titolo"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Cantanti",
       "add": "Aggiungi cantante",
-      "empty": "Aggiungi chi canta: titoli delle sezioni e formattazione si scrivono da soli.",
-      "give": "Canta {name}",
-      "also": "Canta anche {name}",
-      "remove": "Rimuovi {name}",
+      "give": "Dai a {name} la riga o le righe selezionate",
+      "also": "Canta anche {name}, insieme a chi le canta già",
+      "alsoLabel": "Anche",
+      "remove": "Rimuovi {name} dai cantanti",
+      "removed": "{name} rimosso",
+      "undo": "Annulla",
       "name": "Nome",
       "roman": "Nome romanizzato (facoltativo)",
       "noHeader": "Metti prima un titolo di sezione come [Verse 1] sopra queste righe.",
-      "tooMany": "Genius distingue al massimo quattro voci per sezione, quindi i nomi sono stati tolti."
+      "tooMany": "Genius distingue al massimo quattro voci per sezione, quindi i nomi sono stati tolti.",
+      "cancel": "Annulla",
+      "hint": "Clicca un nome per dargli la riga sotto il cursore o le righe selezionate.",
+      "step": {
+        "add": "Aggiungi chi canta",
+        "pick": "Metti il cursore su una riga, o selezionane diverse",
+        "give": "Clicca il suo nome",
+        "giveKey": "Clicca il suo nome o premi {key}"
+      },
+      "voices": "In questa sezione",
+      "look": {
+        "plain": "Normale",
+        "italic": "Corsivo",
+        "bold": "Grassetto",
+        "boldItalic": "Grassetto corsivo"
+      },
+      "makePlain": "Rendi normale",
+      "makePlainLabel": "Rendi {name} la voce normale"
     },
     "keys": {
       "label": "Scorciatoie nella casella di testo",

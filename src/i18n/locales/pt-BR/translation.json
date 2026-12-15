@@ -1086,7 +1086,7 @@
       "lineEnd": "Vírgula, ponto ou reticências no fim da linha",
       "hook": "O Genius usa [Chorus], não [Hook]",
       "headerNumber": "Só as estrofes são numeradas",
-      "onlyVerseNumber": "Uma estrofe única não é numerada",
+      "onlyVerseNumber": "Uma estrofe única não deve ser numerada",
       "tab": "Tabulação dentro da linha",
       "noTitle": "Falta o cabeçalho com o título no topo"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Cantores",
       "add": "Adicionar cantor",
-      "empty": "Adicione quem canta e os cabeçalhos e a formatação são escritos para você.",
-      "give": "{name} canta isto",
-      "also": "{name} também canta isto",
-      "remove": "Remover {name}",
+      "give": "Dar a {name} a linha ou as linhas selecionadas",
+      "also": "{name} também canta estas, junto com quem já as canta",
+      "alsoLabel": "Também",
+      "remove": "Remover {name} dos cantores",
+      "removed": "{name} removido",
+      "undo": "Desfazer",
       "name": "Nome",
       "roman": "Nome romanizado (opcional)",
       "noHeader": "Primeiro coloque um cabeçalho como [Verse 1] acima destas linhas.",
-      "tooMany": "O Genius distingue no máximo quatro vozes por seção, então os nomes foram omitidos."
+      "tooMany": "O Genius distingue no máximo quatro vozes por seção, então os nomes foram omitidos.",
+      "cancel": "Cancelar",
+      "hint": "Clique em um nome para dar a ele a linha sob o cursor ou as linhas selecionadas.",
+      "step": {
+        "add": "Adicione quem canta",
+        "pick": "Coloque o cursor em uma linha ou selecione várias",
+        "give": "Clique no nome",
+        "giveKey": "Clique no nome ou pressione {key}"
+      },
+      "voices": "Nesta seção",
+      "look": {
+        "plain": "Normal",
+        "italic": "Itálico",
+        "bold": "Negrito",
+        "boldItalic": "Negrito itálico"
+      },
+      "makePlain": "Tornar normal",
+      "makePlainLabel": "Tornar {name} a voz normal"
     },
     "keys": {
       "label": "Atalhos na caixa de texto",

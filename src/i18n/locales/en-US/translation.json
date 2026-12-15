@@ -1086,7 +1086,7 @@
       "lineEnd": "Comma, period or ellipsis at the end of the line",
       "hook": "Genius uses [Chorus], not [Hook]",
       "headerNumber": "Only verses are numbered",
-      "onlyVerseNumber": "A single verse isn't numbered",
+      "onlyVerseNumber": "A single verse shouldn't be numbered",
       "tab": "Tab inside the line",
       "noTitle": "No song title header on top"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Singers",
       "add": "Add singer",
-      "empty": "Add who sings to write section headers and formatting for you.",
-      "give": "{name} sings this",
-      "also": "{name} also sings this",
-      "remove": "Remove {name}",
+      "give": "Give {name} the line or the selected lines",
+      "also": "{name} sings these too, with whoever sings them already",
+      "alsoLabel": "Also",
+      "remove": "Remove {name} from the singers",
+      "removed": "Removed {name}",
+      "undo": "Undo",
       "name": "Name",
       "roman": "Romanized name (optional)",
       "noHeader": "Put a section header like [Verse 1] above these lines first.",
-      "tooMany": "Genius shows at most four voices in a section, so its names were left out."
+      "tooMany": "Genius shows at most four voices in a section, so its names were left out.",
+      "cancel": "Cancel",
+      "hint": "Click a name to give them the line under the cursor, or the lines you selected.",
+      "step": {
+        "add": "Add who sings",
+        "pick": "Put the cursor on a line, or select several",
+        "give": "Click their name",
+        "giveKey": "Click their name, or press {key}"
+      },
+      "voices": "In this section",
+      "look": {
+        "plain": "Plain",
+        "italic": "Italic",
+        "bold": "Bold",
+        "boldItalic": "Bold italic"
+      },
+      "makePlain": "Make plain",
+      "makePlainLabel": "Make {name} the plain voice"
     },
     "keys": {
       "label": "Shortcuts in the text box",

@@ -1086,7 +1086,7 @@
       "lineEnd": "Koma, titik, atau elipsis di akhir baris",
       "hook": "Genius memakai [Chorus], bukan [Hook]",
       "headerNumber": "Hanya verse yang diberi nomor",
-      "onlyVerseNumber": "Satu-satunya verse tidak diberi nomor",
+      "onlyVerseNumber": "Satu-satunya verse sebaiknya tidak diberi nomor",
       "tab": "Ada tab di dalam baris",
       "noTitle": "Judul lagu belum ada di bagian atas"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Penyanyi",
       "add": "Tambah penyanyi",
-      "empty": "Tambahkan siapa yang bernyanyi agar judul bagian dan format ditulis otomatis.",
-      "give": "{name} menyanyikan ini",
-      "also": "{name} juga menyanyikan ini",
-      "remove": "Hapus {name}",
+      "give": "Beri {name} baris atau baris yang dipilih",
+      "also": "{name} juga menyanyikan ini, bersama yang sudah menyanyikannya",
+      "alsoLabel": "Juga",
+      "remove": "Hapus {name} dari penyanyi",
+      "removed": "{name} dihapus",
+      "undo": "Urungkan",
       "name": "Nama",
       "roman": "Nama romanisasi (opsional)",
       "noHeader": "Beri dulu judul bagian seperti [Verse 1] di atas baris ini.",
-      "tooMany": "Genius menampilkan paling banyak empat suara per bagian, jadi namanya tidak ditulis."
+      "tooMany": "Genius menampilkan paling banyak empat suara per bagian, jadi namanya tidak ditulis.",
+      "cancel": "Batal",
+      "hint": "Klik nama untuk memberinya baris di bawah kursor atau baris yang dipilih.",
+      "step": {
+        "add": "Tambahkan siapa yang bernyanyi",
+        "pick": "Letakkan kursor di sebuah baris, atau pilih beberapa",
+        "give": "Klik namanya",
+        "giveKey": "Klik namanya atau tekan {key}"
+      },
+      "voices": "Di bagian ini",
+      "look": {
+        "plain": "Biasa",
+        "italic": "Miring",
+        "bold": "Tebal",
+        "boldItalic": "Tebal miring"
+      },
+      "makePlain": "Jadikan biasa",
+      "makePlainLabel": "Jadikan {name} suara biasa"
     },
     "keys": {
       "label": "Pintasan di kotak teks",

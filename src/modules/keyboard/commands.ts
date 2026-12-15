@@ -466,8 +466,9 @@ export const cmdSwitchTranscribeMode = transcribeCommand(
 // key, and the global listener stays quiet while typing.
 export const cmdTranscribePlayPause = transcribeCommand(
 	"transcribePlayPause",
-	// Most desktops keep Alt+Space for the window menu.
-	["Escape"],
+	// Esc closes the find panel in the text box, and most desktops keep
+	// Alt+Space for the window menu.
+	["Alt", "KeyP"],
 	t("settingsDialog.keybindings.transcribePlayPause"),
 );
 

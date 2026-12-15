@@ -92,24 +92,19 @@ export interface SingerEdit {
 	tooMany: boolean;
 }
 
-/**
- * Gives the selection, or the cursor's row without one, to a singer, or adds
- * them to it (`add`), then formats each section it touches again. A string
- * says why nothing was done.
- */
-export function assignSinger(
-	text: string,
-	from: number,
-	to: number,
-	singer: Singer,
-	{
-		add = false,
-		singers = [singer],
-		kind = "name",
-	}: { add?: boolean; singers?: readonly Singer[]; kind?: NameKind } = {},
-): SingerEdit | "noHeader" | "nothing" {
+interface Layout {
+	source: string[];
+	rows: string[];
+	plain: string;
+	marks: number[];
+	at: number[];
+	starts: number[];
+	isHeader: boolean[];
+	rowOf: (position: number) => number;
+}
+
+function layout(text: string): Layout {
 	const { plain, marks, at } = readVoices(text);
-	const source = text.split("\n");
 	const rows = plain.split("\n");
 	const starts: number[] = [];
 	let offset = 0;
@@ -117,85 +112,153 @@ export function assignSinger(
 		starts.push(offset);
 		offset += row.length + 1;
 	}
-	const rowOf = (position: number) => {
-		let row = 0;
-		while (starts[row + 1] <= position) row++;
-		return row;
+	return {
+		source: text.split("\n"),
+		rows,
+		plain,
+		marks,
+		at,
+		starts,
+		isHeader: rows.map((row) => !!getSectionHeader(row.trim())),
+		rowOf: (position) => {
+			let row = 0;
+			while (starts[row + 1] <= position) row++;
+			return row;
+		},
 	};
-	const isHeader = rows.map((row) => !!getSectionHeader(row.trim()));
+}
 
-	// The singer's name in this text, whichever of their two it is.
-	const current = singerName(singer, kind);
-	const known = singers.flatMap((s) => [s.name, s.roman]).filter(Boolean);
-	const ownName = (name: string) => {
-		const match = singers.find((s) => s.name === name || s.roman === name);
-		return match ? singerName(match, kind) : name;
-	};
+/** The header row a row belongs to, or -1 before any and for the title header. */
+function headerOf(layout: Layout, row: number) {
+	while (row >= 0 && !layout.isHeader[row]) row--;
+	return row < 0 || isTitleHeader(layout.rows[row]) ? -1 : row;
+}
 
-	let start = at[from];
-	let end = at[to];
-	if (from === to) {
-		const row = rowOf(start);
-		start = starts[row];
-		end = start + rows[row].length;
-	}
-	const chosen = new Set<number>();
-	for (let index = start; index < end; index++)
-		if (!/\s/.test(plain[index]) && !isHeader[rowOf(index)]) chosen.add(index);
-	if (!chosen.size) return "nothing";
+interface Context {
+	/** Every name known, so names with a `&` or `,` in them stay whole. */
+	known: string[];
+	/** A name as this text writes it, whichever of the singer's two it is. */
+	ownName: (name: string) => string;
+	byList: (a: string, b: string) => number;
+}
 
-	const sections = new Set<number>();
-	for (const index of chosen) {
-		let row = rowOf(index);
-		while (row >= 0 && !isHeader[row]) row--;
-		// The title header names the song, so it takes no singers.
-		if (row < 0 || isTitleHeader(rows[row])) return "noHeader";
-		sections.add(row);
-	}
-
-	// Names sung together follow the song's list; others keep their place after.
+function contextFor(
+	singers: readonly Singer[],
+	kind: NameKind,
+	extra: readonly Singer[] = [],
+): Context {
+	const all = [...singers, ...extra];
 	const listed = singers.map((s) => singerName(s, kind));
-	const byList = (a: string, b: string) =>
-		(listed.indexOf(a) + 1 || listed.length + 1) -
-		(listed.indexOf(b) + 1 || listed.length + 1);
+	return {
+		known: all.flatMap((s) => [s.name, s.roman]).filter(Boolean),
+		ownName: (name) => {
+			const match = all.find((s) => s.name === name || s.roman === name);
+			return match ? singerName(match, kind) : name;
+		},
+		// Names sung together follow the song's list; others keep their place after.
+		byList: (a, b) =>
+			(listed.indexOf(a) + 1 || listed.length + 1) -
+			(listed.indexOf(b) + 1 || listed.length + 1),
+	};
+}
 
+interface Section {
+	/** Whether somebody is named for the plain voice. */
+	plainOwned: boolean;
+}
+
+/**
+ * Names whoever sings each letter again, then writes the section's header and
+ * formatting to match. A voice keeps the look it had, so adding someone never
+ * restyles the others, and the plain voice always belongs to somebody.
+ */
+function rewrite(
+	layout: Layout,
+	sections: Iterable<number>,
+	context: Context,
+	edit: (index: number, names: string[], section: Section) => string[],
+	plainName?: string,
+) {
+	const { source, rows, starts, marks, isHeader } = layout;
 	const out = [...source];
 	const newMarks = [...marks];
 	let tooMany = false;
 	for (const header of sections) {
 		let last = header;
 		while (last + 1 < rows.length && !isHeader[last + 1]) last++;
-		const legend = readLegend(source[header], known);
+		const legend = new Map(
+			[...readLegend(source[header], context.known)].map(([style, names]) => [
+				style,
+				names.map(context.ownName),
+			]),
+		);
+		const section = { plainOwned: !!legend.get(0)?.length };
 		const body: number[] = [];
 		for (let row = header + 1; row <= last; row++)
 			for (let i = 0; i < rows[row].length; i++)
 				if (!/\s/.test(rows[row][i])) body.push(starts[row] + i);
 
-		// Who sings each character now. Unnamed voices stay apart by their look.
-		const groups = new Map<string, string[]>();
+		// Who sings each letter now. Unnamed voices stay apart by their look.
+		const groups = new Map<
+			string,
+			{ names: string[]; style: number | undefined }
+		>();
 		const keys = body.map((index) => {
-			let names = (legend.get(marks[index]) ?? []).map(ownName);
-			if (chosen.has(index))
-				names = add
-					? [...new Set([...names, current])].sort(byList)
-					: [current];
+			const names = edit(index, legend.get(marks[index]) ?? [], section)
+				.slice()
+				.sort(context.byList);
 			const key = names.length
 				? [...names].sort().join(" & ")
 				: `\0${marks[index]}`;
-			if (!groups.has(key)) groups.set(key, names);
+			if (!groups.has(key)) {
+				const style = names.length
+					? [...legend].find(
+							([, own]) => [...own].sort().join(" & ") === key,
+						)?.[0]
+					: marks[index];
+				groups.set(key, { names, style });
+			}
 			return key;
 		});
-		// Plain lines nobody has named hold the plain style only when they come
-		// first. Later on they read as whoever is plain, so they aren't a voice.
-		const order = [...groups.keys()].filter(
-			(key, i) => i === 0 || key !== "\x000",
-		);
+
+		const order = [...groups.keys()];
 		const many = order.length > MAX_VOICES;
 		tooMany ||= many;
-
-		const style = new Map(order.map((key, i) => [key, many ? 0 : STYLES[i]]));
+		const style = new Map<string, number>();
+		if (!many) {
+			const wanted = plainName && groups.get(plainName);
+			if (wanted) {
+				const holder = order.find((key) => groups.get(key)?.style === 0);
+				const old = wanted.style;
+				if (holder && holder !== plainName)
+					// Trade places: the old plain voice takes the look this one had.
+					(groups.get(holder) as { style?: number }).style = old;
+				wanted.style = 0;
+			}
+			const taken = new Set<number>();
+			for (const key of order) {
+				const own = groups.get(key)?.style;
+				if (own !== undefined && !taken.has(own)) {
+					style.set(key, own);
+					taken.add(own);
+				}
+			}
+			for (const key of order) {
+				if (style.has(key)) continue;
+				const free = STYLES.find((s) => !taken.has(s)) ?? 0;
+				style.set(key, free);
+				taken.add(free);
+			}
+			// Genius names the plain voice, so something has to be plain.
+			if (order.length && !taken.has(0)) {
+				const lowest = order.reduce((a, b) =>
+					(style.get(a) ?? 0) <= (style.get(b) ?? 0) ? a : b,
+				);
+				style.set(lowest, 0);
+			}
+		}
 		body.forEach((index, i) => {
-			newMarks[index] = style.get(keys[i]) ?? 0;
+			newMarks[index] = many ? 0 : (style.get(keys[i]) ?? 0);
 		});
 		for (let row = header + 1; row <= last; row++) {
 			const a = starts[row];
@@ -221,38 +284,153 @@ export function assignSinger(
 			source[header],
 			many
 				? []
-				: order.map((key) => [groups.get(key) ?? [], style.get(key) ?? 0]),
+				: order
+						.map((key): [string[], number] => [
+							groups.get(key)?.names ?? [],
+							style.get(key) ?? 0,
+						])
+						.sort((a, b) => a[1] - b[1]),
 		);
 	}
+	return { out, newMarks, tooMany };
+}
 
-	// The selection stays on the same characters.
-	const place = (position: number, side: "start" | "end") => {
-		const row = rowOf(position);
-		const column = position - starts[row];
-		const before = out
-			.slice(0, row)
-			.reduce((n, line) => n + line.length + 1, 0);
-		if (isHeader[row]) return before + Math.min(column, out[row].length);
-		const written = writeVoices(
-			rows[row],
-			newMarks.slice(starts[row], starts[row] + rows[row].length),
-		);
-		if (side === "start")
-			return (
-				before +
-				(written.starts[column] ?? written.ends[written.ends.length - 1] ?? 0)
-			);
+/** The position in the written text that stands where `position` was. */
+function place(
+	layout: Layout,
+	done: { out: string[]; newMarks: number[] },
+	position: number,
+	side: "start" | "end",
+) {
+	const { rows, starts, isHeader, rowOf } = layout;
+	const row = rowOf(position);
+	const column = position - starts[row];
+	const before = done.out
+		.slice(0, row)
+		.reduce((n, line) => n + line.length + 1, 0);
+	if (isHeader[row]) return before + Math.min(column, done.out[row].length);
+	const written = writeVoices(
+		rows[row],
+		done.newMarks.slice(starts[row], starts[row] + rows[row].length),
+	);
+	if (side === "start")
 		return (
 			before +
-			(column > 0 ? written.ends[column - 1] : (written.starts[0] ?? 0))
+			(written.starts[column] ?? written.ends[written.ends.length - 1] ?? 0)
 		);
-	};
+	return (
+		before + (column > 0 ? written.ends[column - 1] : (written.starts[0] ?? 0))
+	);
+}
+
+/**
+ * Gives the selection, or the cursor's row without one, to a singer, or adds
+ * them to it (`add`), then formats each section it touches again. A selection
+ * over more than one row takes every row whole. Lines nobody has been given
+ * belong to the first singer a section gets, who is the plain voice. A string
+ * says why nothing was done.
+ */
+export function assignSinger(
+	text: string,
+	from: number,
+	to: number,
+	singer: Singer,
+	{
+		add = false,
+		singers = [singer],
+		kind = "name",
+	}: { add?: boolean; singers?: readonly Singer[]; kind?: NameKind } = {},
+): SingerEdit | "noHeader" | "nothing" {
+	const L = layout(text);
+	const context = contextFor(singers, kind);
+	const current = singerName(singer, kind);
+
+	let start = L.at[from];
+	let end = L.at[to];
+	const first = L.rowOf(start);
+	if (from === to || L.rowOf(end) !== first) {
+		// A cursor, or a selection over rows, takes the whole of each row.
+		start = L.starts[first];
+		const lastRow = from === to ? first : L.rowOf(Math.max(start, end - 1));
+		end = L.starts[lastRow] + L.rows[lastRow].length;
+	}
+	const chosen = new Set<number>();
+	for (let index = start; index < end; index++)
+		if (!/\s/.test(L.plain[index]) && !L.isHeader[L.rowOf(index)])
+			chosen.add(index);
+	if (!chosen.size) return "nothing";
+
+	const sections = new Set<number>();
+	for (const index of chosen) {
+		const header = headerOf(L, L.rowOf(index));
+		// The title header names the song, so it takes no singers.
+		if (header < 0) return "noHeader";
+		sections.add(header);
+	}
+
+	const done = rewrite(L, sections, context, (index, names, section) => {
+		if (chosen.has(index))
+			return add ? [...new Set([...names, current])] : [current];
+		// Lines nobody has been given are the first singer's, the plain voice.
+		if (!names.length && !section.plainOwned && L.marks[index] === 0)
+			return [current];
+		return names;
+	});
+
 	const caret = from === to;
-	const anchor = place(at[from], caret ? "end" : "start");
+	const anchor = place(L, done, L.at[from], caret ? "end" : "start");
 	return {
-		text: out.join("\n"),
+		text: done.out.join("\n"),
 		anchor,
-		head: caret ? anchor : place(at[to], "end"),
-		tooMany,
+		head: caret ? anchor : place(L, done, L.at[to], "end"),
+		tooMany: done.tooMany,
 	};
+}
+
+/** The voices a section names, plain first, as the header writes them. */
+export interface Voice {
+	style: number;
+	names: string[];
+}
+
+export function sectionVoices(
+	text: string,
+	position: number,
+	singers: readonly Singer[] = [],
+): Voice[] {
+	const L = layout(text);
+	const header = headerOf(L, L.rowOf(L.at[Math.min(position, text.length)]));
+	if (header < 0) return [];
+	const context = contextFor(singers, "name");
+	return [...readLegend(L.source[header], context.known)]
+		.map(([style, names]) => ({ style, names }))
+		.sort((a, b) => a.style - b.style);
+}
+
+/**
+ * Makes one named singer the plain voice of the section the position is in.
+ * The one who was plain takes the look they had.
+ */
+export function makePlain(
+	text: string,
+	position: number,
+	name: string,
+	{
+		singers = [],
+		kind = "name",
+	}: { singers?: readonly Singer[]; kind?: NameKind } = {},
+): SingerEdit | undefined {
+	const L = layout(text);
+	const header = headerOf(L, L.rowOf(L.at[Math.min(position, text.length)]));
+	if (header < 0) return;
+	const context = contextFor(singers, kind);
+	const done = rewrite(
+		L,
+		[header],
+		context,
+		(_index, names) => names,
+		context.ownName(name),
+	);
+	const anchor = place(L, done, L.at[Math.min(position, text.length)], "end");
+	return { text: done.out.join("\n"), anchor, head: anchor, tooMany: false };
 }

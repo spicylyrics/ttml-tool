@@ -1086,7 +1086,7 @@
       "lineEnd": "Čiarka, bodka alebo tri bodky na konci riadku",
       "hook": "Genius používa [Chorus], nie [Hook]",
       "headerNumber": "Číslujú sa len slohy",
-      "onlyVerseNumber": "Jediná sloha sa nečísluje",
+      "onlyVerseNumber": "Jediná sloha by sa nemala číslovať",
       "tab": "Tabulátor vnútri riadka",
       "noTitle": "Hore chýba nadpis s názvom skladby"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Speváci",
       "add": "Pridať speváka",
-      "empty": "Pridajte, kto spieva, a nadpisy sekcií a formátovanie sa napíšu za vás.",
-      "give": "Spieva {name}",
-      "also": "Spieva aj {name}",
-      "remove": "Odstrániť: {name}",
+      "give": "Dať {name} riadok alebo vybraté riadky",
+      "also": "{name} spieva aj tieto, spolu s tými, ktorí ich už spievajú",
+      "alsoLabel": "Aj",
+      "remove": "Odstrániť {name} zo spevákov",
+      "removed": "Odstránené: {name}",
+      "undo": "Späť",
       "name": "Meno",
       "roman": "Meno v latinke (nepovinné)",
       "noHeader": "Najprv nad tieto riadky vložte nadpis sekcie, napríklad [Verse 1].",
-      "tooMany": "Genius v jednej sekcii rozlíši najviac štyri hlasy, preto boli mená vynechané."
+      "tooMany": "Genius v jednej sekcii rozlíši najviac štyri hlasy, preto boli mená vynechané.",
+      "cancel": "Zrušiť",
+      "hint": "Kliknutím na meno mu dáte riadok pod kurzorom alebo vybraté riadky.",
+      "step": {
+        "add": "Pridajte, kto spieva",
+        "pick": "Dajte kurzor na riadok alebo vyberte viac riadkov",
+        "give": "Kliknite na jeho meno",
+        "giveKey": "Kliknite na jeho meno alebo stlačte {key}"
+      },
+      "voices": "V tejto sekcii",
+      "look": {
+        "plain": "Obyčajný",
+        "italic": "Kurzíva",
+        "bold": "Tučné",
+        "boldItalic": "Tučná kurzíva"
+      },
+      "makePlain": "Urobiť obyčajným",
+      "makePlainLabel": "Urobiť z {name} obyčajný hlas"
     },
     "keys": {
       "label": "Skratky v textovom poli",

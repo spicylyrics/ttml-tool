@@ -1086,7 +1086,7 @@
       "lineEnd": "Komma, punktum eller prikker i slutningen af linjen",
       "hook": "Genius bruger [Chorus], ikke [Hook]",
       "headerNumber": "Kun vers nummereres",
-      "onlyVerseNumber": "Et enkelt vers nummereres ikke",
+      "onlyVerseNumber": "Et enkelt vers bør ikke nummereres",
       "tab": "Tabulator inde i linjen",
       "noTitle": "Overskriften med sangtitlen mangler øverst"
     },
@@ -1104,14 +1104,33 @@
     "singers": {
       "title": "Sangere",
       "add": "Tilføj sanger",
-      "empty": "Tilføj hvem der synger, så skrives sektionsoverskrifter og formatering for dig.",
-      "give": "{name} synger dette",
-      "also": "{name} synger også dette",
-      "remove": "Fjern {name}",
+      "give": "Giv {name} linjen eller de markerede linjer",
+      "also": "{name} synger også disse, sammen med dem der allerede gør det",
+      "alsoLabel": "Også",
+      "remove": "Fjern {name} fra sangerne",
+      "removed": "{name} fjernet",
+      "undo": "Fortryd",
       "name": "Navn",
       "roman": "Navn med latinske bogstaver (valgfrit)",
       "noHeader": "Sæt først en sektionsoverskrift som [Verse 1] over disse linjer.",
-      "tooMany": "Genius viser højst fire stemmer i en sektion, så navnene blev udeladt."
+      "tooMany": "Genius viser højst fire stemmer i en sektion, så navnene blev udeladt.",
+      "cancel": "Annuller",
+      "hint": "Klik på et navn for at give personen linjen under markøren eller de markerede linjer.",
+      "step": {
+        "add": "Tilføj hvem der synger",
+        "pick": "Sæt markøren på en linje, eller markér flere",
+        "give": "Klik på navnet",
+        "giveKey": "Klik på navnet, eller tryk {key}"
+      },
+      "voices": "I denne sektion",
+      "look": {
+        "plain": "Almindelig",
+        "italic": "Kursiv",
+        "bold": "Fed",
+        "boldItalic": "Fed kursiv"
+      },
+      "makePlain": "Gør almindelig",
+      "makePlainLabel": "Gør {name} til den almindelige stemme"
     },
     "keys": {
       "label": "Genveje i tekstfeltet",
