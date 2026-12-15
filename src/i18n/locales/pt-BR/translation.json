@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transcrever",
     "modeBtnDesc": "Digite a letra como texto simples enquanto a música toca.",
-    "enable": "Aba Transcrever",
-    "enableDesc": "Adiciona uma aba Transcrever para digitar a letra como texto simples enquanto a música toca.",
     "textLabel": "Transcrição",
     "placeholder": "Digite a letra como você ouve, um verso por linha. Coloque cabeçalhos de seção como [Verse 1] em uma linha própria.",
     "pull": "Puxar da letra",

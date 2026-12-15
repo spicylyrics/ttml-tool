@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transkrypcja",
     "modeBtnDesc": "Wpisuj tekst jako zwykły tekst, gdy utwór gra.",
-    "enable": "Karta Transkrypcja",
-    "enableDesc": "Dodaje kartę Transkrypcja do wpisywania tekstu jako zwykłego tekstu, gdy utwór gra.",
     "textLabel": "Transkrypcja",
     "placeholder": "Wpisuj tekst tak, jak go słyszysz, jeden wers w wierszu. Nagłówki sekcji, takie jak [Verse 1], umieszczaj w osobnych wierszach.",
     "pull": "Pobierz z tekstu utworu",

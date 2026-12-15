@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transcrire",
     "modeBtnDesc": "Tapez les paroles en texte brut pendant la lecture.",
-    "enable": "Onglet Transcrire",
-    "enableDesc": "Ajoute un onglet Transcrire pour taper les paroles en texte brut pendant la lecture.",
     "textLabel": "Transcription",
     "placeholder": "Tapez les paroles comme vous les entendez, une ligne par rangée. Mettez les en-têtes de section comme [Verse 1] sur leur propre rangée.",
     "pull": "Reprendre les paroles",

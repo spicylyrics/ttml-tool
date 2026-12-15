@@ -11,7 +11,6 @@ import {
 	Highlight24Regular,
 	History24Regular,
 	Image24Regular,
-	Mic24Regular,
 	NumberSymbol24Regular,
 	Options24Regular,
 	PanelRight24Regular,
@@ -30,7 +29,6 @@ import { useTranslation } from "react-i18next";
 import { DraftNumberField } from "$/components/DraftNumberField";
 import { SlIcon } from "$/components/SlIcon";
 import { advancedRibbonControlsAtom } from "$/modules/onboarding/states";
-import { transcriptionModeEnabledAtom } from "$/modules/transcription/states";
 import { showPreviewPanelAtom } from "$/states/main";
 // Relative on purpose: keeps this import apart from other settings rows' imports.
 import {
@@ -140,14 +138,6 @@ const editModeToggles: readonly ToggleRow[] = [
 		"Reopen each project at the line you were on in Edit mode.",
 		<History24Regular key="icon" />,
 		editScrollMemoryAtom,
-	],
-	[
-		"transcription.enable",
-		"Transcribe tab",
-		"transcription.enableDesc",
-		"Add a Transcribe tab for typing lyrics as plain text while the song plays.",
-		<Mic24Regular key="icon" />,
-		transcriptionModeEnabledAtom,
 	],
 ];
 

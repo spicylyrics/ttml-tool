@@ -1,15 +1,14 @@
 import { APP_VERSION } from "virtual:buildmeta";
 import { DocumentTextRegular } from "@fluentui/react-icons";
 import { Badge, Flex, SegmentedControl, Text } from "@radix-ui/themes";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
-import { type FC, useCallback, useEffect } from "react";
+import { type FC, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ActionTooltip } from "$/components/ActionTooltip";
 import { BrandMark } from "$/components/BrandBand";
 import WindowControls from "$/components/WindowControls";
 import { cmdSwitchTranscribeMode } from "$/modules/keyboard/commands";
-import { transcriptionModeEnabledAtom } from "$/modules/transcription/states";
 import {
 	keySwitchEditModeAtom,
 	keySwitchPreviewModeAtom,
@@ -68,13 +67,6 @@ export const TitleBar: FC = () => {
 		switchMode(ToolMode.Transcribe);
 	}, [switchMode]);
 
-	// Turning the flag off while transcribing would leave no tab selected.
-	const transcriptionEnabled = useAtomValue(transcriptionModeEnabledAtom);
-	useEffect(() => {
-		if (!transcriptionEnabled && toolMode === ToolMode.Transcribe)
-			switchMode(ToolMode.Edit);
-	}, [transcriptionEnabled, toolMode, switchMode]);
-
 	return (
 		<WindowControls
 			startChildren={<TopMenu />}
@@ -126,35 +118,33 @@ export const TitleBar: FC = () => {
 					</SegmentedControl.Root>
 					{/* Its own control, since it is a separate text, not a view of
 					    the TTML. It takes no room, so the three above never move. */}
-					{transcriptionEnabled && (
-						<div className={styles.aside}>
-							<TranscribeModeShortcut run={onSwitchTranscribeMode} />
-							<SegmentedControl.Root
-								value={toolMode}
-								onValueChange={(v) => switchMode(v as ToolMode)}
-							>
-								<SegmentedControl.Item value={ToolMode.Transcribe}>
-									<ActionTooltip
-										label={t("transcription.modeBtn", "Transcribe")}
-										description={t(
-											"transcription.modeBtnDesc",
-											"Type the lyrics as plain text while the song plays.",
-										)}
-										shortcut={cmdSwitchTranscribeMode.atom}
-									>
-										<span className={styles.asideLabel}>
-											{t("transcription.modeBtn", "Transcribe")}
-										</span>
-										{/* Narrow windows only: the name stays for screen readers. */}
-										<DocumentTextRegular
-											aria-hidden
-											className={styles.asideIcon}
-										/>
-									</ActionTooltip>
-								</SegmentedControl.Item>
-							</SegmentedControl.Root>
-						</div>
-					)}
+					<div className={styles.aside}>
+						<TranscribeModeShortcut run={onSwitchTranscribeMode} />
+						<SegmentedControl.Root
+							value={toolMode}
+							onValueChange={(v) => switchMode(v as ToolMode)}
+						>
+							<SegmentedControl.Item value={ToolMode.Transcribe}>
+								<ActionTooltip
+									label={t("transcription.modeBtn", "Transcribe")}
+									description={t(
+										"transcription.modeBtnDesc",
+										"Type the lyrics as plain text while the song plays.",
+									)}
+									shortcut={cmdSwitchTranscribeMode.atom}
+								>
+									<span className={styles.asideLabel}>
+										{t("transcription.modeBtn", "Transcribe")}
+									</span>
+									{/* Narrow windows only: the name stays for screen readers. */}
+									<DocumentTextRegular
+										aria-hidden
+										className={styles.asideIcon}
+									/>
+								</ActionTooltip>
+							</SegmentedControl.Item>
+						</SegmentedControl.Root>
+					</div>
 				</>
 			}
 			endChildren={

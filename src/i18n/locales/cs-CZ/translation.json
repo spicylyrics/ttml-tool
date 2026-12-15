@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Přepis",
     "modeBtnDesc": "Pište text písně jako prostý text, zatímco skladba hraje.",
-    "enable": "Karta Přepis",
-    "enableDesc": "Přidá kartu Přepis pro psaní textu písně jako prostého textu, zatímco skladba hraje.",
     "textLabel": "Přepis",
     "placeholder": "Pište text tak, jak ho slyšíte, jeden verš na řádek. Záhlaví sekcí jako [Verse 1] dejte na samostatný řádek.",
     "pull": "Načíst z textu písně",

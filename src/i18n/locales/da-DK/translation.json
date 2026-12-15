@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transskriber",
     "modeBtnDesc": "Skriv sangteksten som ren tekst, mens sangen spiller.",
-    "enable": "Fanen Transskriber",
-    "enableDesc": "Tilføj en Transskriber-fane til at skrive sangtekst som ren tekst, mens sangen spiller.",
     "textLabel": "Transskription",
     "placeholder": "Skriv teksten, som du hører den, én linje pr. række. Sæt sektionsoverskrifter som [Verse 1] på deres egen række.",
     "pull": "Hent fra sangteksten",

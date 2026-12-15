@@ -5,4 +5,4 @@ highlight: false
 ---
 Transcribe tab for writing lyrics while the song plays
 
-Turn on **Transcribe tab** in Preferences: a separate text per song, rebindable keys while typing and Genius checks
+A separate text per song, with Genius checks, singer tags, romanization and translation beside the original

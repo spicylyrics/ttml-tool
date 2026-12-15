@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transkripsi",
     "modeBtnDesc": "Ketik lirik sebagai teks biasa saat lagu diputar.",
-    "enable": "Tab Transkripsi",
-    "enableDesc": "Tambahkan tab Transkripsi untuk mengetik lirik sebagai teks biasa saat lagu diputar.",
     "textLabel": "Transkrip",
     "placeholder": "Ketik lirik seperti yang Anda dengar, satu baris per larik. Letakkan judul bagian seperti [Verse 1] di barisnya sendiri.",
     "pull": "Ambil dari lirik",

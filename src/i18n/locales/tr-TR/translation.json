@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Yazıya dök",
     "modeBtnDesc": "Şarkı çalarken sözleri düz metin olarak yazın.",
-    "enable": "Yazıya dök sekmesi",
-    "enableDesc": "Şarkı çalarken sözleri düz metin olarak yazmak için bir Yazıya dök sekmesi ekler.",
     "textLabel": "Döküm",
     "placeholder": "Sözleri duyduğunuz gibi, her satıra bir dize olacak şekilde yazın. [Verse 1] gibi bölüm başlıklarını ayrı bir satıra koyun.",
     "pull": "Şarkı sözlerinden al",

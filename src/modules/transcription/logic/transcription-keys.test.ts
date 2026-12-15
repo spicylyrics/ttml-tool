@@ -5,7 +5,6 @@ import { allKeyBindingListsAtom } from "$/modules/keyboard/binding-list";
 import * as commands from "$/modules/keyboard/commands";
 import { findKeyBindingListConflicts } from "$/modules/keyboard/conflicts";
 import { isCommandListed } from "$/modules/keyboard/registry";
-import { transcriptionModeEnabledAtom } from "../states";
 import { typingShortcut } from "./transcription-keys";
 
 // The keybinding registry listens on the window as soon as it's imported.
@@ -125,29 +124,20 @@ describe("Transcribe actions", () => {
 			expect(listed(mode)).toHaveLength(0);
 	});
 
-	it("are listed nowhere while the tab is switched off", () => {
+	it("are all in the shortcut lists", () => {
 		const store = createStore();
-		const inLists = () =>
-			store
-				.get(allKeyBindingListsAtom)
-				.filter(({ command }) => command.category === "Transcribe").length;
+		const inLists = store
+			.get(allKeyBindingListsAtom)
+			.filter(({ command }) => command.category === "Transcribe").length;
 
-		store.set(transcriptionModeEnabledAtom, false);
-		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
-			false,
-		);
-		expect(inLists()).toBe(0);
-
-		store.set(transcriptionModeEnabledAtom, true);
 		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
 			true,
 		);
-		expect(inLists()).toBe(18);
+		expect(inLists).toBe(18);
 	});
 
 	it("don't clash with any other default", () => {
 		const store = createStore();
-		store.set(transcriptionModeEnabledAtom, true);
 		const conflicts = findKeyBindingListConflicts(
 			store.get(allKeyBindingListsAtom),
 		);

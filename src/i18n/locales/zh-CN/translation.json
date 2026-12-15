@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "听写",
     "modeBtnDesc": "边播放歌曲边以纯文本输入歌词。",
-    "enable": "听写标签页",
-    "enableDesc": "添加听写标签页，边播放歌曲边以纯文本输入歌词。",
     "textLabel": "听写文本",
     "placeholder": "按听到的内容输入歌词，每行一句。像 [Verse 1] 这样的段落标题单独占一行。",
     "pull": "从歌词提取",

@@ -1,4 +1,3 @@
-import { transcriptionModeEnabledAtom } from "$/modules/transcription/states";
 import { migrateKeyBindingDefaults } from "./default-migrations";
 import { t } from "./i18n-helper";
 import { registerCommand } from "./registry";
@@ -453,15 +452,7 @@ function transcribeCommand(
 	// The text box's own keys, so they can't clash with the other modes.
 	modes: readonly KeyBindingMode[] = ["transcribe"],
 ) {
-	const command = registerCommand(
-		id,
-		defaultKeys,
-		description,
-		"Transcribe",
-		modes,
-	);
-	command.visibleAtom = transcriptionModeEnabledAtom;
-	return command;
+	return registerCommand(id, defaultKeys, description, "Transcribe", modes);
 }
 
 export const cmdSwitchTranscribeMode = transcribeCommand(

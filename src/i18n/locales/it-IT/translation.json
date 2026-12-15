@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Trascrivi",
     "modeBtnDesc": "Scrivi il testo come testo semplice mentre il brano suona.",
-    "enable": "Scheda Trascrivi",
-    "enableDesc": "Aggiunge una scheda Trascrivi per scrivere il testo come testo semplice mentre il brano suona.",
     "textLabel": "Trascrizione",
     "placeholder": "Scrivi il testo come lo senti, un verso per riga. Metti le intestazioni di sezione come [Verse 1] su una riga a parte.",
     "pull": "Prendi dal testo",

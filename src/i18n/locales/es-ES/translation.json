@@ -1066,8 +1066,6 @@
   "transcription": {
     "modeBtn": "Transcribir",
     "modeBtnDesc": "Escribe la letra como texto sin formato mientras suena la canción.",
-    "enable": "Pestaña Transcribir",
-    "enableDesc": "Añade una pestaña Transcribir para escribir la letra como texto sin formato mientras suena la canción.",
     "textLabel": "Transcripción",
     "placeholder": "Escribe la letra tal como la oyes, una línea por fila. Pon los encabezados de sección como [Verse 1] en su propia fila.",
     "pull": "Traer de la letra",
