@@ -23,6 +23,11 @@ describe("romanizeRow", () => {
 		);
 	});
 
+	it("leaves the original's closing comma or dots off", async () => {
+		expect(await romanizeRow("君と、", "ja", fake)).toBe("Kimi to");
+		expect(await romanizeRow("歌う...", "ja", fake)).toBe("Utau");
+	});
+
 	it("parts two scripts written together", async () => {
 		expect(await romanizeRow("yeah歌う", "ja", fake)).toBe("Yeah utau");
 	});

@@ -562,6 +562,12 @@ export const cmdTranscribePull = transcribeCommand(
 	t("settingsDialog.keybindings.transcribePull"),
 );
 
+export const cmdTranscribeRomanize = transcribeCommand(
+	"transcribeRomanize",
+	[],
+	t("settingsDialog.keybindings.transcribeRomanize"),
+);
+
 export const cmdTranscribeCopy = transcribeCommand(
 	"transcribeCopy",
 	[],

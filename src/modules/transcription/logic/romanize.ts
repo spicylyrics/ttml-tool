@@ -9,6 +9,7 @@ import {
 	type SongLanguage,
 } from "$/modules/romanization/language";
 import type { LyricLine } from "$/types/ttml";
+import { stripLineEnd } from "./line-end";
 
 export type Romanize = (
 	text: string,
@@ -75,7 +76,8 @@ export async function romanizeRow(
 		.replace(/ ([,.!?)])/g, "$1")
 		.replace(/\( /g, "(")
 		.trim();
-	return capitalizeStart(text);
+	// The original's closing comma or dots are not carried over.
+	return capitalizeStart(stripLineEnd(text));
 }
 
 /**

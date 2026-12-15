@@ -13,6 +13,7 @@ import {
 	splitHeader,
 	straightQuotes,
 } from "$/modules/project/logic/genius-text";
+import { stripLineEnd } from "./line-end";
 import {
 	isTitleHeader,
 	type TitleSong,
@@ -29,6 +30,8 @@ export type ProblemKind =
 	| "adLib"
 	| "curlyQuotes"
 	| "exclamations"
+	/** A comma, period or ellipsis closes the line. */
+	| "lineEnd"
 	/** `[Hook]`, which Genius writes as `[Chorus]`. */
 	| "hook"
 	/** A number on a section that isn't a verse. */
@@ -66,6 +69,7 @@ const lyricFixes: [ProblemKind, (row: string) => string][] = [
 	["adLib", capitalizeAdLibs],
 	["curlyQuotes", straightQuotes],
 	["exclamations", singleExclamation],
+	["lineEnd", stripLineEnd],
 	[
 		"tab",
 		(row) => (row.includes("\t") ? row.replace(/\s*\t\s*/g, " ").trim() : row),

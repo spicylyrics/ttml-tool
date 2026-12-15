@@ -42,6 +42,7 @@ import {
 	cmdTranscribePlayPause,
 	cmdTranscribePull,
 	cmdTranscribeResetSpeed,
+	cmdTranscribeRomanize,
 	cmdTranscribeSeekBackward,
 	cmdTranscribeSeekForward,
 	cmdTranscribeSingers,
@@ -66,8 +67,8 @@ import { error } from "$/utils/logging";
 import {
 	hasLyricsToPullAtom,
 	hasTranscriptTextAtom,
-	originalViewAtom,
 	singerCountAtom,
+	transcriptViewAtom,
 } from "../command-state";
 import { guideLines } from "../logic/guide-lines";
 import { originalRows, syncParallel } from "../logic/parallel";
@@ -109,9 +110,16 @@ const TYPING_COMMANDS = [
 	...cmdTranscribeSingers,
 	cmdTranscribePasteSection,
 	cmdTranscribePull,
+	cmdTranscribeRomanize,
 	cmdTranscribeCopy,
 	cmdOpenCommandPalette,
 	cmdOpenCommandPaletteAlternate,
+];
+
+const VIEWS: readonly TranscriptView[] = [
+	"original",
+	"romanization",
+	"translation",
 ];
 
 const bindingsAtom = atom(
@@ -171,8 +179,8 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const hasText = !!text.trim();
 	const setHasText = useSetAtom(hasTranscriptTextAtom);
 	useEffect(() => setHasText(hasText), [hasText, setHasText]);
-	const setOriginalView = useSetAtom(originalViewAtom);
-	useEffect(() => setOriginalView(isOriginal), [isOriginal, setOriginalView]);
+	const setViewAtom = useSetAtom(transcriptViewAtom);
+	useEffect(() => setViewAtom(view), [view, setViewAtom]);
 	const setSingerCount = useSetAtom(singerCountAtom);
 	useEffect(
 		() => setSingerCount(singers.length),
@@ -190,13 +198,26 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		},
 		[song?.id],
 	);
-	const change = useCallback(
-		(next: string) => {
-			if (view === "original") return save({ original: next });
-			const { original, [view]: saved } = docRef.current;
-			save({ [view]: { base: saved?.base ?? original, text: next } });
+	const changeIn = useCallback(
+		(target: TranscriptView) => (next: string) => {
+			if (target === "original") return save({ original: next });
+			const { original, [target]: saved } = docRef.current;
+			save({ [target]: { base: saved?.base ?? original, text: next } });
 		},
-		[save, view],
+		[save],
+	);
+	const changes = useMemo(
+		() => ({
+			original: changeIn("original"),
+			romanization: changeIn("romanization"),
+			translation: changeIn("translation"),
+		}),
+		[changeIn],
+	);
+	const change = changes[view];
+	// Each text keeps its editor once opened, and with it its undo history.
+	const [opened, setOpened] = useState<ReadonlySet<TranscriptView>>(
+		() => new Set<TranscriptView>(["original"]),
 	);
 
 	// The other texts are brought up to date with the original on the way in.
@@ -214,6 +235,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					[next]: { text: synced, base: original || (saved?.base ?? "") },
 				});
 			}
+			setOpened((now) => (now.has(next) ? now : new Set(now).add(next)));
 			setView(next);
 		},
 		[save],
@@ -305,40 +327,46 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[t],
 	);
 
-	const tools = useMemo<LyricMarkupTool[]>(() => {
-		const list: LyricMarkupTool[] = [];
-		if (view === "original")
+	const toolsFor = useCallback(
+		(target: TranscriptView): LyricMarkupTool[] => {
+			const list: LyricMarkupTool[] = [];
+			const filled = !!(
+				target === "original" ? doc.original : doc[target]?.text
+			)?.trim();
+			if (target === "original")
+				list.push({
+					key: "pull",
+					icon: <ArrowDownloadRegular />,
+					label: t("transcription.pull", "Pull from lyrics"),
+					disabled: !hasLyrics,
+					// Replaces the whole text, selection or not. Ctrl+Z brings it back.
+					run: pullText,
+				});
+			if (target === "romanization")
+				list.push({
+					key: "romanize",
+					icon: <TranslateRegular />,
+					label: t("transcription.views.romanize", "Romanize"),
+					disabled: romanizing || !filled,
+					run: (current) => {
+						void romanize();
+						return current;
+					},
+				});
 			list.push({
-				key: "pull",
-				icon: <ArrowDownloadRegular />,
-				label: t("transcription.pull", "Pull from lyrics"),
-				disabled: !hasLyrics,
-				// Replaces the whole text, selection or not. Ctrl+Z brings it back.
-				run: pullText,
-			});
-		if (view === "romanization")
-			list.push({
-				key: "romanize",
-				icon: <TranslateRegular />,
-				label: t("transcription.views.romanize", "Romanize"),
-				disabled: romanizing || !hasText,
+				key: "copy",
+				icon: <CopyRegular />,
+				label: t("common.copy", "Copy"),
+				disabled: !filled,
 				run: (current) => {
-					void romanize();
+					copyText(current);
 					return current;
 				},
 			});
-		list.push({
-			key: "copy",
-			icon: <CopyRegular />,
-			label: t("common.copy", "Copy"),
-			disabled: !hasText,
-			run: (current) => {
-				copyText(current);
-				return current;
-			},
-		});
-		return list;
-	}, [view, hasLyrics, hasText, romanizing, romanize, pullText, copyText, t]);
+			return list;
+		},
+		[doc, hasLyrics, romanizing, romanize, pullText, copyText, t],
+	);
 
 	const viewOptions = useMemo(
 		() => [
@@ -358,10 +386,9 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[t],
 	);
 	// The original, dimmed, on the rows still to be written.
-	const followed = isOriginal ? undefined : doc.original;
 	const guide = useMemo(
-		() => (followed === undefined ? [] : guideLines(followed, styles.ghost)),
-		[followed],
+		() => guideLines(doc.original, styles.ghost),
+		[doc.original],
 	);
 	const bindings = useAtomValue(bindingsAtom);
 	const pasteKeys = bindings
@@ -383,10 +410,20 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			}, styles.offer),
 		[pasteKey, t],
 	);
-	const extensions = useMemo(() => [offer, guide], [offer, guide]);
+	const extensionsFor = useMemo(
+		() => ({
+			original: [offer],
+			romanization: [offer, guide],
+			translation: [offer, guide],
+		}),
+		[offer, guide],
+	);
 
 	const editorView = useCallback(() => {
-		const dom = editorRef.current?.querySelector<HTMLElement>(".cm-editor");
+		// The opened texts stay in the page; only the shown one is the editor.
+		const dom = editorRef.current?.querySelector<HTMLElement>(
+			"[data-shown] .cm-editor",
+		);
 		return dom ? EditorView.findFromDOM(dom) : null;
 	}, []);
 
@@ -477,6 +514,13 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				},
 			],
 			[cmdTranscribePull.id, pull],
+			[
+				cmdTranscribeRomanize.id,
+				() => {
+					if (view === "romanization" && hasText && !romanizing)
+						void romanize();
+				},
+			],
 			[cmdTranscribeCopy.id, copy],
 			...cmdTranscribeSingers.map((command, index): [string, Run] => [
 				command.id,
@@ -496,8 +540,11 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		hasText,
 		isOriginal,
 		pullText,
+		romanize,
+		romanizing,
 		store,
 		text,
+		view,
 	]);
 
 	const lastPress = useRef({ id: "", time: 0 });
@@ -561,36 +608,48 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					onKeyDownCapture={onKeyDownCapture}
 				>
 					{/* An editor per text, so undo never brings another one's back. */}
-					<LyricMarkupEditor
-						key={view}
-						value={text}
-						onChange={change}
-						format={PLAIN_TEXT_MARKUP}
-						ariaLabel={t("transcription.textLabel", "Transcript")}
-						placeholder={
-							isOriginal
-								? t(
-										"transcription.placeholder",
-										"Type the lyrics as you hear them, one line per row. Put section headers like [Verse 1] on their own row.",
-									)
-								: t(
-										"transcription.views.empty",
-										"Write the original first. Its sections and lines show up here.",
-									)
-						}
-						tools={tools}
-						leading={
-							<OptionPicker
-								variant="segmented"
-								label={t("transcription.views.label", "Which text")}
-								value={view}
-								options={viewOptions}
-								onValueChange={show}
+					{VIEWS.filter((target) => opened.has(target)).map((target) => (
+						<div
+							key={target}
+							className={styles.host}
+							hidden={target !== view}
+							data-shown={target === view ? "" : undefined}
+						>
+							<LyricMarkupEditor
+								value={
+									target === "original"
+										? doc.original
+										: (doc[target]?.text ?? "")
+								}
+								onChange={changes[target]}
+								format={PLAIN_TEXT_MARKUP}
+								ariaLabel={t("transcription.textLabel", "Transcript")}
+								placeholder={
+									target === "original"
+										? t(
+												"transcription.placeholder",
+												"Type the lyrics as you hear them, one line per row. Put section headers like [Verse 1] on their own row.",
+											)
+										: t(
+												"transcription.views.empty",
+												"Write the original first. Its sections and lines show up here.",
+											)
+								}
+								tools={toolsFor(target)}
+								leading={
+									<OptionPicker
+										variant="segmented"
+										label={t("transcription.views.label", "Which text")}
+										value={view}
+										options={viewOptions}
+										onValueChange={show}
+									/>
+								}
+								extensions={extensionsFor[target]}
+								textOnly
 							/>
-						}
-						extensions={extensions}
-						textOnly
-					/>
+						</div>
+					))}
 				</div>
 				<div className={styles.side}>
 					<Singers
@@ -649,6 +708,10 @@ function Problems({
 		exclamations: t(
 			"transcription.problem.exclamations",
 			"More than one exclamation mark",
+		),
+		lineEnd: t(
+			"transcription.problem.lineEnd",
+			"Comma, period or ellipsis at the end of the line",
 		),
 		hook: t("transcription.problem.hook", "Genius uses [Chorus], not [Hook]"),
 		headerNumber: t(

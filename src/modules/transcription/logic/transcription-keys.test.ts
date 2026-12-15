@@ -133,7 +133,7 @@ describe("Transcribe actions", () => {
 		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
 			true,
 		);
-		expect(inLists).toBe(18);
+		expect(inLists).toBe(19);
 	});
 
 	it("don't clash with any other default", () => {

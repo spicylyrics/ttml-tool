@@ -34,7 +34,7 @@ export function viewCategoryOf(command: KeyBindingCommand): ViewCategory {
 	// Its playback keys; the rest work on the text.
 	if (
 		command.category === "Transcribe" &&
-		!/Pull|Copy|Bold|Italic|Singer|Section/.test(command.id)
+		!/Pull|Copy|Bold|Italic|Singer|Section|Romanize/.test(command.id)
 	)
 		return "playback";
 	if (command.category === "Sync") return "sync";

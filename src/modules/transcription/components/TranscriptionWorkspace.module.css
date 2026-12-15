@@ -23,6 +23,19 @@
 	min-height: 0;
 }
 
+/* One per opened text; the others stay in the page, hidden, with their undo history. */
+.host {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+.host[hidden] {
+	display: none;
+}
+
 /* The original on a row still to be written: drawn over it, not part of it. */
 .ghost {
 	color: var(--gray-11);

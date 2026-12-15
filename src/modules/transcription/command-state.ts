@@ -3,9 +3,11 @@ import { type Atom, atom } from "jotai";
 import {
 	cmdTranscribeCopy,
 	cmdTranscribePull,
+	cmdTranscribeRomanize,
 	cmdTranscribeSingers,
 } from "$/modules/keyboard/commands";
 import { lyricLinesAtom } from "$/states/main";
+import type { TranscriptView } from "./logic/transcript-store";
 
 export const hasLyricsToPullAtom = atom((get) =>
 	get(lyricLinesAtom).lyricLines.some((line) =>
@@ -18,8 +20,12 @@ export const hasTranscriptTextAtom = atom(false);
 
 /** Written by the Transcribe tab too. */
 export const singerCountAtom = atom(0);
+/** Which text the Transcribe tab shows. Written by the tab. */
+export const transcriptViewAtom = atom<TranscriptView>("original");
 /** Lyrics are only pulled into the original. */
-export const originalViewAtom = atom(true);
+export const originalViewAtom = atom(
+	(get) => get(transcriptViewAtom) === "original",
+);
 
 export const TRANSCRIBE_ENABLED_ATOMS: ReadonlyMap<
 	string,
@@ -28,6 +34,14 @@ export const TRANSCRIBE_ENABLED_ATOMS: ReadonlyMap<
 	[
 		cmdTranscribePull.id,
 		atom((get) => get(originalViewAtom) && get(hasLyricsToPullAtom)),
+	],
+	[
+		cmdTranscribeRomanize.id,
+		atom(
+			(get) =>
+				get(transcriptViewAtom) === "romanization" &&
+				get(hasTranscriptTextAtom),
+		),
 	],
 	[cmdTranscribeCopy.id, hasTranscriptTextAtom],
 	...cmdTranscribeSingers.map((command, index): [string, Atom<boolean>] => [
