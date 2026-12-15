@@ -558,6 +558,13 @@ export const cmdTranscribeSingers = [
 	),
 ];
 
+/** Takes the offer to repeat an earlier section under its header. */
+export const cmdTranscribePasteSection = transcribeCommand(
+	"transcribePasteSection",
+	["Alt", "Enter"],
+	t("settingsDialog.keybindings.transcribePasteSection"),
+);
+
 export const cmdTranscribePull = transcribeCommand(
 	"transcribePull",
 	[],

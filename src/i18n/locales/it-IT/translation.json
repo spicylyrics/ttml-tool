@@ -1091,6 +1091,7 @@
       "tab": "Tabulazione dentro la riga",
       "noTitle": "Manca in cima l'intestazione con il titolo"
     },
+    "pasteSection": "Incolla il {section} precedente",
     "views": {
       "label": "Quale testo",
       "original": "Originale",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Trascrizione - Cantante 2",
       "transcribeSinger3": "Trascrizione - Cantante 3",
       "transcribeSinger4": "Trascrizione - Cantante 4",
+      "transcribePasteSection": "Trascrizione - Incolla la sezione precedente",
       "locateActiveLine": "Vista - Individua il verso attivo",
       "interfaceScaleUp": "Desktop: aumenta la scala dell'interfaccia",
       "interfaceScaleUpAlternate": "Desktop: aumenta la scala dell'interfaccia (scorciatoia alternativa)",

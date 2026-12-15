@@ -1091,6 +1091,7 @@
       "tab": "Satır içinde sekme var",
       "noTitle": "En üstte şarkı adı başlığı yok"
     },
+    "pasteSection": "Önceki {section} bölümünü yapıştır",
     "views": {
       "label": "Hangi metin",
       "original": "Özgün",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Döküm - Şarkıcı 2",
       "transcribeSinger3": "Döküm - Şarkıcı 3",
       "transcribeSinger4": "Döküm - Şarkıcı 4",
+      "transcribePasteSection": "Döküm - Önceki bölümü yapıştır",
       "locateActiveLine": "Görünüm - Etkin satırı bul",
       "interfaceScaleUp": "Masaüstü - Arayüz ölçeğini artır",
       "interfaceScaleUpAlternate": "Masaüstü - Arayüz ölçeğini artır (alternatif kısayol)",

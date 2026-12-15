@@ -38,6 +38,7 @@ import {
 	cmdTranscribeCopy,
 	cmdTranscribeFaster,
 	cmdTranscribeItalic,
+	cmdTranscribePasteSection,
 	cmdTranscribePlayPause,
 	cmdTranscribePull,
 	cmdTranscribeResetSpeed,
@@ -71,6 +72,7 @@ import {
 import { guideLines } from "../logic/guide-lines";
 import { originalRows, syncParallel } from "../logic/parallel";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
+import { sectionOffer, takeOffer } from "../logic/section-offer";
 import { assignSinger } from "../logic/singers";
 import {
 	findProblems,
@@ -105,6 +107,7 @@ const TYPING_COMMANDS = [
 	cmdTranscribeBold,
 	cmdTranscribeItalic,
 	...cmdTranscribeSingers,
+	cmdTranscribePasteSection,
 	cmdTranscribePull,
 	cmdTranscribeCopy,
 	cmdOpenCommandPalette,
@@ -355,10 +358,32 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[t],
 	);
 	// The original, dimmed, on the rows still to be written.
-	const extensions = useMemo(
-		() => (view === "original" ? [] : guideLines(doc.original, styles.ghost)),
-		[view, doc.original],
+	const followed = isOriginal ? undefined : doc.original;
+	const guide = useMemo(
+		() => (followed === undefined ? [] : guideLines(followed, styles.ghost)),
+		[followed],
 	);
+	const bindings = useAtomValue(bindingsAtom);
+	const pasteKeys = bindings
+		.get(cmdTranscribePasteSection.id)
+		?.find((list) => list.length > 0);
+	const pasteKey = pasteKeys
+		? formatKeyBindingsAsArray(pasteKeys).join("+")
+		: "";
+	// The offer to repeat an earlier section under a header typed again.
+	const offer = useMemo(
+		() =>
+			sectionOffer((type) => {
+				const label = t(
+					"transcription.pasteSection",
+					"Paste the earlier {section}",
+					{ section: type },
+				);
+				return pasteKey ? `${label} (${pasteKey})` : label;
+			}, styles.offer),
+		[pasteKey, t],
+	);
+	const extensions = useMemo(() => [offer, guide], [offer, guide]);
 
 	const editorView = useCallback(() => {
 		const dom = editorRef.current?.querySelector<HTMLElement>(".cm-editor");
@@ -444,6 +469,13 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[cmdTranscribeVolumeUp.id, actions.volumeUp],
 			[cmdTranscribeBold.id, () => format(BOLD)],
 			[cmdTranscribeItalic.id, () => format(ITALIC)],
+			[
+				cmdTranscribePasteSection.id,
+				() => {
+					const editor = editorView();
+					if (editor) takeOffer(editor);
+				},
+			],
 			[cmdTranscribePull.id, pull],
 			[cmdTranscribeCopy.id, copy],
 			...cmdTranscribeSingers.map((command, index): [string, Run] => [
@@ -459,6 +491,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		assign,
 		change,
 		copyText,
+		editorView,
 		format,
 		hasText,
 		isOriginal,
@@ -467,7 +500,6 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		text,
 	]);
 
-	const bindings = useAtomValue(bindingsAtom);
 	const lastPress = useRef({ id: "", time: 0 });
 	// Capture runs before the editor's own key handling.
 	const onKeyDownCapture = useCallback(

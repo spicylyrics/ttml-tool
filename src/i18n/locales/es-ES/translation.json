@@ -1091,6 +1091,7 @@
       "tab": "Tabulación dentro de la línea",
       "noTitle": "Falta arriba el encabezado con el título"
     },
+    "pasteSection": "Pegar el {section} anterior",
     "views": {
       "label": "Qué texto",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcripción - Cantante 2",
       "transcribeSinger3": "Transcripción - Cantante 3",
       "transcribeSinger4": "Transcripción - Cantante 4",
+      "transcribePasteSection": "Transcripción - Pegar sección anterior",
       "locateActiveLine": "Ver - Localizar línea activa",
       "interfaceScaleUp": "Escritorio: aumentar la escala de la interfaz",
       "interfaceScaleUpAlternate": "Escritorio: aumentar la escala de la interfaz (atajo alternativo)",

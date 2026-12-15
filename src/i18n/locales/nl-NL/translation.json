@@ -1091,6 +1091,7 @@
       "tab": "Tab midden in de regel",
       "noTitle": "Kop met de songtitel ontbreekt bovenaan"
     },
+    "pasteSection": "De eerdere {section} plakken",
     "views": {
       "label": "Welke tekst",
       "original": "Origineel",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcriptie - Zanger 2",
       "transcribeSinger3": "Transcriptie - Zanger 3",
       "transcribeSinger4": "Transcriptie - Zanger 4",
+      "transcribePasteSection": "Transcriptie - Eerdere sectie plakken",
       "locateActiveLine": "Beeld - Actieve regel zoeken",
       "interfaceScaleUp": "Desktop - Interface vergroten",
       "interfaceScaleUpAlternate": "Desktop - Interface vergroten (alternatieve sneltoets)",

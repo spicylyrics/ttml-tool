@@ -1091,6 +1091,7 @@
       "tab": "Tab inside the line",
       "noTitle": "No song title header on top"
     },
+    "pasteSection": "Paste the earlier {section}",
     "views": {
       "label": "Which text",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcribe - Singer 2",
       "transcribeSinger3": "Transcribe - Singer 3",
       "transcribeSinger4": "Transcribe - Singer 4",
+      "transcribePasteSection": "Transcribe - Paste earlier section",
       "locateActiveLine": "View - Locate active line",
       "interfaceScaleUp": "Desktop - Increase interface scale",
       "interfaceScaleUpAlternate": "Desktop - Increase interface scale (alternate shortcut)",

@@ -1091,6 +1091,7 @@
       "tab": "Tabulator inde i linjen",
       "noTitle": "Overskriften med sangtitlen mangler øverst"
     },
+    "pasteSection": "Indsæt den tidligere {section}",
     "views": {
       "label": "Hvilken tekst",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transskription - Sanger 2",
       "transcribeSinger3": "Transskription - Sanger 3",
       "transcribeSinger4": "Transskription - Sanger 4",
+      "transcribePasteSection": "Transskription - Indsæt tidligere sektion",
       "locateActiveLine": "Vis - Find aktiv linje",
       "interfaceScaleUp": "Skrivebord - Forstør grænsefladen",
       "interfaceScaleUpAlternate": "Skrivebord - Forstør grænsefladen (alternativ genvej)",

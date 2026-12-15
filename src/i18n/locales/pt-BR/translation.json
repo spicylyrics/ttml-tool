@@ -1091,6 +1091,7 @@
       "tab": "Tabulação dentro da linha",
       "noTitle": "Falta o cabeçalho com o título no topo"
     },
+    "pasteSection": "Colar o {section} anterior",
     "views": {
       "label": "Qual texto",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcrição - Cantor 2",
       "transcribeSinger3": "Transcrição - Cantor 3",
       "transcribeSinger4": "Transcrição - Cantor 4",
+      "transcribePasteSection": "Transcrição - Colar seção anterior",
       "locateActiveLine": "Ver - Localizar linha ativa",
       "interfaceScaleUp": "Desktop - Aumentar a escala da interface",
       "interfaceScaleUpAlternate": "Desktop - Aumentar a escala da interface (atalho alternativo)",

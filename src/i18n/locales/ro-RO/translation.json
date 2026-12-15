@@ -1091,6 +1091,7 @@
       "tab": "Tabulator în interiorul rândului",
       "noTitle": "Lipsește sus antetul cu titlul piesei"
     },
+    "pasteSection": "Lipește {section} de mai sus",
     "views": {
       "label": "Care text",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcriere - Solist 2",
       "transcribeSinger3": "Transcriere - Solist 3",
       "transcribeSinger4": "Transcriere - Solist 4",
+      "transcribePasteSection": "Transcriere - Lipește secțiunea anterioară",
       "locateActiveLine": "Vizualizare - Localizează versul activ",
       "interfaceScaleUp": "Desktop - Mărește scara interfeței",
       "interfaceScaleUpAlternate": "Desktop - Mărește scara interfeței (scurtătură alternativă)",

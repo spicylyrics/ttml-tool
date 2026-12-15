@@ -1091,6 +1091,7 @@
       "tab": "Tabulation dans la ligne",
       "noTitle": "Il manque l'en-tête du titre en haut"
     },
+    "pasteSection": "Coller le {section} précédent",
     "views": {
       "label": "Quel texte",
       "original": "Original",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transcription - Interprète 2",
       "transcribeSinger3": "Transcription - Interprète 3",
       "transcribeSinger4": "Transcription - Interprète 4",
+      "transcribePasteSection": "Transcription - Coller la section précédente",
       "locateActiveLine": "Afficher - Localiser la ligne active",
       "interfaceScaleUp": "Bureau - Augmenter l'échelle de l'interface",
       "interfaceScaleUpAlternate": "Bureau - Augmenter l'échelle de l'interface (raccourci alternatif)",

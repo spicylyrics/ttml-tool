@@ -1091,6 +1091,7 @@
       "tab": "Tabulátor vnútri riadka",
       "noTitle": "Hore chýba nadpis s názvom skladby"
     },
+    "pasteSection": "Vložiť skorší {section}",
     "views": {
       "label": "Ktorý text",
       "original": "Originál",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Prepis – spevák 2",
       "transcribeSinger3": "Prepis – spevák 3",
       "transcribeSinger4": "Prepis – spevák 4",
+      "transcribePasteSection": "Prepis – vložiť skoršiu sekciu",
       "locateActiveLine": "Zobrazenie – nájsť aktívny riadok",
       "interfaceScaleUp": "Desktop – zväčšiť mierku rozhrania",
       "interfaceScaleUpAlternate": "Desktop – zväčšiť mierku rozhrania (alternatívna skratka)",

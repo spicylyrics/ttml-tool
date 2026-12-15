@@ -1091,6 +1091,7 @@
       "tab": "Sarkain rivin sisällä",
       "noTitle": "Kappaleen nimiotsikko puuttuu ylhäältä"
     },
+    "pasteSection": "Liitä aiempi {section}",
     "views": {
       "label": "Mikä teksti",
       "original": "Alkuperäinen",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Litterointi - Laulaja 2",
       "transcribeSinger3": "Litterointi - Laulaja 3",
       "transcribeSinger4": "Litterointi - Laulaja 4",
+      "transcribePasteSection": "Litterointi - Liitä aiempi osa",
       "locateActiveLine": "Näkymä - Paikanna aktiivinen rivi",
       "interfaceScaleUp": "Työpöytä - Suurenna käyttöliittymää",
       "interfaceScaleUpAlternate": "Työpöytä - Suurenna käyttöliittymää (vaihtoehtoinen pikanäppäin)",

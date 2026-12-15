@@ -1091,6 +1091,7 @@
       "tab": "Ada tab di dalam baris",
       "noTitle": "Judul lagu belum ada di bagian atas"
     },
+    "pasteSection": "Tempel {section} sebelumnya",
     "views": {
       "label": "Teks yang mana",
       "original": "Asli",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transkripsi - Penyanyi 2",
       "transcribeSinger3": "Transkripsi - Penyanyi 3",
       "transcribeSinger4": "Transkripsi - Penyanyi 4",
+      "transcribePasteSection": "Transkripsi - Tempel bagian sebelumnya",
       "locateActiveLine": "Tampilan - Temukan baris aktif",
       "interfaceScaleUp": "Desktop - Tingkatkan skala antarmuka",
       "interfaceScaleUpAlternate": "Desktop - Tingkatkan skala antarmuka (pintasan alternatif)",

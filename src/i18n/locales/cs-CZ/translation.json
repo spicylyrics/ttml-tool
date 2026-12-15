@@ -1091,6 +1091,7 @@
       "tab": "Tabulátor uvnitř řádku",
       "noTitle": "Nahoře chybí nadpis s názvem skladby"
     },
+    "pasteSection": "Vložit dřívější {section}",
     "views": {
       "label": "Který text",
       "original": "Originál",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Přepis – zpěvák 2",
       "transcribeSinger3": "Přepis – zpěvák 3",
       "transcribeSinger4": "Přepis – zpěvák 4",
+      "transcribePasteSection": "Přepis – vložit dřívější sekci",
       "locateActiveLine": "Zobrazení – najít aktivní řádek",
       "interfaceScaleUp": "Desktop – zvětšit měřítko rozhraní",
       "interfaceScaleUpAlternate": "Desktop – zvětšit měřítko rozhraní (alternativní zkratka)",

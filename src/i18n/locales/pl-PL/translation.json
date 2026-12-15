@@ -1091,6 +1091,7 @@
       "tab": "Tabulator wewnątrz wiersza",
       "noTitle": "Brakuje na górze nagłówka z tytułem utworu"
     },
+    "pasteSection": "Wklej wcześniejszy {section}",
     "views": {
       "label": "Który tekst",
       "original": "Oryginał",
@@ -1218,6 +1219,7 @@
       "transcribeSinger2": "Transkrypcja – wokalista 2",
       "transcribeSinger3": "Transkrypcja – wokalista 3",
       "transcribeSinger4": "Transkrypcja – wokalista 4",
+      "transcribePasteSection": "Transkrypcja – wklej wcześniejszą sekcję",
       "locateActiveLine": "Widok – znajdź aktywny wers",
       "interfaceScaleUp": "Pulpit – zwiększ skalę interfejsu",
       "interfaceScaleUpAlternate": "Pulpit – zwiększ skalę interfejsu (alternatywny skrót)",
