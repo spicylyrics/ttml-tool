@@ -1116,7 +1116,8 @@
       "noHeader": "Pune mai întâi un titlu de secțiune, ca [Verse 1], deasupra acestor rânduri.",
       "tooMany": "Genius deosebește cel mult patru voci într-o secțiune, așa că numele au fost omise.",
       "cancel": "Anulează",
-      "hint": "Fă clic pe un nume ca să-i dai rândul de sub cursor sau rândurile selectate.",
+      "hint": "Fă clic pe un nume ca să-i dai rândul de sub cursor sau rândurile selectate. Și, la un nume, îl adaugă celor care îl cântă deja.",
+      "together": "Împreună",
       "step": {
         "add": "Adaugă cine cântă",
         "pick": "Pune cursorul pe un rând sau selectează mai multe",

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { type HeaderLegend, parseHeader } from "./singers";
-import { HUES, hueOf, lineSingers, markLine } from "./transcript-marks";
+import {
+	HUES,
+	hueOf,
+	lineSingers,
+	looksOf,
+	markLine,
+} from "./transcript-marks";
 
 /** The text each mark covers, to read a test at a glance. */
 const covered = (line: string, legend?: HeaderLegend | null) =>
@@ -79,24 +85,49 @@ describe("markLine", () => {
 
 describe("lineSingers", () => {
 	const legend = parseHeader("[Verse: A & <i>B</i> & <b>C</b>]");
-	const both = parseHeader("[Verse: A, <i>B</i> & <b>A & B</b>]");
+	const both = parseHeader("[Verse: A, <i>B</i>, <b>A & B</b>]");
 
 	it("tells whose line it is by its formatting", () => {
-		expect(lineSingers(legend, "plain")).toEqual(["A"]);
-		expect(lineSingers(legend, "<i>slanted</i>")).toEqual(["B"]);
-		expect(lineSingers(legend, "<b>heavy</b>")).toEqual(["C"]);
+		const names = (line: string) => lineSingers(legend, line)?.names;
+		expect(names("plain")).toEqual(["A"]);
+		expect(names("<i>slanted</i>")).toEqual(["B"]);
+		expect(names("<b>heavy</b>")).toEqual(["C"]);
+		// Punctuation left outside the tags doesn't change whose line it is.
+		expect(names("<i>slanted</i>,")).toEqual(["B"]);
+		expect(names("(<b>heavy</b>)")).toEqual(["C"]);
+		expect(lineSingers(legend, "<i>slanted</i>,")?.mixed).toBe(false);
 	});
 
 	it("gives a unison line all of its names", () => {
-		expect(lineSingers(both, "<b>together</b>")).toEqual(["A", "B"]);
+		expect(lineSingers(both, "<b>together</b>")).toEqual({
+			names: ["A", "B"],
+			mixed: false,
+		});
 	});
 
-	it("says nothing for headers, blank rows, mixed rows and unreadable legends", () => {
+	it("names every look of a line written in several", () => {
+		expect(lineSingers(legend, "one <i>two</i>")).toEqual({
+			names: ["A", "B"],
+			mixed: true,
+		});
+		expect(lineSingers(legend, "<i>one</i> <b>two</b>")?.mixed).toBe(true);
+	});
+
+	it("says nothing for headers, blank rows and unreadable legends", () => {
 		expect(lineSingers(legend, "[Chorus]")).toBeUndefined();
 		expect(lineSingers(legend, "  ")).toBeUndefined();
-		expect(lineSingers(legend, "one <i>two</i>")).toBeUndefined();
 		expect(lineSingers(parseHeader("[Verse: A, B]"), "plain")).toBeUndefined();
 		expect(lineSingers(null, "plain")).toBeUndefined();
+	});
+});
+
+describe("looksOf", () => {
+	it("goes by letters and digits, falling back to anything else", () => {
+		expect(looksOf("<i>a</i>, b")).toEqual([1, 0]);
+		expect(looksOf("<i>a</i>,")).toEqual([1]);
+		expect(looksOf("<b>...</b> a")).toEqual([0]);
+		expect(looksOf("<b>...</b>")).toEqual([2]);
+		expect(looksOf("")).toEqual([]);
 	});
 });
 

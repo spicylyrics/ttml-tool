@@ -1116,7 +1116,8 @@
       "noHeader": "Sæt først en sektionsoverskrift som [Verse 1] over disse linjer.",
       "tooMany": "Genius viser højst fire stemmer i en sektion, så navnene blev udeladt.",
       "cancel": "Annuller",
-      "hint": "Klik på et navn for at give personen linjen under markøren eller de markerede linjer.",
+      "hint": "Klik på et navn for at give personen linjen under markøren eller de markerede linjer. Også ved et navn tilføjer personen til dem, der synger den.",
+      "together": "Sammen",
       "step": {
         "add": "Tilføj hvem der synger",
         "pick": "Sæt markøren på en linje, eller markér flere",

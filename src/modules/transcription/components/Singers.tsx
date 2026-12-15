@@ -37,7 +37,9 @@ export function Singers({
 	keys,
 	voices,
 	onChange,
+	together,
 	onAssign,
+	onAssignTogether,
 	onMakePlain,
 }: {
 	singers: readonly Singer[];
@@ -46,7 +48,10 @@ export function Singers({
 	/** Who sings the section under the cursor, plain voice first. */
 	voices: readonly Voice[];
 	onChange: (singers: Singer[]) => void;
+	/** Groups of singers the text already has sing together. */
+	together: readonly (readonly Singer[])[];
 	onAssign: (singer: Singer, add: boolean) => void;
+	onAssignTogether: (group: readonly Singer[]) => void;
 	onMakePlain: (name: string) => void;
 }) {
 	const { t } = useTranslation();
@@ -195,7 +200,6 @@ export function Singers({
 						);
 						return (
 							<li key={singer.name} className={styles.singer}>
-								<Dot index={index} />
 								{/* Keeps focus, and the selection, in the text. */}
 								<button
 									type="button"
@@ -205,40 +209,99 @@ export function Singers({
 									onMouseDown={(event) => event.preventDefault()}
 									onClick={() => onAssign(singer, false)}
 								>
-									<Text size="2">{singer.name}</Text>
-									{singerName(singer, "roman") !== singer.name && (
-										<Text size="1" color="gray">
-											{singer.roman}
+									<Dot index={index} />
+									<span className={styles.nameStack}>
+										<Text size="2" className={styles.cut}>
+											{singer.name}
 										</Text>
-									)}
+										{singerName(singer, "roman") !== singer.name && (
+											<Text size="1" color="gray" className={styles.cut}>
+												{singer.roman}
+											</Text>
+										)}
+									</span>
 								</button>
-								{keys[index] && <Kbd size="1">{keys[index]}</Kbd>}
-								<Button
-									size="1"
-									variant="ghost"
-									color="gray"
-									title={also}
-									aria-label={also}
-									onMouseDown={(event) => event.preventDefault()}
-									onClick={() => onAssign(singer, true)}
-								>
-									<AddRegular />
-									{t("transcription.singers.alsoLabel", "Also")}
-								</Button>
-								<IconButton
-									size="1"
-									variant="ghost"
-									color="gray"
-									aria-label={removeLabel}
-									title={removeLabel}
-									onClick={() => remove(singer, index)}
-								>
-									<DismissRegular />
-								</IconButton>
+								{keys[index] && (
+									<Kbd size="1" className={styles.keyHint}>
+										{keys[index]}
+									</Kbd>
+								)}
+								<div className={styles.actions}>
+									<Button
+										size="1"
+										variant="ghost"
+										color="gray"
+										title={also}
+										aria-label={also}
+										onMouseDown={(event) => event.preventDefault()}
+										onClick={() => onAssign(singer, true)}
+									>
+										<AddRegular />
+										{t("transcription.singers.alsoLabel", "Also")}
+									</Button>
+									<IconButton
+										size="1"
+										variant="ghost"
+										color="gray"
+										aria-label={removeLabel}
+										title={removeLabel}
+										onClick={() => remove(singer, index)}
+									>
+										<DismissRegular />
+									</IconButton>
+								</div>
 							</li>
 						);
 					})}
 				</ul>
+				{together.length > 0 && (
+					<div className={styles.together}>
+						<Text
+							size="1"
+							color="gray"
+							weight="medium"
+							className={styles.togetherTitle}
+						>
+							{t("transcription.singers.together", "Together")}
+						</Text>
+						<ul className={styles.rows}>
+							{together.map((group) => {
+								const who = group.map((singer) => singer.name).join(" & ");
+								const give = t(
+									"transcription.singers.give",
+									"Give {name} the selected lines",
+									{ name: who },
+								);
+								return (
+									<li key={who} className={styles.singer}>
+										<button
+											type="button"
+											className={styles.singerName}
+											title={give}
+											aria-label={give}
+											onMouseDown={(event) => event.preventDefault()}
+											onClick={() => onAssignTogether(group)}
+										>
+											<span className={styles.cut}>
+												{group.map((singer, at) => (
+													<span key={singer.name}>
+														{at > 0 && " & "}
+														<Dot
+															index={singers.findIndex(
+																(other) => other.name === singer.name,
+															)}
+														/>
+														<Text size="2">{singer.name}</Text>
+													</span>
+												))}
+											</span>
+										</button>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				)}
 				{adding && (
 					<form
 						className={styles.addSinger}
@@ -298,7 +361,7 @@ export function Singers({
 										>
 											{looks[LOOKS[voice.style] ?? "plain"]}
 										</Text>
-										<Text size="2" className={styles.voiceName}>
+										<Text size="2" className={styles.voiceName} title={who}>
 											{voice.names.map((name, at) => (
 												<span key={name}>
 													{at > 0 && " & "}
@@ -312,17 +375,19 @@ export function Singers({
 											))}
 										</Text>
 										{voice.style !== 0 && voice.names.length === 1 && (
-											<Button
-												size="1"
-												variant="ghost"
-												color="gray"
-												title={makePlain}
-												aria-label={makePlain}
-												onMouseDown={(event) => event.preventDefault()}
-												onClick={() => onMakePlain(voice.names[0])}
-											>
-												{t("transcription.singers.makePlain", "Make plain")}
-											</Button>
+											<div className={styles.actions}>
+												<Button
+													size="1"
+													variant="ghost"
+													color="gray"
+													title={makePlain}
+													aria-label={makePlain}
+													onMouseDown={(event) => event.preventDefault()}
+													onClick={() => onMakePlain(voice.names[0])}
+												>
+													{t("transcription.singers.makePlain", "Make plain")}
+												</Button>
+											</div>
 										)}
 									</li>
 								);

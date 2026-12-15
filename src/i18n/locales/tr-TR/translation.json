@@ -1116,7 +1116,8 @@
       "noHeader": "Önce bu satırların üstüne [Verse 1] gibi bir bölüm başlığı koyun.",
       "tooMany": "Genius bir bölümde en fazla dört sesi ayırır, bu yüzden adlar yazılmadı.",
       "cancel": "İptal",
-      "hint": "İmlecin altındaki satırı veya seçtiğiniz satırları vermek için bir ada tıklayın.",
+      "hint": "İmlecin altındaki satırı veya seçtiğiniz satırları vermek için bir ada tıklayın. Bir adın yanındaki Ayrıca düğmesi onu satırı zaten söyleyenlere ekler.",
+      "together": "Birlikte",
       "step": {
         "add": "Kimin söylediğini ekleyin",
         "pick": "İmleci bir satıra koyun veya birkaçını seçin",

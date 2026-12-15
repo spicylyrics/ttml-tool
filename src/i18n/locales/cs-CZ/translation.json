@@ -1116,7 +1116,8 @@
       "noHeader": "Nejdřív nad tyto řádky vložte nadpis sekce, například [Verse 1].",
       "tooMany": "Genius v jedné sekci rozliší nejvýš čtyři hlasy, proto byla jména vynechána.",
       "cancel": "Zrušit",
-      "hint": "Kliknutím na jméno mu dáte řádek pod kurzorem nebo vybrané řádky.",
+      "hint": "Kliknutím na jméno mu dáte řádek pod kurzorem nebo vybrané řádky. Tlačítko Také u jména ho přidá k těm, kdo řádek zpívají.",
+      "together": "Společně",
       "step": {
         "add": "Přidejte, kdo zpívá",
         "pick": "Dejte kurzor na řádek nebo jich vyberte víc",

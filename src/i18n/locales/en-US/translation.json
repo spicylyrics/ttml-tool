@@ -1116,7 +1116,8 @@
       "noHeader": "Put a section header like [Verse 1] above these lines first.",
       "tooMany": "Genius shows at most four voices in a section, so its names were left out.",
       "cancel": "Cancel",
-      "hint": "Click a name to give them the line under the cursor, or the lines you selected.",
+      "hint": "Click a name to give them the line under the cursor, or the lines you selected. Also on a name adds them to whoever sings it already.",
+      "together": "Together",
       "step": {
         "add": "Add who sings",
         "pick": "Put the cursor on a line, or select several",

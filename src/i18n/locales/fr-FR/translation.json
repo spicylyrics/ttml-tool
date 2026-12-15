@@ -1116,7 +1116,8 @@
       "noHeader": "Placez d'abord un titre de section comme [Verse 1] au-dessus de ces lignes.",
       "tooMany": "Genius distingue au plus quatre voix par section, les noms ont donc été retirés.",
       "cancel": "Annuler",
-      "hint": "Cliquez sur un nom pour lui donner la ligne sous le curseur ou les lignes sélectionnées.",
+      "hint": "Cliquez sur un nom pour lui donner la ligne sous le curseur ou les lignes sélectionnées. Aussi, sur un nom, l'ajoute à ceux qui la chantent déjà.",
+      "together": "Ensemble",
       "step": {
         "add": "Ajoutez qui chante",
         "pick": "Placez le curseur sur une ligne, ou sélectionnez-en plusieurs",

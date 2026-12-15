@@ -1116,7 +1116,8 @@
       "noHeader": "Zet eerst een sectiekop zoals [Verse 1] boven deze regels.",
       "tooMany": "Genius toont hooguit vier stemmen per sectie, dus de namen zijn weggelaten.",
       "cancel": "Annuleren",
-      "hint": "Klik op een naam om die de regel onder de cursor of de geselecteerde regels te geven.",
+      "hint": "Klik op een naam om die de regel onder de cursor of de geselecteerde regels te geven. Ook bij een naam voegt die toe aan wie de regel al zingt.",
+      "together": "Samen",
       "step": {
         "add": "Voeg toe wie er zingt",
         "pick": "Zet de cursor op een regel, of selecteer er meerdere",

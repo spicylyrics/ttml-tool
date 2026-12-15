@@ -76,9 +76,12 @@ import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
 import {
 	assignSinger,
+	assignTogether,
 	discoverSingers,
+	isCombo,
 	makePlain,
 	sectionVoices,
+	unisonGroups,
 } from "../logic/singers";
 import {
 	findProblems,
@@ -235,7 +238,11 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const loaded = useRef(false);
 	useEffect(() => {
 		const read = () => {
-			const { singers: now } = docRef.current;
+			const { singers: stored } = docRef.current;
+			const every = stored.map((singer) => singer.name);
+			// "A & B" next to A and B is a group that sings together, not a
+			// singer, even when an earlier read kept it as one.
+			const now = stored.filter((singer) => !isCombo(singer.name, every));
 			const found = discoverSingers(
 				doc.original,
 				[romanText ?? "", translationText ?? ""],
@@ -244,7 +251,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			const fresh = found.filter((singer) => !named.current.has(singer.name));
 			named.current = new Set(found.map((singer) => singer.name));
 			const next = [...now];
-			let changed = false;
+			let changed = now.length !== stored.length;
 			for (const singer of found) {
 				const own = next.findIndex(
 					(item) => item.name === singer.name || item.roman === singer.name,
@@ -526,6 +533,16 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		}),
 		[offer, guide, marks, track],
 	);
+	// The groups the text already has sing together, as the singers in them.
+	const together = useMemo(() => {
+		const known = singers.flatMap((s) => [s.name, s.roman]).filter(Boolean);
+		return unisonGroups(deferredText, known).flatMap((names) => {
+			const group = names.map((name) =>
+				singers.find((s) => s.name === name || s.roman === name),
+			);
+			return group.every(Boolean) ? [group as Singer[]] : [];
+		});
+	}, [deferredText, singers]);
 	const voices = useMemo(
 		() => sectionVoices(deferredText, cursors[view], singers),
 		[deferredText, cursors, view, singers],
@@ -570,6 +587,44 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					),
 				);
 			if (result === "badHeader") badHeader();
+			if (typeof result === "string") return;
+			view.dispatch({
+				changes: lineChanges(before, result.text),
+				selection: { anchor: result.anchor, head: result.head },
+				annotations: isolateHistory.of("full"),
+				userEvent: "input.singer",
+			});
+			view.focus();
+			if (result.tooMany)
+				toast.info(
+					t(
+						"transcription.singers.tooMany",
+						"Genius shows at most four voices in a section, so its names were left out.",
+					),
+				);
+		},
+		[editorView, isOriginal, t, badHeader],
+	);
+
+	// Gives the selection to a group that sings it together.
+	const assignGroup = useCallback(
+		(group: readonly Singer[]) => {
+			const view = editorView();
+			if (!view) return;
+			const before = view.state.doc.toString();
+			const { from, to } = view.state.selection.main;
+			const result = assignTogether(before, from, to, group, {
+				singers: docRef.current.singers,
+				kind: isOriginal ? "name" : "roman",
+			});
+			if (result === "badHeader") return badHeader();
+			if (result === "noHeader")
+				return void toast.info(
+					t(
+						"transcription.singers.noHeader",
+						"Put a section header like [Verse 1] above these lines first.",
+					),
+				);
 			if (typeof result === "string") return;
 			view.dispatch({
 				changes: lineChanges(before, result.text),
@@ -809,7 +864,9 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						})}
 						voices={voices}
 						onChange={(next) => save({ singers: next })}
+						together={together}
 						onAssign={assign}
+						onAssignTogether={assignGroup}
 						onMakePlain={plainVoice}
 					/>
 					<Problems problems={problems} onFix={fix} />

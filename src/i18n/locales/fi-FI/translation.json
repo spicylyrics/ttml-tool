@@ -1116,7 +1116,8 @@
       "noHeader": "Lisää ensin näiden rivien yläpuolelle osan otsikko, esimerkiksi [Verse 1].",
       "tooMany": "Genius erottaa osassa enintään neljä ääntä, joten nimet jätettiin pois.",
       "cancel": "Peruuta",
-      "hint": "Napsauta nimeä antaaksesi sille kohdistimen alla olevan rivin tai valitut rivit.",
+      "hint": "Napsauta nimeä antaaksesi sille kohdistimen alla olevan rivin tai valitut rivit. Nimen Myös-painike lisää sen niiden joukkoon, jotka laulavat rivin jo.",
+      "together": "Yhdessä",
       "step": {
         "add": "Lisää laulajat",
         "pick": "Aseta kohdistin riville tai valitse useita",

@@ -10,7 +10,7 @@ import type { Extension, Range } from "@codemirror/state";
 import {
 	Decoration,
 	type DecorationSet,
-	type EditorView,
+	EditorView,
 	ViewPlugin,
 	type ViewUpdate,
 } from "@codemirror/view";
@@ -24,7 +24,7 @@ import {
 } from "./singers";
 import { isTitleHeader } from "./title-header";
 import type { Singer } from "./transcript-store";
-import { BOLD, ITALIC, lineVoice, readVoices } from "./voice-tags";
+import { BOLD, ITALIC, readVoices } from "./voice-tags";
 
 /** How many colours singers cycle through; each is a Radix hue in the CSS. */
 export const HUES = 6;
@@ -172,15 +172,44 @@ export interface MarkClasses {
 	hues: readonly string[];
 }
 
-/** The single name a line belongs to, or the group that sings it together. */
+/**
+ * The looks a line is written in, in order, judged by its letters and digits:
+ * a comma or a bracket left outside the tags doesn't make it another look.
+ */
+export function looksOf(line: string): number[] {
+	const { plain, marks } = readVoices(line);
+	const looks: number[] = [];
+	for (const only of [/[\p{L}\p{N}]/u, /\S/]) {
+		for (let index = 0; index < plain.length; index++)
+			if (only.test(plain[index]) && !looks.includes(marks[index]))
+				looks.push(marks[index]);
+		if (looks.length) break;
+	}
+	return looks;
+}
+
+export interface LineSingers {
+	/** Who sings the line; every look's names, one after the other, when mixed. */
+	names: string[];
+	/** Whether the line is written in more than one look. */
+	mixed: boolean;
+}
+
+/**
+ * Who sings a line, by the header above it. A line in one look belongs to that
+ * look's singer or group. A line in several (`<i>one</i> two`) has no single
+ * singer, so it is left uncoloured and names everyone it uses.
+ */
 export function lineSingers(
 	legend: HeaderLegend | null | undefined,
 	line: string,
-): string[] | undefined {
+): LineSingers | undefined {
 	if (!legend?.valid || !line.trim() || getSectionHeader(line)) return;
-	const voice = lineVoice(line);
-	if (voice === undefined) return;
-	return legend.voices.find(({ style }) => style === voice)?.names;
+	const names = looksOf(line).flatMap(
+		(look) => legend.voices.find(({ style }) => style === look)?.names ?? [],
+	);
+	if (!names.length) return;
+	return { names, mixed: looksOf(line).length > 1 };
 }
 
 /** The colour of the singer at a place in the list. */
@@ -218,8 +247,17 @@ export function transcriptMarks({
 		notReadable: classes.notReadable,
 	};
 
-	const build = (view: EditorView): DecorationSet => {
+	const build = (view: EditorView) => {
 		const { doc } = view.state;
+		// Tags show where the cursor is, or the selection reaches, so they can be
+		// edited; anywhere else the text is just styled.
+		const touched = new Set<number>();
+		for (const range of view.state.selection.ranges) {
+			const from = doc.lineAt(range.from).number;
+			const to = doc.lineAt(range.to).number;
+			for (let number = from; number <= to; number++) touched.add(number);
+		}
+		const hidden: Range<Decoration>[] = [];
 		const last = view.visibleRanges.reduce(
 			(end, range) => Math.max(end, doc.lineAt(range.to).number),
 			0,
@@ -250,6 +288,16 @@ export function transcriptMarks({
 			const spans = markLine(line.text, header ? legend : undefined, singerOf);
 			for (const span of spans) {
 				if (span.to <= span.from) continue;
+				if (span.kind === "tag" && !touched.has(number)) {
+					// No widget: the characters are still there, just without a width.
+					const gone = Decoration.replace({}).range(
+						line.from + span.from,
+						line.from + span.to,
+					);
+					hidden.push(gone);
+					out.push(gone);
+					continue;
+				}
 				const names = [markClass[span.kind]];
 				if (
 					span.kind === "name" &&
@@ -266,23 +314,31 @@ export function transcriptMarks({
 				);
 			}
 			if (header) continue;
-			const names = lineSingers(legend, line.text);
-			if (!names) continue;
-			const owner = names.length === 1 ? singerOf(names[0]) : -1;
+			const who = lineSingers(legend, line.text);
+			if (!who) continue;
+			const owner =
+				!who.mixed && who.names.length === 1 ? singerOf(who.names[0]) : -1;
+			// One singer's line takes their colour; a group's, or a line in several
+			// looks, gets the neutral edge, and the hover says who.
 			const tint =
-				names.length > 1
-					? classes.unison
-					: owner >= 0
-						? classes.hues[hueOf(owner)]
+				owner >= 0
+					? classes.hues[hueOf(owner)]
+					: who.mixed || who.names.length > 1
+						? classes.unison
 						: "";
 			out.push(
 				Decoration.line({
 					class: tint ? `${classes.line} ${tint}` : "",
-					attributes: { title: names.join(" & ") },
+					attributes: {
+						title: who.names.join(who.mixed ? ", " : " & "),
+					},
 				}).range(line.from),
 			);
 		}
-		return Decoration.set(out, true);
+		return {
+			all: Decoration.set(out, true),
+			hidden: Decoration.set(hidden, true),
+		};
 	};
 
 	return [
@@ -290,15 +346,32 @@ export function transcriptMarks({
 		ViewPlugin.fromClass(
 			class {
 				decorations: DecorationSet;
+				/** The tags that are out of sight, so the cursor steps over each whole. */
+				hidden: DecorationSet;
 				constructor(view: EditorView) {
-					this.decorations = build(view);
+					const built = build(view);
+					this.decorations = built.all;
+					this.hidden = built.hidden;
 				}
 				update(update: ViewUpdate) {
-					if (update.docChanged || update.viewportChanged)
-						this.decorations = build(update.view);
+					if (
+						update.docChanged ||
+						update.viewportChanged ||
+						update.selectionSet
+					) {
+						const built = build(update.view);
+						this.decorations = built.all;
+						this.hidden = built.hidden;
+					}
 				}
 			},
-			{ decorations: (plugin) => plugin.decorations },
+			{
+				decorations: (plugin) => plugin.decorations,
+				provide: (plugin) =>
+					EditorView.atomicRanges.of(
+						(view) => view.plugin(plugin)?.hidden ?? Decoration.none,
+					),
+			},
 		),
 	];
 }

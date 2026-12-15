@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
 	assignSinger,
+	assignTogether,
 	discoverSingers,
+	isCombo,
 	makePlain,
 	parseHeader,
 	readLegend,
 	sectionVoices,
+	unisonGroups,
 } from "./singers";
 import { findProblems } from "./transcript-checks";
 
@@ -117,7 +120,19 @@ describe("assignSinger", () => {
 	it("writes unison for a singer added to a line", () => {
 		const base = "[Chorus: A & <i>B</i>]\none\n<i>two</i>\nthree";
 		expect(give(base, 3, 3, B, { add: true }).text).toBe(
-			"[Chorus: A, <i>B</i> & <b>A & B</b>]\none\n<i>two</i>\n<b>three</b>",
+			// Once a group sings together only commas separate what is left.
+			"[Chorus: A, <i>B</i>, <b>A & B</b>]\none\n<i>two</i>\n<b>three</b>",
+		);
+	});
+
+	it("writes a list of singers with & before the last one", () => {
+		const base = "[Chorus: A]\none\ntwo\nthree";
+		const C = { name: "C", roman: "" };
+		const singers = [A, B, C];
+		const two = give(base, 2, 2, B, { singers }).text;
+		expect(two.split("\n")[0]).toBe("[Chorus: A & <i>B</i>]");
+		expect(give(two, 3, 3, C, { singers }).text.split("\n")[0]).toBe(
+			"[Chorus: A, <i>B</i> & <b>C</b>]",
 		);
 	});
 
@@ -254,8 +269,10 @@ describe("headers that already name singers", () => {
 	});
 
 	it("skips the title header and headers that don't read", () => {
-		const text = `[米津玄師「Lemon」歌詞]\n\n${IMPORTED}\nうた`;
+		const text = `[米津玄師「Lemon」歌詞]\n\n[Verse 1]\nうた`;
 		expect(discoverSingers(text)).toEqual([]);
+		// A header that can't say who sings which line still names its singers.
+		expect(discoverSingers(`${IMPORTED}\nうた`)).toEqual([TETO, MIKU]);
 		// A header with no names, and one that reads, are told apart.
 		expect(discoverSingers("[Verse 1]\nうた\n\n[Chorus: A]\nx")).toEqual([
 			{ name: "A", roman: "" },
@@ -290,7 +307,7 @@ describe("headers that already name singers", () => {
 		});
 		if (typeof both === "string") throw new Error(both);
 		expect(both.text.split("\n")[0]).toBe(
-			"[Verse 1: 重音テト, <i>初音ミク</i> & <b>重音テト & 初音ミク</b>]",
+			"[Verse 1: 重音テト, <i>初音ミク</i>, <b>重音テト & 初音ミク</b>]",
 		);
 	});
 
@@ -301,5 +318,68 @@ describe("headers that already name singers", () => {
 				.map(({ row, fixed }) => [row, fixed]);
 		expect(kinds(`${IMPORTED}\nうた`)).toEqual([[0, ""]]);
 		expect(kinds("[Verse 1: 重音テト & <i>初音ミク</i>]\nうた")).toEqual([]);
+	});
+});
+
+describe("Genius's two ways to list singers", () => {
+	it("reads an & between different looks as the list's last separator", () => {
+		for (const header of [
+			"[Chorus: 初音ミク & <i>重音テト</i>]",
+			"[Chorus: 初音ミク, <i>重音テト</i>]",
+			"[Chorus: A, <i>B</i> & <b>C</b>]",
+			"[Chorus: A, <i>B</i>, <b>C</b>]",
+		]) {
+			const legend = parseHeader(header);
+			expect(legend?.valid, header).toBe(true);
+			expect(legend?.voices.every((voice) => voice.names.length === 1)).toBe(
+				true,
+			);
+		}
+	});
+
+	it("reads the guide's unison example", () => {
+		const legend = parseHeader(
+			"[Verse 3: Lil' Kim, <i>Lil' Kim & Mýa</i>, <b>Lil' Kim & Christina Aguilera</b>, <b><i>Lil' Kim & P!nk</i></b>]",
+		);
+		expect(legend?.valid).toBe(true);
+		expect(legend?.voices.map(({ style, names }) => [style, names])).toEqual([
+			[0, ["Lil' Kim"]],
+			[1, ["Lil' Kim", "Mýa"]],
+			[2, ["Lil' Kim", "Christina Aguilera"]],
+			[3, ["Lil' Kim", "P!nk"]],
+		]);
+	});
+
+	it("doesn't take a group of known singers for a singer of its own", () => {
+		const known = ["重音テト", "初音ミク", "重音テト & 初音ミク"];
+		const legend = parseHeader(
+			"[Chorus: 初音ミク, <i>重音テト</i>, <b>重音テト & 初音ミク</b>]",
+			known,
+		);
+		expect(legend?.valid).toBe(true);
+		expect(legend?.voices.map(({ names }) => names)).toEqual([
+			["初音ミク"],
+			["重音テト"],
+			["重音テト", "初音ミク"],
+		]);
+		// Names that have a comma or & of their own stay whole.
+		expect(isCombo("Tyler, The Creator", ["Tyler, The Creator"])).toBe(false);
+		expect(isCombo("A & B", ["A", "B", "A & B"])).toBe(true);
+	});
+
+	it("lists the groups that sing together, once each", () => {
+		const text = `[Chorus: A, <i>B</i>, <b>A & B</b>]\nx\n\n[Verse: A, <i>B</i>, <b>A & B</b>]\ny\n\n${IMPORTED}\nz`;
+		expect(unisonGroups(text)).toEqual([["A", "B"]]);
+	});
+
+	it("gives lines to a group in one edit", () => {
+		const text = "[Verse: A & <i>B</i>]\none\n<i>solo</i>\ntwo";
+		const at = text.indexOf("two");
+		const result = assignTogether(text, at, at, [A, B], { singers: SINGERS });
+		if (typeof result === "string") throw new Error(result);
+		expect(result.text).toBe(
+			"[Verse: A, <i>B</i>, <b>A & B</b>]\none\n<i>solo</i>\n<b>two</b>",
+		);
+		expect(assignTogether("one", 0, 0, [A, B])).toBe("noHeader");
 	});
 });

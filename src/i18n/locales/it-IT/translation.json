@@ -1116,7 +1116,8 @@
       "noHeader": "Metti prima un titolo di sezione come [Verse 1] sopra queste righe.",
       "tooMany": "Genius distingue al massimo quattro voci per sezione, quindi i nomi sono stati tolti.",
       "cancel": "Annulla",
-      "hint": "Clicca un nome per dargli la riga sotto il cursore o le righe selezionate.",
+      "hint": "Clicca un nome per dargli la riga sotto il cursore o le righe selezionate. Anche su un nome lo aggiunge a chi la canta già.",
+      "together": "Insieme",
       "step": {
         "add": "Aggiungi chi canta",
         "pick": "Metti il cursore su una riga, o selezionane diverse",

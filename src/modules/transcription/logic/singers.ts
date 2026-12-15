@@ -23,6 +23,22 @@ export const singerName = (singer: Singer, kind: NameKind) =>
 
 const SEPARATOR = /[,&、，＆]/;
 
+/**
+ * Whether a name is only other known names joined together (`A & B` beside
+ * `A` and `B`). That is a group that sings together, not a singer, and kept as
+ * one name it would stop the header from being read.
+ */
+export function isCombo(name: string, known: readonly string[]): boolean {
+	const parts = name
+		.split(/\s*[,&、，＆]\s*/)
+		.map((part) => part.trim())
+		.filter(Boolean);
+	return (
+		parts.length > 1 &&
+		parts.every((part) => part !== name && known.includes(part))
+	);
+}
+
 interface NameSpan {
 	name: string;
 	start: number;
@@ -84,16 +100,24 @@ export interface HeaderLegend {
 	/** `Verse 1`, the part before the colon. */
 	type: string;
 	voices: HeaderVoice[];
-	/** Whether each voice is written once, in a way Genius reads. */
+	/** Every name the legend holds, in order, even in one that isn't `valid`. */
+	names: string[];
+	/**
+	 * Whether the header says who sings which line: each look is used for one
+	 * group of names at most, and no name is only half in a look.
+	 */
 	valid: boolean;
 }
 
 /**
- * A header's legend as groups of names, each in one look. Names joined with a
- * `&` in the same look are sung together; anything else starts another group,
- * and a look can hold only one. Null for a header with no names in it. A
- * header that breaks this (the same look twice, a name half in one look) comes
- * back `valid: false`, and nothing should rewrite it.
+ * A header's legend as groups of names, each in one look, the way Genius
+ * writes it: singers are separated by their formatting, commas and an `&`
+ * before the last one, and names in the same look joined with `&` are sung
+ * together. So an `&` between names in different looks is only the list's last
+ * separator, and in the same look it makes a group. A look holds one group at
+ * most. Null for a header with no names in it. A header that breaks this (the
+ * same look twice, a name half in one look) comes back `valid: false`, and
+ * nothing should rewrite it.
  */
 export function parseHeader(
 	header: string,
@@ -102,7 +126,12 @@ export function parseHeader(
 	const { plain, marks } = readVoices(header.trim());
 	const colon = plain.search(/[:：]/);
 	if (colon < 0 || !plain.endsWith("]")) return null;
-	const spans = nameSpans(plain, colon + 1, plain.length - 1, known);
+	const spans = nameSpans(
+		plain,
+		colon + 1,
+		plain.length - 1,
+		known.filter((name) => !isCombo(name, known)),
+	);
 	if (!spans.length) return null;
 	const type = plain.slice(1, colon).trim();
 	const look = (span: NameSpan) => {
@@ -144,7 +173,7 @@ export function parseHeader(
 	for (const voice of voices)
 		if (new Set(voice.names).size !== voice.names.length) valid = false;
 	voices.sort((a, b) => a.style - b.style);
-	return { type, voices, valid };
+	return { type, voices, names: spans.map((span) => span.name), valid };
 }
 
 /** The header's names by the formatting they are written in. */
@@ -171,15 +200,19 @@ function writeHeader(header: string, groups: readonly [string[], number][]) {
 	const source = header.trim();
 	const type =
 		splitHeader(source.replace("：", ":"))?.type ?? source.slice(1, -1);
-	const entries = groups
-		.filter(([names]) => names.length)
-		.map(([names, style]) => tagged(names.join(" & "), style));
-	const last = entries.pop();
+	const kept = groups.filter(([names]) => names.length);
+	const entries = kept.map(([names, style]) =>
+		tagged(names.join(" & "), style),
+	);
+	// Genius: commas between singers, with `&` before the last one; once a
+	// group sings together its `&` is taken, so only commas are left.
+	const together = kept.some(([names]) => names.length > 1);
+	const last = together ? undefined : entries.pop();
 	const legend = last
 		? entries.length
 			? `${entries.join(", ")} & ${last}`
 			: last
-		: "";
+		: entries.join(", ");
 	return legend ? `[${type}: ${legend}]` : `[${type}]`;
 }
 
@@ -542,22 +575,45 @@ export function makePlain(
 	return { text: done.out.join("\n"), anchor, head: anchor, tooMany: false };
 }
 
-/** The legend of each section header of a text, in order; null where none reads. */
+/**
+ * Gives the lines to several singers who sing them together: the first takes
+ * them, the rest are added to whoever has them.
+ */
+export function assignTogether(
+	text: string,
+	from: number,
+	to: number,
+	together: readonly Singer[],
+	options: { singers?: readonly Singer[]; kind?: NameKind } = {},
+): SingerEdit | "noHeader" | "badHeader" | "nothing" {
+	let edit: SingerEdit = { text, anchor: from, head: to, tooMany: false };
+	for (const [index, singer] of together.entries()) {
+		const result = assignSinger(edit.text, edit.anchor, edit.head, singer, {
+			...options,
+			add: index > 0,
+		});
+		if (typeof result === "string") return result;
+		edit = { ...result, tooMany: edit.tooMany || result.tooMany };
+	}
+	return edit.text === text ? "nothing" : edit;
+}
+
+/** The legend of each section header of a text, in order; null where it has none. */
 function sectionLegends(text: string, known: readonly string[]) {
 	const legends: (HeaderLegend | null)[] = [];
 	for (const row of text.split("\n")) {
 		const header = row.trim();
 		if (!getSectionHeader(header) || isTitleHeader(header)) continue;
-		const legend = parseHeader(header, known);
-		legends.push(legend?.valid ? legend : null);
+		legends.push(parseHeader(header, known));
 	}
 	return legends;
 }
 
 /**
  * The singers a text already names in its headers, in the order they first
- * appear (the plain voice of a section first). The other texts give each one
- * their romanized name, matched by section and look.
+ * appear (the plain voice of a section first). A header that can't be read
+ * for who sings which line still names its singers. The other texts give each
+ * one their romanized name, matched by section and look.
  */
 export function discoverSingers(
 	original: string,
@@ -566,15 +622,21 @@ export function discoverSingers(
 ): Singer[] {
 	const found: Singer[] = [];
 	const base = sectionLegends(original, known);
-	for (const legend of base)
-		for (const voice of legend?.voices ?? [])
-			for (const name of voice.names)
-				if (!found.some((singer) => singer.name === name))
-					found.push({ name, roman: "" });
+	for (const legend of base) {
+		if (!legend) continue;
+		const names = legend.valid
+			? legend.voices.flatMap((voice) => voice.names)
+			: legend.names;
+		for (const name of names)
+			if (!found.some((singer) => singer.name === name))
+				found.push({ name, roman: "" });
+	}
 	for (const other of others) {
 		sectionLegends(other, known).forEach((legend, index) => {
-			for (const voice of base[index]?.voices ?? []) {
-				const own = legend?.voices.find(({ style }) => style === voice.style);
+			const mine = base[index];
+			if (!mine?.valid || !legend?.valid) return;
+			for (const voice of mine.voices) {
+				const own = legend.voices.find(({ style }) => style === voice.style);
 				if (own?.names.length !== voice.names.length) continue;
 				voice.names.forEach((name, at) => {
 					const singer = found.find((item) => item.name === name);
@@ -585,4 +647,23 @@ export function discoverSingers(
 		});
 	}
 	return found;
+}
+
+/**
+ * The groups of singers a text has sing together, once each, in the order
+ * they come. Only headers that can be read count.
+ */
+export function unisonGroups(
+	text: string,
+	known: readonly string[] = [],
+): string[][] {
+	const groups: string[][] = [];
+	for (const legend of sectionLegends(text, known))
+		for (const voice of legend?.valid ? legend.voices : [])
+			if (
+				voice.names.length > 1 &&
+				!groups.some((group) => group.join("\n") === voice.names.join("\n"))
+			)
+				groups.push(voice.names);
+	return groups;
 }

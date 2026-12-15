@@ -1116,7 +1116,8 @@
       "noHeader": "Beri dulu judul bagian seperti [Verse 1] di atas baris ini.",
       "tooMany": "Genius menampilkan paling banyak empat suara per bagian, jadi namanya tidak ditulis.",
       "cancel": "Batal",
-      "hint": "Klik nama untuk memberinya baris di bawah kursor atau baris yang dipilih.",
+      "hint": "Klik nama untuk memberinya baris di bawah kursor atau baris yang dipilih. Juga pada sebuah nama menambahkannya ke yang sudah menyanyikannya.",
+      "together": "Bersama",
       "step": {
         "add": "Tambahkan siapa yang bernyanyi",
         "pick": "Letakkan kursor di sebuah baris, atau pilih beberapa",

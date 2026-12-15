@@ -1116,7 +1116,8 @@
       "noHeader": "Primeiro coloque um cabeçalho como [Verse 1] acima destas linhas.",
       "tooMany": "O Genius distingue no máximo quatro vozes por seção, então os nomes foram omitidos.",
       "cancel": "Cancelar",
-      "hint": "Clique em um nome para dar a ele a linha sob o cursor ou as linhas selecionadas.",
+      "hint": "Clique em um nome para dar a ele a linha sob o cursor ou as linhas selecionadas. Também, em um nome, o soma a quem já a canta.",
+      "together": "Juntos",
       "step": {
         "add": "Adicione quem canta",
         "pick": "Coloque o cursor em uma linha ou selecione várias",

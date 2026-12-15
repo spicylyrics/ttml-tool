@@ -398,25 +398,37 @@ class NumberMarker extends GutterMarker {
 	}
 }
 
+/**
+ * The biggest number the column holds. A plain text editor numbers every
+ * line; otherwise only the lyric lines count.
+ */
+const biggestNumber = (state: EditorState) =>
+	state.facet(plainHeaders)
+		? state.doc.lines
+		: Math.max(1, ...state.field(lineNumberField));
+
 /** A stand-in as wide as the biggest number, so the column fits it exactly. */
-const widestNumber = (numbers: number[]) =>
-	new NumberMarker(Number("9".repeat(String(Math.max(1, ...numbers)).length)));
+const widestNumber = (state: EditorState) =>
+	new NumberMarker(Number("9".repeat(String(biggestNumber(state)).length)));
 
 const numberGutter = gutter({
 	class: "lm-numbers",
 	lineMarker: (view, block) => {
 		const index = view.state.doc.lineAt(block.from).number - 1;
-		const value = view.state.field(lineNumberField)[index];
+		const value = view.state.facet(plainHeaders)
+			? index + 1
+			: view.state.field(lineNumberField)[index];
 		return value
 			? new NumberMarker(value, view.state.field(markupField)[index]?.kind)
 			: null;
 	},
 	lineMarkerChange: (update) =>
 		update.startState.field(lineNumberField) !==
-		update.state.field(lineNumberField),
-	initialSpacer: (view) => widestNumber(view.state.field(lineNumberField)),
+			update.state.field(lineNumberField) ||
+		update.startState.facet(plainHeaders) !== update.state.facet(plainHeaders),
+	initialSpacer: (view) => widestNumber(view.state),
 	updateSpacer: (spacer, update) => {
-		const widest = widestNumber(update.state.field(lineNumberField));
+		const widest = widestNumber(update.state);
 		return spacer.eq(widest) ? spacer : widest;
 	},
 });

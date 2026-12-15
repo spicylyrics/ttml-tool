@@ -1116,7 +1116,8 @@
       "noHeader": "Najpierw dodaj nad tymi wierszami nagłówek sekcji, np. [Verse 1].",
       "tooMany": "Genius rozróżnia najwyżej cztery głosy w sekcji, więc pominięto imiona.",
       "cancel": "Anuluj",
-      "hint": "Kliknij imię, aby dać mu wiersz pod kursorem lub zaznaczone wiersze.",
+      "hint": "Kliknij imię, aby dać mu wiersz pod kursorem lub zaznaczone wiersze. Przycisk Też przy imieniu dodaje je do tych, którzy już to śpiewają.",
+      "together": "Razem",
       "step": {
         "add": "Dodaj, kto śpiewa",
         "pick": "Ustaw kursor w wierszu albo zaznacz kilka",

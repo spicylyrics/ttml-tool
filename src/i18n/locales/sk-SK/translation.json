@@ -1116,7 +1116,8 @@
       "noHeader": "Najprv nad tieto riadky vložte nadpis sekcie, napríklad [Verse 1].",
       "tooMany": "Genius v jednej sekcii rozlíši najviac štyri hlasy, preto boli mená vynechané.",
       "cancel": "Zrušiť",
-      "hint": "Kliknutím na meno mu dáte riadok pod kurzorom alebo vybraté riadky.",
+      "hint": "Kliknutím na meno mu dáte riadok pod kurzorom alebo vybraté riadky. Tlačidlo Aj pri mene ho pridá k tým, ktorí riadok už spievajú.",
+      "together": "Spoločne",
       "step": {
         "add": "Pridajte, kto spieva",
         "pick": "Dajte kurzor na riadok alebo vyberte viac riadkov",

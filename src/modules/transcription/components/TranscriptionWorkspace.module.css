@@ -69,6 +69,7 @@
 }
 
 .panel {
+	--panel-bg: var(--color-panel-solid);
 	display: flex;
 	flex-direction: column;
 	min-height: 0;
@@ -79,6 +80,7 @@
 }
 
 :global(:root[data-design="spicy-lyrics"]) .panel {
+	--panel-bg: var(--sl-card);
 	border-color: var(--sl-border);
 	background-color: var(--sl-card);
 }
@@ -116,18 +118,18 @@
 }
 
 .singer {
+	position: relative;
 	display: flex;
 	align-items: center;
-	gap: var(--space-3);
+	gap: var(--space-2);
 	padding: var(--space-1) var(--space-3);
 }
 
+/* One line for the name and one for its romanization, cut with "..." rather than wrapped. */
 .singerName {
 	display: flex;
 	flex: 1;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0 var(--space-2);
+	align-items: center;
 	min-width: 0;
 	padding: var(--space-1) 0;
 	border: 0;
@@ -136,8 +138,20 @@
 	color: inherit;
 	font: inherit;
 	text-align: start;
-	overflow-wrap: anywhere;
 	cursor: pointer;
+}
+
+.nameStack {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cut {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .singerName:hover {
@@ -146,6 +160,41 @@
 
 .singerName:focus-visible {
 	outline: 2px solid var(--focus-8);
+}
+
+.keyHint {
+	flex-shrink: 0;
+}
+
+/* What a row can do besides being clicked; it covers the shortcut while it shows. */
+.actions {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	padding-inline: var(--space-3) var(--space-2);
+	background-color: var(--panel-bg);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.singer:hover .actions,
+.voice:hover .actions,
+.singer:focus-within .actions,
+.voice:focus-within .actions {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+@media (hover: none) {
+	.actions {
+		position: static;
+		padding: 0;
+		opacity: 1;
+		pointer-events: auto;
+	}
 }
 
 .steps {
@@ -162,6 +211,7 @@
 }
 
 .voice {
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: var(--space-3);
@@ -170,7 +220,7 @@
 
 .look {
 	flex-shrink: 0;
-	min-width: 5.5em;
+	min-width: 4.5em;
 	color: var(--gray-11);
 }
 
@@ -190,7 +240,19 @@
 .voiceName {
 	flex: 1;
 	min-width: 0;
-	overflow-wrap: anywhere;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Who sings together: the same rows as the singers, headed by what they are. */
+.together {
+	border-top: 1px solid var(--gray-a4);
+}
+
+.togetherTitle {
+	display: block;
+	padding: var(--space-2) var(--space-3) 0;
 }
 
 .addSinger {
