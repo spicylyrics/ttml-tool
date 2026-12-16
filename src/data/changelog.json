@@ -1,5 +1,21 @@
 [
 	{
+		"version": "0.26.1-2",
+		"summary": "Waveform shows both channels",
+		"color": "cyan",
+		"date": "2026-12-16",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Waveform and spectrogram show both channels",
+				"body": "Sound that is only on the right side no longer looks silent in the audio bar or the spectrogram",
+				"highlight": false,
+				"impact": 3
+			}
+		]
+	},
+	{
 		"version": "0.26.1-1",
 		"summary": "Preview and import fixes",
 		"color": "iris",
