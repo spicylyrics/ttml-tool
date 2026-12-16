@@ -1,15 +1,15 @@
 [
 	{
+		"login": "VictorGugug",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/172241852?v=4",
+		"profileUrl": "https://github.com/VictorGugug",
+		"contributions": 28
+	},
+	{
 		"login": "BajekekButLost",
 		"avatarUrl": "https://avatars.githubusercontent.com/u/114338572?v=4",
 		"profileUrl": "https://github.com/BajekekButLost",
 		"contributions": 27
-	},
-	{
-		"login": "VictorGugug",
-		"avatarUrl": "https://avatars.githubusercontent.com/u/172241852?v=4",
-		"profileUrl": "https://github.com/VictorGugug",
-		"contributions": 26
 	},
 	{
 		"login": "remiuku",
@@ -30,6 +30,12 @@
 		"contributions": 6
 	},
 	{
+		"login": "Syasyu48",
+		"avatarUrl": "https://avatars.githubusercontent.com/u/209913479?v=4",
+		"profileUrl": "https://github.com/Syasyu48",
+		"contributions": 6
+	},
+	{
 		"login": "bobjoerules",
 		"avatarUrl": "https://avatars.githubusercontent.com/u/39201587?v=4",
 		"profileUrl": "https://github.com/bobjoerules",
@@ -46,12 +52,6 @@
 		"avatarUrl": "https://avatars.githubusercontent.com/u/145221345?v=4",
 		"profileUrl": "https://github.com/Stormanzanii",
 		"contributions": 4
-	},
-	{
-		"login": "Syasyu48",
-		"avatarUrl": "https://avatars.githubusercontent.com/u/209913479?v=4",
-		"profileUrl": "https://github.com/Syasyu48",
-		"contributions": 2
 	},
 	{
 		"login": "0xEAF",
