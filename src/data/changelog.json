@@ -1,91 +1,63 @@
 [
 	{
-		"version": "0.26.0-3",
-		"summary": "Fonts and section fixes",
-		"color": "cyan",
-		"date": "2026-12-13",
-		"prerelease": true,
+		"version": "0.26.0",
+		"summary": "Appearance, fonts, sections",
+		"color": "blue",
+		"date": "2026-12-16",
 		"entries": [
 			{
 				"type": "feature",
 				"title": "Start a section from Time mode",
 				"body": "Right-click a line and pick **Start section here** without switching back to Edit mode",
-				"highlight": false,
-				"impact": 3
+				"highlight": false
+			},
+			{
+				"type": "change",
+				"title": "Change the whole look in one click",
+				"body": "Appearance opens on looks, accent, background and font, and each font in the list shows in its own typeface",
+				"highlight": true
 			},
 			{
 				"type": "change",
 				"title": "Japanese romanization writes を as o",
 				"body": "Auto-romanized lines now read the particle as it sounds, so you get \"nani o\" instead of \"nani wo\"",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "change",
 				"title": "Only verses are numbered",
 				"body": "New sections are named Chorus, Bridge and so on, while verses keep Verse 1, Verse 2",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "change",
 				"title": "Instrumental is no longer a section type",
 				"body": "An instrumental has no sung lines, so the type picker leaves it out; sections that have it keep it",
-				"highlight": false,
-				"impact": 1
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Large fonts can be imported",
 				"body": "Fonts over about 4 MB, like SF Pro, now import instead of doing nothing, and stay after a restart",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Type a section name right after starting it",
-				"body": "The name box now takes focus when you open it from a right-click or section menu, so Enter saves it",
-				"highlight": false,
-				"impact": 2
-			}
-		]
-	},
-	{
-		"version": "0.26.0-2",
-		"summary": "Steadier follow",
-		"color": "iris",
-		"date": "2026-12-08",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "fix",
-				"title": "Playhead stays steady while following at high zoom",
-				"body": "The playhead, its handle, the ruler and the hover line no longer jump around while the view scrolls with the song",
-				"highlight": false,
-				"impact": 2
-			}
-		]
-	},
-	{
-		"version": "0.26.0-1",
-		"summary": "Appearance rework",
-		"color": "blue",
-		"date": "2026-12-06",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "change",
-				"title": "Change the whole look in one click",
-				"body": "Appearance opens on looks, accent, background and font, and each font in the list shows in its own typeface",
-				"highlight": true,
-				"impact": 4
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Image background without an image stays solid",
 				"body": "Choosing Image before picking a file no longer turns panels see-through over an empty background",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Playhead stays steady while following at high zoom",
+				"body": "The playhead, its handle, the ruler and the hover line no longer jump around while the view scrolls with the song",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Type a section name right after starting it",
+				"body": "The name box now takes focus when you open it from a right-click or section menu, so Enter saves it",
+				"highlight": false
 			}
 		]
 	},
