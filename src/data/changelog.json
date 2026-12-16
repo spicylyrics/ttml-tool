@@ -1,5 +1,56 @@
 [
 	{
+		"version": "0.26.1-1",
+		"summary": "Preview and import fixes",
+		"color": "iris",
+		"date": "2026-12-16",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "change",
+				"title": "End time or duration choice is remembered",
+				"body": "The ribbon's end time field keeps showing Duration after a restart if you switched it there",
+				"highlight": false,
+				"impact": 1
+			},
+			{
+				"type": "fix",
+				"title": "Spicy preview lines no longer overlap",
+				"body": "Opening another song no longer leaves long lines drawn over the lines below them",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Time stretch retimes the whole song",
+				"body": "It now starts on **All lines** unless you selected several, instead of only moving the line you last clicked",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Commas no longer turn into apostrophes",
+				"body": "Some pasted lyrics use a low quote that looks like a comma, and it now becomes a real comma",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Fix warning buttons in Spicy Lyrics preview",
+				"body": "The buttons for untimed lines and timing problems are now clickable",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Inserted words start where their neighbor does",
+				"body": "A word added in Edit mode takes its neighbor's timing instead of 00:00, and the insert button no longer selects the line",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.26.0",
 		"summary": "Appearance, fonts, sections",
 		"color": "blue",
