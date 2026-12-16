@@ -18,6 +18,7 @@ import { segmentationLearnedRulesAtom } from "$/modules/segmentation/states";
 import { ToolMode } from "$/states/main.ts";
 import { newLyricWord } from "$/types/ttml.ts";
 import { splitTypedLinesAtom } from "../../states/edit-mode-tools.ts";
+import { insertedWordTime } from "../../utils/normalize-line-time.ts";
 import { typedLineToWords } from "../../utils/typed-line-words.ts";
 import { getWordConnections } from "../../utils/word-connections.ts";
 import styles from "../index.module.css";
@@ -93,12 +94,12 @@ export function LineWordRow({
 									editLyricLines((state) => {
 										const currentLine = state.lyricLines[lineIndex];
 										if (!currentLine) return;
-										const targetWord = currentLine.words[wi];
-										const newWord = newLyricWord();
-										if (targetWord) {
-											newWord.startTime = targetWord.startTime;
-											newWord.endTime = targetWord.startTime;
-										}
+										const time = insertedWordTime(currentLine.words, wi);
+										const newWord = {
+											...newLyricWord(),
+											startTime: time,
+											endTime: time,
+										};
 										currentLine.words.splice(wi, 0, newWord);
 									});
 								}}
@@ -157,13 +158,15 @@ export function LineWordRow({
 						editLyricLines((state) => {
 							const currentLine = state.lyricLines[lineIndex];
 							if (!currentLine) return;
-							const newWord = newLyricWord();
-							const lastWord = currentLine.words[currentLine.words.length - 1];
-							if (lastWord) {
-								newWord.startTime = lastWord.endTime;
-								newWord.endTime = lastWord.endTime;
-							}
-							currentLine.words.push(newWord);
+							const time = insertedWordTime(
+								currentLine.words,
+								currentLine.words.length,
+							);
+							currentLine.words.push({
+								...newLyricWord(),
+								startTime: time,
+								endTime: time,
+							});
 						});
 					}}
 				>
@@ -194,14 +197,17 @@ export function LineWordRow({
 								const typed = splitTypedLine
 									? typedLineToWords(word, learnedRules)
 									: [word];
-								const lastWord =
-									currentLine.words[currentLine.words.length - 1];
+								const time = insertedWordTime(
+									currentLine.words,
+									currentLine.words.length,
+								);
 								currentLine.words.push(
 									...typed.map((text) => {
 										const newWord = { ...newLyricWord(), word: text };
-										if (lastWord) {
-											newWord.startTime = lastWord.endTime;
-											newWord.endTime = lastWord.endTime;
+										// Spaces between words stay untimed.
+										if (text === "" || text.trim() !== "") {
+											newWord.startTime = time;
+											newWord.endTime = time;
 										}
 										return newWord;
 									}),
