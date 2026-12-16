@@ -4,7 +4,7 @@ export const settingsSearchKeywords: Record<string, string> = {
 	common:
 		"interface language privacy display discord presence compact background vocals sync",
 	editing:
-		"edit mode ribbon advanced controls translation romanization per word line field",
+		"edit mode ribbon advanced controls translation romanization per word line field legacy space labels spaces compact cells",
 	syncing:
 		"sync timing timestamp judgment keybinding trigger offset commit smart last word upcoming highlight threshold color wrap scroll focus spectrogram hover tab position glow manual double click background line touch panel skip separate pass inline sync with main skip while syncing background vocals romanization",
 	preview:
@@ -18,7 +18,7 @@ export const settingsSearchKeywords: Record<string, string> = {
 	keybinding:
 		"keyboard keys shortcut controls new open save undo redo select delete mode sync playback seek volume segment audition",
 	appearance:
-		"theme preset custom accent color background blur glass intensity image gradient font interface scale reset layout titlebar sidebar editor chip spacing padding romanization translation scrollbar dialog shadow selection spicy lyrics design dark lavender geist classic visual effects lighter performance smooth lag linux",
+		"look looks theme preset saved rename custom accent system color swatch hex background blur radius glass intensity image picture wallpaper opacity mask brightness gradient font typeface installed google import weight bold italic interface scale size reset fine-tune fine tune layout titlebar editor chip spacing padding radius border romanization translation scrollbar shadow selection waveform audio bar logo spicy lyrics design dark lavender geist classic visual effects lighter performance smooth lag linux",
 	changelog: "changelog release notes what's new changed fixed history",
 	about: "version update credits license",
 };

@@ -1,78 +1,90 @@
-import { Flex } from "@radix-ui/themes";
+import { ChevronDown20Regular } from "@fluentui/react-icons";
+import { Flex, Text } from "@radix-ui/themes";
+import { Collapsible } from "radix-ui";
+import { type ReactNode, useId, useState } from "react";
 import { LogoColorSection } from "$/modules/logo-color/LogoColorSection";
 import { AppearanceEditorMode } from "$/modules/settings/states/index.ts";
-import { AppearanceEditorModeSection } from "./appearance/AppearanceEditorModeSection";
+import { AccentRow } from "./appearance/AccentRow";
 import { BackgroundSection } from "./appearance/BackgroundSection";
-import { EditorLayoutSection } from "./appearance/EditorLayoutSection";
 import { EffectsSection } from "./appearance/EffectsSection";
+import fineTuneStyles from "./appearance/FineTune.module.css";
+import { FineTuneSection } from "./appearance/FineTuneSection";
 import { FontSection } from "./appearance/FontSection";
-import { GlassSection } from "./appearance/GlassSection";
-import { GlobalDesignSection } from "./appearance/GlobalDesignSection";
 import { InterfaceScaleSection } from "./appearance/InterfaceScaleSection";
-import { LayoutSection } from "./appearance/LayoutSection";
-import { PlaybackVisualsSection } from "./appearance/PlaybackVisualsSection";
-import { PresetsSection } from "./appearance/PresetsSection";
-import { ProjectColorsSection } from "./appearance/ProjectColorsSection";
+import styles from "./appearance/Looks.module.css";
+import { LooksRow } from "./appearance/LooksRow";
 import { createPresetActions } from "./appearance/presetActions";
-import { ResetAdvancedSection } from "./appearance/ResetAdvancedSection";
 import { ResetThemeSection } from "./appearance/ResetThemeSection";
-import { SpicyLyricsDesignSection } from "./appearance/SpicyLyricsDesignSection";
-import { ThemeSection } from "./appearance/ThemeSection";
 import { useAppearanceSettings } from "./appearance/useAppearanceSettings";
-import { WorkspaceSection } from "./appearance/WorkspaceSection";
-import { SettingsCustomBackgroundSettings } from "./customBackground";
+
+const Row = ({ title, children }: { title: string; children: ReactNode }) => {
+	const id = useId();
+	return (
+		<Flex direction="column" gap="2" asChild>
+			<section aria-labelledby={id}>
+				<Text
+					id={id}
+					as="div"
+					size="2"
+					weight="medium"
+					className={styles.rowTitle}
+				>
+					{title}
+				</Text>
+				{children}
+			</section>
+		</Flex>
+	);
+};
+
+/**
+ * People come here to change the whole look, the accent, the background or
+ * the font, so those four are the page. Everything else waits under More.
+ */
 export const SettingsAppearanceTab = () => {
 	const settings = useAppearanceSettings();
 	const state = { ...settings, ...createPresetActions(settings) };
-	const { showBackgroundSettings, setShowBackgroundSettings, editorMode } =
-		state;
-	if (showBackgroundSettings) {
-		return (
-			<SettingsCustomBackgroundSettings
-				onClose={() => setShowBackgroundSettings(false)}
-			/>
-		);
-	}
+	const { t } = state;
+	// Starts open for people who keep Fine-tune open, so it isn't hidden from them.
+	const [moreOpen, setMoreOpen] = useState(
+		state.editorMode === AppearanceEditorMode.Advanced,
+	);
 
 	return (
-		<Flex direction="column" gap="4">
-			<SpicyLyricsDesignSection {...state} />
-			<EffectsSection {...state} />
-			<LogoColorSection />
-			<AppearanceEditorModeSection {...state} />
+		<Flex direction="column" gap="5">
+			<LooksRow {...state} />
+			<AccentRow {...state} />
+			<Row title={t("settings.appearance.background", "Background")}>
+				<BackgroundSection {...state} />
+			</Row>
+			<Row title={t("settings.appearance.font", "Application font")}>
+				<FontSection {...state} />
+			</Row>
 
-			<PresetsSection {...state} />
-
-			<GlassSection {...state} />
-
-			{editorMode === AppearanceEditorMode.Basic ? (
-				<>
-					<ThemeSection {...state} />
-
-					<BackgroundSection {...state} />
-					<InterfaceScaleSection {...state} />
-
-					<FontSection {...state} />
-
-					<ResetThemeSection {...state} />
-				</>
-			) : (
-				<Flex direction="column" gap="4">
-					<ProjectColorsSection {...state} />
-
-					<WorkspaceSection {...state} />
-
-					<EditorLayoutSection {...state} />
-
-					<PlaybackVisualsSection {...state} />
-
-					<GlobalDesignSection {...state} />
-
-					<LayoutSection {...state} />
-
-					<ResetAdvancedSection {...state} />
-				</Flex>
-			)}
+			<Collapsible.Root
+				open={moreOpen}
+				onOpenChange={setMoreOpen}
+				className={styles.more}
+			>
+				<Collapsible.Trigger className={fineTuneStyles.trigger}>
+					<Text size="2" weight="medium" className={styles.rowTitle}>
+						{t("settings.appearance.groups.more", "More")}
+					</Text>
+					<ChevronDown20Regular
+						className={fineTuneStyles.chevron}
+						aria-hidden
+					/>
+				</Collapsible.Trigger>
+				<Collapsible.Content>
+					<Flex direction="column" gap="3" pt="4">
+						<EffectsSection {...state} />
+						<LogoColorSection />
+						<InterfaceScaleSection {...state} />
+						<FineTuneSection {...state} />
+						<ResetThemeSection {...state} />
+					</Flex>
+				</Collapsible.Content>
+			</Collapsible.Root>
 		</Flex>
 	);
 };

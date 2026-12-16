@@ -19,8 +19,21 @@
 		320px,
 		calc(var(--radix-popover-content-available-height, 50vh) - 16px)
 	);
+}
+
+.scroll {
+	flex: 1 1 auto;
+	min-height: 0;
 	overflow-y: auto;
 	overscroll-behavior: contain;
+}
+
+/* Pinned under the matches, so a long list never pushes them out of view. */
+.actions {
+	flex: none;
+	margin-top: var(--space-1);
+	padding-top: var(--space-1);
+	border-top: 1px solid var(--gray-a5);
 }
 
 .group {
@@ -29,6 +42,13 @@
 
 .row:first-child .group {
 	padding-top: var(--space-1);
+}
+
+/* A typed-in row sits apart from the matches above it. */
+.row[data-separated] {
+	margin-top: var(--space-1);
+	padding-top: var(--space-1);
+	border-top: 1px solid var(--gray-a5);
 }
 
 /* Arrow keys move the highlight here, so it changes color only: no motion, no layout shift. */

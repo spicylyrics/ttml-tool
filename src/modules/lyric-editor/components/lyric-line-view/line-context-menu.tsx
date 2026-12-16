@@ -14,7 +14,10 @@ import { TimeModeWordMenuItems } from "$/modules/time-mode-editing/TimeModeWordM
 import { ToolMode } from "$/states/main.ts";
 import { LineTimingMenuItems } from "../line-timing-menu.tsx";
 import { LineRoleMenuRow, LyricLineMenu } from "../lyric-line-menu.tsx";
-import { StartSectionHereItem } from "../SectionActions.tsx";
+import {
+	focusSectionNameOnClose,
+	StartSectionHereItem,
+} from "../SectionActions.tsx";
 import type { LyricLineViewState } from "./use-line-view";
 
 // Section tools live on the section's divider, not here. The only one left is
@@ -24,19 +27,15 @@ export function LineContextMenu({
 	toolMode,
 }: Pick<LyricLineViewState, "lineIndex" | "toolMode">) {
 	return (
-		<ContextMenu.Content>
+		<ContextMenu.Content onCloseAutoFocus={focusSectionNameOnClose}>
 			{toolMode === ToolMode.Sync && (
 				<TimeModeWordMenuItems lineIndex={lineIndex} />
 			)}
 			<LineTimingMenuItems />
 			<ContextMenu.Separator />
-			{toolMode === ToolMode.Edit && (
-				<>
-					<StartSectionHereItem lineIndex={lineIndex} />
-					<ContextMenu.Separator />
-					<LyricLineMenu lineIndex={lineIndex} />
-				</>
-			)}
+			<StartSectionHereItem lineIndex={lineIndex} />
+			<ContextMenu.Separator />
+			{toolMode === ToolMode.Edit && <LyricLineMenu lineIndex={lineIndex} />}
 			{toolMode === ToolMode.Sync && <LineRoleMenuRow lineIndex={lineIndex} />}
 		</ContextMenu.Content>
 	);

@@ -1,9 +1,10 @@
-import { type ExtractAtomValue, useAtomValue } from "jotai";
-import { memo } from "react";
+import { type ExtractAtomValue, useAtomValue, useStore } from "jotai";
+import { memo, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { editingTimeFieldAtom } from "$/states/main.ts";
 import { msToTimestamp } from "$/utils/timestamp.ts";
 import {
+	spectrogramAppliedScrollAtom,
 	spectrogramHoverFrequencyAtom,
 	spectrogramHoverPxAtom,
 	spectrogramHoverTimeMsAtom,
@@ -84,15 +85,37 @@ export const HoverCursor = memo(
 		isHovering,
 		isInvalidEndTime,
 	}: Pick<HoverIndicatorProps, "isHovering" | "isInvalidEndTime">) => {
-		const hoverPx = useAtomValue(spectrogramHoverPxAtom);
-		const scrollLeft = useAtomValue(spectrogramScrollLeftAtom);
+		const store = useStore();
+		const ref = useRef<HTMLDivElement>(null);
+
+		// Written straight to the element: the content scrolls ahead of React
+		// while the song plays, and a line placed from a rendered scroll would
+		// trail the pointer and jump.
+		useLayoutEffect(() => {
+			const place = () => {
+				const el = ref.current;
+				if (!el) return;
+				const scroll =
+					store.get(spectrogramAppliedScrollAtom)?.x ??
+					store.get(spectrogramScrollLeftAtom);
+				el.style.left = `${scroll + store.get(spectrogramHoverPxAtom)}px`;
+			};
+			place();
+			const unsubs = [
+				store.sub(spectrogramHoverPxAtom, place),
+				store.sub(spectrogramAppliedScrollAtom, place),
+				store.sub(spectrogramScrollLeftAtom, place),
+			];
+			return () => {
+				for (const unsub of unsubs) unsub();
+			};
+		}, [store]);
+
 		return (
 			<div
+				ref={ref}
 				className={styles.hoverCursorContainer}
-				style={{
-					left: `${scrollLeft + hoverPx}px`,
-					opacity: isHovering ? 1 : 0,
-				}}
+				style={{ opacity: isHovering ? 1 : 0 }}
 			>
 				<div
 					className={styles.hoverCursorLine}

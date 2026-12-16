@@ -44,6 +44,7 @@ import {
 	removeSectionMetadata,
 } from "../../utils/section-system.ts";
 import { lastLineDragEndAtom } from "../lyric-line-view-states.ts";
+import { focusSectionNameOnClose } from "../SectionActions.tsx";
 import styles from "./section-divider.module.css";
 
 const displayLabel = (label: string) => label.replace(/^\[|\]$/g, "");
@@ -256,7 +257,10 @@ function UnsectionedRow({ lineIndex }: { lineIndex: number }) {
 										<MoreHorizontal16Regular />
 									</IconButton>
 								</DropdownMenu.Trigger>
-								<DropdownMenu.Content align="start">
+								<DropdownMenu.Content
+									align="start"
+									onCloseAutoFocus={focusSectionNameOnClose}
+								>
 									<DropdownMenu.Item
 										disabled={!hasPrevious}
 										onSelect={mergePrevious}
@@ -273,7 +277,7 @@ function UnsectionedRow({ lineIndex }: { lineIndex: number }) {
 					<span className={styles.rule} aria-hidden />
 				</div>
 			</ContextMenu.Trigger>
-			<ContextMenu.Content>
+			<ContextMenu.Content onCloseAutoFocus={focusSectionNameOnClose}>
 				<ContextMenu.Item disabled={!hasPrevious} onSelect={mergePrevious}>
 					{mergeLabel}
 				</ContextMenu.Item>
@@ -459,7 +463,10 @@ function SectionMenu({ actions }: { actions: SectionActions }) {
 					<MoreHorizontal16Regular />
 				</IconButton>
 			</DropdownMenu.Trigger>
-			<DropdownMenu.Content align="start">
+			<DropdownMenu.Content
+				align="start"
+				onCloseAutoFocus={focusSectionNameOnClose}
+			>
 				<DropdownMenu.Item onSelect={actions.rename}>
 					{t("sectionEditing.rename", "Rename")}
 				</DropdownMenu.Item>
@@ -488,7 +495,7 @@ function SectionContextMenu({
 }) {
 	const { t } = useTranslation();
 	return (
-		<ContextMenu.Content>
+		<ContextMenu.Content onCloseAutoFocus={focusSectionNameOnClose}>
 			<ContextMenu.Item onSelect={actions.rename}>
 				{t("sectionEditing.rename", "Rename")}
 			</ContextMenu.Item>
@@ -584,6 +591,7 @@ function SectionLabelEditor({
 				className={styles.labelInput}
 				aria-label={t("sectionEditing.label", "Section name")}
 				value={text}
+				data-section-name
 				autoFocus
 				onFocus={(event) => event.currentTarget.select()}
 				onChange={(event) => setText(event.target.value)}

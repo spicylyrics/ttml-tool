@@ -45,9 +45,24 @@ export const generateReleaseNotes = (releases, version) => {
 	return release?.entries.length ? sections(release, "\n\n") : null;
 };
 
+const BETA_INTRO =
+	"Betas get new features a few days before everyone else. They can have rough edges, so report what breaks and it gets fixed before the stable release";
+
+// Repeated in every beta post on purpose, for people who join mid-cycle.
+// `stable` is the version a beta tester should be on before opting in.
+const betaHowToTry = (stable) =>
+	[
+		"## How to try it",
+		`- **Desktop app.** Update to ${stable ?? "the latest stable version"}, then turn on **Beta updates** in **Preferences** › **About** and the beta installs like a normal update`,
+		"- **Website.** Open <https://beta.tool.spicylyrics.org> and press **Bring my data from stable** to copy your projects and settings over. Your stable site isn't touched",
+		"- **Found a problem?** Use **Help** › **Report a problem** in the beta, or post in the forum. It fills in your version for you",
+		"- **Going back.** Turn **Beta updates** off and you'll move to the next stable version once it's out. On the website, export a song as TTML to bring it back to the stable site",
+	].join("\n");
+
 /**
  * The Discord announcement: no blank lines around headings, links in <>.
- * Betas are titled "v0.23.0 Beta 2" and ping nobody.
+ * Betas are titled "v0.23.0 Beta 2", open with a line about what a beta is,
+ * end with how to try one, and ping nobody.
  */
 export const generateDiscordPost = (releases, version) => {
 	const data = parse(releases);
@@ -59,12 +74,18 @@ export const generateDiscordPost = (releases, version) => {
 		? `${REPOSITORY}/compare/v${previous}...v${version}`
 		: `${REPOSITORY}/commits/v${version}`;
 	const { base, beta } = parseReleaseVersion(version);
+	const isBeta = beta !== null;
+	const stable = data
+		.slice(index + 1)
+		.find((item) => !item.prerelease)?.version;
 	return [
-		`# 📝 TTML Tool v${beta === null ? version : `${base} Beta ${beta}`}`,
+		`# 📝 TTML Tool v${isBeta ? `${base} Beta ${beta}` : version}`,
+		...(isBeta ? [BETA_INTRO] : []),
 		sections(release, "\n"),
+		...(isBeta ? [betaHowToTry(stable)] : []),
 		"",
 		`**Full Changelog**: <${changelogLink}>`,
-		...(beta === null ? ["-# ||@TTML Tool Announcements||"] : []),
+		...(isBeta ? [] : ["-# ||@TTML Tool Announcements||"]),
 	].join("\n");
 };
 

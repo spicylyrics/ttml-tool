@@ -33,6 +33,15 @@ export const spectrogramHeightAtom = atomWithStorage(
 	256,
 );
 export const spectrogramScrollLeftAtom = atom(0);
+/**
+ * The scroll the spectrogram's content was last positioned with, and the zoom
+ * it was laid out at. The playhead handle reads this so it always agrees with
+ * the content instead of working its own scroll out.
+ */
+export const spectrogramAppliedScrollAtom = atom<{
+	zoom: number;
+	x: number;
+} | null>(null);
 export const pendingTimelineStartTimeAtom = atom<number | null>(null);
 export const spectrogramContainerWidthAtom = atom(0);
 export const spectrogramFftSizeAtom = atomWithStorage<number>(

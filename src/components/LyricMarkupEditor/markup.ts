@@ -316,7 +316,7 @@ function markDuetSections(lines: MarkupLine[]) {
 export const normalizeHeaderCategory = (header: string): LyricSectionCategory =>
 	normalizeSectionHeader(header)?.category ?? "other";
 
-/** Text of a header with its category changed, keeping number and vocalist. */
+/** Text of a header with its category changed, keeping vocalist and a verse's number. */
 export function headerWithCategory(
 	header: string,
 	category: LyricSectionCategory,
@@ -326,7 +326,8 @@ export function headerWithCategory(
 		.split("-")
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
 		.join("-");
-	const ordinal = normalized?.ordinal ? ` ${normalized.ordinal}` : "";
+	const ordinal =
+		category === "verse" && normalized?.ordinal ? ` ${normalized.ordinal}` : "";
 	const vocalist = normalized?.vocalist ? `: ${normalized.vocalist}` : "";
 	return `[${name}${ordinal}${vocalist}]`;
 }

@@ -27,7 +27,6 @@ import { AutoSegmentDialog } from "$/modules/segmentation/components/AutoSegment
 import { LearnedSplitsDialog } from "$/modules/segmentation/components/LearnedSplits.tsx";
 import { SuggestedSplitsDialog } from "$/modules/segmentation/components/SuggestedSplits.tsx";
 import { SplitWordDialog } from "$/modules/segmentation/components/split-word.tsx";
-import { FontSelectionDialog } from "$/modules/settings/modals/FontSelectionDialog.tsx";
 import { SettingsDialog } from "$/modules/settings/modals/index.tsx";
 import { SongwriterFinderDialog } from "$/modules/songwriters/modals/SongwriterFinderDialog.tsx";
 import { TTMLChecklistDialog } from "$/modules/ttml-checklist/TTMLChecklistDialog.tsx";
@@ -61,7 +60,6 @@ export const Dialogs = () => {
 			<TimeStretchDialog />
 
 			<SongwriterFinderDialog />
-			<FontSelectionDialog />
 			<UrbanDictionaryDialog />
 			<SuggestedSplitsDialog />
 			<CommandPalette />

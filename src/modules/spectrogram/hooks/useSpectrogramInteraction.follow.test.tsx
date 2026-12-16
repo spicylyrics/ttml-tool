@@ -86,6 +86,29 @@ describe("Ctrl+wheel zoom while following continuously", () => {
 		expect(store.get(spectrogramZoomAtom)).toBeCloseTo(460, 0);
 	});
 
+	it("writes the zoom before the scroll on every animation frame", () => {
+		let writes: string[] = [];
+		store.sub(spectrogramZoomAtom, () => writes.push("zoom"));
+		store.sub(spectrogramScrollLeftAtom, () => writes.push("scroll"));
+		act(() => {
+			container.dispatchEvent(
+				new WheelEvent("wheel", { ctrlKey: true, deltaY: -100 }),
+			);
+		});
+		const frames: string[][] = [];
+		for (let frame = 1; frame <= 10; frame++) {
+			act(() => store.set(currentTimeAtom, 20000 + frame * 16));
+			writes = [];
+			act(() => vi.advanceTimersByTime(16));
+			frames.push(writes);
+		}
+		// The spectrogram follows the scroll atom only while the zoom atom still
+		// matches what is rendered, so a scroll write must never lead its zoom.
+		const zooming = frames.filter((w) => w.includes("zoom"));
+		expect(zooming.length).toBeGreaterThan(5);
+		expect(zooming.every((w) => w[0] === "zoom")).toBe(true);
+	});
+
 	it("preserves scroll when the same audio is reopened and cancels a pending zoom", () => {
 		act(() => {
 			store.set(audioPlayingAtom, false);

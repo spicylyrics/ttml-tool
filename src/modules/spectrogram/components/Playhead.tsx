@@ -2,6 +2,8 @@ import { useStore } from "jotai";
 import { type FC, memo, useLayoutEffect, useRef } from "react";
 import { currentTimeAtom } from "$/modules/audio/states/index.ts";
 import { useScrubbing } from "$/modules/spectrogram/hooks/useScrubbing.ts";
+import { spectrogramAppliedScrollAtom } from "$/modules/spectrogram/states";
+import { appliedScrollLeft } from "../hooks/useScrollTransform";
 import styles from "./AudioSpectrogram.module.css";
 
 /** Where the playhead's left edge sits, in pixels from the song start. */
@@ -52,7 +54,11 @@ export const ScrubHandle: FC<{
 		const place = () => {
 			const el = ref.current;
 			if (!el) return;
-			const x = playheadOffset(store.get(currentTimeAtom), zoom) - scrollLeft;
+			// The scroll the content was positioned with, so the handle and the
+			// line cannot disagree. Before the content has one for this zoom, the
+			// rendered scroll stands in.
+			const scroll = appliedScrollLeft(store, zoom, scrollLeft);
+			const x = playheadOffset(store.get(currentTimeAtom), zoom) - scroll;
 			const visible = x >= 0 && x <= containerWidth;
 			if (visible !== shown) {
 				el.style.display = visible ? "block" : "none";
@@ -62,7 +68,12 @@ export const ScrubHandle: FC<{
 			if (visible) el.style.transform = `translateX(${x}px) translateX(-45%)`;
 		};
 		place();
-		return store.sub(currentTimeAtom, place);
+		const unsubTime = store.sub(currentTimeAtom, place);
+		const unsubScroll = store.sub(spectrogramAppliedScrollAtom, place);
+		return () => {
+			unsubTime();
+			unsubScroll();
+		};
 	}, [store, zoom, scrollLeft, containerWidth]);
 
 	return (

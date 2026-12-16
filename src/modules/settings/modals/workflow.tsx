@@ -15,6 +15,7 @@ import {
 	Options24Regular,
 	PanelRight24Regular,
 	Rename24Regular,
+	Spacebar24Regular,
 	TapSingle24Regular,
 	TextDescription24Regular,
 	TextEditStyle24Regular,
@@ -45,6 +46,7 @@ import {
 	enableManualTimestampEditAtom,
 	highlightActiveWordAtom,
 	highlightErrorsAtom,
+	legacySpaceLabelsAtom,
 	showLineRomanizationAtom,
 	showLineTranslationAtom,
 	showTimestampsAtom,
@@ -111,6 +113,14 @@ const editModeToggles: readonly ToggleRow[] = [
 		"Show a romanization field on each word.",
 		<TextEditStyle24Regular key="icon" />,
 		showWordRomanizationInputAtom,
+	],
+	[
+		"settings.appearance.advanced.legacySpaceLabels",
+		"Legacy space labels",
+		"settings.appearance.advanced.legacySpaceLabelsDesc",
+		"Show “Space ×N” instead of compact empty space cells.",
+		<Spacebar24Regular key="icon" />,
+		legacySpaceLabelsAtom,
 	],
 	// Behavior after the fields: what typing does, and where a project reopens.
 	[

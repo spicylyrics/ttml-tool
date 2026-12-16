@@ -228,6 +228,11 @@ export const SettingsDialog = memo(() => {
 				className={styles.dialogContent}
 				aria-describedby={undefined}
 				onEscapeKeyDown={(event) => {
+					// A field that uses Escape to cancel its own edit keeps it.
+					if (document.activeElement?.closest("[data-captures-escape]")) {
+						event.preventDefault();
+						return;
+					}
 					// The first Escape in a filled search box clears it; the next closes.
 					if (query && document.activeElement === searchRef.current) {
 						event.preventDefault();

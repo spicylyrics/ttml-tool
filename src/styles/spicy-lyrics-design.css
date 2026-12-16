@@ -13,7 +13,10 @@
  *   overrides without touching variables the user can override.
  */
 
-:root[data-design="spicy-lyrics"] {
+/* The look tiles in Appearance preview this palette in either look, so the
+   tokens are also declared on them. */
+:root[data-design="spicy-lyrics"],
+[data-look-preview="spicy-lyrics"] {
 	color-scheme: dark;
 
 	/* Canvas and elevation. On a dark ground depth comes from lightness steps. */

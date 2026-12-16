@@ -4,6 +4,7 @@ import { act, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { currentTimeAtom } from "$/modules/audio/states";
+import { spectrogramAppliedScrollAtom } from "$/modules/spectrogram/states";
 import { PlayheadCursor, ScrubHandle } from "./Playhead";
 
 vi.mock("$/modules/audio/audio-engine", () => ({
@@ -76,5 +77,16 @@ describe("Playhead", () => {
 		expect(handle().style.transform).toBe("translateX(100px) translateX(-45%)");
 		act(() => store.set(currentTimeAtom, 9000));
 		expect(handle().style.display).toBe("none");
+	});
+
+	it("uses the scroll the content was positioned with, not its own", () => {
+		store.set(currentTimeAtom, 3000);
+		render(0);
+		expect(handle().style.transform).toBe("translateX(300px) translateX(-45%)");
+		act(() => store.set(spectrogramAppliedScrollAtom, { zoom: 100, x: 120 }));
+		expect(handle().style.transform).toBe("translateX(180px) translateX(-45%)");
+		// A scroll laid out for another zoom says nothing about this one.
+		act(() => store.set(spectrogramAppliedScrollAtom, { zoom: 250, x: 999 }));
+		expect(handle().style.transform).toBe("translateX(300px) translateX(-45%)");
 	});
 });

@@ -121,6 +121,90 @@ describe("SearchSelect", () => {
 		expect(input.getAttribute("aria-expanded")).toBe("false");
 	});
 
+	it("offers a typed value, runs actions and shows a label for an unlisted value", () => {
+		const onValueChange = vi.fn();
+		const onImport = vi.fn();
+		const container = document.createElement("div");
+		document.body.append(container);
+		const root = createRoot(container);
+		act(() =>
+			root.render(
+				<Theme>
+					<SearchSelect
+						value="custom-value"
+						valueLabel="Custom value"
+						options={OPTIONS}
+						onValueChange={onValueChange}
+						customOption={(query) => ({
+							value: `typed:${query}`,
+							label: `Use "${query}"`,
+						})}
+						actions={[{ id: "import", label: "Import...", onSelect: onImport }]}
+						label="Action"
+						placeholder="Choose an action..."
+						searchPlaceholder="Search actions"
+						emptyText="No actions match"
+					/>
+				</Theme>,
+			),
+		);
+		cleanup = () => {
+			act(() => root.unmount());
+			container.remove();
+		};
+		const input = container.querySelector<HTMLInputElement>(
+			'input[role="combobox"]',
+		);
+		if (!input) throw new Error("field missing");
+		expect(input.value).toBe("Custom value");
+
+		const options = () =>
+			[...document.querySelectorAll('[role="option"]')].map(
+				(option) => option.textContent,
+			);
+		type(input, "zzz");
+		expect(options()).toEqual(['Use "zzz"', "Import..."]);
+		// Actions sit outside the scrolling matches, so a long list never hides them.
+		expect(document.querySelector("[data-search-actions]")?.textContent).toBe(
+			"Import...",
+		);
+		// Enter takes the first row, here the typed value.
+		press(input, "Enter");
+		expect(onValueChange).toHaveBeenCalledWith("typed:zzz");
+
+		// An exact label match offers no typed row; Enter picks the real option.
+		type(input, "Edición");
+		expect(options()).toEqual(["Edición", "Import..."]);
+		press(input, "Enter");
+		expect(onValueChange).toHaveBeenLastCalledWith("edicion");
+
+		type(input, "zzz");
+		press(input, "ArrowDown");
+		press(input, "Enter");
+		expect(onImport).toHaveBeenCalledOnce();
+	});
+
+	it("scrolls the list on key presses, not when the pointer moves over a row", () => {
+		const scroll = vi.fn();
+		Element.prototype.scrollIntoView = scroll;
+		const container = mount(vi.fn());
+		const input = container.querySelector<HTMLInputElement>(
+			'input[role="combobox"]',
+		);
+		if (!input) throw new Error("field missing");
+		press(input, "ArrowDown");
+		press(input, "ArrowDown");
+		const afterKeys = scroll.mock.calls.length;
+		expect(afterKeys).toBeGreaterThan(0);
+		const row = document.querySelectorAll('[role="option"]')[3];
+		act(() => {
+			row.dispatchEvent(new Event("pointermove", { bubbles: true }));
+		});
+		expect(row.getAttribute("aria-selected")).toBe("true");
+		expect(scroll.mock.calls.length).toBe(afterKeys);
+		Element.prototype.scrollIntoView = () => {};
+	});
+
 	it("opens with the arrow keys and closes with Esc", () => {
 		const container = mount(vi.fn());
 		const input = container.querySelector<HTMLInputElement>(

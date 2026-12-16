@@ -5,8 +5,9 @@ import {
 	TextT24Regular,
 	Window24Regular,
 } from "@fluentui/react-icons";
-import { Box, Card, Flex, Heading, Text } from "@radix-ui/themes";
+import { Box, Card, Flex, Text } from "@radix-ui/themes";
 import { Reorder } from "framer-motion";
+import styles from "./FineTune.module.css";
 import type { AppearanceSectionState } from "./sectionState";
 export const LayoutSection = ({
 	layoutOrder,
@@ -14,15 +15,15 @@ export const LayoutSection = ({
 	t,
 }: Pick<AppearanceSectionState, "layoutOrder" | "setLayoutOrder" | "t">) => (
 	<Flex direction="column" gap="3">
-		<Heading size="4">
-			<ArrowSortDownLines24Regular />{" "}
-			{t("settings.appearance.layout.title", "Application layout")}
-		</Heading>
-		<Card>
-			<Flex direction="column" gap="4">
+		<Flex direction="column" gap="3">
+			<Flex direction="column" gap="3">
 				<Flex direction="column" gap="1">
-					<Text weight="bold">
-						{t("settings.appearance.layout.order", "Element order")}
+					<Text size="2" weight="medium" className={styles.groupTitle}>
+						<ArrowSortDownLines24Regular
+							aria-hidden
+							style={{ verticalAlign: "middle", marginInlineEnd: 6 }}
+						/>
+						{t("settings.appearance.layout.title", "Application layout")}
 					</Text>
 					<Text size="1" color="gray">
 						{t(
@@ -97,6 +98,6 @@ export const LayoutSection = ({
 					))}
 				</Reorder.Group>
 			</Flex>
-		</Card>
+		</Flex>
 	</Flex>
 );

@@ -14,27 +14,6 @@ vi.mock("idb", () => ({
 	})),
 }));
 
-// These tests exercise storage atoms; importing the entire icon/UI bundles adds no coverage.
-vi.mock("@fluentui/react-icons", () => ({
-	ArrowHookUpLeft24Regular: () => null,
-	Blur24Regular: () => null,
-	Dismiss24Regular: () => null,
-	Eye24Regular: () => null,
-	Image24Regular: () => null,
-	Layer24Regular: () => null,
-	WeatherSunny24Regular: () => null,
-}));
-vi.mock("@radix-ui/themes", () => ({
-	Box: () => null,
-	Button: () => null,
-	Card: () => null,
-	Flex: () => null,
-	Heading: () => null,
-	IconButton: () => null,
-	Slider: () => null,
-	Text: () => null,
-}));
-
 beforeEach(() => {
 	vi.resetModules();
 	records.clear();
