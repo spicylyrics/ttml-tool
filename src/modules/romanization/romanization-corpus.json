@@ -162,6 +162,36 @@
 			"expected": ["Ga", "chi ", "ga", "ja"]
 		},
 		{
+			"id": "ko-whole-line-latin-after",
+			"lang": "ko",
+			"syllables": ["같이? hello"],
+			"expected": ["Gachi? hello"]
+		},
+		{
+			"id": "ko-whole-line-latin-before",
+			"lang": "ko",
+			"syllables": ["hello? 같이"],
+			"expected": ["hello? Gachi"]
+		},
+		{
+			"id": "ko-apostrophe-word-first",
+			"lang": "ko",
+			"syllables": ["'cause ", "너"],
+			"expected": ["'cause ", "neo"]
+		},
+		{
+			"id": "ko-whole-line-apostrophe-after",
+			"lang": "ko",
+			"syllables": ["같이? 'cause"],
+			"expected": ["Gachi? 'cause"]
+		},
+		{
+			"id": "ko-unromanized-script-untouched",
+			"lang": "ko",
+			"syllables": ["같이? ", "բարև"],
+			"expected": ["Gachi? ", "բարև"]
+		},
+		{
 			"id": "ko-joha",
 			"lang": "ko",
 			"syllables": ["좋", "아 ", "좋", "다"],
@@ -421,6 +451,24 @@
 			"lang": "ja",
 			"syllables": ["Don't ", "stop ", "止", "ま", "ら", "な", "い"],
 			"expected": ["Don't ", "stop ", "to", "ma", "ra", "na", "i"]
+		},
+		{
+			"id": "ja-respelled-word",
+			"lang": "ja",
+			"syllables": ["残", "機", "は", "疾", "う", "に", "な", "い"],
+			"expected": ["Zan", "ki ", "wa ", "to", "u", "ni ", "na", "i"]
+		},
+		{
+			"id": "ja-variant-kanji",
+			"lang": "ja",
+			"syllables": ["き", "っ", "と", "樂", "し", "い", "の"],
+			"expected": ["Ki", "t", "to ", "tano", "shi", "i ", "no"]
+		},
+		{
+			"id": "ja-lone-kanji",
+			"lang": "ja",
+			"syllables": ["鬱", "と", "か", "躁", "と", "か"],
+			"expected": ["Utsu ", "to", "ka ", "sou ", "to", "ka"]
 		}
 	]
 }

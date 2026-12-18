@@ -107,27 +107,110 @@ const known = (value: string | undefined) =>
 /** The particles that aren't said as written. */
 const PARTICLES: Record<string, string> = { は: "ワ", へ: "エ", を: "ヲ" };
 
+/**
+ * Older and variant forms of kanji (樂, 會, 噓) the dictionary only knows in
+ * their standard form. One character for one, so the line keeps its length.
+ */
+// biome-ignore format: a table reads better in rows
+const VARIANT_KANJI: Record<string, string> = {
+	樂: "楽", 會: "会", 氣: "気", 噓: "嘘", 國: "国", 學: "学", 戀: "恋", 櫻: "桜",
+	來: "来", 體: "体", 聲: "声", 實: "実", 變: "変", 廣: "広", 歸: "帰", 處: "処",
+	盡: "尽", 單: "単", 傳: "伝", 當: "当", 對: "対", 黑: "黒", 齒: "歯", 爲: "為",
+	繪: "絵", 澤: "沢", 鐵: "鉄", 驛: "駅", 觸: "触", 點: "点", 晝: "昼", 壽: "寿",
+};
+
+/**
+ * Words the dictionary doesn't have, spelled in kana so it reads them, and the
+ * words around them, right: 疾うに alone reads as 疾 (unread) + うに (sea
+ * urchin). Verbs are listed by their stem, so every form is covered.
+ */
+const RESPELLED: Record<string, string> = {
+	疾う: "とう",
+	揺蕩: "たゆた",
+	此の: "この",
+	其の: "その",
+	嘘憑き: "うそつき",
+	踠: "もが",
+	嗤: "わら",
+};
+const RESPELLED_KEYS = Object.keys(RESPELLED).sort(
+	(a, b) => b.length - a.length,
+);
+
+/**
+ * Readings for a kanji the dictionary leaves unread on its own (鬱, 隕), used
+ * only when it does: in a word it knows, a kanji keeps that word's reading.
+ */
+// biome-ignore format: a table reads better in rows
+const LONE_KANJI: Record<string, string> = {
+	鬱: "ウツ", 躁: "ソウ", 隕: "イン", 頸: "ケイ", 哀: "アイ", 儘: "ママ", 迷: "メイ",
+	遊: "ユウ", 違: "チガ", 圧: "アツ", 凡: "ボン", 疾: "シツ", 搏: "ハク", 蕩: "トウ",
+	剥: "ハ", 椰: "ヤ",
+};
+
+/**
+ * The line as the dictionary is given it, and for each offset in it that falls
+ * between two characters of the line, that offset in the line. Inside a
+ * respelled word there is none.
+ */
+function respell(text: string) {
+	let spelled = "";
+	const toText = new Map<number, number>();
+	let index = 0;
+	while (index < text.length) {
+		toText.set(spelled.length, index);
+		const word = RESPELLED_KEYS.find((key) => text.startsWith(key, index));
+		if (word) {
+			spelled += RESPELLED[word];
+			index += word.length;
+		} else {
+			spelled += VARIANT_KANJI[text[index]] ?? text[index];
+			index++;
+		}
+	}
+	toText.set(spelled.length, text.length);
+	return { spelled, toText };
+}
+
+/** A token's reading in katakana, with particles as said. */
+function readingOf(token: IpadicFeatures): string {
+	const surface = token.surface_form;
+	if (token.pos === "助詞" && PARTICLES[surface]) return PARTICLES[surface];
+	if (!hasJapanese(surface)) return surface;
+	const reading = known(token.reading);
+	if (reading) return toKatakana(reading);
+	const chars = Array.from(surface);
+	return chars.every((char) => isKanaChar(char) || LONE_KANJI[char])
+		? chars.map((char) => LONE_KANJI[char] ?? toKatakana(char)).join("")
+		: surface;
+}
+
 function tokenize(tk: Tokenizer<IpadicFeatures>, text: string): Token[] {
-	const tokens: Token[] = tk.tokenize(text).map((token) => {
-		const surface = token.surface_form;
-		const reading = known(token.reading);
-		return {
-			surface,
-			reading:
-				token.pos === "助詞" && PARTICLES[surface]
-					? PARTICLES[surface]
-					: !hasJapanese(surface)
-						? surface
-						: reading
-							? toKatakana(reading)
-							: Array.from(surface).every(isKanaChar)
-								? toKatakana(surface)
-								: surface,
+	const { spelled, toText } = respell(text);
+	// Back onto the line as written. A token that ends inside a respelled word
+	// takes the next one in, so every token is a piece of the line.
+	const tokens: Token[] = [];
+	let offset = 0;
+	let position = 0;
+	let pending: Omit<Token, "surface" | "position"> | undefined;
+	for (const token of tk.tokenize(spelled)) {
+		pending ??= {
+			reading: "",
 			pos: token.pos,
 			posDetail: token.pos_detail_1,
-			position: token.word_position - 1,
 		};
-	});
+		pending.reading += readingOf(token);
+		offset += token.surface_form.length;
+		const end = toText.get(offset);
+		if (end === undefined) continue;
+		tokens.push({
+			...pending,
+			surface: text.slice(position, end),
+			position,
+		});
+		pending = undefined;
+		position = end;
+	}
 	// A lone っ the dictionary reads as a verb ending is slang made from the
 	// word before (クラ|っ|ちゃっ|た): it joins that word, which then inflects.
 	for (let index = 1; index < tokens.length; index++) {
