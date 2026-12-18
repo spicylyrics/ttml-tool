@@ -52,7 +52,8 @@
     "empty": {
       "open": "Otevřít soubor s textem písně",
       "start": "Spustit průvodce",
-      "import": "Importovat text písně"
+      "import": "Importovat text písně",
+      "write": "Nejdřív napsat text"
     },
     "welcome": {
       "open": "Otevřít soubor s textem písně",
@@ -1069,13 +1070,23 @@
     "textLabel": "Přepis",
     "placeholder": "Pište text tak, jak ho slyšíte, jeden verš na řádek. Záhlaví sekcí jako [Verse 1] dejte na samostatný řádek.",
     "pull": "Načíst z textu písně",
+    "pullHint": "Naplní tento text řádky z karty Úpravy a nahradí, co tu je. Zpět to vrátí.",
+    "pullDisabled": "Na kartě Úpravy zatím nejsou žádné řádky.",
+    "copyHint": "Zkopíruje celý text tak, jak je napsán, i s hlavičkami sekcí a značkami <i> a <b>. Problémy kopírování nikdy nebrání.",
+    "copyDisabled": "Zatím není co kopírovat.",
     "copied": "Zkopírováno do schránky.",
     "copyFailed": "Text se nepodařilo zkopírovat.",
     "saveFailed": "Text se nepodařilo uložit. Před zavřením si ho zkopírujte.",
     "savedFor": "Uloženo pro {song}",
-    "savedDraft": "Není načten žádný zvuk. Tento text se přesune k další skladbě, kterou otevřete.",
+    "savedDraft": "Zatím není načten žádný zvuk. Text se uloží jako koncept a přejde k další skladbě, kterou otevřete.",
+    "openAudio": "Otevřít zvuk",
+    "about": "Sem napište text písně jako prostý text. Ukládá se v tomto zařízení, jeden text pro každou skladbu.",
     "problems": "Problémy",
     "noProblems": "Žádné problémy.",
+    "problemsNote": "Kontrola podle pravidel textů na Genius. Jsou to jen návrhy.",
+    "ignore": "Ignorovat",
+    "ignoreHint": "Skryje tento problém pro tuto skladbu. Zobrazit ignorované ho vrátí.",
+    "showIgnored": "Zobrazit ignorované ({count})",
     "lineNumber": "Řádek {line}",
     "fix": "Opravit",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius v jedné sekci rozliší nejvýš čtyři hlasy, proto byla jména vynechána.",
       "cancel": "Zrušit",
       "hint": "Kliknutím na jméno mu dáte řádek pod kurzorem nebo vybrané řádky. Tlačítko Také u jména ho přidá jako dalšího zpěváka ke stejným řádkům.",
+      "solo": "Jen pro písně s více než jedním zpěvákem. Sólová píseň to nepotřebuje.",
       "step": {
         "add": "Přidejte, kdo zpívá",
         "pick": "Dejte kurzor na řádek nebo jich vyberte víc",
@@ -1141,7 +1153,8 @@
       "seek": "Posun o {step} s",
       "speed": "Rychlost",
       "resetSpeed": "Normální rychlost",
-      "volume": "Hlasitost"
+      "volume": "Hlasitost",
+      "all": "Všechny zkratky"
     }
   },
   "header": {

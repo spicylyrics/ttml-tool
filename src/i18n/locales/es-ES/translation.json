@@ -52,7 +52,8 @@
     "empty": {
       "open": "Abrir archivo de letras",
       "start": "Iniciar guía",
-      "import": "Importar letras"
+      "import": "Importar letras",
+      "write": "Escribir primero la letra"
     },
     "welcome": {
       "open": "Abrir archivo de letras",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transcripción",
     "placeholder": "Escribe la letra tal como la oyes, una línea por fila. Pon los encabezados de sección como [Verse 1] en su propia fila.",
     "pull": "Traer de la letra",
+    "pullHint": "Rellena este texto con las líneas de la vista Edición y sustituye lo que hay. Deshacer lo recupera.",
+    "pullDisabled": "Todavía no hay líneas en la vista Edición.",
+    "copyHint": "Copia todo este texto tal como está escrito, con los encabezados de sección y las etiquetas <i> y <b>. Los problemas nunca lo impiden.",
+    "copyDisabled": "Todavía no hay nada que copiar.",
     "copied": "Copiado al portapapeles.",
     "copyFailed": "No se pudo copiar el texto.",
     "saveFailed": "No se pudo guardar este texto. Cópialo antes de cerrar.",
     "savedFor": "Guardado para {song}",
-    "savedDraft": "No hay audio cargado. Este texto pasará a la próxima canción que abras.",
+    "savedDraft": "Aún no hay audio cargado. Esto se guarda como borrador y pasa a la próxima canción que abras.",
+    "openAudio": "Abrir audio",
+    "about": "Escribe aquí la letra como texto sin formato. Se guarda en este dispositivo, un texto por canción.",
     "problems": "Problemas",
     "noProblems": "No se encontraron problemas.",
+    "problemsNote": "Revisado con las reglas de letras de Genius. Son solo sugerencias.",
+    "ignore": "Ignorar",
+    "ignoreHint": "Oculta este problema en esta canción. Mostrar ignorados lo recupera.",
+    "showIgnored": "Mostrar ignorados ({count})",
     "lineNumber": "Línea {line}",
     "fix": "Corregir",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius distingue como máximo cuatro voces por sección, así que se han omitido los nombres.",
       "cancel": "Cancelar",
       "hint": "Haz clic en un nombre para darle la línea bajo el cursor o las líneas seleccionadas. Haz clic en También junto a un nombre para sumarlo como segundo cantante en las mismas líneas.",
+      "solo": "Solo para canciones con más de un cantante. Una canción en solitario no lo necesita.",
       "step": {
         "add": "Añade quién canta",
         "pick": "Pon el cursor en una línea o selecciona varias",
@@ -1141,7 +1153,8 @@
       "seek": "Saltar {step} s",
       "speed": "Velocidad",
       "resetSpeed": "Velocidad normal",
-      "volume": "Volumen"
+      "volume": "Volumen",
+      "all": "Todos los atajos"
     }
   },
   "header": {

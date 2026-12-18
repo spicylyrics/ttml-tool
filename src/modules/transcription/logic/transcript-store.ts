@@ -44,6 +44,8 @@ export interface TranscriptDoc {
 	singers: Singer[];
 	romanization?: ParallelText;
 	translation?: ParallelText;
+	/** Problems hidden for this song, as `problemKey` gives them. */
+	ignored?: string[];
 }
 
 export const emptyDoc = (): TranscriptDoc => ({ original: "", singers: [] });
@@ -113,13 +115,18 @@ export function readDoc(
 	if (saved === null) return emptyDoc();
 	try {
 		const doc = JSON.parse(saved);
-		if (typeof doc?.original === "string")
+		if (typeof doc?.original === "string") {
+			const ignored = Array.isArray(doc.ignored)
+				? doc.ignored.filter((key: unknown) => typeof key === "string")
+				: [];
 			return {
 				original: doc.original,
 				singers: Array.isArray(doc.singers) ? doc.singers.filter(isSinger) : [],
 				romanization: parallelOf(doc.romanization),
 				translation: parallelOf(doc.translation),
+				...(ignored.length ? { ignored } : {}),
 			};
+		}
 	} catch {}
 	// Saved before an entry held more than the text.
 	return { ...emptyDoc(), original: saved };

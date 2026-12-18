@@ -151,32 +151,40 @@ export function Singers({
 			</Flex>
 			<div className={styles.panelBody}>
 				{singers.length === 0 ? (
-					<ol className={styles.steps}>
-						<li>
-							<Text size="1" color="gray">
-								{t("transcription.singers.step.add", "Add who sings")}
-							</Text>
-						</li>
-						<li>
-							<Text size="1" color="gray">
-								{t(
-									"transcription.singers.step.pick",
-									"Put the cursor on a line, or select several",
-								)}
-							</Text>
-						</li>
-						<li>
-							<Text size="1" color="gray">
-								{keys[0]
-									? t(
-											"transcription.singers.step.giveKey",
-											"Click their name, or press {key}",
-											{ key: keys[0] },
-										)
-									: t("transcription.singers.step.give", "Click their name")}
-							</Text>
-						</li>
-					</ol>
+					<>
+						<Text as="div" size="1" color="gray" className={styles.hint}>
+							{t(
+								"transcription.singers.solo",
+								"Only for songs with more than one singer. A solo song doesn't need it.",
+							)}
+						</Text>
+						<ol className={styles.steps}>
+							<li>
+								<Text size="1" color="gray">
+									{t("transcription.singers.step.add", "Add who sings")}
+								</Text>
+							</li>
+							<li>
+								<Text size="1" color="gray">
+									{t(
+										"transcription.singers.step.pick",
+										"Put the cursor on a line, or select several",
+									)}
+								</Text>
+							</li>
+							<li>
+								<Text size="1" color="gray">
+									{keys[0]
+										? t(
+												"transcription.singers.step.giveKey",
+												"Click their name, or press {key}",
+												{ key: keys[0] },
+											)
+										: t("transcription.singers.step.give", "Click their name")}
+								</Text>
+							</li>
+						</ol>
+					</>
 				) : (
 					<Text as="div" size="1" color="gray" className={styles.hint}>
 						{t(

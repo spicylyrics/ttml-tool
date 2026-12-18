@@ -52,7 +52,8 @@
     "empty": {
       "open": "Apri il file dei testi",
       "start": "Avvia guida",
-      "import": "Importa testo"
+      "import": "Importa testo",
+      "write": "Scrivi prima il testo"
     },
     "welcome": {
       "open": "Apri il file dei testi",
@@ -1069,13 +1070,23 @@
     "textLabel": "Trascrizione",
     "placeholder": "Scrivi il testo come lo senti, un verso per riga. Metti le intestazioni di sezione come [Verse 1] su una riga a parte.",
     "pull": "Prendi dal testo",
+    "pullHint": "Riempie questo testo con le righe della vista Modifica, sostituendo quello che c'è. Annulla lo ripristina.",
+    "pullDisabled": "Nella vista Modifica non ci sono ancora righe.",
+    "copyHint": "Copia tutto il testo com'è scritto, con le intestazioni di sezione e gli eventuali tag <i> e <b>. I problemi non lo bloccano mai.",
+    "copyDisabled": "Non c'è ancora niente da copiare.",
     "copied": "Copiato negli appunti.",
     "copyFailed": "Impossibile copiare il testo.",
     "saveFailed": "Impossibile salvare questo testo. Copialo prima di chiudere.",
     "savedFor": "Salvato per {song}",
-    "savedDraft": "Nessun audio caricato. Questo testo passerà al prossimo brano che apri.",
+    "savedDraft": "Nessun audio caricato per ora. Questo testo è salvato come bozza e passa al prossimo brano che apri.",
+    "openAudio": "Apri audio",
+    "about": "Scrivi qui il testo come testo semplice. Si salva su questo dispositivo, un testo per brano.",
     "problems": "Problemi",
     "noProblems": "Nessun problema.",
+    "problemsNote": "Controllato con le regole di Genius per i testi. Sono solo suggerimenti.",
+    "ignore": "Ignora",
+    "ignoreHint": "Nasconde questo problema per questo brano. Mostra ignorati lo riporta.",
+    "showIgnored": "Mostra ignorati ({count})",
     "lineNumber": "Riga {line}",
     "fix": "Correggi",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius distingue al massimo quattro voci per sezione, quindi i nomi sono stati tolti.",
       "cancel": "Annulla",
       "hint": "Clicca un nome per dargli la riga sotto il cursore o le righe selezionate. Clicca Anche su un nome per aggiungerlo come secondo cantante sulle stesse righe.",
+      "solo": "Solo per brani con più di un cantante. Un brano solista non ne ha bisogno.",
       "step": {
         "add": "Aggiungi chi canta",
         "pick": "Metti il cursore su una riga, o selezionane diverse",
@@ -1141,7 +1153,8 @@
       "seek": "Salta di {step} s",
       "speed": "Velocità",
       "resetSpeed": "Velocità normale",
-      "volume": "Volume"
+      "volume": "Volume",
+      "all": "Tutte le scorciatoie"
     }
   },
   "header": {

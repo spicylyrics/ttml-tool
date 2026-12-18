@@ -52,7 +52,8 @@
     "empty": {
       "open": "Şarkı sözü dosyasını aç",
       "start": "Rehberi başlat",
-      "import": "Şarkı sözlerini içe aktar"
+      "import": "Şarkı sözlerini içe aktar",
+      "write": "Önce sözleri yaz"
     },
     "welcome": {
       "open": "Şarkı sözü dosyasını aç",
@@ -1069,13 +1070,23 @@
     "textLabel": "Döküm",
     "placeholder": "Sözleri duyduğunuz gibi, her satıra bir dize olacak şekilde yazın. [Verse 1] gibi bölüm başlıklarını ayrı bir satıra koyun.",
     "pull": "Şarkı sözlerinden al",
+    "pullHint": "Bu metni Düzenle görünümündeki satırlarla doldurur ve buradakini değiştirir. Geri al onu geri getirir.",
+    "pullDisabled": "Düzenle görünümünde henüz satır yok.",
+    "copyHint": "Metnin tamamını yazıldığı gibi, bölüm başlıkları ve <i> ile <b> etiketleriyle kopyalar. Sorunlar bunu asla engellemez.",
+    "copyDisabled": "Henüz kopyalanacak bir şey yok.",
     "copied": "Panoya kopyalandı.",
     "copyFailed": "Metin kopyalanamadı.",
     "saveFailed": "Bu metin kaydedilemedi. Kapatmadan önce kopyalayın.",
     "savedFor": "{song} için kaydedildi",
-    "savedDraft": "Ses yüklenmedi. Bu metin açacağınız sonraki şarkıya taşınır.",
+    "savedDraft": "Henüz ses yüklenmedi. Bu metin taslak olarak kaydedilir ve açacağınız sonraki şarkıya geçer.",
+    "openAudio": "Sesi aç",
+    "about": "Şarkı sözlerini buraya düz metin olarak yazın. Bu cihaza kaydedilir, her şarkı için bir metin.",
     "problems": "Sorunlar",
     "noProblems": "Sorun bulunamadı.",
+    "problemsNote": "Genius'un söz kurallarına göre denetlendi. Bunlar yalnızca öneridir.",
+    "ignore": "Yoksay",
+    "ignoreHint": "Bu sorunu bu şarkı için gizler. Yoksayılanları göster onu geri getirir.",
+    "showIgnored": "Yoksayılanları göster ({count})",
     "lineNumber": "Satır {line}",
     "fix": "Düzelt",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius bir bölümde en fazla dört sesi ayırır, bu yüzden adlar yazılmadı.",
       "cancel": "İptal",
       "hint": "İmlecin altındaki satırı veya seçtiğiniz satırları vermek için bir ada tıklayın. Aynı satırlara ikinci şarkıcı olarak eklemek için adın yanındaki Ayrıca düğmesine tıklayın.",
+      "solo": "Yalnızca birden fazla şarkıcılı şarkılar için. Solo bir şarkının buna ihtiyacı yok.",
       "step": {
         "add": "Kimin söylediğini ekleyin",
         "pick": "İmleci bir satıra koyun veya birkaçını seçin",
@@ -1141,7 +1153,8 @@
       "seek": "{step} sn atla",
       "speed": "Hız",
       "resetSpeed": "Normal hız",
-      "volume": "Ses düzeyi"
+      "volume": "Ses düzeyi",
+      "all": "Tüm kısayollar"
     }
   },
   "header": {

@@ -9,11 +9,13 @@ import {
 	Text,
 	TextField,
 } from "@radix-ui/themes";
-import { useAtom } from "jotai";
+import { type Atom, useAtom } from "jotai";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ActionTooltip } from "$/components/ActionTooltip";
 import { SectionCategorySelect } from "$/components/SectionCategorySelect";
 import { SlIcon } from "$/components/SlIcon";
+import type { KeyBindingsConfig } from "$/utils/keybindings";
 import {
 	callbacksFacet,
 	dispatchInPlace,
@@ -68,6 +70,10 @@ export interface LyricMarkupTool {
 	key: string;
 	icon: ReactNode;
 	label: string;
+	/** What it does, or why it can't be used now, shown on hover. */
+	hint?: string;
+	/** Its key binding, shown with the hint. */
+	shortcut?: Atom<KeyBindingsConfig>;
 	disabled?: boolean;
 	run: (text: string, lines: LyricMarkupLineRange) => string;
 }
@@ -409,21 +415,35 @@ export function LyricMarkupEditor({
 				)}
 				{tools && tools.length > 0 && (
 					<Flex gap="3" align="center" className={styles.tools}>
-						{tools.map((tool) => (
-							<Button
-								key={tool.key}
-								size="1"
-								variant="ghost"
-								color="gray"
-								disabled={tool.disabled}
-								// Keeps focus, and the scroll position, in the editor.
-								onMouseDown={(event) => event.preventDefault()}
-								onClick={() => runTool(tool)}
-							>
-								{tool.icon}
-								{tool.label}
-							</Button>
-						))}
+						{tools.map((tool) => {
+							const button = (
+								<Button
+									key={tool.key}
+									size="1"
+									variant="ghost"
+									color="gray"
+									disabled={tool.disabled}
+									// Keeps focus, and the scroll position, in the editor.
+									onMouseDown={(event) => event.preventDefault()}
+									onClick={() => runTool(tool)}
+								>
+									{tool.icon}
+									{tool.label}
+								</Button>
+							);
+							return tool.hint ? (
+								<ActionTooltip
+									key={tool.key}
+									label={tool.label}
+									description={tool.hint}
+									shortcut={tool.shortcut}
+								>
+									{button}
+								</ActionTooltip>
+							) : (
+								button
+							);
+						})}
 					</Flex>
 				)}
 			</Flex>

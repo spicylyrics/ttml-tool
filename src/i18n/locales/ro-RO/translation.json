@@ -52,7 +52,8 @@
     "empty": {
       "open": "Deschide un fișier cu versuri",
       "start": "Pornește ghidul",
-      "import": "Importă versuri"
+      "import": "Importă versuri",
+      "write": "Scrie mai întâi versurile"
     },
     "welcome": {
       "open": "Deschide un fișier cu versuri",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transcriere",
     "placeholder": "Scrie versurile așa cum le auzi, un vers pe rând. Pune titlurile de secțiune precum [Verse 1] pe un rând separat.",
     "pull": "Preia din versuri",
+    "pullHint": "Umple acest text cu rândurile din vizualizarea Editare, înlocuind ce este aici. Anulează îl readuce.",
+    "pullDisabled": "Vizualizarea Editare nu are încă niciun rând.",
+    "copyHint": "Copiază tot textul așa cum este scris, cu titlurile secțiunilor și etichetele <i> și <b>. Problemele nu îl blochează niciodată.",
+    "copyDisabled": "Nu este încă nimic de copiat.",
     "copied": "Copiat în clipboard.",
     "copyFailed": "Textul nu a putut fi copiat.",
     "saveFailed": "Textul nu a putut fi salvat. Copiază-l înainte de a închide.",
     "savedFor": "Salvat pentru {song}",
-    "savedDraft": "Niciun fișier audio încărcat. Textul se mută la următoarea melodie pe care o deschizi.",
+    "savedDraft": "Niciun fișier audio încărcat încă. Textul se salvează ca ciornă și trece la următoarea melodie pe care o deschizi.",
+    "openAudio": "Deschide audio",
+    "about": "Scrie aici versurile ca text simplu. Se salvează pe acest dispozitiv, un text pe melodie.",
     "problems": "Probleme",
     "noProblems": "Nu s-au găsit probleme.",
+    "problemsNote": "Verificat după regulile Genius pentru versuri. Sunt doar sugestii.",
+    "ignore": "Ignoră",
+    "ignoreHint": "Ascunde această problemă pentru această melodie. Afișează ignoratele o readuce.",
+    "showIgnored": "Afișează ignoratele ({count})",
     "lineNumber": "Rândul {line}",
     "fix": "Corectează",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius deosebește cel mult patru voci într-o secțiune, așa că numele au fost omise.",
       "cancel": "Anulează",
       "hint": "Fă clic pe un nume ca să-i dai rândul de sub cursor sau rândurile selectate. Fă clic pe Și la un nume ca să-l adaugi ca al doilea solist pe aceleași rânduri.",
+      "solo": "Doar pentru melodii cu mai mulți cântăreți. O melodie solo nu are nevoie de asta.",
       "step": {
         "add": "Adaugă cine cântă",
         "pick": "Pune cursorul pe un rând sau selectează mai multe",
@@ -1141,7 +1153,8 @@
       "seek": "Salt {step} s",
       "speed": "Viteză",
       "resetSpeed": "Viteză normală",
-      "volume": "Volum"
+      "volume": "Volum",
+      "all": "Toate comenzile rapide"
     }
   },
   "header": {

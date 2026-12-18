@@ -789,3 +789,8 @@
 	white-space: normal;
 	text-wrap: balance;
 }
+
+/* In the grid it takes a row of its own, so five actions leave no orphan. */
+.emptyActions .emptyWrite {
+	grid-column: 1 / -1;
+}

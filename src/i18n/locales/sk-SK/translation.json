@@ -52,7 +52,8 @@
     "empty": {
       "open": "Otvoriť súbor s textom piesne",
       "start": "Spustiť sprievodcu",
-      "import": "Importovať text piesne"
+      "import": "Importovať text piesne",
+      "write": "Najprv napísať text"
     },
     "welcome": {
       "open": "Otvoriť súbor s textom piesne",
@@ -1069,13 +1070,23 @@
     "textLabel": "Prepis",
     "placeholder": "Píšte text tak, ako ho počujete, jeden verš na riadok. Hlavičky sekcií ako [Verse 1] dajte na samostatný riadok.",
     "pull": "Načítať z textu piesne",
+    "pullHint": "Naplní tento text riadkami zo zobrazenia Úpravy a nahradí, čo tu je. Späť to vráti.",
+    "pullDisabled": "V zobrazení Úpravy zatiaľ nie sú žiadne riadky.",
+    "copyHint": "Skopíruje celý text tak, ako je napísaný, aj s hlavičkami sekcií a značkami <i> a <b>. Problémy kopírovanie nikdy nebránia.",
+    "copyDisabled": "Zatiaľ nie je čo kopírovať.",
     "copied": "Skopírované do schránky.",
     "copyFailed": "Text sa nepodarilo skopírovať.",
     "saveFailed": "Text sa nepodarilo uložiť. Pred zatvorením si ho skopírujte.",
     "savedFor": "Uložené pre {song}",
-    "savedDraft": "Nie je načítaný žiadny zvuk. Tento text sa presunie k ďalšej skladbe, ktorú otvoríte.",
+    "savedDraft": "Zatiaľ nie je načítaný žiadny zvuk. Text sa uloží ako koncept a presunie sa k ďalšej skladbe, ktorú otvoríte.",
+    "openAudio": "Otvoriť zvuk",
+    "about": "Sem napíšte text piesne ako obyčajný text. Ukladá sa v tomto zariadení, jeden text na skladbu.",
     "problems": "Problémy",
     "noProblems": "Žiadne problémy.",
+    "problemsNote": "Skontrolované podľa pravidiel textov na Genius. Sú to len návrhy.",
+    "ignore": "Ignorovať",
+    "ignoreHint": "Skryje tento problém pre túto skladbu. Zobraziť ignorované ho vráti.",
+    "showIgnored": "Zobraziť ignorované ({count})",
     "lineNumber": "Riadok {line}",
     "fix": "Opraviť",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius v jednej sekcii rozlíši najviac štyri hlasy, preto boli mená vynechané.",
       "cancel": "Zrušiť",
       "hint": "Kliknutím na meno mu dáte riadok pod kurzorom alebo vybraté riadky. Kliknutím na Aj pri mene ho pridáte ako ďalšieho speváka tých istých riadkov.",
+      "solo": "Len pre piesne s viac než jedným spevákom. Sólová pieseň to nepotrebuje.",
       "step": {
         "add": "Pridajte, kto spieva",
         "pick": "Dajte kurzor na riadok alebo vyberte viac riadkov",
@@ -1141,7 +1153,8 @@
       "seek": "Posun o {step} s",
       "speed": "Rýchlosť",
       "resetSpeed": "Normálna rýchlosť",
-      "volume": "Hlasitosť"
+      "volume": "Hlasitosť",
+      "all": "Všetky skratky"
     }
   },
   "header": {

@@ -6,7 +6,7 @@ import {
 	CopyRegular,
 	TranslateRegular,
 } from "@fluentui/react-icons";
-import { Badge, Button, Flex, Kbd, Text } from "@radix-ui/themes";
+import { Badge, Button, Flex, Kbd, Popover, Text } from "@radix-ui/themes";
 import { atom, useAtomValue, useSetAtom, useStore } from "jotai";
 import {
 	type KeyboardEvent,
@@ -20,6 +20,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
+import { ActionTooltip } from "$/components/ActionTooltip";
 import {
 	LyricMarkupEditor,
 	type LyricMarkupTool,
@@ -27,6 +28,7 @@ import {
 import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
 import { lineChanges } from "$/components/LyricMarkupEditor/text-changes";
 import { OptionPicker } from "$/components/OptionPicker";
+import { useLoadAudio } from "$/hooks/useLoadAudio";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import { loadedAudioAtom, seekStepAtom } from "$/modules/audio/states";
 import { commandPaletteOpenAtom } from "$/modules/command-palette/states";
@@ -80,6 +82,7 @@ import {
 	sectionRows,
 	syncParallel,
 } from "../logic/parallel";
+import { ignoreProblem, withoutIgnored } from "../logic/problem-ignore";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { anchorOf, rowAt, type ScrollAnchor } from "../logic/scroll-anchor";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
@@ -114,6 +117,8 @@ import { typingShortcut } from "../logic/transcription-keys";
 import { BOLD, ITALIC, toggleVoice } from "../logic/voice-tags";
 import { Singers } from "./Singers";
 import styles from "./TranscriptionWorkspace.module.css";
+
+const NO_IGNORED: readonly string[] = [];
 
 const MARK_CLASSES: MarkClasses = {
 	bracket: styles.bracket,
@@ -450,7 +455,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[song?.title, song?.artist],
 	);
 	const deferredText = useDeferredValue(text);
-	const problems = useMemo(
+	const found = useMemo(
 		() =>
 			findProblems(deferredText, titleSong, {
 				title: isOriginal,
@@ -458,6 +463,19 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			}),
 		[deferredText, titleSong, isOriginal, singers],
 	);
+	// Ignored problems are hidden here and in the text, for this song only.
+	const ignored = doc.ignored ?? NO_IGNORED;
+	const { shown: problems, hidden } = useMemo(
+		() => withoutIgnored(found, ignored),
+		[found, ignored],
+	);
+	const ignore = useCallback(
+		(problem: TranscriptProblem) =>
+			save({ ignored: ignoreProblem(docRef.current.ignored ?? [], problem) }),
+		[save],
+	);
+	const showIgnored = useCallback(() => save({ ignored: undefined }), [save]);
+	const { loadAudio } = useLoadAudio();
 
 	const fix = useCallback(
 		(problem: TranscriptProblem) => {
@@ -499,6 +517,16 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					key: "pull",
 					icon: <ArrowDownloadRegular />,
 					label: t("transcription.pull", "Pull from lyrics"),
+					hint: hasLyrics
+						? t(
+								"transcription.pullHint",
+								"Fills this text from the lines in the Edit view, replacing what is here. Undo brings it back.",
+							)
+						: t(
+								"transcription.pullDisabled",
+								"There are no lines in the Edit view to pull yet.",
+							),
+					shortcut: cmdTranscribePull.atom,
 					disabled: !hasLyrics,
 					// Replaces the whole text, selection or not. Ctrl+Z brings it back.
 					run: pullText,
@@ -518,6 +546,13 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				key: "copy",
 				icon: <CopyRegular />,
 				label: t("common.copy", "Copy"),
+				hint: filled
+					? t(
+							"transcription.copyHint",
+							"Copies this whole text as written, with its section headers and any <i> and <b> tags. Problems never stop it.",
+						)
+					: t("transcription.copyDisabled", "There is nothing to copy yet."),
+				shortcut: cmdTranscribeCopy.atom,
 				disabled: !filled,
 				run: (current) => {
 					copyText(current);
@@ -981,23 +1016,49 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						onAssign={assign}
 						onMakePlain={plainVoice}
 					/>
-					<Problems problems={problems} onFix={fix} />
+					<Problems
+						problems={problems}
+						hidden={hidden}
+						onFix={fix}
+						onIgnore={ignore}
+						onShowIgnored={showIgnored}
+					/>
 				</div>
 			</div>
 			<Flex justify="between" align="start" gap="3" wrap="wrap">
-				<Text
-					size="1"
-					color={saveFailed ? "red" : "gray"}
-					role={saveFailed ? "alert" : undefined}
-					className={styles.saved}
-				>
-					{saveFailed
-						? t(
-								"transcription.saveFailed",
-								"Couldn't save this text. Copy it before closing.",
-							)
-						: savedFor}
-				</Text>
+				<Flex direction="column" gap="1" className={styles.saved}>
+					<Flex align="center" gap="2" wrap="wrap">
+						<Text
+							size="1"
+							color={saveFailed ? "red" : "gray"}
+							role={saveFailed ? "alert" : undefined}
+						>
+							{saveFailed
+								? t(
+										"transcription.saveFailed",
+										"Couldn't save this text. Copy it before closing.",
+									)
+								: savedFor}
+						</Text>
+						{/* The only other way is the music note in the player, with no label. */}
+						{!song && !audio.size && !saveFailed && (
+							<Button
+								size="1"
+								variant="ghost"
+								color="gray"
+								onClick={() => void loadAudio()}
+							>
+								{t("transcription.openAudio", "Open audio")}
+							</Button>
+						)}
+					</Flex>
+					<Text size="1" color="gray">
+						{t(
+							"transcription.about",
+							"Write the lyrics as plain text here. It saves on this device, one text per song.",
+						)}
+					</Text>
+				</Flex>
 				<Shortcuts bindings={bindings} />
 			</Flex>
 		</Flex>
@@ -1051,10 +1112,17 @@ function useProblemMessages(): Record<ProblemKind, string> {
 
 function Problems({
 	problems,
+	hidden,
 	onFix,
+	onIgnore,
+	onShowIgnored,
 }: {
 	problems: TranscriptProblem[];
+	/** How many problems the song's ignores are hiding. */
+	hidden: number;
 	onFix: (problem: TranscriptProblem) => void;
+	onIgnore: (problem: TranscriptProblem) => void;
+	onShowIgnored: () => void;
 }) {
 	const { t } = useTranslation();
 	const messages = useProblemMessages();
@@ -1073,6 +1141,12 @@ function Problems({
 					</Badge>
 				)}
 			</Flex>
+			<Text as="div" size="1" color="gray" className={styles.note}>
+				{t(
+					"transcription.problemsNote",
+					"Checked against Genius's lyrics rules. They are only suggestions.",
+				)}
+			</Text>
 			{problems.length === 0 ? (
 				<Flex align="center" gap="2" p="3" className={styles.none}>
 					<CheckmarkCircleRegular />
@@ -1108,23 +1182,53 @@ function Problems({
 									</Text>
 								)}
 							</div>
-							{problem.fixed && (
-								<Button
-									size="1"
-									variant="soft"
-									color="gray"
-									onClick={() => onFix(problem)}
+							<Flex align="center" gap="1" className={styles.problemActions}>
+								{problem.fixed && (
+									<Button
+										size="1"
+										variant="soft"
+										color="gray"
+										onClick={() => onFix(problem)}
+									>
+										{t("transcription.fix", "Fix")}
+									</Button>
+								)}
+								<ActionTooltip
+									label={t("transcription.ignore", "Ignore")}
+									description={t(
+										"transcription.ignoreHint",
+										"Hides this problem for this song. Show ignored brings it back.",
+									)}
 								>
-									{t("transcription.fix", "Fix")}
-								</Button>
-							)}
+									<Button
+										size="1"
+										variant="ghost"
+										color="gray"
+										onClick={() => onIgnore(problem)}
+									>
+										{t("transcription.ignore", "Ignore")}
+									</Button>
+								</ActionTooltip>
+							</Flex>
 						</li>
 					))}
 				</ul>
 			)}
+			{hidden > 0 && (
+				<Flex className={styles.ignored}>
+					<Button size="1" variant="ghost" color="gray" onClick={onShowIgnored}>
+						{t("transcription.showIgnored", "Show ignored ({count})", {
+							count: hidden,
+						})}
+					</Button>
+				</Flex>
+			)}
 		</section>
 	);
 }
+
+/** Bold, italic and play or pause: what a first song needs. */
+const MAIN_SHORTCUTS = 3;
 
 /** The keys that reach the player while typing, as currently bound. */
 function Shortcuts({
@@ -1163,35 +1267,57 @@ function Shortcuts({
 			[chord(cmdTranscribeVolumeDown), chord(cmdTranscribeVolumeUp)],
 		],
 	];
+	const bound = rows.filter(([, chords]) =>
+		chords.some((keys) => keys.length > 0),
+	);
+	const row = ([label, chords]: [string, string[][]]) => (
+		<li key={label}>
+			<Text size="1" color="gray">
+				{chords
+					.filter((keys) => keys.length > 0)
+					.map((keys, index) => (
+						<span key={keys.join("+")}>
+							{index > 0 && " / "}
+							<Kbd size="1">{keys.join("+")}</Kbd>
+						</span>
+					))}{" "}
+				{label}
+			</Text>
+		</li>
+	);
+	// Typing comes first; the player's keys are one click away.
 	return (
-		<Flex
-			asChild
-			gap="3"
-			wrap="wrap"
-			justify="end"
-			className={styles.shortcuts}
-		>
-			<ul
-				aria-label={t("transcription.keys.label", "Shortcuts in the text box")}
+		<Flex align="center" gap="3" wrap="wrap" justify="end">
+			<Flex
+				asChild
+				gap="3"
+				wrap="wrap"
+				justify="end"
+				className={styles.shortcuts}
 			>
-				{rows
-					.filter(([, chords]) => chords.some((keys) => keys.length > 0))
-					.map(([label, chords]) => (
-						<li key={label}>
-							<Text size="1" color="gray">
-								{chords
-									.filter((keys) => keys.length > 0)
-									.map((keys, index) => (
-										<span key={keys.join("+")}>
-											{index > 0 && " / "}
-											<Kbd size="1">{keys.join("+")}</Kbd>
-										</span>
-									))}{" "}
-								{label}
-							</Text>
-						</li>
-					))}
-			</ul>
+				<ul
+					aria-label={t(
+						"transcription.keys.label",
+						"Shortcuts in the text box",
+					)}
+				>
+					{bound.slice(0, MAIN_SHORTCUTS).map(row)}
+				</ul>
+			</Flex>
+			{bound.length > MAIN_SHORTCUTS && (
+				<Popover.Root>
+					<Popover.Trigger>
+						<Button size="1" variant="ghost" color="gray">
+							{t("transcription.keys.all", "All shortcuts")}
+						</Button>
+					</Popover.Trigger>
+					<Popover.Content size="1" align="end">
+						<Flex asChild direction="column" gap="2" className={styles.allKeys}>
+							<ul>{bound.map(row)}</ul>
+						</Flex>
+					</Popover.Content>
+				</Popover.Root>
+			)}
 		</Flex>
 	);
 }

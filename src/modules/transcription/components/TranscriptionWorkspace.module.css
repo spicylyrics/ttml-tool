@@ -292,6 +292,28 @@
 	padding: var(--space-2) var(--space-3);
 }
 
+/* The line under the title: where the rules come from. */
+.note {
+	padding: var(--space-1) var(--space-3);
+	border-bottom: 1px solid var(--gray-a3);
+}
+
+.problemActions {
+	flex-shrink: 0;
+}
+
+.ignored {
+	flex-shrink: 0;
+	padding: var(--space-1) var(--space-3);
+	border-top: 1px solid var(--gray-a3);
+}
+
+.allKeys {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
 .problem + .problem {
 	border-top: 1px solid var(--gray-a3);
 }

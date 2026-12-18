@@ -52,7 +52,8 @@
     "empty": {
       "open": "Åbn sangtekstfil",
       "start": "Start guide",
-      "import": "Importér sangtekster"
+      "import": "Importér sangtekster",
+      "write": "Skriv teksten først"
     },
     "welcome": {
       "open": "Åbn sangtekstfil",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transskription",
     "placeholder": "Skriv teksten, som du hører den, én linje pr. række. Sæt sektionsoverskrifter som [Verse 1] på deres egen række.",
     "pull": "Hent fra sangteksten",
+    "pullHint": "Udfylder teksten med linjerne fra Redigering og erstatter det, der står her. Fortryd henter det tilbage.",
+    "pullDisabled": "Der er endnu ingen linjer i Redigering at hente.",
+    "copyHint": "Kopierer hele teksten, som den står, med sektionsoverskrifter og eventuelle <i>- og <b>-tags. Problemer stopper den aldrig.",
+    "copyDisabled": "Der er intet at kopiere endnu.",
     "copied": "Kopieret til udklipsholderen.",
     "copyFailed": "Kunne ikke kopiere teksten.",
     "saveFailed": "Kunne ikke gemme teksten. Kopiér den, før du lukker.",
     "savedFor": "Gemt til {song}",
-    "savedDraft": "Ingen lyd indlæst. Teksten flytter med til den næste sang, du åbner.",
+    "savedDraft": "Ingen lyd indlæst endnu. Teksten gemmes som kladde og følger med den næste sang, du åbner.",
+    "openAudio": "Åbn lyd",
+    "about": "Skriv sangteksten som almindelig tekst her. Den gemmes på denne enhed, én tekst pr. sang.",
     "problems": "Problemer",
     "noProblems": "Ingen problemer fundet.",
+    "problemsNote": "Kontrolleret efter Genius' regler for sangtekster. Det er kun forslag.",
+    "ignore": "Ignorér",
+    "ignoreHint": "Skjuler dette problem for denne sang. Vis ignorerede henter det tilbage.",
+    "showIgnored": "Vis ignorerede ({count})",
     "lineNumber": "Linje {line}",
     "fix": "Ret",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius viser højst fire stemmer i en sektion, så navnene blev udeladt.",
       "cancel": "Annuller",
       "hint": "Klik på et navn for at give personen linjen under markøren eller de markerede linjer. Klik på Også ved et navn for at tilføje personen som endnu en sanger på de samme linjer.",
+      "solo": "Kun til sange med mere end én sanger. En solosang behøver det ikke.",
       "step": {
         "add": "Tilføj hvem der synger",
         "pick": "Sæt markøren på en linje, eller markér flere",
@@ -1141,7 +1153,8 @@
       "seek": "Spring {step} s",
       "speed": "Hastighed",
       "resetSpeed": "Normal hastighed",
-      "volume": "Lydstyrke"
+      "volume": "Lydstyrke",
+      "all": "Alle genveje"
     }
   },
   "header": {

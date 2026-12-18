@@ -52,7 +52,8 @@
     "empty": {
       "open": "Songtekstbestand openen",
       "start": "Gids starten",
-      "import": "Songteksten importeren"
+      "import": "Songteksten importeren",
+      "write": "Schrijf eerst de tekst"
     },
     "welcome": {
       "open": "Songtekstbestand openen",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transcriptie",
     "placeholder": "Typ de tekst zoals je hem hoort, één regel per rij. Zet sectiekoppen zoals [Verse 1] op een eigen rij.",
     "pull": "Uit de songtekst halen",
+    "pullHint": "Vult deze tekst met de regels uit de weergave Bewerken en vervangt wat er staat. Ongedaan maken brengt het terug.",
+    "pullDisabled": "In de weergave Bewerken staan nog geen regels.",
+    "copyHint": "Kopieert de hele tekst zoals hij er staat, met sectiekoppen en eventuele <i>- en <b>-tags. Problemen houden het nooit tegen.",
+    "copyDisabled": "Er is nog niets om te kopiëren.",
     "copied": "Gekopieerd naar het klembord.",
     "copyFailed": "Kan de tekst niet kopiëren.",
     "saveFailed": "Kan deze tekst niet opslaan. Kopieer hem voordat je sluit.",
     "savedFor": "Opgeslagen voor {song}",
-    "savedDraft": "Geen audio geladen. Deze tekst gaat mee naar het volgende nummer dat je opent.",
+    "savedDraft": "Nog geen audio geladen. Deze tekst wordt als concept bewaard en gaat mee naar het volgende nummer dat je opent.",
+    "openAudio": "Audio openen",
+    "about": "Schrijf hier de songtekst als gewone tekst. Hij wordt op dit apparaat bewaard, één tekst per nummer.",
     "problems": "Problemen",
     "noProblems": "Geen problemen gevonden.",
+    "problemsNote": "Gecontroleerd met de songtekstregels van Genius. Het zijn alleen suggesties.",
+    "ignore": "Negeren",
+    "ignoreHint": "Verbergt dit probleem voor dit nummer. Genegeerde tonen brengt het terug.",
+    "showIgnored": "Genegeerde tonen ({count})",
     "lineNumber": "Regel {line}",
     "fix": "Herstel",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius toont hooguit vier stemmen per sectie, dus de namen zijn weggelaten.",
       "cancel": "Annuleren",
       "hint": "Klik op een naam om die de regel onder de cursor of de geselecteerde regels te geven. Klik op Ook bij een naam om die als tweede zanger aan dezelfde regels toe te voegen.",
+      "solo": "Alleen voor nummers met meer dan één zanger. Een solonummer heeft het niet nodig.",
       "step": {
         "add": "Voeg toe wie er zingt",
         "pick": "Zet de cursor op een regel, of selecteer er meerdere",
@@ -1141,7 +1153,8 @@
       "seek": "Spoel {step} s",
       "speed": "Snelheid",
       "resetSpeed": "Normale snelheid",
-      "volume": "Volume"
+      "volume": "Volume",
+      "all": "Alle sneltoetsen"
     }
   },
   "header": {

@@ -52,7 +52,8 @@
     "empty": {
       "open": "Avaa sanoitustiedosto",
       "start": "Aloita opas",
-      "import": "Tuo sanoituksia"
+      "import": "Tuo sanoituksia",
+      "write": "Kirjoita sanat ensin"
     },
     "welcome": {
       "open": "Avaa sanoitustiedosto",
@@ -1069,13 +1070,23 @@
     "textLabel": "Litterointi",
     "placeholder": "Kirjoita sanat niin kuin kuulet ne, yksi säe riville. Laita osien otsikot, kuten [Verse 1], omalle rivilleen.",
     "pull": "Hae sanoituksesta",
+    "pullHint": "Täyttää tekstin Muokkaus-näkymän riveillä ja korvaa nykyisen sisällön. Kumoa palauttaa sen.",
+    "pullDisabled": "Muokkaus-näkymässä ei ole vielä rivejä.",
+    "copyHint": "Kopioi koko tekstin sellaisenaan osio-otsikoineen ja <i>- ja <b>-merkintöineen. Ongelmat eivät koskaan estä kopiointia.",
+    "copyDisabled": "Kopioitavaa ei ole vielä.",
     "copied": "Kopioitu leikepöydälle.",
     "copyFailed": "Tekstiä ei voitu kopioida.",
     "saveFailed": "Tekstiä ei voitu tallentaa. Kopioi se ennen sulkemista.",
     "savedFor": "Tallennettu kappaleelle {song}",
-    "savedDraft": "Ääntä ei ole ladattu. Teksti siirtyy seuraavaan avaamaasi kappaleeseen.",
+    "savedDraft": "Ääntä ei ole vielä ladattu. Teksti tallennetaan luonnoksena ja siirtyy seuraavaan avaamaasi kappaleeseen.",
+    "openAudio": "Avaa ääni",
+    "about": "Kirjoita sanat tähän pelkkänä tekstinä. Teksti tallentuu tälle laitteelle, yksi teksti kappaletta kohden.",
     "problems": "Ongelmat",
     "noProblems": "Ongelmia ei löytynyt.",
+    "problemsNote": "Tarkistettu Geniuksen sanoitussääntöjen mukaan. Ne ovat vain ehdotuksia.",
+    "ignore": "Ohita",
+    "ignoreHint": "Piilottaa tämän ongelman tältä kappaleelta. Näytä ohitetut tuo sen takaisin.",
+    "showIgnored": "Näytä ohitetut ({count})",
     "lineNumber": "Rivi {line}",
     "fix": "Korjaa",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius erottaa osassa enintään neljä ääntä, joten nimet jätettiin pois.",
       "cancel": "Peruuta",
       "hint": "Napsauta nimeä antaaksesi sille kohdistimen alla olevan rivin tai valitut rivit. Napsauta nimen Myös-painiketta lisätäksesi sen toiseksi laulajaksi samoille riveille.",
+      "solo": "Vain kappaleille, joissa laulaa useampi kuin yksi. Sooloesitys ei tarvitse tätä.",
       "step": {
         "add": "Lisää laulajat",
         "pick": "Aseta kohdistin riville tai valitse useita",
@@ -1141,7 +1153,8 @@
       "seek": "Siirry {step} s",
       "speed": "Nopeus",
       "resetSpeed": "Normaali nopeus",
-      "volume": "Äänenvoimakkuus"
+      "volume": "Äänenvoimakkuus",
+      "all": "Kaikki pikanäppäimet"
     }
   },
   "header": {

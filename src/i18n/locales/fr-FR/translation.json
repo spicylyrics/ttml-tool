@@ -52,7 +52,8 @@
     "empty": {
       "open": "Ouvrir le fichier de paroles",
       "start": "Lancer le guide",
-      "import": "Importer des paroles"
+      "import": "Importer des paroles",
+      "write": "Écrire d'abord les paroles"
     },
     "welcome": {
       "open": "Ouvrir le fichier de paroles",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transcription",
     "placeholder": "Tapez les paroles comme vous les entendez, une ligne par rangée. Mettez les en-têtes de section comme [Verse 1] sur leur propre rangée.",
     "pull": "Reprendre les paroles",
+    "pullHint": "Remplit ce texte avec les lignes de la vue Édition, à la place de ce qui s'y trouve. Annuler le rétablit.",
+    "pullDisabled": "La vue Édition ne contient pas encore de lignes.",
+    "copyHint": "Copie tout ce texte tel qu'il est écrit, avec ses en-têtes de section et les balises <i> et <b>. Les problèmes ne l'empêchent jamais.",
+    "copyDisabled": "Il n'y a encore rien à copier.",
     "copied": "Copié dans le presse-papiers.",
     "copyFailed": "Impossible de copier le texte.",
     "saveFailed": "Impossible d'enregistrer ce texte. Copiez-le avant de fermer.",
     "savedFor": "Enregistré pour {song}",
-    "savedDraft": "Aucun audio chargé. Ce texte suivra le prochain morceau que vous ouvrirez.",
+    "savedDraft": "Aucun audio chargé pour l'instant. Ce texte est enregistré comme brouillon et suivra le prochain morceau que vous ouvrirez.",
+    "openAudio": "Ouvrir l'audio",
+    "about": "Écrivez ici les paroles en texte brut. Elles sont enregistrées sur cet appareil, un texte par morceau.",
     "problems": "Problèmes",
     "noProblems": "Aucun problème trouvé.",
+    "problemsNote": "Vérifié selon les règles de Genius pour les paroles. Ce ne sont que des suggestions.",
+    "ignore": "Ignorer",
+    "ignoreHint": "Masque ce problème pour ce morceau. Afficher les ignorés le ramène.",
+    "showIgnored": "Afficher les ignorés ({count})",
     "lineNumber": "Ligne {line}",
     "fix": "Corriger",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius distingue au plus quatre voix par section, les noms ont donc été retirés.",
       "cancel": "Annuler",
       "hint": "Cliquez sur un nom pour lui donner la ligne sous le curseur ou les lignes sélectionnées. Cliquez sur Aussi à côté d'un nom pour l'ajouter comme second interprète des mêmes lignes.",
+      "solo": "Seulement pour les morceaux avec plusieurs interprètes. Un morceau en solo n'en a pas besoin.",
       "step": {
         "add": "Ajoutez qui chante",
         "pick": "Placez le curseur sur une ligne, ou sélectionnez-en plusieurs",
@@ -1141,7 +1153,8 @@
       "seek": "Sauter de {step} s",
       "speed": "Vitesse",
       "resetSpeed": "Vitesse normale",
-      "volume": "Volume"
+      "volume": "Volume",
+      "all": "Tous les raccourcis"
     }
   },
   "header": {

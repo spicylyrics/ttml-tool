@@ -52,7 +52,8 @@
     "empty": {
       "open": "Buka file lirik",
       "start": "Mulai panduan",
-      "import": "Impor lirik"
+      "import": "Impor lirik",
+      "write": "Tulis liriknya dulu"
     },
     "welcome": {
       "open": "Buka file lirik",
@@ -1069,13 +1070,23 @@
     "textLabel": "Transkrip",
     "placeholder": "Ketik lirik seperti yang Anda dengar, satu baris per larik. Letakkan judul bagian seperti [Verse 1] di barisnya sendiri.",
     "pull": "Ambil dari lirik",
+    "pullHint": "Mengisi teks ini dengan baris dari tampilan Edit dan mengganti isi yang ada. Urungkan mengembalikannya.",
+    "pullDisabled": "Belum ada baris di tampilan Edit.",
+    "copyHint": "Menyalin seluruh teks apa adanya, lengkap dengan header bagian dan tag <i> dan <b>. Masalah tidak pernah menghalanginya.",
+    "copyDisabled": "Belum ada yang bisa disalin.",
     "copied": "Disalin ke papan klip.",
     "copyFailed": "Tidak dapat menyalin teks.",
     "saveFailed": "Tidak dapat menyimpan teks ini. Salin sebelum menutup.",
     "savedFor": "Disimpan untuk {song}",
-    "savedDraft": "Belum ada audio. Teks ini akan pindah ke lagu berikutnya yang Anda buka.",
+    "savedDraft": "Belum ada audio. Teks ini disimpan sebagai draf dan ikut ke lagu berikutnya yang Anda buka.",
+    "openAudio": "Buka audio",
+    "about": "Tulis lirik sebagai teks biasa di sini. Tersimpan di perangkat ini, satu teks per lagu.",
     "problems": "Masalah",
     "noProblems": "Tidak ada masalah.",
+    "problemsNote": "Diperiksa dengan aturan lirik Genius. Ini hanya saran.",
+    "ignore": "Abaikan",
+    "ignoreHint": "Menyembunyikan masalah ini untuk lagu ini. Tampilkan yang diabaikan memulihkannya.",
+    "showIgnored": "Tampilkan yang diabaikan ({count})",
     "lineNumber": "Baris {line}",
     "fix": "Perbaiki",
     "problem": {
@@ -1117,6 +1128,7 @@
       "tooMany": "Genius menampilkan paling banyak empat suara per bagian, jadi namanya tidak ditulis.",
       "cancel": "Batal",
       "hint": "Klik nama untuk memberinya baris di bawah kursor atau baris yang dipilih. Klik Juga pada sebuah nama untuk menambahkannya sebagai penyanyi kedua pada baris yang sama.",
+      "solo": "Hanya untuk lagu dengan lebih dari satu penyanyi. Lagu solo tidak memerlukannya.",
       "step": {
         "add": "Tambahkan siapa yang bernyanyi",
         "pick": "Letakkan kursor di sebuah baris, atau pilih beberapa",
@@ -1141,7 +1153,8 @@
       "seek": "Lompat {step} dtk",
       "speed": "Kecepatan",
       "resetSpeed": "Kecepatan normal",
-      "volume": "Volume"
+      "volume": "Volume",
+      "all": "Semua pintasan"
     }
   },
   "header": {

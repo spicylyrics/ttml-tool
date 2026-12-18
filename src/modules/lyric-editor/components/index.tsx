@@ -35,7 +35,12 @@ import {
 } from "$/modules/onboarding/states";
 import { folderProjectsEnabledAtom } from "$/modules/settings/states/index.ts";
 import { importLyricsDialogAtom, projectsDialogAtom } from "$/states/dialogs";
-import { lyricLinesAtom, ToolMode, toolModeAtom } from "$/states/main.ts";
+import {
+	lyricLinesAtom,
+	previousToolModeAtom,
+	ToolMode,
+	toolModeAtom,
+} from "$/states/main.ts";
 import { lyricLinesOnlyAtom } from "../states/document-structure.ts";
 import { ApplySectionTimingsDialog } from "./ApplySectionTimingsDialog.tsx";
 import styles from "./index.module.css";
@@ -62,6 +67,8 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 	const setGuideStep = useSetAtom(guideStepAtom);
 	const setImportLyrics = useSetAtom(importLyricsDialogAtom);
 	const setProjectsDialog = useSetAtom(projectsDialogAtom);
+	const setToolMode = useSetAtom(toolModeAtom);
+	const setPreviousToolMode = useSetAtom(previousToolModeAtom);
 	const folderProjectsEnabled = useAtomValue(folderProjectsEnabledAtom);
 	const { onOpenFile } = useTopMenuActions();
 
@@ -162,6 +169,20 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 		</>
 	);
 
+	// For someone with no lyrics yet: the plain-text tab is where you type them.
+	const writeAction = (
+		<Button
+			variant="soft"
+			className={styles.emptyWrite}
+			onClick={() => {
+				setPreviousToolMode(toolMode);
+				setToolMode(ToolMode.Transcribe);
+			}}
+		>
+			{t("beginnerGuide.empty.write", "Write the lyrics first")}
+		</Button>
+	);
+
 	if (editLyric.length === 0)
 		return (
 			<Flex
@@ -208,10 +229,12 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 							<Button variant="outline" onClick={() => setProjectsDialog(true)}>
 								{t("topBar.menu.projects", "Projects")}
 							</Button>
+							{writeAction}
 						</Grid>
 					) : (
 						<Flex gap="2" wrap="wrap" justify="center" mt="2">
 							{emptyActions}
+							{writeAction}
 						</Flex>
 					)}
 				</Flex>
