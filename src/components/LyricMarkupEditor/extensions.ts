@@ -363,8 +363,9 @@ const labelGutter = gutter({
 const NUMBERED_KINDS = new Set(["lyric", "background", "duet"]);
 
 /**
- * Each row's lyric line number, counted the way the lines import (background
- * and duet lines included), or 0 for headers, translations and blank rows.
+ * Each row's lyric line number, counted the way the line list counts them: a
+ * background row shares the number of the line it sits under, a duet line has
+ * its own. 0 for headers, translations and blank rows.
  */
 const lineNumberField = StateField.define<number[]>({
 	create: (state) => numberLines(state.field(markupField)),
@@ -377,7 +378,12 @@ const lineNumberField = StateField.define<number[]>({
 
 export function numberLines(lines: MarkupLine[]): number[] {
 	let count = 0;
-	return lines.map((line) => (NUMBERED_KINDS.has(line.kind) ? ++count : 0));
+	return lines.map((line) => {
+		if (!NUMBERED_KINDS.has(line.kind)) return 0;
+		// A background line with nothing before it has no main line to sit under.
+		if (count === 0 || line.kind !== "background") count++;
+		return count;
+	});
 }
 
 class NumberMarker extends GutterMarker {
