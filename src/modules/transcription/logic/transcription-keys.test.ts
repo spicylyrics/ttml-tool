@@ -56,11 +56,18 @@ const press = (
 describe("typingShortcut", () => {
 	it("matches the default keys", () => {
 		const alt = { altKey: true };
-		expect(typingShortcut(press("KeyP", { key: "π", ...alt }), bindings)).toBe(
+		// Esc pauses without a chord; an open find panel takes it first.
+		expect(typingShortcut(press("Escape"), bindings)).toBe(
 			"transcribePlayPause",
 		);
-		// Esc is left to the text box, which closes the find panel with it.
-		expect(typingShortcut(press("Escape"), bindings)).toBeNull();
+		// An IME uses Esc to cancel what it is composing.
+		expect(
+			typingShortcut(press("Escape", { isComposing: true }), bindings),
+		).toBeNull();
+		// Alt+P is free now: it types a letter on some layouts.
+		expect(
+			typingShortcut(press("KeyP", { key: "π", ...alt }), bindings),
+		).toBeNull();
 		expect(typingShortcut(press("ArrowLeft", alt), bindings)).toBe(
 			"transcribeSeekBackward",
 		);

@@ -462,13 +462,12 @@ export const cmdSwitchTranscribeMode = transcribeCommand(
 	["edit", "sync", "preview", "transcribe"],
 );
 
-// The text box handles these itself: plain keys type there, so none is a plain
-// key, and the global listener stays quiet while typing.
+// The text box handles these itself, and the global listener stays quiet while
+// typing. Esc types nothing, so one hand can pause without leaving the text; an
+// open find panel keeps it, and it never counts while an IME is composing.
 export const cmdTranscribePlayPause = transcribeCommand(
 	"transcribePlayPause",
-	// Esc closes the find panel in the text box, and most desktops keep
-	// Alt+Space for the window menu.
-	["Alt", "KeyP"],
+	["Escape"],
 	t("settingsDialog.keybindings.transcribePlayPause"),
 );
 

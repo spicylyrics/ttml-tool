@@ -17,6 +17,7 @@
 }
 
 .editor {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
@@ -32,8 +33,13 @@
 	min-height: 0;
 }
 
+/* Laid out, so its lines stay measured and it keeps its scroll; only not seen. */
 .host[hidden] {
-	display: none;
+	display: flex;
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+	pointer-events: none;
 }
 
 /* The original on a row still to be written: drawn over it, not part of it. */

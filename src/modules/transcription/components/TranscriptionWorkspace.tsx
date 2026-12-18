@@ -150,6 +150,9 @@ const TYPING_COMMANDS = [
 	cmdOpenCommandPaletteAlternate,
 ];
 
+/** Frames a text opened for the first time stays out of sight, to be measured. */
+const SETTLE_FRAMES = 4;
+
 const VIEWS: readonly TranscriptView[] = [
 	"original",
 	"romanization",
@@ -334,11 +337,35 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					[next]: { text: synced, base: original || (saved?.base ?? "") },
 				});
 			}
-			setOpened((now) => (now.has(next) ? now : new Set(now).add(next)));
-			setView(next);
+			if (opened.has(next)) {
+				setView(next);
+				return;
+			}
+			// A text opened for the first time is laid out out of sight first, so it
+			// can be put in place before it shows.
+			setOpened((now) => new Set(now).add(next));
+			setComing(next);
 		},
-		[save],
+		[save, opened],
 	);
+
+	const [coming, setComing] = useState<TranscriptView | null>(null);
+	useEffect(() => {
+		if (!coming) return;
+		let frame = 0;
+		let waited = 0;
+		// The editor measures its lines over the next few frames.
+		const wait = () => {
+			if (++waited < SETTLE_FRAMES) {
+				frame = requestAnimationFrame(wait);
+				return;
+			}
+			setView(coming);
+			setComing(null);
+		};
+		frame = requestAnimationFrame(wait);
+		return () => cancelAnimationFrame(frame);
+	}, [coming]);
 
 	const [romanizing, setRomanizing] = useState(false);
 	// A draft for the empty rows; what is already written stays.
@@ -562,24 +589,21 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	}, []);
 
 	// The text that comes in is scrolled to the same section, and the same
-	// distance into it, as the one that was left.
+	// distance into it, as the one that was left. Its lines were measured while it
+	// was out of sight, so it lands in place before anything is painted.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: it runs when another text is shown.
 	useEffect(() => {
 		const anchor = followScroll.current;
 		followScroll.current = null;
-		if (!anchor) return;
-		const frame = requestAnimationFrame(() => {
-			const target = editorView();
-			if (!target) return;
-			const { doc } = target.state;
-			const row = rowAt(doc.toString(), anchor);
-			target.dispatch({
-				effects: EditorView.scrollIntoView(doc.line(row + 1).from, {
-					y: "start",
-				}),
-			});
-		});
-		return () => cancelAnimationFrame(frame);
+		const target = anchor && editorView();
+		if (!anchor || !target) return;
+		const { doc } = target.state;
+		const at = doc.line(rowAt(doc.toString(), anchor) + 1).from;
+		// The lines far from the old view are only estimated until they are drawn,
+		// so the editor keeps this target through its next measurements instead of
+		// leaving it where the estimate put it.
+		target.scrollDOM.scrollTop = target.lineBlockAt(at).top;
+		target.dispatch({ effects: EditorView.scrollIntoView(at, { y: "start" }) });
 	}, [view, editorView]);
 
 	// Underlines what is wrong, in the text that is shown. Another text gets
