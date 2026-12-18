@@ -167,7 +167,24 @@
 	flex-shrink: 0;
 }
 
-/* What a row can do besides being clicked; it covers the shortcut while it shows. */
+/* Takes its room all the time, and shows when the row is pointed at or focused. */
+.remove {
+	flex-shrink: 0;
+	opacity: 0;
+}
+
+.singer:hover .remove,
+.singer:focus-within .remove {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.remove {
+		opacity: 1;
+	}
+}
+
+/* What a voice row can do besides being clicked; it covers the end of the row while it shows. */
 .actions {
 	position: absolute;
 	inset-block: 0;
@@ -181,9 +198,7 @@
 	pointer-events: none;
 }
 
-.singer:hover .actions,
 .voice:hover .actions,
-.singer:focus-within .actions,
 .voice:focus-within .actions {
 	opacity: 1;
 	pointer-events: auto;

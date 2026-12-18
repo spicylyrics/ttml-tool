@@ -993,8 +993,9 @@ function Problems({
 								{problem.fixed && (
 									<Text as="div" size="1" color="gray">
 										{/* The arrow marks what Fix will leave in that row. */}
-										{problem.line !== undefined &&
-											`${t("transcription.lineNumber", "Line {line}", { line: problem.line })} `}
+										{/* The title is added above the text, not on a line of it. */}
+										{problem.kind !== "noTitle" &&
+											`${t("transcription.lineNumber", "Line {line}", { line: problem.row + 1 })} `}
 										→ {problem.fixed.trim()}
 									</Text>
 								)}

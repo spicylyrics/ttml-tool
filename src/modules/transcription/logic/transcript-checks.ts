@@ -47,10 +47,8 @@ export type ProblemKind =
 
 export interface TranscriptProblem {
 	kind: ProblemKind;
-	/** 0-based row of the text. */
+	/** 0-based row of the text; the editor numbers every row from 1. */
 	row: number;
-	/** The number the editor shows next to a lyric row. Headers have none. */
-	line?: number;
 	/**
 	 * The row as it is, and as its fix leaves it. Empty when there is no fix;
 	 * for `noTitle` it is the header the fix adds above the text.
@@ -73,8 +71,18 @@ function spansOf(problem: Omit<TranscriptProblem, "spans">): Span[] {
 	if (problem.kind === "singerHeader") return singersSpan(problem.text);
 	if (problem.kind === "noTitle")
 		return problem.text.trim() ? [[0, problem.text.length]] : [];
-	return changedRanges(problem.text, problem.fixed);
+	const ranges = changedRanges(problem.text, problem.fixed);
+	// A stray comma is too small to see under a dotted line, so a problem that is
+	// only a character or two marks the whole row.
+	if (ranges.length && ranges.every(([from, to]) => to - from <= TINY)) {
+		const start = problem.text.length - problem.text.trimStart().length;
+		return [[start, problem.text.trimEnd().length]];
+	}
+	return ranges;
 }
+
+/** At most this many characters is too small to underline on its own. */
+const TINY = 2;
 
 const HEADER_NUMBER = /\s+(\d+|[IVX]+)$/;
 
@@ -147,7 +155,6 @@ export function findProblems(
 	);
 	const onlyVerse = verseCount(rows, headers) === 1;
 	const problems: Omit<TranscriptProblem, "spans">[] = [];
-	let line = 0;
 
 	rows.forEach((row, index) => {
 		if (!row.trim()) return;
@@ -183,11 +190,9 @@ export function findProblems(
 				});
 			return;
 		}
-		line++;
 		for (const [kind, fix] of lyricFixes) {
 			const fixed = fix(row);
-			if (fixed !== row)
-				problems.push({ kind, row: index, line, text: row, fixed });
+			if (fixed !== row) problems.push({ kind, row: index, text: row, fixed });
 		}
 	});
 

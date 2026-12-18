@@ -29,12 +29,11 @@ describe("findProblems", () => {
 		).toEqual([]);
 	});
 
-	it("numbers rows the way the editor does", () => {
+	it("reports the row, which the editor numbers from 1 with headers and blanks counted", () => {
 		const [problem] = findProblems("[Intro]\nOne\n\ntwo");
 		expect(problem).toMatchObject({
 			kind: "lineStart",
-			row: 3,
-			line: 2,
+			row: 3, // line 4 in the editor
 			fixed: "Two",
 		});
 	});
@@ -85,5 +84,20 @@ describe("fixProblem", () => {
 	it("leaves the text alone when the problem is already gone", () => {
 		expect(fixProblem("Fine", { kind: "lineStart", row: 0 })).toBe("Fine");
 		expect(fixProblem("Fine", { kind: "lineStart", row: 9 })).toBe("Fine");
+	});
+});
+
+describe("where a problem is underlined", () => {
+	const spans = (text: string, kind: string) =>
+		findProblems(text).find((problem) => problem.kind === kind)?.spans;
+
+	it("marks the whole row for a stray character or two", () => {
+		// The comma alone would be a dot under a letter.
+		expect(spans("[Intro]\n  Hello there,", "lineEnd")).toEqual([[2, 14]]);
+		expect(spans("[Intro]\nHello\tthere", "tab")).toEqual([[0, 11]]);
+	});
+
+	it("marks only the text that changes when it is more than that", () => {
+		expect(spans("[Hook]\nHello", "hook")).toEqual([[1, 5]]);
 	});
 });

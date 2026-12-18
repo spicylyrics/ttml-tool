@@ -244,18 +244,18 @@ export function Singers({
 										{keys[index]}
 									</Kbd>
 								)}
-								<div className={styles.actions}>
-									<IconButton
-										size="1"
-										variant="ghost"
-										color="gray"
-										aria-label={removeLabel}
-										title={removeLabel}
-										onClick={() => remove(singer, index)}
-									>
-										<DismissRegular />
-									</IconButton>
-								</div>
+								{/* Its room is kept, so showing it doesn't cover the shortcut. */}
+								<IconButton
+									size="1"
+									variant="ghost"
+									color="gray"
+									className={styles.remove}
+									aria-label={removeLabel}
+									title={removeLabel}
+									onClick={() => remove(singer, index)}
+								>
+									<DismissRegular />
+								</IconButton>
 							</li>
 						);
 					})}
