@@ -1,7 +1,9 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { newLyricLine, newLyricWord } from "../../../types/ttml";
 import {
 	appendParentBeforeNestedLines,
+	parseLyric,
 	separateTrailingWhitespace,
 } from "./ttml-parser";
 
@@ -82,5 +84,38 @@ describe("appendParentBeforeNestedLines", () => {
 		appendParentBeforeNestedLines(lines, 0, parent);
 
 		expect(lines.map((line) => line.id)).toEqual(["standalone-bg"]);
+	});
+});
+
+describe("line-synced lines", () => {
+	const NS =
+		'xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xmlns:itunes="http://music.apple.com/lyric-ttml-internal"';
+	const open = (body: string) =>
+		parseLyric(`<tt ${NS}><head/><body><div>${body}</div></body></tt>`);
+	const wordLine =
+		'<p begin="00:01.000" end="00:02.000"><span begin="00:01.000" end="00:01.500">Hi</span> <span begin="00:01.500" end="00:02.000">there</span></p>';
+	const bareLine = '<p begin="00:02.000" end="00:03.000">Bitch</p>';
+
+	it("keeps a song of plain-text lines line-synced", () => {
+		const lyric = open(
+			`${bareLine}<p begin="00:03.000" end="00:04.000">Whole line</p>`,
+		);
+		expect(lyric.lyricLines.map((line) => line.isLineSynced)).toEqual([
+			true,
+			true,
+		]);
+	});
+
+	it("reads a bare line next to timed words as a timed word", () => {
+		const lyric = open(wordLine + bareLine);
+		expect(lyric.lyricLines.map((line) => line.isLineSynced)).toEqual([
+			false,
+			false,
+		]);
+		expect(lyric.lyricLines[1].words[0]).toMatchObject({
+			word: "Bitch",
+			startTime: 2000,
+			endTime: 3000,
+		});
 	});
 });
