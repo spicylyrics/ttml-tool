@@ -1,5 +1,28 @@
 [
 	{
+		"version": "0.27.0-2",
+		"summary": "Export and line number fixes",
+		"color": "orange",
+		"date": "2026-12-18",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Single-word lines keep their timing when you export",
+				"body": "A one-word line in a word-synced song was exported as plain text and never showed in Spicy Lyrics",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Text editors number background lines like the line list",
+				"body": "Background lines share their main line's number in Edit as text, the import screen and search results",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.27.0-1",
 		"summary": "Transcribe tab and better romanization",
 		"color": "violet",
