@@ -1074,6 +1074,9 @@
     "pullDisabled": "Vizualizarea Editare nu are încă niciun rând.",
     "copyHint": "Copiază tot textul așa cum este scris, cu titlurile secțiunilor și etichetele <i> și <b>. Problemele nu îl blochează niciodată.",
     "copyDisabled": "Nu este încă nimic de copiat.",
+    "send": "Trimite în editor",
+    "sendHint": "Deschide Importă versuri cu acest text, fără etichetele de cursiv și aldin. Nimic nu se schimbă până nu imporți.",
+    "sendDisabled": "Nu este încă nimic de trimis.",
     "copied": "Copiat în clipboard.",
     "copyFailed": "Textul nu a putut fi copiat.",
     "saveFailed": "Textul nu a putut fi salvat. Copiază-l înainte de a închide.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanizare",
       "translation": "Traducere",
       "romanize": "Romanizează",
+      "romanizeHint": "Completează rândurile goale cu o romanizare a originalului, rând cu rând. Are nevoie mai întâi de textul original.",
       "nothingToRomanize": "Nimic de romanizat.",
       "romanizeFailed": "Textul nu a putut fi romanizat.",
       "empty": "Scrie întâi originalul. Secțiunile și rândurile lui apar aici."

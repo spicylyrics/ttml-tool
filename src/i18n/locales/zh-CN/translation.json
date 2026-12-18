@@ -1074,6 +1074,9 @@
     "pullDisabled": "“编辑”视图中还没有任何行。",
     "copyHint": "按原样复制整段文本，包括段落标题和 <i>、<b> 标签。问题不会阻止复制。",
     "copyDisabled": "还没有可复制的内容。",
+    "send": "发送到编辑器",
+    "sendHint": "用此文本打开“导入歌词”，不含斜体和粗体标签。导入之前不会有任何改动。",
+    "sendDisabled": "还没有可发送的内容。",
     "copied": "已复制到剪贴板。",
     "copyFailed": "无法复制文本。",
     "saveFailed": "无法保存此文本。关闭前请先复制。",
@@ -1109,6 +1112,7 @@
       "romanization": "罗马字",
       "translation": "翻译",
       "romanize": "转为罗马字",
+      "romanizeHint": "逐行用原文的罗马音填充空行。需要先有原文文本。",
       "nothingToRomanize": "没有需要转写的内容。",
       "romanizeFailed": "无法转写为罗马字。",
       "empty": "请先写原文，它的段落和行会显示在这里。"

@@ -129,3 +129,21 @@ describe("transcript storage", () => {
 		expect(readText(storage, undefined)).toBe("d".repeat(50));
 	});
 });
+
+describe("ignored problems", () => {
+	it("are kept with the song's text", () => {
+		const storage = new Map<string, string>();
+		const area = {
+			getItem: (key: string) => storage.get(key) ?? null,
+			setItem: (key: string, value: string) => void storage.set(key, value),
+			removeItem: (key: string) => void storage.delete(key),
+		};
+		writeDoc(area, "song", {
+			original: "hello",
+			singers: [],
+			ignored: ["lineStart|hello"],
+		});
+		expect(readDoc(area, "song").ignored).toEqual(["lineStart|hello"]);
+		expect(readDoc(area, "other").ignored).toBeUndefined();
+	});
+});

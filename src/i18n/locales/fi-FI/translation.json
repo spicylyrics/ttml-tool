@@ -1074,6 +1074,9 @@
     "pullDisabled": "Muokkaus-näkymässä ei ole vielä rivejä.",
     "copyHint": "Kopioi koko tekstin sellaisenaan osio-otsikoineen ja <i>- ja <b>-merkintöineen. Ongelmat eivät koskaan estä kopiointia.",
     "copyDisabled": "Kopioitavaa ei ole vielä.",
+    "send": "Lähetä editoriin",
+    "sendHint": "Avaa sanoitusten tuonnin tällä tekstillä ilman kursiivi- ja lihavointimerkintöjä. Mikään ei muutu ennen kuin tuot tekstin.",
+    "sendDisabled": "Lähetettävää ei ole vielä.",
     "copied": "Kopioitu leikepöydälle.",
     "copyFailed": "Tekstiä ei voitu kopioida.",
     "saveFailed": "Tekstiä ei voitu tallentaa. Kopioi se ennen sulkemista.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanisointi",
       "translation": "Käännös",
       "romanize": "Romanisoi",
+      "romanizeHint": "Täyttää tyhjät rivit alkuperäisen romanisoinnilla rivi riviltä. Tarvitsee ensin alkuperäisen tekstin.",
       "nothingToRomanize": "Ei mitään romanisoitavaa.",
       "romanizeFailed": "Tekstiä ei voitu romanisoida.",
       "empty": "Kirjoita ensin alkuperäinen teksti. Sen osat ja rivit näkyvät täällä."

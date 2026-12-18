@@ -1074,6 +1074,9 @@
     "pullDisabled": "Nella vista Modifica non ci sono ancora righe.",
     "copyHint": "Copia tutto il testo com'è scritto, con le intestazioni di sezione e gli eventuali tag <i> e <b>. I problemi non lo bloccano mai.",
     "copyDisabled": "Non c'è ancora niente da copiare.",
+    "send": "Invia all'editor",
+    "sendHint": "Apre Importa testo con questo testo, senza i tag di corsivo e grassetto. Non cambia nulla finché non importi.",
+    "sendDisabled": "Non c'è ancora niente da inviare.",
     "copied": "Copiato negli appunti.",
     "copyFailed": "Impossibile copiare il testo.",
     "saveFailed": "Impossibile salvare questo testo. Copialo prima di chiudere.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanizzazione",
       "translation": "Traduzione",
       "romanize": "Romanizza",
+      "romanizeHint": "Riempie le righe vuote con una romanizzazione dell'originale, riga per riga. Serve prima il testo originale.",
       "nothingToRomanize": "Niente da romanizzare.",
       "romanizeFailed": "Impossibile romanizzare il testo.",
       "empty": "Scrivi prima l'originale. Le sue sezioni e righe compaiono qui."

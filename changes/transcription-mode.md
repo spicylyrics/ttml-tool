@@ -1,7 +1,7 @@
 ---
 type: feature
 impact: 3
-highlight: false
+highlight: true
 ---
 Transcribe tab for writing lyrics while the song plays
 

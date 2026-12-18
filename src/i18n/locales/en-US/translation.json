@@ -1074,6 +1074,9 @@
     "pullDisabled": "There are no lines in the Edit view to pull yet.",
     "copyHint": "Copies this whole text as written, with its section headers and any <i> and <b> tags. Problems never stop it.",
     "copyDisabled": "There is nothing to copy yet.",
+    "send": "Send to editor",
+    "sendHint": "Opens Import lyrics with this text, without the italic and bold tags. Nothing changes until you import.",
+    "sendDisabled": "There is nothing to send yet.",
     "copied": "Copied to the clipboard.",
     "copyFailed": "Couldn't copy the text.",
     "saveFailed": "Couldn't save this text. Copy it before closing.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanization",
       "translation": "Translation",
       "romanize": "Romanize",
+      "romanizeHint": "Fills the empty rows with a romanization of the original, line by line. Needs the original text first.",
       "nothingToRomanize": "Nothing to romanize.",
       "romanizeFailed": "Couldn't romanize the text.",
       "empty": "Write the original first. Its sections and lines show up here."

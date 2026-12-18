@@ -4,6 +4,7 @@ import {
 	ArrowDownloadRegular,
 	CheckmarkCircleRegular,
 	CopyRegular,
+	SendRegular,
 	TranslateRegular,
 } from "@fluentui/react-icons";
 import { Badge, Button, Flex, Kbd, Popover, Text } from "@radix-ui/themes";
@@ -55,6 +56,7 @@ import {
 } from "$/modules/keyboard/commands";
 import { doublePressAtom } from "$/modules/keyboard/states";
 import type { KeyBindingCommand } from "$/modules/keyboard/types";
+import { openImportWithTextAtom } from "$/modules/lyrics-import/states";
 import {
 	LYRICS_TEXT_STYLES,
 	lyricsToText,
@@ -86,6 +88,7 @@ import { ignoreProblem, withoutIgnored } from "../logic/problem-ignore";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { anchorOf, rowAt, type ScrollAnchor } from "../logic/scroll-anchor";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
+import { textForImport } from "../logic/send-text";
 import {
 	assignSinger,
 	discoverSingers,
@@ -477,6 +480,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	);
 	const showIgnored = useCallback(() => save({ ignored: undefined }), [save]);
 	const { loadAudio } = useLoadAudio();
+	const openImportWithText = useSetAtom(openImportWithTextAtom);
 
 	const fix = useCallback(
 		(problem: TranscriptProblem) => {
@@ -537,6 +541,10 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					key: "romanize",
 					icon: <TranslateRegular />,
 					label: t("transcription.views.romanize", "Romanize"),
+					hint: t(
+						"transcription.views.romanizeHint",
+						"Fills the empty rows with a romanization of the original, line by line. Needs the original text first.",
+					),
 					disabled: romanizing || !filled,
 					run: (current) => {
 						void romanize();
@@ -560,9 +568,36 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					return current;
 				},
 			});
+			// Opens the importer; nothing in the editor changes until it is confirmed there.
+			if (target === "original")
+				list.push({
+					key: "send",
+					icon: <SendRegular />,
+					label: t("transcription.send", "Send to editor"),
+					hint: filled
+						? t(
+								"transcription.sendHint",
+								"Opens Import lyrics with this text, without the italic and bold tags. Nothing changes until you import.",
+							)
+						: t("transcription.sendDisabled", "There is nothing to send yet."),
+					disabled: !filled,
+					run: (current) => {
+						openImportWithText(textForImport(current));
+						return current;
+					},
+				});
 			return list;
 		},
-		[doc, hasLyrics, romanizing, romanize, pullText, copyText, t],
+		[
+			doc,
+			hasLyrics,
+			romanizing,
+			romanize,
+			pullText,
+			copyText,
+			openImportWithText,
+			t,
+		],
 	);
 
 	const viewOptions = useMemo(

@@ -1074,6 +1074,9 @@
     "pullDisabled": "Der er endnu ingen linjer i Redigering at hente.",
     "copyHint": "Kopierer hele teksten, som den står, med sektionsoverskrifter og eventuelle <i>- og <b>-tags. Problemer stopper den aldrig.",
     "copyDisabled": "Der er intet at kopiere endnu.",
+    "send": "Send til editoren",
+    "sendHint": "Åbner Importér sangtekster med denne tekst uden kursiv- og fed-tags. Intet ændres, før du importerer.",
+    "sendDisabled": "Der er intet at sende endnu.",
     "copied": "Kopieret til udklipsholderen.",
     "copyFailed": "Kunne ikke kopiere teksten.",
     "saveFailed": "Kunne ikke gemme teksten. Kopiér den, før du lukker.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanisering",
       "translation": "Oversættelse",
       "romanize": "Romaniser",
+      "romanizeHint": "Udfylder de tomme rækker med en romanisering af originalen, linje for linje. Kræver først originalteksten.",
       "nothingToRomanize": "Der er intet at romanisere.",
       "romanizeFailed": "Teksten kunne ikke romaniseres.",
       "empty": "Skriv originalen først. Dens sektioner og linjer vises her."

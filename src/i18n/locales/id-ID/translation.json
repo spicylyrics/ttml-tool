@@ -1074,6 +1074,9 @@
     "pullDisabled": "Belum ada baris di tampilan Edit.",
     "copyHint": "Menyalin seluruh teks apa adanya, lengkap dengan header bagian dan tag <i> dan <b>. Masalah tidak pernah menghalanginya.",
     "copyDisabled": "Belum ada yang bisa disalin.",
+    "send": "Kirim ke editor",
+    "sendHint": "Membuka Impor lirik dengan teks ini, tanpa tag miring dan tebal. Tidak ada yang berubah sampai Anda mengimpor.",
+    "sendDisabled": "Belum ada yang bisa dikirim.",
     "copied": "Disalin ke papan klip.",
     "copyFailed": "Tidak dapat menyalin teks.",
     "saveFailed": "Tidak dapat menyimpan teks ini. Salin sebelum menutup.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanisasi",
       "translation": "Terjemahan",
       "romanize": "Romanisasikan",
+      "romanizeHint": "Mengisi baris kosong dengan romanisasi dari teks asli, baris demi baris. Perlu teks asli lebih dulu.",
       "nothingToRomanize": "Tidak ada yang perlu diromanisasi.",
       "romanizeFailed": "Tidak bisa meromanisasi teks.",
       "empty": "Tulis teks aslinya dulu. Bagian dan barisnya akan muncul di sini."

@@ -1074,6 +1074,9 @@
     "pullDisabled": "W widoku Edycja nie ma jeszcze żadnych wierszy.",
     "copyHint": "Kopiuje cały tekst tak, jak jest napisany, z nagłówkami sekcji i znacznikami <i> i <b>. Problemy nigdy tego nie blokują.",
     "copyDisabled": "Nie ma jeszcze nic do skopiowania.",
+    "send": "Wyślij do edytora",
+    "sendHint": "Otwiera import tekstu z tym tekstem, bez znaczników kursywy i pogrubienia. Nic się nie zmieni, dopóki nie zaimportujesz.",
+    "sendDisabled": "Nie ma jeszcze nic do wysłania.",
     "copied": "Skopiowano do schowka.",
     "copyFailed": "Nie udało się skopiować tekstu.",
     "saveFailed": "Nie udało się zapisać tego tekstu. Skopiuj go przed zamknięciem.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanizacja",
       "translation": "Tłumaczenie",
       "romanize": "Zromanizuj",
+      "romanizeHint": "Wypełnia puste wiersze romanizacją oryginału, wiersz po wierszu. Wymaga najpierw tekstu oryginalnego.",
       "nothingToRomanize": "Nie ma nic do romanizacji.",
       "romanizeFailed": "Nie udało się zromanizować tekstu.",
       "empty": "Najpierw napisz oryginał. Jego sekcje i wiersze pojawią się tutaj."

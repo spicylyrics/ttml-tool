@@ -1074,6 +1074,9 @@
     "pullDisabled": "Düzenle görünümünde henüz satır yok.",
     "copyHint": "Metnin tamamını yazıldığı gibi, bölüm başlıkları ve <i> ile <b> etiketleriyle kopyalar. Sorunlar bunu asla engellemez.",
     "copyDisabled": "Henüz kopyalanacak bir şey yok.",
+    "send": "Düzenleyiciye gönder",
+    "sendHint": "Bu metinle Şarkı sözlerini içe aktar'ı açar, italik ve kalın etiketleri olmadan. İçe aktarana kadar hiçbir şey değişmez.",
+    "sendDisabled": "Henüz gönderilecek bir şey yok.",
     "copied": "Panoya kopyalandı.",
     "copyFailed": "Metin kopyalanamadı.",
     "saveFailed": "Bu metin kaydedilemedi. Kapatmadan önce kopyalayın.",
@@ -1109,6 +1112,7 @@
       "romanization": "Latin harfleriyle",
       "translation": "Çeviri",
       "romanize": "Latin harflerine çevir",
+      "romanizeHint": "Boş satırları orijinalin romanizasyonuyla satır satır doldurur. Önce orijinal metin gerekir.",
       "nothingToRomanize": "Latin harflerine çevrilecek bir şey yok.",
       "romanizeFailed": "Metin Latin harflerine çevrilemedi.",
       "empty": "Önce özgün metni yazın. Bölümleri ve satırları burada görünür."

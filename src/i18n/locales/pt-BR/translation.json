@@ -1074,6 +1074,9 @@
     "pullDisabled": "Ainda não há linhas na visualização Edição.",
     "copyHint": "Copia todo o texto como está escrito, com os cabeçalhos de seção e as marcas <i> e <b>. Os problemas nunca impedem isso.",
     "copyDisabled": "Ainda não há nada para copiar.",
+    "send": "Enviar ao editor",
+    "sendHint": "Abre Importar letras com este texto, sem as marcas de itálico e negrito. Nada muda até você importar.",
+    "sendDisabled": "Ainda não há nada para enviar.",
     "copied": "Copiado para a área de transferência.",
     "copyFailed": "Não foi possível copiar o texto.",
     "saveFailed": "Não foi possível salvar este texto. Copie-o antes de fechar.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanização",
       "translation": "Tradução",
       "romanize": "Romanizar",
+      "romanizeHint": "Preenche as linhas vazias com uma romanização do original, linha por linha. Precisa antes do texto original.",
       "nothingToRomanize": "Não há nada para romanizar.",
       "romanizeFailed": "Não foi possível romanizar o texto.",
       "empty": "Escreva o original primeiro. As seções e linhas dele aparecem aqui."

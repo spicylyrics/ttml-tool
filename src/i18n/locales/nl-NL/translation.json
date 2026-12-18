@@ -1074,6 +1074,9 @@
     "pullDisabled": "In de weergave Bewerken staan nog geen regels.",
     "copyHint": "Kopieert de hele tekst zoals hij er staat, met sectiekoppen en eventuele <i>- en <b>-tags. Problemen houden het nooit tegen.",
     "copyDisabled": "Er is nog niets om te kopiëren.",
+    "send": "Naar editor sturen",
+    "sendHint": "Opent Songteksten importeren met deze tekst, zonder cursief- en vetgedruktags. Er verandert niets tot je importeert.",
+    "sendDisabled": "Er is nog niets om te sturen.",
     "copied": "Gekopieerd naar het klembord.",
     "copyFailed": "Kan de tekst niet kopiëren.",
     "saveFailed": "Kan deze tekst niet opslaan. Kopieer hem voordat je sluit.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanisering",
       "translation": "Vertaling",
       "romanize": "Romaniseren",
+      "romanizeHint": "Vult de lege regels met een romanisatie van het origineel, regel voor regel. Heeft eerst de originele tekst nodig.",
       "nothingToRomanize": "Niets om te romaniseren.",
       "romanizeFailed": "Kon de tekst niet romaniseren.",
       "empty": "Schrijf eerst het origineel. De secties en regels verschijnen hier."

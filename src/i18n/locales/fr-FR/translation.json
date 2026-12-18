@@ -1074,6 +1074,9 @@
     "pullDisabled": "La vue Édition ne contient pas encore de lignes.",
     "copyHint": "Copie tout ce texte tel qu'il est écrit, avec ses en-têtes de section et les balises <i> et <b>. Les problèmes ne l'empêchent jamais.",
     "copyDisabled": "Il n'y a encore rien à copier.",
+    "send": "Envoyer à l'éditeur",
+    "sendHint": "Ouvre Importer des paroles avec ce texte, sans les balises d'italique et de gras. Rien ne change tant que vous n'importez pas.",
+    "sendDisabled": "Il n'y a encore rien à envoyer.",
     "copied": "Copié dans le presse-papiers.",
     "copyFailed": "Impossible de copier le texte.",
     "saveFailed": "Impossible d'enregistrer ce texte. Copiez-le avant de fermer.",
@@ -1109,6 +1112,7 @@
       "romanization": "Romanisation",
       "translation": "Traduction",
       "romanize": "Romaniser",
+      "romanizeHint": "Remplit les lignes vides avec une romanisation de l'original, ligne par ligne. Nécessite d'abord le texte original.",
       "nothingToRomanize": "Rien à romaniser.",
       "romanizeFailed": "Impossible de romaniser le texte.",
       "empty": "Écrivez d'abord l'original. Ses sections et ses lignes apparaîtront ici."

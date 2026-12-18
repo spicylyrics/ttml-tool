@@ -1074,6 +1074,9 @@
     "pullDisabled": "V zobrazení Úpravy zatiaľ nie sú žiadne riadky.",
     "copyHint": "Skopíruje celý text tak, ako je napísaný, aj s hlavičkami sekcií a značkami <i> a <b>. Problémy kopírovanie nikdy nebránia.",
     "copyDisabled": "Zatiaľ nie je čo kopírovať.",
+    "send": "Poslať do editora",
+    "sendHint": "Otvorí Import textu s týmto textom, bez značiek kurzívy a tučného písma. Nič sa nezmení, kým neimportujete.",
+    "sendDisabled": "Zatiaľ nie je čo poslať.",
     "copied": "Skopírované do schránky.",
     "copyFailed": "Text sa nepodarilo skopírovať.",
     "saveFailed": "Text sa nepodarilo uložiť. Pred zatvorením si ho skopírujte.",
@@ -1109,6 +1112,7 @@
       "romanization": "Prepis do latinky",
       "translation": "Preklad",
       "romanize": "Prepísať do latinky",
+      "romanizeHint": "Vyplní prázdne riadky romanizáciou originálu, riadok po riadku. Najprv je potrebný pôvodný text.",
       "nothingToRomanize": "Nie je čo prepisovať do latinky.",
       "romanizeFailed": "Text sa nepodarilo prepísať do latinky.",
       "empty": "Najprv napíšte originál. Jeho sekcie a riadky sa zobrazia tu."
