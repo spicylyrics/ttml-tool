@@ -332,6 +332,19 @@
 	min-width: 0;
 }
 
+/* Keys and label centered on one line, so they sit level with the status text. */
+.shortcut {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	white-space: nowrap;
+}
+
+.shortcuts li {
+	display: flex;
+	align-items: center;
+}
+
 .shortcuts {
 	margin: 0 0 0 auto;
 	padding: 0;

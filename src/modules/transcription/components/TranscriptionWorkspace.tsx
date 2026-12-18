@@ -1273,7 +1273,7 @@ function Shortcuts({
 	);
 	const row = ([label, chords]: [string, string[][]]) => (
 		<li key={label}>
-			<Text size="1" color="gray">
+			<Text size="1" color="gray" className={styles.shortcut}>
 				{chords
 					.filter((keys) => keys.length > 0)
 					.map((keys, index) => (
