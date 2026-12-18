@@ -324,7 +324,8 @@ function tokenize(tk: Tokenizer<IpadicFeatures>, text: string): Token[] {
 		const reading = known(token.reading);
 		const previous = raw
 			.slice(0, index)
-			.findLast((before) => before.pos_detail_1 !== "空白");
+			.reverse()
+			.find((before) => before.pos_detail_1 !== "空白");
 		return {
 			surface,
 			reading:
