@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { originalRows, syncParallel } from "./parallel";
+import {
+	followOriginal,
+	originalRows,
+	originalSelection,
+	pullHeaders,
+	sectionRows,
+	syncParallel,
+} from "./parallel";
 
 const SINGERS = [{ name: "歌手", roman: "Kashu" }];
 const ORIGINAL =
@@ -76,5 +83,105 @@ describe("originalRows", () => {
 			"",
 			"四",
 		]);
+	});
+});
+
+describe("pullHeaders", () => {
+	const written =
+		"[Verse 1: Kashu]\none\ntwo\n\n[Chorus]\nthree\n\n[Chorus]\nfour";
+
+	it("leaves the original alone when no header was changed", () => {
+		expect(pullHeaders(ORIGINAL, written, written, SINGERS)).toBe(ORIGINAL);
+	});
+
+	it("takes a header typed in the other text, with the original's names", () => {
+		const edited = written.replace("[Chorus]\nthree", "[Chorus: Kashu]\nthree");
+		expect(pullHeaders(ORIGINAL, edited, written, SINGERS)).toBe(
+			ORIGINAL.replace("[Chorus]\n三", "[Chorus: 歌手]\n三"),
+		);
+	});
+
+	it("does not take a header that was the same when the text was opened", () => {
+		// Written by an earlier version, or by an assignment the original shares.
+		const other = written.replace("[Chorus]\nthree", "[Chorus: Kashu]\nthree");
+		expect(pullHeaders(ORIGINAL, other, other, SINGERS)).toBe(ORIGINAL);
+	});
+
+	it("leaves a header whose names are not singers yet", () => {
+		const edited = written.replace(
+			"[Chorus]\nthree",
+			"[Chorus: Someone]\nthree",
+		);
+		expect(pullHeaders(ORIGINAL, edited, written, SINGERS)).toBe(ORIGINAL);
+	});
+
+	it("leaves it when a header was added or removed", () => {
+		const added = `${written}\n\n[Outro]\nfive`;
+		expect(pullHeaders(ORIGINAL, added, written, SINGERS)).toBe(ORIGINAL);
+	});
+});
+
+describe("followOriginal", () => {
+	const current = "[Verse 1: Kashu]\none\ntwo\n\n[Chorus: Kashu]\nthree\nfour";
+	const original =
+		"[Verse 1: 歌手]\n一\n二\n\n[Chorus: 歌手, <i>他</i>]\n三\n<i>四</i>";
+
+	it("writes the header and the voices of the rows as the original has them", () => {
+		expect(followOriginal(current, original, SINGERS, 5, 6)).toBe(
+			"[Verse 1: Kashu]\none\ntwo\n\n[Chorus: Kashu, <i>他</i>]\nthree\n<i>four</i>",
+		);
+	});
+
+	it("leaves the sections and rows outside the range alone", () => {
+		const other = current.replace("[Verse 1: Kashu]", "[Verse 1: Kashu, mine]");
+		expect(followOriginal(other, original, SINGERS, 6, 6)).toBe(
+			other
+				.replace("[Chorus: Kashu]", "[Chorus: Kashu, <i>他</i>]")
+				.replace("four", "<i>four</i>"),
+		);
+	});
+
+	it("leaves a row the original has no line for", () => {
+		const extra = `${current}\nfive`;
+		expect(followOriginal(extra, original, SINGERS, 7, 7)).toBe(
+			extra.replace("[Chorus: Kashu]", "[Chorus: Kashu, <i>他</i>]"),
+		);
+	});
+});
+
+describe("sectionRows", () => {
+	it("gives the rows from a section's header to its last row", () => {
+		const text = "[A]\none\ntwo\n\n[B]\nthree";
+		expect(sectionRows(text, 2)).toEqual({ from: 0, to: 3 });
+		expect(sectionRows(text, 5)).toEqual({ from: 4, to: 5 });
+	});
+});
+
+describe("originalSelection", () => {
+	const current = "[Verse 1: Kashu]\none\ntwo\n\n[Chorus]\nthree";
+	const original = "[Verse 1: 歌手]\n一\n二\n\n[Chorus]\n三";
+
+	it("finds the rows of the original that a selection stands for", () => {
+		const from = current.indexOf("one");
+		const to = current.indexOf("two") + 3;
+		expect(originalSelection(current, original, from, to)).toEqual({
+			from: original.indexOf("一"),
+			to: original.indexOf("二") + 1,
+		});
+	});
+
+	it("takes a cursor to the start of its row", () => {
+		const at = current.indexOf("three") + 2;
+		const row = original.indexOf("三");
+		expect(originalSelection(current, original, at, at)).toEqual({
+			from: row,
+			to: row,
+		});
+	});
+
+	it("has nothing for a row the original lacks", () => {
+		const extra = `${current}\nextra`;
+		const at = extra.indexOf("extra");
+		expect(originalSelection(extra, original, at, at)).toBeNull();
 	});
 });

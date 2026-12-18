@@ -6,6 +6,7 @@
 
 import { getSectionHeader } from "$/modules/lyric-editor/utils/section-system";
 import { splitHeader } from "$/modules/project/logic/genius-text";
+import { parseHeader } from "./singers";
 import { isTitleHeader } from "./title-header";
 import type { Singer } from "./transcript-store";
 import { lineVoice, readVoices, writeVoices } from "./voice-tags";
@@ -14,6 +15,8 @@ interface Section {
 	/** The header without its singers, or "" before any header. */
 	type: string;
 	header?: string;
+	/** The row of the header. */
+	row?: number;
 	/** Every row number under it. */
 	all: number[];
 	/** Those without the blank ones that end it. */
@@ -31,7 +34,7 @@ function sections(rows: readonly string[], skip = 0): Section[] {
 			const type = (
 				splitHeader(plain)?.type ?? plain.slice(1, -1)
 			).toLowerCase();
-			result.push({ type, header: text, all: [], body: [] });
+			result.push({ type, header: text, row, all: [], body: [] });
 		} else result[result.length - 1].all.push(row);
 	}
 	for (const section of result) {
@@ -208,3 +211,172 @@ export function originalRows(current: string, original: string): string[] {
 	});
 	return result;
 }
+
+/** A header as the other texts write it, with the original's names again. */
+function plainHeader(header: string, singers: readonly Singer[]) {
+	const colon = header.search(/[:：]/);
+	if (colon < 0) return header;
+	let legend = header.slice(colon);
+	for (const singer of [...singers].sort(
+		(a, b) => b.roman.length - a.roman.length,
+	))
+		if (singer.roman) legend = legend.split(singer.roman).join(singer.name);
+	return header.slice(0, colon) + legend;
+}
+
+/**
+ * Whether every singer a header names is one of the list, so a name still to
+ * be matched to its romanization is not written into the original.
+ */
+function knownNames(header: string, singers: readonly Singer[]) {
+	const names = singers.map((singer) => singer.name);
+	const legend = parseHeader(header, names);
+	return (
+		!legend || (legend.valid && legend.names.every((n) => names.includes(n)))
+	);
+}
+
+/**
+ * The original with the section headers changed by hand in the other text taken
+ * over, so the original and the third text follow. `entered` is the other text
+ * as it was when it was opened: a header counts only if it differs from there.
+ */
+export function pullHeaders(
+	original: string,
+	current: string,
+	entered: string,
+	singers: readonly Singer[] = [],
+): string {
+	const rows = original.split("\n");
+	const wanted = sections(rows, titleRows(rows));
+	const own = sections(current.split("\n"));
+	const before = sections(entered.split("\n")).filter(
+		(section) => section.header,
+	);
+	const headed = own.filter((section) => section.header);
+	// A header added or removed makes the sections hard to tell apart.
+	if (headed.length !== before.length) return original;
+	const paired = pair(wanted, own);
+	let changed = false;
+	headed.forEach((section, index) => {
+		if (section.header === before[index].header) return;
+		const at = paired.indexOf(section);
+		const target = wanted[at];
+		if (!target?.header || target.row === undefined || !section.header) return;
+		const next = plainHeader(section.header, singers);
+		if (next === target.header || !knownNames(next, singers)) return;
+		rows[target.row] = next;
+		changed = true;
+	});
+	return changed ? rows.join("\n") : original;
+}
+
+/**
+ * The other text with the rows from `fromRow` to `toRow` made to sing as the
+ * original's do, and the headers of those sections written as the original's,
+ * romanized. Rows with no line in the original are left as they are.
+ */
+export function followOriginal(
+	current: string,
+	original: string,
+	singers: readonly Singer[],
+	fromRow: number,
+	toRow: number,
+): string {
+	const rows = current.split("\n");
+	const mapped = originalRowNumbers(current, original);
+	const lines = original.split("\n");
+	let headerAbove = -1;
+	for (let row = fromRow; row >= 0; row--)
+		if (isHeader(rows[row].trim()) && !isTitleHeader(rows[row].trim())) {
+			headerAbove = row;
+			break;
+		}
+	let changed = false;
+	const set = (row: number, text: string) => {
+		if (text === rows[row]) return;
+		rows[row] = text;
+		changed = true;
+	};
+	// The header of the section the range starts in, then each row in the range.
+	for (const row of [headerAbove, ...range(fromRow, toRow)]) {
+		const at = row >= 0 && row < rows.length ? mapped[row] : -1;
+		if (at < 0 || !rows[row].trim()) continue;
+		if (isHeader(rows[row].trim())) {
+			if (!isTitleHeader(rows[row].trim()))
+				set(row, romanHeader(lines[at], singers));
+			continue;
+		}
+		const voice = lineVoice(lines[at]);
+		if (voice === undefined) continue;
+		const { plain } = readVoices(rows[row]);
+		set(
+			row,
+			writeVoices(
+				plain,
+				Array.from(plain, () => voice),
+			).out,
+		);
+	}
+	return changed ? rows.join("\n") : current;
+}
+
+/** The first and last row of the section a row belongs to, headers included. */
+export function sectionRows(text: string, row: number) {
+	const found = sections(text.split("\n")).find(
+		(section) => section.row === row || section.all.includes(row),
+	);
+	if (!found) return { from: row, to: row };
+	const last = found.all[found.all.length - 1] ?? found.row ?? row;
+	return { from: found.row ?? found.all[0] ?? row, to: last };
+}
+
+/**
+ * For each row of the other text, the row of the original it stands for, or -1.
+ * A section header stands for the original's header.
+ */
+export function originalRowNumbers(current: string, original: string) {
+	const mine = current.split("\n");
+	const rows = original.split("\n");
+	const own = sections(mine);
+	const wanted = sections(rows, titleRows(rows));
+	const paired = pair(own, wanted);
+	const result = mine.map(() => -1);
+	own.forEach((section, index) => {
+		const source = paired[index];
+		if (!source) return;
+		if (section.row !== undefined && source.row !== undefined)
+			result[section.row] = source.row;
+		section.all.forEach((row, at) => {
+			if (at < source.body.length) result[row] = source.body[at];
+		});
+	});
+	return result;
+}
+
+/** Where in the original the rows a selection of the other text covers lie. */
+export function originalSelection(
+	current: string,
+	original: string,
+	from: number,
+	to: number,
+): { from: number; to: number } | null {
+	const mapped = originalRowNumbers(current, original);
+	const rowOf = (offset: number) =>
+		current.slice(0, offset).split("\n").length - 1;
+	const rows = mapped
+		.slice(rowOf(from), rowOf(to) + 1)
+		.filter((row) => row >= 0);
+	if (!rows.length) return null;
+	const lines = original.split("\n");
+	const start = (row: number) =>
+		lines.slice(0, row).reduce((sum, line) => sum + line.length + 1, 0);
+	const first = Math.min(...rows);
+	const last = Math.max(...rows);
+	return first === last
+		? { from: start(first), to: start(first) }
+		: { from: start(first), to: start(last) + lines[last].length };
+}
+
+const range = (from: number, to: number) =>
+	Array.from({ length: Math.max(to - from + 1, 0) }, (_, i) => from + i);

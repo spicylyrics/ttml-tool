@@ -72,7 +72,14 @@ import {
 	transcriptViewAtom,
 } from "../command-state";
 import { guideLines } from "../logic/guide-lines";
-import { originalRows, syncParallel } from "../logic/parallel";
+import {
+	followOriginal,
+	originalRows,
+	originalSelection,
+	pullHeaders,
+	sectionRows,
+	syncParallel,
+} from "../logic/parallel";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
 import { anchorOf, rowAt, type ScrollAnchor } from "../logic/scroll-anchor";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
@@ -152,6 +159,10 @@ const TYPING_COMMANDS = [
 
 /** Frames a text opened for the first time stays out of sight, to be measured. */
 const SETTLE_FRAMES = 4;
+
+/** The row of a text an offset lies in. */
+const rowOfOffset = (text: string, offset: number) =>
+	text.slice(0, offset).split("\n").length - 1;
 
 const VIEWS: readonly TranscriptView[] = [
 	"original",
@@ -307,6 +318,9 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		() => new Set<TranscriptView>(["original"]),
 	);
 
+	// The other text as it was when it was opened: a header that differs from
+	// there was typed by hand since, and is taken over by the original.
+	const entered = useRef("");
 	// Where the text being left is scrolled to, for the one coming in to follow.
 	const followScroll = useRef<ScrollAnchor | null>(null);
 
@@ -324,6 +338,18 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					doc.toString(),
 					doc.lineAt(top.from).number - 1,
 				);
+			}
+			// A header changed in the romanization or the translation is changed in
+			// the original too, and so reaches the other one.
+			if (view !== "original") {
+				const { original, singers, [view]: left } = docRef.current;
+				const pulled = pullHeaders(
+					original,
+					left?.text ?? "",
+					entered.current,
+					singers,
+				);
+				if (pulled !== original) save({ original: pulled });
 			}
 			if (next !== "original") {
 				const { original, singers, [next]: saved } = docRef.current;
@@ -346,8 +372,13 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			setOpened((now) => new Set(now).add(next));
 			setComing(next);
 		},
-		[save, opened],
+		[save, opened, view],
 	);
+
+	useEffect(() => {
+		entered.current =
+			view === "original" ? "" : (docRef.current[view]?.text ?? "");
+	}, [view]);
 
 	const [coming, setComing] = useState<TranscriptView | null>(null);
 	useEffect(() => {
@@ -655,12 +686,40 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				);
 			if (result === "badHeader") badHeader();
 			if (typeof result === "string") return;
+			let text = result.text;
+			if (!isOriginal) {
+				// The same rows of the original go to the same singer, and these rows
+				// then sing as theirs do.
+				const { original, singers } = docRef.current;
+				const range = originalSelection(before, original, from, to);
+				const mirrored =
+					range &&
+					assignSinger(original, range.from, range.to, singer, {
+						add,
+						singers,
+						kind: "name",
+					});
+				if (mirrored && typeof mirrored !== "string") {
+					save({ original: mirrored.text });
+					text = followOriginal(
+						before,
+						mirrored.text,
+						singers,
+						rowOfOffset(before, from),
+						rowOfOffset(before, to),
+					);
+				}
+			}
 			view.dispatch({
-				changes: lineChanges(before, result.text),
-				selection: { anchor: result.anchor, head: result.head },
+				changes: lineChanges(before, text),
+				selection: {
+					anchor: Math.min(result.anchor, text.length),
+					head: Math.min(result.head, text.length),
+				},
 				annotations: isolateHistory.of("full"),
 				userEvent: "input.singer",
 			});
+			entered.current = text;
 			view.focus();
 			if (result.tooMany)
 				toast.info(
@@ -670,7 +729,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					),
 				);
 		},
-		[editorView, isOriginal, t, badHeader],
+		[editorView, isOriginal, t, badHeader, save],
 	);
 
 	// Makes one singer the plain voice of the section the cursor is in.
@@ -685,15 +744,34 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			});
 			if (edit === "badHeader") return badHeader();
 			if (!edit || edit.text === before) return;
+			let text = edit.text;
+			if (!isOriginal) {
+				const { original, singers } = docRef.current;
+				const head = view.state.selection.main.head;
+				const at = originalSelection(before, original, head, head);
+				const own = singers.find((s) => s.roman === name || s.name === name);
+				const mirrored =
+					at &&
+					makePlain(original, at.from, own?.name ?? name, {
+						singers,
+						kind: "name",
+					});
+				if (mirrored && mirrored !== "badHeader") {
+					if (mirrored.text !== original) save({ original: mirrored.text });
+					const { from, to } = sectionRows(before, rowOfOffset(before, head));
+					text = followOriginal(before, mirrored.text, singers, from, to);
+				}
+			}
 			view.dispatch({
-				changes: lineChanges(before, edit.text),
-				selection: { anchor: edit.anchor },
+				changes: lineChanges(before, text),
+				selection: { anchor: Math.min(edit.anchor, text.length) },
 				annotations: isolateHistory.of("full"),
 				userEvent: "input.singer",
 			});
+			entered.current = text;
 			view.focus();
 		},
-		[editorView, isOriginal, badHeader],
+		[editorView, isOriginal, badHeader, save],
 	);
 
 	// Italic or bold on the selection, or the cursor's row, as one undo step.
