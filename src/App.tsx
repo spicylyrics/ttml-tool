@@ -142,6 +142,9 @@ const LyricLinesView = lazy(() => import("./modules/lyric-editor/components"));
 const PreviewModeSwitcher = lazy(
 	() => import("./components/PreviewModeSwitcher"),
 );
+const TranscriptionWorkspace = lazy(
+	() => import("./modules/transcription/components/TranscriptionWorkspace"),
+);
 const Dialogs = lazy(() => import("./components/Dialogs"));
 
 const editorModeViewStyle = {
@@ -229,7 +232,9 @@ function App() {
 	// Preview mode already owns the entire editor area. Keep the sync preview
 	// pane's setting intact for when the user returns, but never render a second
 	// preview beside it.
-	const previewPanelVisible = showPreviewPanel && toolMode !== ToolMode.Preview;
+	const showsLyricLines =
+		toolMode !== ToolMode.Preview && toolMode !== ToolMode.Transcribe;
+	const previewPanelVisible = showPreviewPanel && showsLyricLines;
 	const customBackgroundImage = useAtomValue(customBackgroundImageAtom);
 	const customBackgroundOpacity = useAtomValue(customBackgroundOpacityAtom);
 	const customBackgroundMask = useAtomValue(customBackgroundMaskAtom);
@@ -613,14 +618,18 @@ function App() {
 						<SessionRestoreOffer />
 						<GlobalDragOverlay />
 						{toolMode === ToolMode.Sync && <SyncKeyBinding />}
-						{toolMode !== ToolMode.Preview && <NudgeKeyBinding />}
+						{showsLyricLines && <NudgeKeyBinding />}
 						<UrbanDictionaryKeybinding />
 						<DarkThemeDetector />
 						<LogoColorStyle />
 						<Flex direction="column" height="100vh">
 							{appLayoutOrder.map((id) => {
 								if (id === "titlebar") return <TitleBar key="titlebar" />;
-								if (id === "ribbonbar") return <RibbonBar key="ribbonbar" />;
+								if (id === "ribbonbar")
+									// Transcribe has its own two buttons instead of a ribbon.
+									return toolMode === ToolMode.Transcribe ? null : (
+										<RibbonBar key="ribbonbar" />
+									);
 								if (id === "editor") {
 									const editorContent = (
 										<Box flexGrow="1" overflow="hidden" key="editor-content">
@@ -643,6 +652,10 @@ function App() {
 																</SuspensePlaceHolder>
 															</ResizablePanel>
 														</Flex>
+													) : toolMode === ToolMode.Transcribe ? (
+														<SuspensePlaceHolder key="transcription">
+															<TranscriptionWorkspace />
+														</SuspensePlaceHolder>
 													) : toolMode !== ToolMode.Preview ? (
 														// Mode switches swap instantly: fading the editor
 														// out and in left a blank panel and flickered.

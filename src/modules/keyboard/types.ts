@@ -1,10 +1,10 @@
 import type { ParseKeys } from "i18next";
-import type { WritableAtom } from "jotai";
+import type { Atom, WritableAtom } from "jotai";
 import type { RESET_KEYBINDING } from "$/utils/keybindings";
 
 export type I18nKey = ParseKeys<"translation">;
 export type KeyBindingsConfig = string[];
-export type KeyBindingMode = "edit" | "sync" | "preview";
+export type KeyBindingMode = "edit" | "sync" | "preview" | "transcribe";
 
 export interface KeyBindingCommand {
 	/** 唯一标识符 */
@@ -17,6 +17,8 @@ export interface KeyBindingCommand {
 	category: string;
 	/** Modes in which the command's handler is active (for conflict warnings). */
 	modes: readonly KeyBindingMode[];
+	/** Left out of every shortcut list and the palette while this is false. */
+	visibleAtom?: Atom<boolean>;
 	/**
 	 * 对应的 Jotai Atom
 	 */
