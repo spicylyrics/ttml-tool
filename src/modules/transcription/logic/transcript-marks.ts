@@ -221,6 +221,8 @@ export interface MarkClasses {
 	boldItalic: string;
 	/** The tint behind a singer's text; its colour comes from one of `hues`. */
 	tint: string;
+	/** A singer's name in a header: the tint with even room around the name. */
+	name: string;
 	/** What is wrong: a dotted red underline. */
 	problem: string;
 	/** One per colour, `HUES` of them. */
@@ -319,6 +321,7 @@ export function transcriptMarks({
 
 	/** The decoration for a tinted stretch, or none when nobody in it is known. */
 	const tintMark = (span: MarkSpan) => {
+		const own = span.kind === "name" ? `${classes.name} ` : "";
 		const hues = [
 			...new Set((span.singers ?? []).filter((i) => i >= 0).map(hueOf)),
 		];
@@ -326,11 +329,11 @@ export function transcriptMarks({
 		const title = (span.names ?? []).join(" & ");
 		return hues.length === 1
 			? Decoration.mark({
-					class: `${classes.tint} ${classes.hues[hues[0]]}`,
+					class: `${own}${classes.tint} ${classes.hues[hues[0]]}`,
 					attributes: { title },
 				})
 			: Decoration.mark({
-					class: classes.tint,
+					class: `${own}${classes.tint}`,
 					attributes: { title, style: bands(hues) },
 				});
 	};

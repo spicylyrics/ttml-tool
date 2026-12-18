@@ -1,6 +1,7 @@
 /* When the palette greys out Pull and Copy. */
 import { type Atom, atom } from "jotai";
 import {
+	cmdTranscribeAlsoSingers,
 	cmdTranscribeCopy,
 	cmdTranscribePull,
 	cmdTranscribeRomanize,
@@ -44,8 +45,10 @@ export const TRANSCRIBE_ENABLED_ATOMS: ReadonlyMap<
 		),
 	],
 	[cmdTranscribeCopy.id, hasTranscriptTextAtom],
-	...cmdTranscribeSingers.map((command, index): [string, Atom<boolean>] => [
-		command.id,
-		atom((get) => get(singerCountAtom) > index),
-	]),
+	...[...cmdTranscribeSingers, ...cmdTranscribeAlsoSingers].map(
+		(command, index): [string, Atom<boolean>] => [
+			command.id,
+			atom((get) => get(singerCountAtom) > index % cmdTranscribeSingers.length),
+		],
+	),
 ]);

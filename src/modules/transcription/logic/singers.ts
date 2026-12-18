@@ -575,29 +575,6 @@ export function makePlain(
 	return { text: done.out.join("\n"), anchor, head: anchor, tooMany: false };
 }
 
-/**
- * Gives the lines to several singers who sing them together: the first takes
- * them, the rest are added to whoever has them.
- */
-export function assignTogether(
-	text: string,
-	from: number,
-	to: number,
-	together: readonly Singer[],
-	options: { singers?: readonly Singer[]; kind?: NameKind } = {},
-): SingerEdit | "noHeader" | "badHeader" | "nothing" {
-	let edit: SingerEdit = { text, anchor: from, head: to, tooMany: false };
-	for (const [index, singer] of together.entries()) {
-		const result = assignSinger(edit.text, edit.anchor, edit.head, singer, {
-			...options,
-			add: index > 0,
-		});
-		if (typeof result === "string") return result;
-		edit = { ...result, tooMany: edit.tooMany || result.tooMany };
-	}
-	return edit.text === text ? "nothing" : edit;
-}
-
 /** The legend of each section header of a text, in order; null where it has none. */
 function sectionLegends(text: string, known: readonly string[]) {
 	const legends: (HeaderLegend | null)[] = [];
@@ -647,23 +624,4 @@ export function discoverSingers(
 		});
 	}
 	return found;
-}
-
-/**
- * The groups of singers a text has sing together, once each, in the order
- * they come. Only headers that can be read count.
- */
-export function unisonGroups(
-	text: string,
-	known: readonly string[] = [],
-): string[][] {
-	const groups: string[][] = [];
-	for (const legend of sectionLegends(text, known))
-		for (const voice of legend?.valid ? legend.voices : [])
-			if (
-				voice.names.length > 1 &&
-				!groups.some((group) => group.join("\n") === voice.names.join("\n"))
-			)
-				groups.push(voice.names);
-	return groups;
 }

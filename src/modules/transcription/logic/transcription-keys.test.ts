@@ -18,6 +18,7 @@ const TYPING = [
 	commands.cmdTranscribeBold,
 	commands.cmdTranscribeItalic,
 	...commands.cmdTranscribeSingers,
+	...commands.cmdTranscribeAlsoSingers,
 	commands.cmdTranscribePasteSection,
 	commands.cmdTranscribeVolumeDown,
 	commands.cmdTranscribeSlower,
@@ -73,6 +74,19 @@ describe("typingShortcut", () => {
 		expect(
 			typingShortcut(press("KeyP", { shiftKey: true, ...alt }), bindings),
 		).toBeNull();
+	});
+
+	it("tells a singer from adding them to the lines", () => {
+		const alt = { altKey: true };
+		expect(
+			typingShortcut(press("Digit2", { key: "2", ...alt }), bindings),
+		).toBe("transcribeSinger2");
+		expect(
+			typingShortcut(
+				press("Digit2", { key: "@", shiftKey: true, ...alt }),
+				bindings,
+			),
+		).toBe("transcribeAlsoSinger2");
 	});
 
 	it("matches a rebound key and an extra one", () => {
@@ -138,7 +152,7 @@ describe("Transcribe actions", () => {
 		expect(isCommandListed(store.get, commands.cmdSwitchTranscribeMode)).toBe(
 			true,
 		);
-		expect(inLists).toBe(19);
+		expect(inLists).toBe(23);
 	});
 
 	it("don't clash with any other default", () => {

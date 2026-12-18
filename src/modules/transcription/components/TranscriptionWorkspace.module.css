@@ -162,7 +162,8 @@
 	outline: 2px solid var(--focus-8);
 }
 
-.keyHint {
+.keyHint,
+.also {
 	flex-shrink: 0;
 }
 
@@ -237,22 +238,14 @@
 	font-weight: 700;
 }
 
+/* A block, so a long name or a group of names is cut with "..." and never reaches the edge. */
 .voiceName {
+	display: block;
 	flex: 1;
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-}
-
-/* Who sings together: the same rows as the singers, headed by what they are. */
-.together {
-	border-top: 1px solid var(--gray-a4);
-}
-
-.togetherTitle {
-	display: block;
-	padding: var(--space-2) var(--space-3) 0;
 }
 
 .addSinger {
@@ -373,6 +366,14 @@
 	box-decoration-break: clone;
 }
 
+/*
+ * A name in a header gets the same room each side, so a comma or "&" next to it
+ * is not tight against the colour. The header's own text, so nothing else moves.
+ */
+.nameTint {
+	padding-inline: 0.2em;
+}
+
 /* What is wrong, on the exact text: dotted and red, and the list says it too. */
 .wrongText {
 	text-decoration: underline dotted var(--red-11);
@@ -388,6 +389,18 @@
 	--tint-3: var(--blue-a4);
 	--tint-4: var(--grass-a4);
 	--tint-5: var(--orange-a4);
+}
+
+/* Radix's dark alphas are fainter, so the dark ones sit two steps up to read as the same colour. */
+:global(.dark) .workspace,
+:global(.dark-theme) .workspace,
+:global(:root[data-design="spicy-lyrics"]) .workspace {
+	--tint-0: var(--teal-a6);
+	--tint-1: var(--amber-a6);
+	--tint-2: var(--pink-a6);
+	--tint-3: var(--blue-a6);
+	--tint-4: var(--grass-a6);
+	--tint-5: var(--orange-a6);
 }
 
 .hue0 {
@@ -420,15 +433,30 @@
 	--voice-tint: var(--tint-5);
 }
 
-/* The colour beside a name in the panel; the name itself still says who. */
+/*
+ * The colour beside a name in the panel; the name itself still says who. A
+ * pair overlaps, with a ring in the panel's colour between the two.
+ */
+.dots {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	/* Room for a pair, so the names beside a single dot and a pair start together. */
+	min-width: 1em;
+	margin-inline-end: var(--space-2);
+}
+
 .dot {
 	display: inline-block;
-	flex-shrink: 0;
 	width: 0.6em;
 	height: 0.6em;
-	margin-inline-end: var(--space-2);
 	border-radius: 50%;
 	background-color: var(--voice-ink);
+}
+
+.dot + .dot {
+	margin-inline-start: -0.2em;
+	box-shadow: 0 0 0 1.5px var(--panel-bg);
 }
 
 @media (prefers-contrast: more) {
@@ -445,6 +473,17 @@
 		--tint-3: var(--blue-a3);
 		--tint-4: var(--grass-a3);
 		--tint-5: var(--orange-a3);
+	}
+
+	:global(.dark) .workspace,
+	:global(.dark-theme) .workspace,
+	:global(:root[data-design="spicy-lyrics"]) .workspace {
+		--tint-0: var(--teal-a5);
+		--tint-1: var(--amber-a5);
+		--tint-2: var(--pink-a5);
+		--tint-3: var(--blue-a5);
+		--tint-4: var(--grass-a5);
+		--tint-5: var(--orange-a5);
 	}
 
 	.wrongText {

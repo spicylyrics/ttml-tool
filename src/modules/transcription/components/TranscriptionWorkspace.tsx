@@ -34,6 +34,7 @@ import { keyBindingListAtom } from "$/modules/keyboard/binding-list";
 import {
 	cmdOpenCommandPalette,
 	cmdOpenCommandPaletteAlternate,
+	cmdTranscribeAlsoSingers,
 	cmdTranscribeBold,
 	cmdTranscribeCopy,
 	cmdTranscribeFaster,
@@ -73,15 +74,14 @@ import {
 import { guideLines } from "../logic/guide-lines";
 import { originalRows, syncParallel } from "../logic/parallel";
 import { romanizeEmptyRows, songLanguage } from "../logic/romanize";
+import { anchorOf, rowAt, type ScrollAnchor } from "../logic/scroll-anchor";
 import { sectionOffer, takeOffer } from "../logic/section-offer";
 import {
 	assignSinger,
-	assignTogether,
 	discoverSingers,
 	isCombo,
 	makePlain,
 	sectionVoices,
-	unisonGroups,
 } from "../logic/singers";
 import {
 	findProblems,
@@ -116,6 +116,7 @@ const MARK_CLASSES: MarkClasses = {
 	bold: styles.bold,
 	boldItalic: styles.boldItalic,
 	tint: styles.tint,
+	name: styles.nameTint,
 	problem: styles.wrongText,
 	hues: [
 		styles.hue0,
@@ -140,6 +141,7 @@ const TYPING_COMMANDS = [
 	cmdTranscribeBold,
 	cmdTranscribeItalic,
 	...cmdTranscribeSingers,
+	...cmdTranscribeAlsoSingers,
 	cmdTranscribePasteSection,
 	cmdTranscribePull,
 	cmdTranscribeRomanize,
@@ -302,9 +304,24 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		() => new Set<TranscriptView>(["original"]),
 	);
 
+	// Where the text being left is scrolled to, for the one coming in to follow.
+	const followScroll = useRef<ScrollAnchor | null>(null);
+
 	// The other texts are brought up to date with the original on the way in.
 	const show = useCallback(
 		(next: TranscriptView) => {
+			const shown = editorRef.current?.querySelector<HTMLElement>(
+				"[data-shown] .cm-editor",
+			);
+			const leaving = shown ? EditorView.findFromDOM(shown) : null;
+			if (leaving) {
+				const { doc } = leaving.state;
+				const top = leaving.lineBlockAtHeight(leaving.scrollDOM.scrollTop);
+				followScroll.current = anchorOf(
+					doc.toString(),
+					doc.lineAt(top.from).number - 1,
+				);
+			}
 			if (next !== "original") {
 				const { original, singers, [next]: saved } = docRef.current;
 				const synced = syncParallel(
@@ -531,16 +548,6 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		}),
 		[offer, guide, marks, track],
 	);
-	// The groups the text already has sing together, as the singers in them.
-	const together = useMemo(() => {
-		const known = singers.flatMap((s) => [s.name, s.roman]).filter(Boolean);
-		return unisonGroups(deferredText, known).flatMap((names) => {
-			const group = names.map((name) =>
-				singers.find((s) => s.name === name || s.roman === name),
-			);
-			return group.every(Boolean) ? [group as Singer[]] : [];
-		});
-	}, [deferredText, singers]);
 	const voices = useMemo(
 		() => sectionVoices(deferredText, cursors[view], singers),
 		[deferredText, cursors, view, singers],
@@ -553,6 +560,27 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		);
 		return dom ? EditorView.findFromDOM(dom) : null;
 	}, []);
+
+	// The text that comes in is scrolled to the same section, and the same
+	// distance into it, as the one that was left.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: it runs when another text is shown.
+	useEffect(() => {
+		const anchor = followScroll.current;
+		followScroll.current = null;
+		if (!anchor) return;
+		const frame = requestAnimationFrame(() => {
+			const target = editorView();
+			if (!target) return;
+			const { doc } = target.state;
+			const row = rowAt(doc.toString(), anchor);
+			target.dispatch({
+				effects: EditorView.scrollIntoView(doc.line(row + 1).from, {
+					y: "start",
+				}),
+			});
+		});
+		return () => cancelAnimationFrame(frame);
+	}, [view, editorView]);
 
 	// Underlines what is wrong, in the text that is shown. Another text gets
 	// its own when it is opened.
@@ -602,44 +630,6 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					),
 				);
 			if (result === "badHeader") badHeader();
-			if (typeof result === "string") return;
-			view.dispatch({
-				changes: lineChanges(before, result.text),
-				selection: { anchor: result.anchor, head: result.head },
-				annotations: isolateHistory.of("full"),
-				userEvent: "input.singer",
-			});
-			view.focus();
-			if (result.tooMany)
-				toast.info(
-					t(
-						"transcription.singers.tooMany",
-						"Genius shows at most four voices in a section, so its names were left out.",
-					),
-				);
-		},
-		[editorView, isOriginal, t, badHeader],
-	);
-
-	// Gives the selection to a group that sings it together.
-	const assignGroup = useCallback(
-		(group: readonly Singer[]) => {
-			const view = editorView();
-			if (!view) return;
-			const before = view.state.doc.toString();
-			const { from, to } = view.state.selection.main;
-			const result = assignTogether(before, from, to, group, {
-				singers: docRef.current.singers,
-				kind: isOriginal ? "name" : "roman",
-			});
-			if (result === "badHeader") return badHeader();
-			if (result === "noHeader")
-				return void toast.info(
-					t(
-						"transcription.singers.noHeader",
-						"Put a section header like [Verse 1] above these lines first.",
-					),
-				);
 			if (typeof result === "string") return;
 			view.dispatch({
 				changes: lineChanges(before, result.text),
@@ -744,6 +734,13 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 				() => {
 					const singer = docRef.current.singers[index];
 					if (singer) assign(singer, false);
+				},
+			]),
+			...cmdTranscribeAlsoSingers.map((command, index): [string, Run] => [
+				command.id,
+				() => {
+					const singer = docRef.current.singers[index];
+					if (singer) assign(singer, true);
 				},
 			]),
 		]);
@@ -879,9 +876,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						})}
 						voices={voices}
 						onChange={(next) => save({ singers: next })}
-						together={together}
 						onAssign={assign}
-						onAssignTogether={assignGroup}
 						onMakePlain={plainVoice}
 					/>
 					<Problems problems={problems} onFix={fix} />

@@ -550,6 +550,33 @@ export const cmdTranscribeSingers = [
 	),
 ];
 
+/**
+ * Adds one of the first four singers to whoever sings the lines already, so
+ * the lines are sung together.
+ */
+export const cmdTranscribeAlsoSingers = [
+	transcribeCommand(
+		"transcribeAlsoSinger1",
+		["Alt", "Shift", "Digit1"],
+		t("settingsDialog.keybindings.transcribeAlsoSinger1"),
+	),
+	transcribeCommand(
+		"transcribeAlsoSinger2",
+		["Alt", "Shift", "Digit2"],
+		t("settingsDialog.keybindings.transcribeAlsoSinger2"),
+	),
+	transcribeCommand(
+		"transcribeAlsoSinger3",
+		["Alt", "Shift", "Digit3"],
+		t("settingsDialog.keybindings.transcribeAlsoSinger3"),
+	),
+	transcribeCommand(
+		"transcribeAlsoSinger4",
+		["Alt", "Shift", "Digit4"],
+		t("settingsDialog.keybindings.transcribeAlsoSinger4"),
+	),
+];
+
 /** Takes the offer to repeat an earlier section under its header. */
 export const cmdTranscribePasteSection = transcribeCommand(
 	"transcribePasteSection",

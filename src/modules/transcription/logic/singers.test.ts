@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
 	assignSinger,
-	assignTogether,
 	discoverSingers,
 	isCombo,
 	makePlain,
 	parseHeader,
 	readLegend,
 	sectionVoices,
-	unisonGroups,
 } from "./singers";
 import { findProblems } from "./transcript-checks";
 
@@ -367,19 +365,37 @@ describe("Genius's two ways to list singers", () => {
 		expect(isCombo("A & B", ["A", "B", "A & B"])).toBe(true);
 	});
 
-	it("lists the groups that sing together, once each", () => {
-		const text = `[Chorus: A, <i>B</i>, <b>A & B</b>]\nx\n\n[Verse: A, <i>B</i>, <b>A & B</b>]\ny\n\n${IMPORTED}\nz`;
-		expect(unisonGroups(text)).toEqual([["A", "B"]]);
-	});
+	describe("Also (adding a second singer to the lines)", () => {
+		const also = (text: string, at: string, endAt = at) => {
+			// A caret in the line, or a selection from one text to the other.
+			const from = text.indexOf(at) + (endAt === at ? 1 : 0);
+			const to = endAt === at ? from : text.indexOf(endAt) + endAt.length;
+			const result = assignSinger(text, from, to, B, {
+				add: true,
+				singers: SINGERS,
+			});
+			if (typeof result === "string") throw new Error(result);
+			return result.text;
+		};
 
-	it("gives lines to a group in one edit", () => {
-		const text = "[Verse: A & <i>B</i>]\none\n<i>solo</i>\ntwo";
-		const at = text.indexOf("two");
-		const result = assignTogether(text, at, at, [A, B], { singers: SINGERS });
-		if (typeof result === "string") throw new Error(result);
-		expect(result.text).toBe(
-			"[Verse: A, <i>B</i>, <b>A & B</b>]\none\n<i>solo</i>\n<b>two</b>",
-		);
-		expect(assignTogether("one", 0, 0, [A, B])).toBe("noHeader");
+		it("adds them to whoever sings the line already", () => {
+			expect(also("[Verse: A, <i>B</i>]\none\n<i>two</i>", "one")).toBe(
+				"[Verse: A & B, <i>B</i>]\none\n<i>two</i>",
+			);
+		});
+
+		it("takes a selection of several lines", () => {
+			expect(also("[Verse: A]\none\ntwo", "one", "two")).toBe(
+				"[Verse: A & B]\none\ntwo",
+			);
+		});
+
+		it("just gives the line to them when nobody sings it yet", () => {
+			expect(also("[Verse]\none\ntwo", "one")).toBe("[Verse: B]\none\ntwo");
+		});
+
+		it("needs a section header", () => {
+			expect(assignSinger("one", 0, 0, B, { add: true })).toBe("noHeader");
+		});
 	});
 });

@@ -15,13 +15,22 @@ import { hueOf } from "../logic/transcript-marks";
 import type { Singer } from "../logic/transcript-store";
 import styles from "./TranscriptionWorkspace.module.css";
 
-/** The singer's colour in the text, here beside their name (which says it too). */
-export function Dot({ index }: { index: number }) {
-	return index < 0 ? null : (
-		<span
-			aria-hidden="true"
-			className={`${styles.dot} ${styles[`hue${hueOf(index)}` as "hue0"]}`}
-		/>
+/**
+ * The colour of each singer in the text, here beside their name (which says it
+ * too). Singers who sing together overlap in one small pair, never a colour of
+ * their own.
+ */
+export function Dots({ indices }: { indices: readonly number[] }) {
+	const shown = indices.filter((index) => index >= 0);
+	return shown.length === 0 ? null : (
+		<span aria-hidden="true" className={styles.dots}>
+			{shown.map((index) => (
+				<span
+					key={index}
+					className={`${styles.dot} ${styles[`hue${hueOf(index)}` as "hue0"]}`}
+				/>
+			))}
+		</span>
 	);
 }
 
@@ -37,9 +46,7 @@ export function Singers({
 	keys,
 	voices,
 	onChange,
-	together,
 	onAssign,
-	onAssignTogether,
 	onMakePlain,
 }: {
 	singers: readonly Singer[];
@@ -48,10 +55,7 @@ export function Singers({
 	/** Who sings the section under the cursor, plain voice first. */
 	voices: readonly Voice[];
 	onChange: (singers: Singer[]) => void;
-	/** Groups of singers the text already has sing together. */
-	together: readonly (readonly Singer[])[];
 	onAssign: (singer: Singer, add: boolean) => void;
-	onAssignTogether: (group: readonly Singer[]) => void;
 	onMakePlain: (name: string) => void;
 }) {
 	const { t } = useTranslation();
@@ -209,7 +213,7 @@ export function Singers({
 									onMouseDown={(event) => event.preventDefault()}
 									onClick={() => onAssign(singer, false)}
 								>
-									<Dot index={index} />
+									<Dots indices={[index]} />
 									<span className={styles.nameStack}>
 										<Text size="2" className={styles.cut}>
 											{singer.name}
@@ -221,24 +225,26 @@ export function Singers({
 										)}
 									</span>
 								</button>
+								{/* Always there: it is how a line gets a second singer. */}
+								<Button
+									size="1"
+									variant="ghost"
+									color="gray"
+									className={styles.also}
+									title={also}
+									aria-label={also}
+									onMouseDown={(event) => event.preventDefault()}
+									onClick={() => onAssign(singer, true)}
+								>
+									<AddRegular />
+									{t("transcription.singers.alsoLabel", "Also")}
+								</Button>
 								{keys[index] && (
 									<Kbd size="1" className={styles.keyHint}>
 										{keys[index]}
 									</Kbd>
 								)}
 								<div className={styles.actions}>
-									<Button
-										size="1"
-										variant="ghost"
-										color="gray"
-										title={also}
-										aria-label={also}
-										onMouseDown={(event) => event.preventDefault()}
-										onClick={() => onAssign(singer, true)}
-									>
-										<AddRegular />
-										{t("transcription.singers.alsoLabel", "Also")}
-									</Button>
 									<IconButton
 										size="1"
 										variant="ghost"
@@ -254,54 +260,6 @@ export function Singers({
 						);
 					})}
 				</ul>
-				{together.length > 0 && (
-					<div className={styles.together}>
-						<Text
-							size="1"
-							color="gray"
-							weight="medium"
-							className={styles.togetherTitle}
-						>
-							{t("transcription.singers.together", "Together")}
-						</Text>
-						<ul className={styles.rows}>
-							{together.map((group) => {
-								const who = group.map((singer) => singer.name).join(" & ");
-								const give = t(
-									"transcription.singers.give",
-									"Give {name} the selected lines",
-									{ name: who },
-								);
-								return (
-									<li key={who} className={styles.singer}>
-										<button
-											type="button"
-											className={styles.singerName}
-											title={give}
-											aria-label={give}
-											onMouseDown={(event) => event.preventDefault()}
-											onClick={() => onAssignTogether(group)}
-										>
-											<span className={styles.cut}>
-												{group.map((singer, at) => (
-													<span key={singer.name}>
-														{at > 0 && " & "}
-														<Dot
-															index={singers.findIndex(
-																(other) => other.name === singer.name,
-															)}
-														/>
-														<Text size="2">{singer.name}</Text>
-													</span>
-												))}
-											</span>
-										</button>
-									</li>
-								);
-							})}
-						</ul>
-					</div>
-				)}
 				{adding && (
 					<form
 						className={styles.addSinger}
@@ -361,18 +319,15 @@ export function Singers({
 										>
 											{looks[LOOKS[voice.style] ?? "plain"]}
 										</Text>
+										<Dots
+											indices={voice.names.map((name) =>
+												singers.findIndex(
+													(s) => s.name === name || s.roman === name,
+												),
+											)}
+										/>
 										<Text size="2" className={styles.voiceName} title={who}>
-											{voice.names.map((name, at) => (
-												<span key={name}>
-													{at > 0 && " & "}
-													<Dot
-														index={singers.findIndex(
-															(s) => s.name === name || s.roman === name,
-														)}
-													/>
-													{name}
-												</span>
-											))}
+											{who}
 										</Text>
 										{voice.style !== 0 && voice.names.length === 1 && (
 											<div className={styles.actions}>
