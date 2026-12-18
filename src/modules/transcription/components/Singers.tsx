@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 import { singerName, type Voice } from "../logic/singers";
 import { hueOf } from "../logic/transcript-marks";
 import type { Singer } from "../logic/transcript-store";
+import { InfoTip } from "./InfoTip";
 import styles from "./TranscriptionWorkspace.module.css";
 
 /**
@@ -135,9 +136,17 @@ export function Singers({
 				gap="2"
 				className={styles.panelHeader}
 			>
-				<Text id="transcription-singers" size="2" weight="medium">
-					{t("transcription.singers.title", "Singers")}
-				</Text>
+				<Flex align="center" gap="1">
+					<Text id="transcription-singers" size="2" weight="medium">
+						{t("transcription.singers.title", "Singers")}
+					</Text>
+					<InfoTip
+						text={t(
+							"transcription.singers.solo",
+							"Only for songs with more than one singer. A solo song doesn't need it.",
+						)}
+					/>
+				</Flex>
 				<Button
 					size="1"
 					variant="ghost"
@@ -151,40 +160,32 @@ export function Singers({
 			</Flex>
 			<div className={styles.panelBody}>
 				{singers.length === 0 ? (
-					<>
-						<Text as="div" size="1" color="gray" className={styles.hint}>
-							{t(
-								"transcription.singers.solo",
-								"Only for songs with more than one singer. A solo song doesn't need it.",
-							)}
-						</Text>
-						<ol className={styles.steps}>
-							<li>
-								<Text size="1" color="gray">
-									{t("transcription.singers.step.add", "Add who sings")}
-								</Text>
-							</li>
-							<li>
-								<Text size="1" color="gray">
-									{t(
-										"transcription.singers.step.pick",
-										"Put the cursor on a line, or select several",
-									)}
-								</Text>
-							</li>
-							<li>
-								<Text size="1" color="gray">
-									{keys[0]
-										? t(
-												"transcription.singers.step.giveKey",
-												"Click their name, or press {key}",
-												{ key: keys[0] },
-											)
-										: t("transcription.singers.step.give", "Click their name")}
-								</Text>
-							</li>
-						</ol>
-					</>
+					<ol className={styles.steps}>
+						<li>
+							<Text size="1" color="gray">
+								{t("transcription.singers.step.add", "Add who sings")}
+							</Text>
+						</li>
+						<li>
+							<Text size="1" color="gray">
+								{t(
+									"transcription.singers.step.pick",
+									"Put the cursor on a line, or select several",
+								)}
+							</Text>
+						</li>
+						<li>
+							<Text size="1" color="gray">
+								{keys[0]
+									? t(
+											"transcription.singers.step.giveKey",
+											"Click their name, or press {key}",
+											{ key: keys[0] },
+										)
+									: t("transcription.singers.step.give", "Click their name")}
+							</Text>
+						</li>
+					</ol>
 				) : (
 					<Text as="div" size="1" color="gray" className={styles.hint}>
 						{t(

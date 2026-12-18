@@ -115,6 +115,7 @@ import {
 } from "../logic/transcript-store";
 import { typingShortcut } from "../logic/transcription-keys";
 import { BOLD, ITALIC, toggleVoice } from "../logic/voice-tags";
+import { InfoTip } from "./InfoTip";
 import { Singers } from "./Singers";
 import styles from "./TranscriptionWorkspace.module.css";
 
@@ -1025,8 +1026,8 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 					/>
 				</div>
 			</div>
-			<Flex justify="between" align="start" gap="3" wrap="wrap">
-				<Flex direction="column" gap="1" className={styles.saved}>
+			<Flex justify="between" align="center" gap="3" wrap="wrap">
+				<Flex className={styles.saved}>
 					<Flex align="center" gap="2" wrap="wrap">
 						<Text
 							size="1"
@@ -1040,6 +1041,12 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 									)
 								: savedFor}
 						</Text>
+						<InfoTip
+							text={t(
+								"transcription.about",
+								"Write the lyrics as plain text here. It saves on this device, one text per song. A draft goes with the next song you open.",
+							)}
+						/>
 						{/* The only other way is the music note in the player, with no label. */}
 						{!song && !audio.size && !saveFailed && (
 							<Button
@@ -1052,12 +1059,6 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 							</Button>
 						)}
 					</Flex>
-					<Text size="1" color="gray">
-						{t(
-							"transcription.about",
-							"Write the lyrics as plain text here. It saves on this device, one text per song.",
-						)}
-					</Text>
 				</Flex>
 				<Shortcuts bindings={bindings} />
 			</Flex>
@@ -1135,18 +1136,18 @@ function Problems({
 				<Text id="transcription-problems" size="2" weight="medium">
 					{t("transcription.problems", "Problems")}
 				</Text>
+				<InfoTip
+					text={t(
+						"transcription.problemsNote",
+						"Checked against Genius's lyrics rules. They are only suggestions.",
+					)}
+				/>
 				{problems.length > 0 && (
 					<Badge color="gray" radius="full">
 						{problems.length}
 					</Badge>
 				)}
 			</Flex>
-			<Text as="div" size="1" color="gray" className={styles.note}>
-				{t(
-					"transcription.problemsNote",
-					"Checked against Genius's lyrics rules. They are only suggestions.",
-				)}
-			</Text>
 			{problems.length === 0 ? (
 				<Flex align="center" gap="2" p="3" className={styles.none}>
 					<CheckmarkCircleRegular />

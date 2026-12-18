@@ -160,6 +160,16 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 			>
 				{t("beginnerGuide.empty.start", "Start guide")}
 			</Button>
+			{/* Ways to get lyrics in: type them (the plain-text tab), import, open. */}
+			<Button
+				variant="soft"
+				onClick={() => {
+					setPreviousToolMode(toolMode);
+					setToolMode(ToolMode.Transcribe);
+				}}
+			>
+				{t("beginnerGuide.empty.write", "Write the lyrics first")}
+			</Button>
 			<Button variant="soft" onClick={() => setImportLyrics(true)}>
 				{t("beginnerGuide.empty.import", "Import lyrics")}
 			</Button>
@@ -167,20 +177,6 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 				{t("beginnerGuide.empty.open", "Open lyrics file")}
 			</Button>
 		</>
-	);
-
-	// For someone with no lyrics yet: the plain-text tab is where you type them.
-	const writeAction = (
-		<Button
-			variant="soft"
-			className={styles.emptyWrite}
-			onClick={() => {
-				setPreviousToolMode(toolMode);
-				setToolMode(ToolMode.Transcribe);
-			}}
-		>
-			{t("beginnerGuide.empty.write", "Write the lyrics first")}
-		</Button>
 	);
 
 	if (editLyric.length === 0)
@@ -214,29 +210,23 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 							"Add lines from the ribbon above, or open or import lyrics from the File menu.",
 						)}
 					</Text>
-					{folderProjectsEnabled ? (
-						// Four actions don't fit one row in the panel, so they get an even
-						// 2x2 grid instead of wrapping one button onto its own line.
-						<Grid
-							columns="2"
-							gap="2"
-							mt="2"
-							width="100%"
-							maxWidth="24rem"
-							className={styles.emptyActions}
-						>
-							{emptyActions}
+					{/* Four or five actions don't fit one row in the panel, so they get
+					    an even 2-column grid instead of wrapping one onto its own line. */}
+					<Grid
+						columns="2"
+						gap="2"
+						mt="2"
+						width="100%"
+						maxWidth="24rem"
+						className={styles.emptyActions}
+					>
+						{emptyActions}
+						{folderProjectsEnabled && (
 							<Button variant="outline" onClick={() => setProjectsDialog(true)}>
 								{t("topBar.menu.projects", "Projects")}
 							</Button>
-							{writeAction}
-						</Grid>
-					) : (
-						<Flex gap="2" wrap="wrap" justify="center" mt="2">
-							{emptyActions}
-							{writeAction}
-						</Flex>
-					)}
+						)}
+					</Grid>
 				</Flex>
 			</Flex>
 		);
