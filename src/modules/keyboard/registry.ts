@@ -1,4 +1,5 @@
 import { isTauri } from "@tauri-apps/api/core";
+import type { Atom } from "jotai";
 import { atomWithKeybindingStorage } from "$/utils/keybindings";
 import type {
 	I18nKey,
@@ -62,6 +63,14 @@ export function getAllCommands(): KeyBindingCommand[] {
 	return Array.from(commandsMap.values()).filter(
 		(command) => desktop || !DESKTOP_ONLY_COMMANDS.has(command.id),
 	);
+}
+
+/** False for an action whose feature is switched off. */
+export function isCommandListed(
+	get: <T>(atom: Atom<T>) => T,
+	command: KeyBindingCommand,
+): boolean {
+	return !command.visibleAtom || get(command.visibleAtom);
 }
 
 export function getCommandById(id: string): KeyBindingCommand | undefined {

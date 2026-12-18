@@ -165,19 +165,13 @@
 			"id": "ko-whole-line-latin-after",
 			"lang": "ko",
 			"syllables": ["같이? hello"],
-			"expected": ["Gachi? hello"],
-			"known": {
-				"editor": ["Gachi? Hello"]
-			}
+			"expected": ["Gachi? hello"]
 		},
 		{
 			"id": "ko-whole-line-latin-before",
 			"lang": "ko",
 			"syllables": ["hello? 같이"],
-			"expected": ["hello? Gachi"],
-			"known": {
-				"editor": ["hello? gachi"]
-			}
+			"expected": ["hello? Gachi"]
 		},
 		{
 			"id": "ko-apostrophe-word-first",
@@ -189,19 +183,13 @@
 			"id": "ko-whole-line-apostrophe-after",
 			"lang": "ko",
 			"syllables": ["같이? 'cause"],
-			"expected": ["Gachi? 'cause"],
-			"known": {
-				"editor": ["Gachi? 'Cause"]
-			}
+			"expected": ["Gachi? 'cause"]
 		},
 		{
 			"id": "ko-unromanized-script-untouched",
 			"lang": "ko",
 			"syllables": ["같이? ", "բարև"],
-			"expected": ["Gachi? ", "բարև"],
-			"known": {
-				"editor": ["Gachi? ", ""]
-			}
+			"expected": ["Gachi? ", "բարև"]
 		},
 		{
 			"id": "ko-joha",

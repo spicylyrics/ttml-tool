@@ -1,0 +1,549 @@
+/* Nothing here animates: the workspace follows typing and playback. */
+.workspace {
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.columns {
+	display: grid;
+	flex: 1;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	grid-template-rows: minmax(0, 1fr);
+	gap: var(--space-3);
+	min-height: 0;
+}
+
+.editor {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+/* One per opened text; the others stay in the page, hidden, with their undo history. */
+.host {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+/* Laid out, so its lines stay measured and it keeps its scroll; only not seen. */
+.host[hidden] {
+	display: flex;
+	position: absolute;
+	inset: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* The original on a row still to be written: drawn over it, not part of it. */
+.ghost {
+	color: var(--gray-11);
+	opacity: 0.8;
+	user-select: none;
+	pointer-events: none;
+}
+
+/* The offer to repeat a section, after the cursor's row. */
+.offer {
+	margin-inline-start: var(--space-3);
+	padding: 0 var(--space-2);
+	border: 1px solid var(--gray-a7);
+	border-radius: var(--radius-2);
+	background-color: var(--gray-a3);
+	color: var(--gray-12);
+	font: inherit;
+	font-size: var(--font-size-1);
+	cursor: pointer;
+}
+
+.offer:hover {
+	background-color: var(--gray-a5);
+}
+
+.side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	min-height: 0;
+}
+
+.panel {
+	--panel-bg: var(--color-panel-solid);
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+	border: 1px solid var(--gray-a5);
+	border-radius: var(--radius-4);
+	background-color: var(--color-panel-solid);
+}
+
+:global(:root[data-design="spicy-lyrics"]) .panel {
+	--panel-bg: var(--sl-card);
+	border-color: var(--sl-border);
+	background-color: var(--sl-card);
+}
+
+/* The problems get what the singers leave. */
+.singers {
+	flex-shrink: 0;
+	max-height: 55%;
+}
+
+.problems {
+	flex: 1;
+}
+
+.panelHeader {
+	flex-shrink: 0;
+	min-height: 33px;
+	padding: var(--space-1) var(--space-3);
+	border-bottom: 1px solid var(--gray-a4);
+}
+
+.panelBody {
+	min-height: 0;
+	overflow-y: auto;
+}
+
+.hint {
+	padding: var(--space-2) var(--space-3);
+}
+
+.rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.singer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-1) var(--space-3);
+}
+
+/* One line for the name and one for its romanization, cut with "..." rather than wrapped. */
+.singerName {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	min-width: 0;
+	padding: var(--space-1) 0;
+	border: 0;
+	border-radius: var(--radius-2);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.nameStack {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cut {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.singerName:hover {
+	color: var(--accent-11);
+}
+
+.singerName:focus-visible {
+	outline: 2px solid var(--focus-8);
+}
+
+.keyHint,
+.also {
+	flex-shrink: 0;
+}
+
+/* Takes its room all the time, and shows when the row is pointed at or focused. */
+.remove {
+	flex-shrink: 0;
+	opacity: 0;
+}
+
+.singer:hover .remove,
+.singer:focus-within .remove {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.remove {
+		opacity: 1;
+	}
+}
+
+/* What a voice row can do besides being clicked; it covers the end of the row while it shows. */
+.actions {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	padding-inline: var(--space-3) var(--space-2);
+	background-color: var(--panel-bg);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.voice:hover .actions,
+.voice:focus-within .actions {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+@media (hover: none) {
+	.actions {
+		position: static;
+		padding: 0;
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.steps {
+	margin: 0;
+	color: var(--gray-11);
+	font-size: var(--font-size-1);
+	padding: var(--space-2) var(--space-3) var(--space-1) var(--space-6);
+}
+
+/* Who is plain, italic or bold in the section, each written the way it looks. */
+.voices {
+	padding: var(--space-2) var(--space-3) var(--space-1);
+	border-top: 1px solid var(--gray-a4);
+}
+
+.voice {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-1) 0;
+}
+
+.look {
+	flex-shrink: 0;
+	min-width: 4.5em;
+	color: var(--gray-11);
+}
+
+.look[data-look="italic"] {
+	font-style: italic;
+}
+
+.look[data-look="bold"] {
+	font-weight: 700;
+}
+
+.look[data-look="boldItalic"] {
+	font-style: italic;
+	font-weight: 700;
+}
+
+/* A block, so a long name or a group of names is cut with "..." and never reaches the edge. */
+.voiceName {
+	display: block;
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.addSinger {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-3);
+}
+
+.problemList {
+	flex: 1;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.problem {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--space-3);
+}
+
+/* The line under the title: where the rules come from. */
+.note {
+	padding: var(--space-1) var(--space-3);
+	border-bottom: 1px solid var(--gray-a3);
+}
+
+.problemActions {
+	flex-shrink: 0;
+}
+
+.ignored {
+	flex-shrink: 0;
+	padding: var(--space-1) var(--space-3);
+	border-top: 1px solid var(--gray-a3);
+}
+
+.allKeys {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.problem + .problem {
+	border-top: 1px solid var(--gray-a3);
+}
+
+.problemText {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.none {
+	color: var(--gray-11);
+}
+
+.saved {
+	min-width: 0;
+}
+
+/* Keys and label centered on one line, so they sit level with the status text. */
+.shortcut {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	white-space: nowrap;
+}
+
+.shortcuts li {
+	display: flex;
+	align-items: center;
+}
+
+.shortcuts {
+	margin: 0 0 0 auto;
+	padding: 0;
+	list-style: none;
+}
+
+@media (prefers-contrast: more) {
+	.panel {
+		border-color: var(--gray-a8);
+	}
+}
+
+/*
+ * What the text box draws over the typed text: marks and one line class, so the
+ * text, the cursor and the layout stay as they were. Nothing moves or changes
+ * size here, since it all follows typing.
+ */
+.bracket {
+	color: var(--gray-11);
+}
+
+/* `Verse 1` in a header, apart from the names after it. */
+.type {
+	color: var(--gray-12);
+	font-weight: 600;
+}
+
+/* The `<i>` and `<b>` tags: still there to edit, out of the way to read. */
+.tag {
+	color: var(--gray-11);
+}
+
+/*
+ * The page turns font synthesis off, and Geist has no italic of its own, so
+ * italic would draw upright without this.
+ */
+.italic,
+.boldItalic,
+.look[data-look="italic"],
+.look[data-look="boldItalic"],
+.ghost {
+	font-synthesis-style: auto;
+}
+
+.bold,
+.boldItalic,
+.look[data-look="bold"],
+.look[data-look="boldItalic"] {
+	font-synthesis-weight: auto;
+}
+
+.italic {
+	font-style: italic;
+}
+
+.bold {
+	font-weight: 700;
+}
+
+.boldItalic {
+	font-style: italic;
+	font-weight: 700;
+}
+
+/*
+ * The text a singer has, behind the text and nothing else: it moves no
+ * layout, and as a soft alpha it lets the selection show through and keeps
+ * the ink at its own contrast. A group that sings together gets a band of
+ * each singer's tint (set inline, from the --tint-N below).
+ */
+.tint {
+	background-color: var(--voice-tint, transparent);
+	border-radius: 3px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/*
+ * A name in a header gets the same room each side, so a comma or "&" next to it
+ * is not tight against the colour. The header's own text, so nothing else moves.
+ */
+.nameTint {
+	padding-inline: 0.2em;
+}
+
+/* What is wrong, on the exact text: dotted and red, and the list says it too. */
+.wrongText {
+	text-decoration: underline dotted var(--red-11);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 3px;
+}
+
+/* One colour per singer, from the Radix scales so both looks keep them readable. */
+.workspace {
+	--tint-0: var(--teal-a4);
+	--tint-1: var(--amber-a4);
+	--tint-2: var(--pink-a4);
+	--tint-3: var(--blue-a4);
+	--tint-4: var(--grass-a4);
+	--tint-5: var(--orange-a4);
+}
+
+/* Radix's dark alphas are fainter, so the dark ones sit two steps up to read as the same colour. */
+:global(.dark) .workspace,
+:global(.dark-theme) .workspace,
+:global(:root[data-design="spicy-lyrics"]) .workspace {
+	--tint-0: var(--teal-a6);
+	--tint-1: var(--amber-a6);
+	--tint-2: var(--pink-a6);
+	--tint-3: var(--blue-a6);
+	--tint-4: var(--grass-a6);
+	--tint-5: var(--orange-a6);
+}
+
+.hue0 {
+	--voice-ink: var(--teal-11);
+	--voice-tint: var(--tint-0);
+}
+
+.hue1 {
+	--voice-ink: var(--amber-11);
+	--voice-tint: var(--tint-1);
+}
+
+.hue2 {
+	--voice-ink: var(--pink-11);
+	--voice-tint: var(--tint-2);
+}
+
+.hue3 {
+	--voice-ink: var(--blue-11);
+	--voice-tint: var(--tint-3);
+}
+
+.hue4 {
+	--voice-ink: var(--grass-11);
+	--voice-tint: var(--tint-4);
+}
+
+.hue5 {
+	--voice-ink: var(--orange-11);
+	--voice-tint: var(--tint-5);
+}
+
+/*
+ * The colour beside a name in the panel; the name itself still says who. A
+ * pair overlaps, with a ring in the panel's colour between the two.
+ */
+.dots {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	/* Room for a pair, so the names beside a single dot and a pair start together. */
+	min-width: 1em;
+	margin-inline-end: var(--space-2);
+}
+
+.dot {
+	display: inline-block;
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	background-color: var(--voice-ink);
+}
+
+.dot + .dot {
+	margin-inline-start: -0.2em;
+	box-shadow: 0 0 0 1.5px var(--panel-bg);
+}
+
+@media (prefers-contrast: more) {
+	.bracket,
+	.tag {
+		color: var(--gray-12);
+	}
+
+	/* Softer behind the text, so the ink stays as far from it as it can. */
+	.workspace {
+		--tint-0: var(--teal-a3);
+		--tint-1: var(--amber-a3);
+		--tint-2: var(--pink-a3);
+		--tint-3: var(--blue-a3);
+		--tint-4: var(--grass-a3);
+		--tint-5: var(--orange-a3);
+	}
+
+	:global(.dark) .workspace,
+	:global(.dark-theme) .workspace,
+	:global(:root[data-design="spicy-lyrics"]) .workspace {
+		--tint-0: var(--teal-a5);
+		--tint-1: var(--amber-a5);
+		--tint-2: var(--pink-a5);
+		--tint-3: var(--blue-a5);
+		--tint-4: var(--grass-a5);
+		--tint-5: var(--orange-a5);
+	}
+
+	.wrongText {
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--red-12);
+	}
+}

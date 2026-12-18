@@ -30,6 +30,7 @@ import { sectionPillClassName } from "$/components/SectionPill";
 import { type SlIconName, slIconElement } from "$/components/SlIcon";
 import { buildDecorationSpecs } from "./decorations";
 import { type LyricMarkupFormat, type MarkupLine, parseMarkup } from "./markup";
+import { plainHeaders } from "./plain-headers";
 import { searchHighlightField } from "./search-view";
 
 /** Resolved, translated strings the editor draws. */
@@ -182,6 +183,7 @@ function buildDecorations(view: EditorView): DecorationSet {
 	const { state } = view;
 	const lines = state.field(markupField);
 	const labels = state.facet(labelsFacet);
+	const plain = state.facet(plainHeaders);
 	const starts: number[] = [];
 	const visible: number[] = [];
 	for (const range of view.visibleRanges) {
@@ -218,6 +220,7 @@ function buildDecorations(view: EditorView): DecorationSet {
 				Decoration.replace({ widget: new DotWidget(labels.joinSyllables) }),
 			);
 		} else if (spec.type === "header") {
+			if (plain) continue;
 			builder.add(
 				spec.from,
 				spec.to,
@@ -256,7 +259,10 @@ const markupPlugin = ViewPlugin.fromClass(
 				update.focusChanged ||
 				update.startState.field(markupField) !==
 					update.state.field(markupField) ||
-				update.startState.facet(labelsFacet) !== update.state.facet(labelsFacet)
+				update.startState.facet(labelsFacet) !==
+					update.state.facet(labelsFacet) ||
+				update.startState.facet(plainHeaders) !==
+					update.state.facet(plainHeaders)
 			)
 				this.decorations = buildDecorations(update.view);
 		}
@@ -392,25 +398,37 @@ class NumberMarker extends GutterMarker {
 	}
 }
 
+/**
+ * The biggest number the column holds. A plain text editor numbers every
+ * line; otherwise only the lyric lines count.
+ */
+const biggestNumber = (state: EditorState) =>
+	state.facet(plainHeaders)
+		? state.doc.lines
+		: Math.max(1, ...state.field(lineNumberField));
+
 /** A stand-in as wide as the biggest number, so the column fits it exactly. */
-const widestNumber = (numbers: number[]) =>
-	new NumberMarker(Number("9".repeat(String(Math.max(1, ...numbers)).length)));
+const widestNumber = (state: EditorState) =>
+	new NumberMarker(Number("9".repeat(String(biggestNumber(state)).length)));
 
 const numberGutter = gutter({
 	class: "lm-numbers",
 	lineMarker: (view, block) => {
 		const index = view.state.doc.lineAt(block.from).number - 1;
-		const value = view.state.field(lineNumberField)[index];
+		const value = view.state.facet(plainHeaders)
+			? index + 1
+			: view.state.field(lineNumberField)[index];
 		return value
 			? new NumberMarker(value, view.state.field(markupField)[index]?.kind)
 			: null;
 	},
 	lineMarkerChange: (update) =>
 		update.startState.field(lineNumberField) !==
-		update.state.field(lineNumberField),
-	initialSpacer: (view) => widestNumber(view.state.field(lineNumberField)),
+			update.state.field(lineNumberField) ||
+		update.startState.facet(plainHeaders) !== update.state.facet(plainHeaders),
+	initialSpacer: (view) => widestNumber(view.state),
 	updateSpacer: (spacer, update) => {
-		const widest = widestNumber(update.state.field(lineNumberField));
+		const widest = widestNumber(update.state);
 		return spacer.eq(widest) ? spacer : widest;
 	},
 });
@@ -502,6 +520,7 @@ export const splitOrJoin: Command = (view) =>
 
 /** Open the category menu for the section header the cursor is on. */
 export const openHeaderMenu: Command = (view) => {
+	if (view.state.facet(plainHeaders)) return false;
 	const line = view.state.doc.lineAt(view.state.selection.main.head);
 	if (view.state.field(markupField)[line.number - 1]?.kind !== "section")
 		return false;
