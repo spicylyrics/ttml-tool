@@ -66,11 +66,17 @@ const MACRONS: Record<string, string> = {
 	ō: "oo",
 };
 
-/** Hepburn, with ー written as the vowel again (コーヒー → koohii). */
-const kanaToRomaji = (kana: string) =>
-	toRomaji(kana, "hepburn")
+/**
+ * Hepburn, with ー written as the vowel again (コーヒー → koohii) and っち as
+ * cchi (kocchi), the way romanized lyrics write it. A Latin word in the line
+ * keeps its letters (catch).
+ */
+const kanaToRomaji = (kana: string) => {
+	const romaji = toRomaji(kana, "hepburn")
 		.trim()
 		.replace(/[āīūēō]/g, (char) => MACRONS[char] ?? char);
+	return /[a-z]/i.test(kana) ? romaji : romaji.replace(/tch/g, "cch");
+};
 
 const isKanaChar = (char: string) => /[぀-ゟ゠-ヿ]/.test(char);
 const isKanji = (char: string) => /[㐀-䶿一-鿏豈-﫿々]/.test(char);
@@ -173,9 +179,13 @@ function respell(text: string) {
 }
 
 /** A token's reading in katakana, with particles as said. */
-function readingOf(token: IpadicFeatures): string {
+function readingOf(
+	token: IpadicFeatures,
+	previous: IpadicFeatures | undefined,
+): string {
 	const surface = token.surface_form;
 	if (token.pos === "助詞" && PARTICLES[surface]) return PARTICLES[surface];
+	if (readsSoba(token, previous)) return "ソバ";
 	if (!hasJapanese(surface)) return surface;
 	const reading = known(token.reading);
 	if (reading) return toKatakana(reading);
@@ -183,6 +193,103 @@ function readingOf(token: IpadicFeatures): string {
 	return chars.every((char) => isKanaChar(char) || LONE_KANJI[char])
 		? chars.map((char) => LONE_KANJI[char] ?? toKatakana(char)).join("")
 		: surface;
+}
+
+/**
+ * 側 is gawa as the end of a phrase (右側, 向こう側) but soba when it stands on
+ * its own, after の, a particle or at the start (君の側に).
+ */
+const readsSoba = (
+	token: IpadicFeatures,
+	previous: IpadicFeatures | undefined,
+) =>
+	token.surface_form === "側" &&
+	known(token.reading) === "ガワ" &&
+	(!previous || previous.pos === "助詞" || previous.pos === "連体詞");
+
+/**
+ * Words the dictionary reads wrong although it knows them: a counted phrase
+ * read as its parts (二人 as ni + nin, 一歩 as ichi + ho) and 明後日 as
+ * myougonichi. Matched on the tokens as the dictionary gave them, so the
+ * words around keep their context, and not at the end of a number (十二人).
+ */
+const READINGS: Record<string, string> = {
+	二人: "フタリ",
+	一人: "ヒトリ",
+	一歩: "イッポ",
+	明後日: "アサッテ",
+};
+/** What a respelled counted phrase is marked as, so 先 after it starts a word (一歩 先へ), unlike 二人目. */
+const COUNTED = "数詞句";
+const READING_LENGTH = Math.max(
+	...Object.keys(READINGS).map((word) => word.length),
+);
+const ENDS_IN_NUMBER = /[0-9０-９一二三四五六七八九十百千万]$/;
+
+const applyReadings = (tokens: IpadicFeatures[]): IpadicFeatures[] => {
+	const result: IpadicFeatures[] = [];
+	for (let index = 0; index < tokens.length; index++) {
+		let joined = "";
+		let found: { word: string; count: number } | undefined;
+		for (
+			let end = index;
+			end < tokens.length && joined.length < READING_LENGTH;
+			end++
+		) {
+			joined += tokens[end].surface_form;
+			if (READINGS[joined]) found = { word: joined, count: end - index + 1 };
+		}
+		const previous = result[result.length - 1]?.surface_form ?? "";
+		if (found && !(found.count > 1 && ENDS_IN_NUMBER.test(previous))) {
+			result.push({
+				...tokens[index],
+				surface_form: found.word,
+				pos: "名詞",
+				pos_detail_1: COUNTED,
+				reading: READINGS[found.word],
+			});
+			index += found.count - 1;
+		} else result.push(tokens[index]);
+	}
+	return result;
+};
+
+/**
+ * The dictionary has names that end in a particle (ときを, ときの), so a
+ * particle right after a word written in kana reads as part of it (tokio).
+ * Such a name is read as the word and the particle.
+ */
+const NAME_WITH_PARTICLE = /^[ぁ-ゖー]+[をの]$/;
+
+function dictionaryTokens(
+	tk: Tokenizer<IpadicFeatures>,
+	text: string,
+): IpadicFeatures[] {
+	const split = tk.tokenize(text).flatMap((token): IpadicFeatures[] => {
+		if (
+			token.pos !== "名詞" ||
+			token.pos_detail_1 !== "固有名詞" ||
+			!NAME_WITH_PARTICLE.test(token.surface_form)
+		)
+			return [token];
+		const particle = token.surface_form.slice(-1);
+		const stem = tk.tokenize(token.surface_form.slice(0, -1));
+		return [
+			...stem.map((part) => ({
+				...part,
+				word_position: token.word_position + part.word_position - 1,
+			})),
+			{
+				...token,
+				surface_form: particle,
+				pos: "助詞",
+				pos_detail_1: particle === "の" ? "連体化" : "格助詞",
+				reading: toKatakana(particle),
+				word_position: token.word_position + token.surface_form.length - 1,
+			},
+		];
+	});
+	return applyReadings(split);
 }
 
 function tokenize(tk: Tokenizer<IpadicFeatures>, text: string): Token[] {
@@ -193,13 +300,18 @@ function tokenize(tk: Tokenizer<IpadicFeatures>, text: string): Token[] {
 	let offset = 0;
 	let position = 0;
 	let pending: Omit<Token, "surface" | "position"> | undefined;
-	for (const token of tk.tokenize(spelled)) {
+	const raw = dictionaryTokens(tk, spelled);
+	for (const [index, token] of raw.entries()) {
+		const previous = raw
+			.slice(0, index)
+			.reverse()
+			.find((before) => before.pos_detail_1 !== "空白");
 		pending ??= {
 			reading: "",
 			pos: token.pos,
 			posDetail: token.pos_detail_1,
 		};
-		pending.reading += readingOf(token);
+		pending.reading += readingOf(token, previous);
 		offset += token.surface_form.length;
 		const end = toText.get(offset);
 		if (end === undefined) continue;
@@ -276,7 +388,8 @@ const attaches = (token: Token, previous: Token | undefined) =>
 	(token.pos === "助詞" &&
 		token.posDetail === "接続助詞" &&
 		!LINKS_CLAUSES.has(token.surface)) ||
-	token.posDetail === "接尾" ||
+	(token.posDetail === "接尾" &&
+		!(previous?.posDetail === COUNTED && token.surface === "先")) ||
 	// Latin letters and marks written together are one word (I'm, don't); the
 	// dictionary splits them at the apostrophe.
 	(!!previous &&
@@ -546,7 +659,7 @@ export function romanizeJapaneseLine(
 				? kanaToRomaji(pieces[index + 1].piece)
 				: "";
 			const doubled = next.startsWith("ch")
-				? "t"
+				? "c"
 				: /^[a-z]/i.test(next) && !/^[aeioun]/i.test(next)
 					? next[0]
 					: "";

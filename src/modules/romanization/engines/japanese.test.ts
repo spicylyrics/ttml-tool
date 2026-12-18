@@ -187,7 +187,7 @@ describe("Japanese romanization", () => {
 			"に",
 			"クラっちゃった",
 		]);
-		expect(romanize("クラっちゃった")).toEqual(["kuratchatta"]);
+		expect(romanize("クラっちゃった")).toEqual(["kuracchatta"]);
 		expect(words("「おい、なんでｿﾝﾅことを")).toEqual([
 			"「おい、",
 			"なんで",
