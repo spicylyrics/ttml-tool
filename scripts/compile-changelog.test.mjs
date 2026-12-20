@@ -186,9 +186,12 @@ describe("change note compilation", () => {
 		]);
 		expect(stable.entries[0]).not.toHaveProperty("impact");
 		expect(stable.color).toBe(RELEASE_COLORS[1]);
-		expect(() =>
-			createRelease([beta1, ...previous], [], "0.12.0", "X"),
-		).toThrow("beta of another version");
+		// A cycle left open when the next one started is folded into the next stable.
+		const skipped = createRelease([beta1, ...previous], [], "0.12.0", "X");
+		expect(skipped.entries.map((entry) => entry.title)).toEqual([
+			"Small",
+			"Old crash",
+		]);
 	});
 	it("checks pending notes as the next beta while a beta cycle is open", () => {
 		expect(checkVersion(previous)).toBe("999.0.0");

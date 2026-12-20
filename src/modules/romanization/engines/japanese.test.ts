@@ -149,6 +149,23 @@ describe("Japanese romanization", () => {
 		expect(romanize("でソンナこと")).toEqual(["de sonna koto"]);
 	});
 
+	it("keeps word starts on the line as written around respelled words", () => {
+		// 嘘憑き and 踠 are longer in kana than in the line.
+		const text = "嘘憑き🎵踠いて君を";
+		const starts = [...japaneseWordStarts(tokenizer, text)];
+		const words = [0, ...starts].map((start, index) =>
+			text.slice(start, starts[index] ?? text.length),
+		);
+		expect(words.join("")).toBe(text);
+		expect(words.slice(-2)).toEqual(["君", "を"]);
+		expect(romanize("嘘憑き", "の", "樂", "園")).toEqual([
+			"usotsuki ",
+			"no ",
+			"raku",
+			"en",
+		]);
+	});
+
 	it("finds where words start, particles apart", () => {
 		const words = (text: string) => {
 			const starts = [...japaneseWordStarts(tokenizer, text)];
@@ -170,7 +187,7 @@ describe("Japanese romanization", () => {
 			"に",
 			"クラっちゃった",
 		]);
-		expect(romanize("クラっちゃった")).toEqual(["kuratchatta"]);
+		expect(romanize("クラっちゃった")).toEqual(["kuracchatta"]);
 		expect(words("「おい、なんでｿﾝﾅことを")).toEqual([
 			"「おい、",
 			"なんで",

@@ -1,6 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { newLyricLine, type TTMLLyric } from "$/types/ttml";
-import { parseDurationInput, scaleTTMLTimings } from "./time-stretch";
+import {
+	defaultStretchScope,
+	parseDurationInput,
+	scaleTTMLTimings,
+} from "./time-stretch";
+
+describe("defaultStretchScope", () => {
+	it("stretches the whole song when only the current line is selected", () => {
+		expect(defaultStretchScope(0)).toBe("all");
+		expect(defaultStretchScope(1)).toBe("all");
+	});
+
+	it("keeps a deliberate selection of several lines", () => {
+		expect(defaultStretchScope(2)).toBe("selected");
+	});
+});
 
 describe("parseDurationInput", () => {
 	it("accepts seconds and timestamp formats", () => {

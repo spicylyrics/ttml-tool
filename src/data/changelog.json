@@ -1,91 +1,190 @@
 [
 	{
-		"version": "0.26.0-3",
-		"summary": "Fonts and section fixes",
-		"color": "cyan",
-		"date": "2026-12-13",
+		"version": "0.27.0-2",
+		"summary": "Export and line number fixes",
+		"color": "orange",
+		"date": "2026-12-18",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Single-word lines keep their timing when you export",
+				"body": "A one-word line in a word-synced song was exported as plain text and never showed in Spicy Lyrics",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Text editors number background lines like the line list",
+				"body": "Background lines share their main line's number in Edit as text, the import screen and search results",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
+		"version": "0.27.0-1",
+		"summary": "Transcribe tab and better romanization",
+		"color": "violet",
+		"date": "2026-12-18",
 		"prerelease": true,
 		"entries": [
 			{
 				"type": "feature",
-				"title": "Start a section from Time mode",
-				"body": "Right-click a line and pick **Start section here** without switching back to Edit mode",
-				"highlight": false,
+				"title": "Transcribe tab for writing lyrics while the song plays",
+				"body": "Type lyrics as the song plays, with Genius checks, a singers helper, romanization and translation",
+				"highlight": true,
 				"impact": 3
 			},
 			{
 				"type": "change",
-				"title": "Japanese romanization writes を as o",
-				"body": "Auto-romanized lines now read the particle as it sounds, so you get \"nani o\" instead of \"nani wo\"",
-				"highlight": false,
-				"impact": 2
+				"title": "Genius text follows the Genius guides",
+				"body": "Capitals, apostrophes, headers, repeated parts and singer formatting now match what Genius asks for",
+				"highlight": true,
+				"impact": 3
 			},
 			{
-				"type": "change",
-				"title": "Only verses are numbered",
-				"body": "New sections are named Chorus, Bridge and so on, while verses keep Verse 1, Verse 2",
+				"type": "fix",
+				"title": "Korean and Japanese romanization read more words right",
+				"body": "Korean ll and ㄴ-insertion, Japanese 二人, 一歩, 明後日, 側, cchi and particles after names now match standard spelling",
 				"highlight": false,
-				"impact": 2
+				"impact": 3
 			},
 			{
+				"type": "fix",
+				"title": "Auto-romanization reads rare kanji and fixes capitals",
+				"body": "Older and rare kanji now get a reading, and English words in Korean lines stay as you typed them",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
+		"version": "0.26.1-2",
+		"summary": "Waveform shows both channels",
+		"color": "cyan",
+		"date": "2026-12-16",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Waveform and spectrogram show both channels",
+				"body": "Sound that is only on the right side no longer looks silent in the audio bar or the spectrogram",
+				"highlight": false,
+				"impact": 3
+			}
+		]
+	},
+	{
+		"version": "0.26.1-1",
+		"summary": "Preview and import fixes",
+		"color": "iris",
+		"date": "2026-12-16",
+		"prerelease": true,
+		"entries": [
+			{
 				"type": "change",
-				"title": "Instrumental is no longer a section type",
-				"body": "An instrumental has no sung lines, so the type picker leaves it out; sections that have it keep it",
+				"title": "End time or duration choice is remembered",
+				"body": "The ribbon's end time field keeps showing Duration after a restart if you switched it there",
 				"highlight": false,
 				"impact": 1
 			},
 			{
 				"type": "fix",
-				"title": "Large fonts can be imported",
-				"body": "Fonts over about 4 MB, like SF Pro, now import instead of doing nothing, and stay after a restart",
+				"title": "Spicy preview lines no longer overlap",
+				"body": "Opening another song no longer leaves long lines drawn over the lines below them",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Time stretch retimes the whole song",
+				"body": "It now starts on **All lines** unless you selected several, instead of only moving the line you last clicked",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Commas no longer turn into apostrophes",
+				"body": "Some pasted lyrics use a low quote that looks like a comma, and it now becomes a real comma",
 				"highlight": false,
 				"impact": 3
 			},
 			{
 				"type": "fix",
-				"title": "Type a section name right after starting it",
-				"body": "The name box now takes focus when you open it from a right-click or section menu, so Enter saves it",
+				"title": "Fix warning buttons in Spicy Lyrics preview",
+				"body": "The buttons for untimed lines and timing problems are now clickable",
 				"highlight": false,
 				"impact": 2
-			}
-		]
-	},
-	{
-		"version": "0.26.0-2",
-		"summary": "Steadier follow",
-		"color": "iris",
-		"date": "2026-12-08",
-		"prerelease": true,
-		"entries": [
+			},
 			{
 				"type": "fix",
-				"title": "Playhead stays steady while following at high zoom",
-				"body": "The playhead, its handle, the ruler and the hover line no longer jump around while the view scrolls with the song",
+				"title": "Inserted words start where their neighbor does",
+				"body": "A word added in Edit mode takes its neighbor's timing instead of 00:00, and the insert button no longer selects the line",
 				"highlight": false,
 				"impact": 2
 			}
 		]
 	},
 	{
-		"version": "0.26.0-1",
-		"summary": "Appearance rework",
+		"version": "0.26.0",
+		"summary": "Appearance, fonts, sections",
 		"color": "blue",
-		"date": "2026-12-06",
-		"prerelease": true,
+		"date": "2026-12-16",
 		"entries": [
+			{
+				"type": "feature",
+				"title": "Start a section from Time mode",
+				"body": "Right-click a line and pick **Start section here** without switching back to Edit mode",
+				"highlight": false
+			},
 			{
 				"type": "change",
 				"title": "Change the whole look in one click",
 				"body": "Appearance opens on looks, accent, background and font, and each font in the list shows in its own typeface",
-				"highlight": true,
-				"impact": 4
+				"highlight": true
+			},
+			{
+				"type": "change",
+				"title": "Japanese romanization writes を as o",
+				"body": "Auto-romanized lines now read the particle as it sounds, so you get \"nani o\" instead of \"nani wo\"",
+				"highlight": false
+			},
+			{
+				"type": "change",
+				"title": "Only verses are numbered",
+				"body": "New sections are named Chorus, Bridge and so on, while verses keep Verse 1, Verse 2",
+				"highlight": false
+			},
+			{
+				"type": "change",
+				"title": "Instrumental is no longer a section type",
+				"body": "An instrumental has no sung lines, so the type picker leaves it out; sections that have it keep it",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Large fonts can be imported",
+				"body": "Fonts over about 4 MB, like SF Pro, now import instead of doing nothing, and stay after a restart",
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Image background without an image stays solid",
 				"body": "Choosing Image before picking a file no longer turns panels see-through over an empty background",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Playhead stays steady while following at high zoom",
+				"body": "The playhead, its handle, the ruler and the hover line no longer jump around while the view scrolls with the song",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Type a section name right after starting it",
+				"body": "The name box now takes focus when you open it from a right-click or section menu, so Enter saves it",
+				"highlight": false
 			}
 		]
 	},

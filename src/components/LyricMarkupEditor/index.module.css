@@ -16,7 +16,8 @@
 	border-color: var(--sl-border);
 }
 
-.root:focus-within {
+/* Not while a mouse press holds a tab: that focuses it, but isn't going to type. */
+.root:has(:focus-visible) {
 	outline: 2px solid var(--focus-8);
 	outline-offset: -1px;
 }

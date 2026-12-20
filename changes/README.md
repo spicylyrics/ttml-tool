@@ -22,4 +22,4 @@ Compilation rejects notes that break these rules.
 `node scripts/generate-release-notes.mjs --version X.Y.Z` prints the GitHub release notes; add `--discord` for the full Discord announcement.
 
 ## Betas
-Compile a beta with `--version 0.23.0-2`: it lists only the notes since the previous beta and keeps each entry's impact. Compiling the stable `0.23.0` takes in every `0.23.0-N` entry (minus `beta-only` ones) plus any pending notes, sorts them again and removes the beta blocks, so the stable release lists everything since the last stable.
+Compile a beta with `--version 0.23.0-2`: it lists only the notes since the previous beta and keeps each entry's impact. Compiling the stable `0.23.0` takes in every `0.23.0-N` entry (minus `beta-only` ones) plus any pending notes, sorts them again and removes the beta blocks, so the stable release lists everything since the last stable. `pnpm version:bump beta minor` also works from an open beta (0.26.1-2 to 0.27.0-1): the old cycle stays unreleased, and the next stable folds its betas in too.

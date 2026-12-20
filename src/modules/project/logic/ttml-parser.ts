@@ -653,6 +653,8 @@ export function parseLyric(ttmlText: string): TTMLLyric {
 	}
 	if (!sections && songParts?.sections.length) sections = songParts.sections;
 
+	clearLineSyncedInWordTimedSong(lyricLines);
+
 	return {
 		metadata: metadata.filter(
 			(m) => m.key !== "amll:marks" && m.key !== "amll:sections",
@@ -662,6 +664,24 @@ export function parseLyric(ttmlText: string): TTMLLyric {
 		sections,
 		translationLanguage: translationLanguageOf(ttmlDoc, lyricLines),
 	};
+}
+
+/**
+ * A bare `<p>` is line-synced only in a song that has no timed words at all.
+ * Next to words timed one by one it is just a line whose single word got the
+ * line's times, and keeping the flag made the export write it as plain text,
+ * which Spicy Lyrics skips.
+ */
+function clearLineSyncedInWordTimedSong(lines: LyricLine[]) {
+	const hasTimedWords = lines.some(
+		(line) =>
+			!line.isLineSynced &&
+			line.words.some(
+				(word) => word.word.trim().length > 0 && word.endTime > word.startTime,
+			),
+	);
+	if (!hasTimedWords) return;
+	for (const line of lines) line.isLineSynced = false;
 }
 
 function translationLanguageOf(

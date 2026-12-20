@@ -9,6 +9,7 @@ import {
 	LYRICS_TEXT_STYLES,
 	type LyricsTextOptions,
 	lyricsToText,
+	resolveOptions,
 	styleOf,
 } from "./lyrics-text";
 
@@ -49,14 +50,12 @@ describe("lyrics as text", () => {
 	it("writes Genius headers, blank rows between sections and whole words", () => {
 		expect(lyricsToText(SONG, genius)).toBe(
 			[
-				"[Verse 1: Singer]",
+				"[Verse: Singer]",
 				"Hello beautiful world",
 				"Second line",
 				"",
 				"[Chorus]",
 				"Sing along",
-				"",
-				"[Chorus]",
 				"Sing along",
 				"",
 				"Unsectioned",
@@ -81,7 +80,7 @@ describe("lyrics as text", () => {
 	it("replaces lines with their translation, keeping lines without one", () => {
 		const translated = { ...genius, lines: "translation" as const };
 		expect(lyricsToText(SONG, translated).split("\n").slice(0, 3)).toEqual([
-			"[Verse 1: Singer]",
+			"[Verse: Singer]",
 			"Ciao mondo",
 			"Second line",
 		]);
@@ -90,7 +89,7 @@ describe("lyrics as text", () => {
 				.split("\n")
 				.slice(0, 4),
 		).toEqual([
-			"[Verse 1: Singer]",
+			"[Verse: Singer]",
 			"Hello beautiful world",
 			"Ciao mondo",
 			"Second line",
@@ -113,10 +112,8 @@ describe("lyrics as text", () => {
 			[
 				"[Chorus]",
 				"(Oh yeah)",
-				"Main line (ooh) (Already)",
-				"",
-				"[Chorus]",
-				"Next (echo)",
+				"Main line (Ooh) (Already)",
+				"<i>Next</i> <i>(Echo)</i>",
 			],
 		],
 		[
@@ -125,15 +122,13 @@ describe("lyrics as text", () => {
 				"[Chorus]",
 				"(Oh yeah)",
 				"Main line",
-				"(ooh)",
+				"(Ooh)",
 				"(Already)",
-				"",
-				"[Chorus]",
-				"Next",
-				"(echo)",
+				"<i>Next</i>",
+				"<i>(Echo)</i>",
 			],
 		],
-		["omit", ["[Chorus]", "Main line", "", "[Chorus]", "Next"]],
+		["omit", ["[Chorus]", "Main line", "<i>Next</i>"]],
 	])("places background vocals %s", (background, expected) => {
 		expect(lyricsToText(withBackground, { ...genius, background })).toBe(
 			expected.join("\n"),
@@ -145,20 +140,39 @@ describe("lyrics as text", () => {
 			lyricsToText(withBackground, { ...genius, lines: "translation" }).split(
 				"\n",
 			)[2],
-		).toBe("Main line (uh) (Already)");
+		).toBe("Main line (Uh) (Already)");
 	});
 
-	it("marks duet lines bold and background vocals italic", () => {
-		expect(lyricsToText(withBackground, { ...genius, voiceTags: true })).toBe(
-			[
-				"[Chorus]",
-				"<i>(Oh yeah)</i>",
-				"Main line <i>(ooh)</i> <i>(Already)</i>",
-				"",
-				"[Chorus]",
-				"<b>Next</b> <b><i>(echo)</i></b>",
-			].join("\n"),
+	const sung = (text: string, agent?: string) =>
+		line([text], { sectionId: "c1", isDuet: !!agent, agent });
+
+	it("marks the other singers in the order they come in", () => {
+		const song = lyrics([
+			sung("one"),
+			sung("two", "v2"),
+			sung("three", "v3"),
+			sung("four", "v4"),
+			line(["ooh"], { sectionId: "c1", isBG: true, isDuet: true }),
+		]);
+		expect(lyricsToText(song, genius).split("\n")).toEqual([
+			"[Chorus]",
+			"One",
+			"<i>Two</i>",
+			"<b>Three</b>",
+			"<i><b>Four</b></i> <i><b>(Ooh)</b></i>",
+		]);
+	});
+
+	it("leaves a section with one singer unmarked", () => {
+		expect(lyricsToText(lyrics([sung("solo", "v2")]), genius)).toBe(
+			"[Chorus]\nSolo",
 		);
+	});
+
+	it("leaves plain text as typed", () => {
+		const song = lyrics([line(["don’t stop!!"])]);
+		expect(lyricsToText(song, LYRICS_TEXT_STYLES.plain)).toBe("don’t stop!!");
+		expect(lyricsToText(song, genius)).toBe("Don't stop!");
 	});
 
 	it("names the style the options match", () => {
@@ -166,5 +180,15 @@ describe("lyrics as text", () => {
 		expect(styleOf(genius)).toBe("genius");
 		expect(styleOf({ ...genius, sectionGaps: false })).toBeNull();
 		expect(styleOf({ ...genius, lines: "translation" })).toBe("genius");
+	});
+
+	it("moves a saved Genius style on to the guide rules", () => {
+		const { geniusRules: _, ...saved } = { ...genius, voiceTags: false };
+		expect(resolveOptions(saved)).toEqual(genius);
+		const { geniusRules: __, ...plain } = LYRICS_TEXT_STYLES.plain;
+		expect(resolveOptions(plain)).toEqual(LYRICS_TEXT_STYLES.plain);
+		expect(resolveOptions({ ...genius, geniusRules: false }).geniusRules).toBe(
+			false,
+		);
 	});
 });

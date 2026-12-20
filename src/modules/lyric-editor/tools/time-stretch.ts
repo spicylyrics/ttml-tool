@@ -16,6 +16,15 @@ export const parseDurationInput = (value: string): number | null => {
 export const formatDurationInput = (durationMs: number): string =>
 	msToTimestamp(durationMs);
 
+/**
+ * Stretching fits the whole song to a new duration, and clicking or syncing
+ * always leaves one line selected. Only a selection of several lines says the
+ * user wants to stretch a part of it.
+ */
+export const defaultStretchScope = (
+	selectedLineCount: number,
+): "all" | "selected" => (selectedLineCount > 1 ? "selected" : "all");
+
 const scaleTimestamp = (timestamp: number, factor: number): number =>
 	Math.max(0, Math.round(timestamp * factor));
 
