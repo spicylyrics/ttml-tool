@@ -1,8 +1,8 @@
 /**
  * Physical keyboard geometry for the keyboard view. Caps are identified by
- * `KeyboardEvent.code`, a physical position. Letter bindings follow the
- * layout's characters, so a cap shows the letter it types; every other
- * binding stays on its position. Only the printed labels change per layout.
+ * `KeyboardEvent.code`, a physical position, and show what the layout types.
+ * Letters held with Ctrl, Cmd or Alt follow the layout; every other binding
+ * stays on its position. Only the printed labels change per layout.
  */
 
 export type KeyboardLayoutId = "qwerty" | "azerty" | "qwertz";
