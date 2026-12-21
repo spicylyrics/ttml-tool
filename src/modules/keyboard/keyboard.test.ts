@@ -603,6 +603,83 @@ describe("layout-aware shortcuts", () => {
 	});
 });
 
+describe("modifiers whose release never arrives", () => {
+	const noModifiers = {
+		ctrlKey: false,
+		metaKey: false,
+		altKey: false,
+		shiftKey: false,
+	};
+
+	it.each([
+		["F", "KeyF", "כ"],
+		["G", "KeyG", "ע"],
+		["H", "KeyH", "י"],
+		["Q", "KeyQ", "/"],
+		["W", "KeyW", "'"],
+	])("runs %s on a Hebrew layout", (_, code, character) => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings([code], callback));
+		key("keydown", code, 0, { key: character, ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it.each([
+		["Win+Space", ["MetaLeft"]],
+		["Alt+Shift", ["AltLeft", "ShiftLeft"]],
+	])("recovers when %s switches the layout", (_, modifiers) => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyF"], callback));
+		// The OS takes the switch, so the page never sees these keys go up.
+		for (const code of modifiers) key("keydown", code, 0);
+		key("keydown", "KeyF", 100, { key: "כ", ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+		expect(callback).toHaveBeenCalledWith(
+			expect.objectContaining({ downTime: 100, downTimeOffset: 0 }),
+		);
+	});
+
+	it("recovers in keyup mode", () => {
+		createStore().set(
+			keyboard.keyBindingTriggerModeAtom,
+			keyboard.KeyBindingTriggerMode.KeyUp,
+		);
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyF"], callback));
+		key("keydown", "MetaLeft", 0);
+		key("keydown", "KeyF", 100, { key: "כ", ...noModifiers });
+		key("keyup", "KeyF", 150, { key: "כ", ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it("keeps the modifiers that are still held", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["Shift", "KeyF"], callback));
+		key("keydown", "AltLeft", 0);
+		key("keydown", "ShiftLeft", 10);
+		key("keydown", "KeyF", 100, {
+			key: "F",
+			...noModifiers,
+			shiftKey: true,
+		});
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it("does not run a plain shortcut while AltGr is held", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyE"], callback));
+		key("keydown", "ControlLeft", 0);
+		key("keydown", "AltRight", 0);
+		// Browsers report AltGr as AltGraph, with ctrlKey and altKey off.
+		key("keydown", "KeyE", 50, {
+			key: "€",
+			...noModifiers,
+			getModifierState: (name: string) => name === "AltGraph",
+		} as Partial<KeyboardEventInit>);
+		expect(callback).not.toHaveBeenCalled();
+	});
+});
+
 describe("double-press shortcuts", () => {
 	it("does not leave the consumed key held in the key-up dispatcher", () => {
 		createStore().set(

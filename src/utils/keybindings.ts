@@ -220,6 +220,28 @@ function clearPressingKeys() {
 }
 
 /**
+ * Switching the keyboard layout (Win+Space, Alt+Shift) can swallow a modifier's
+ * keyup, and a modifier stuck as held turns every plain shortcut into an unbound
+ * chord. The flags on the event say what is really down. AltGr is skipped: it
+ * turns the Ctrl and Alt flags off while it is held.
+ */
+function releaseStaleModifiers(evt: KeyboardEvent) {
+	if (evt.getModifierState?.("AltGraph")) return;
+	const held: Record<string, boolean> = {
+		Control: evt.ctrlKey,
+		Meta: evt.metaKey,
+		Alt: evt.altKey,
+		Shift: evt.shiftKey,
+	};
+	for (const [code, key] of heldKeyCodes) {
+		if (held[key] !== false) continue;
+		pressingKeys.delete(key);
+		keyDownTimes.delete(key);
+		heldKeyCodes.delete(code);
+	}
+}
+
+/**
  * Fast syncing rolls keys: G goes down before H comes up. The held H would turn
  * the press into an unbound "G + H" and drop it, so fall back to the pressed key
  * with only the held modifiers.
@@ -299,6 +321,7 @@ window.addEventListener("keydown", (evt) => {
 	const inDialog = isBehindOpenDialog(evt);
 	if (inDialog) dialogDownCodes.add(evt.code);
 	else dialogDownCodes.delete(evt.code);
+	releaseStaleModifiers(evt);
 	if (pressingKeys.size === 0) {
 		downTime = evt.timeStamp;
 	}
