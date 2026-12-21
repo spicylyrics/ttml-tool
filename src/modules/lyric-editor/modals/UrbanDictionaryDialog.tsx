@@ -7,7 +7,6 @@ import {
 	Box,
 	Flex,
 	IconButton,
-	Link,
 	ScrollArea,
 	Spinner,
 	Text,
@@ -18,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { EmptyState } from "$/components/EmptyState";
 import { Panel } from "$/components/Panel";
 import { SectionHeader } from "$/components/SectionHeader";
+import { ExternalLink } from "$/modules/settings/modals/about/externalLinks";
 import { urbanDictionaryDialogAtom } from "$/states/urban-dictionary";
 import styles from "./UrbanDictionaryDialog.module.css";
 
@@ -189,14 +189,13 @@ export const UrbanDictionaryDialog = () => {
 															{t("urbanDictionary.by")} {def.author} • 👍{" "}
 															{def.thumbs_up}
 														</Text>
-														<Link
+														<ExternalLink
 															href={def.permalink}
-															target="_blank"
 															size="1"
 															className={styles.link}
 														>
 															{t("urbanDictionary.viewOnline")}
-														</Link>
+														</ExternalLink>
 													</Flex>
 												</Flex>
 											</Panel>

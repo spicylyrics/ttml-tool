@@ -649,11 +649,7 @@ export const BeginnerGuide = () => {
 												<Button
 													variant="soft"
 													onClick={() =>
-														window.open(
-															"https://genius.com/api-clients",
-															"_blank",
-															"noopener,noreferrer",
-														)
+														void openExternal("https://genius.com/api-clients")
 													}
 												>
 													{t(

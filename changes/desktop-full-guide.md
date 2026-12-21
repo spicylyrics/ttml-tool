@@ -3,6 +3,6 @@ type: fix
 impact: 2
 highlight: false
 ---
-Open guide links in the default browser
+Open desktop links in the default browser
 
-Full guide and Open testing steps now open the corresponding guide page in your default browser on desktop
+Full guide, testing steps, Genius API Clients and Urban Dictionary links now open in your default browser on desktop
