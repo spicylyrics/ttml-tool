@@ -8,7 +8,7 @@ export const openExternal = async (url: string) => {
 	if (import.meta.env.TAURI_ENV_PLATFORM) {
 		await open(url);
 	} else {
-		window.open(url, "_blank");
+		window.open(url, "_blank", "noopener,noreferrer");
 	}
 };
 
