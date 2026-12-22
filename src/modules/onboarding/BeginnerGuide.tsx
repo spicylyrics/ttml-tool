@@ -60,6 +60,8 @@ import {
 	guideWelcomeOpenAtom,
 } from "./states";
 
+const openGuideLink = (url: string) => openExternal(url, "noopener,noreferrer");
+
 const GUIDE_COPY = {
 	intro: {
 		title: "Read the full guide first",
@@ -238,7 +240,7 @@ export const BeginnerGuide = () => {
 		if (id === "export") {
 			await saveTTML(store, exportT, { onSaved: () => setExported(true) });
 		}
-		if (id === "test") await openExternal(getGuideUrl("test"));
+		if (id === "test") await openGuideLink(getGuideUrl("test"));
 	}, [
 		lyrics,
 		pickAudio,
@@ -560,7 +562,7 @@ export const BeginnerGuide = () => {
 									<Button
 										size="2"
 										variant="ghost"
-										onClick={() => void openExternal(getGuideUrl(currentId))}
+										onClick={() => void openGuideLink(getGuideUrl(currentId))}
 									>
 										<BookOpen24Regular />{" "}
 										{t("beginnerGuide.readMore", "Full guide")}
@@ -649,7 +651,7 @@ export const BeginnerGuide = () => {
 												<Button
 													variant="soft"
 													onClick={() =>
-														void openExternal("https://genius.com/api-clients")
+														void openGuideLink("https://genius.com/api-clients")
 													}
 												>
 													{t(

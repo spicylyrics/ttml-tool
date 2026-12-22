@@ -4,11 +4,11 @@ import type { ComponentProps, ReactNode } from "react";
 
 export const CONTRIBUTORS_URL =
 	"https://github.com/spicylyrics/ttml-tool/graphs/contributors";
-export const openExternal = async (url: string) => {
+export const openExternal = async (url: string, webFeatures?: string) => {
 	if (import.meta.env.TAURI_ENV_PLATFORM) {
 		await open(url);
 	} else {
-		window.open(url, "_blank", "noopener,noreferrer");
+		window.open(url, "_blank", webFeatures);
 	}
 };
 

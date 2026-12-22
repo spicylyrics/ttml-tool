@@ -19,7 +19,7 @@ describe("openExternal", () => {
 		const windowOpen = vi.spyOn(window, "open");
 		const guideUrl = getGuideUrl("intro");
 
-		await openExternal(guideUrl);
+		await openExternal(guideUrl, "noopener,noreferrer");
 
 		expect(open).toHaveBeenCalledWith(guideUrl);
 		expect(windowOpen).not.toHaveBeenCalled();
@@ -30,13 +30,24 @@ describe("openExternal", () => {
 		const windowOpen = vi.spyOn(window, "open").mockReturnValue(null);
 		const guideUrl = getGuideUrl("test");
 
-		await openExternal(guideUrl);
+		await openExternal(guideUrl, "noopener,noreferrer");
 
 		expect(windowOpen).toHaveBeenCalledWith(
 			guideUrl,
 			"_blank",
 			"noopener,noreferrer",
 		);
+		expect(open).not.toHaveBeenCalled();
+	});
+
+	it("keeps the default web window options for existing callers", async () => {
+		vi.stubEnv("TAURI_ENV_PLATFORM", undefined);
+		const windowOpen = vi.spyOn(window, "open").mockReturnValue(null);
+		const url = "https://github.com/spicylyrics/ttml-tool";
+
+		await openExternal(url);
+
+		expect(windowOpen).toHaveBeenCalledWith(url, "_blank", undefined);
 		expect(open).not.toHaveBeenCalled();
 	});
 });
