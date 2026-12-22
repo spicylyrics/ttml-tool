@@ -708,6 +708,18 @@ fn show_main_window_if_frontend_stalls(app: &tauri::App) {
 pub fn run() {
     let mut builder = tauri::Builder::default();
 
+    // Linux renders with Chromium (CEF); every other platform keeps the system
+    // webview (wry). The runtime is selected here rather than by a cargo feature,
+    // so the rest of the code stays runtime-agnostic over the erased DynRuntime.
+    #[cfg(target_os = "linux")]
+    {
+        builder = builder.runtime(tauri_runtime_cef::Cef::default());
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        builder = builder.runtime(tauri_runtime_wry::Wry::default());
+    }
+
     // Has to be the first plugin. A second launch (say, double-clicking a
     // .ttml while the app is open) focuses this window and passes the file on.
     #[cfg(desktop)]
@@ -727,7 +739,7 @@ pub fn run() {
 
     builder = builder
         .plugin(tauri_plugin_os::init())
-        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_decorum::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
@@ -736,7 +748,7 @@ pub fn run() {
         // A file drop the page doesn't take makes the webview load the file
         // as a page, replacing the app. Never leave the app for a local file.
         .plugin(
-            tauri::plugin::Builder::<tauri::Wry>::new("navigation-guard")
+            tauri::plugin::Builder::<tauri::DynRuntime>::new("navigation-guard")
                 .on_navigation(|_, url| url.scheme() != "file")
                 .build(),
         );
@@ -795,7 +807,6 @@ pub fn run() {
             }
             #[cfg(target_os = "macos")]
             {
-                use tao::rwh_06::HasWindowHandle;
                 use tauri::Manager;
                 use tauri_plugin_decorum::WebviewWindowExt;
 

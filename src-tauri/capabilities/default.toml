@@ -36,10 +36,7 @@ identifier = "core:webview:allow-set-webview-zoom"
 [[permissions]]
 identifier = "decorum:allow-show-snap-overlay"
 [[permissions]]
-identifier = "shell:allow-open"
-
-[[permissions]]
-identifier = "shell:allow-execute"
+identifier = "opener:allow-open-url"
 
 [[permissions]]
 identifier = "updater:default"
@@ -69,13 +66,7 @@ identifier = "fs:allow-stat"
 identifier = "fs:allow-read-file"
 
 [[permissions]]
-identifier = "fs:allow-read-text-file"
-
-[[permissions]]
 identifier = "fs:allow-write-file"
-
-[[permissions]]
-identifier = "fs:allow-write-text-file"
 
 [[permissions]]
 identifier = "fs:allow-read-dir"

@@ -1,0 +1,4 @@
+[submodule "src-tauri/vendor/decorum"]
+	path = src-tauri/vendor/decorum
+	url = https://github.com/0xEEF/tauri-plugin-decorum.git
+	branch = compat/tauri-3

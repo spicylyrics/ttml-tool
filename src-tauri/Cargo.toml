@@ -13,44 +13,48 @@ name = "amll_ttml_tool_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2.5.3", features = [] }
+tauri-build = { version = "3.0.0-alpha.5", features = [] }
 
 [dependencies]
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 discord-rich-presence = "1.1.0"
-tauri = { version = "2.9.5", features = ["devtools", "protocol-asset"] }
-tao = "0.34"
-tauri-plugin-log = "2.8.0"
+tauri = { version = "3.0.0-alpha.7", features = ["devtools", "protocol-asset"] }
+tauri-plugin-log = "3.0.0-alpha.3"
 window-vibrancy = "0.7"
-tauri-plugin-os = "2"
-tauri-plugin-shell = "2"
-tauri-plugin-decorum = "1"
-tauri-plugin-process = "2.3.1"
+tauri-plugin-os = "3.0.0-alpha.3"
+tauri-plugin-opener = "3.0.0-alpha.3"
+tauri-plugin-decorum = { path = "vendor/decorum" }
+tauri-plugin-process = "3.0.0-alpha.3"
 # Portal backend so Linux shows the desktop's own file picker (zenity fallback).
-tauri-plugin-dialog = { version = "~2", default-features = false, features = ["xdg-portal"] }
-tauri-plugin-fs = "~2.4.5"
-tauri-plugin-persisted-scope = "2"
+tauri-plugin-dialog = { version = "~3.0.0-alpha.4", default-features = false, features = ["xdg-portal"] }
+tauri-plugin-fs = "~3.0.0-alpha.3"
+tauri-plugin-persisted-scope = "3.0.0-alpha.3"
 # Renders the recolored logo for the window and shortcut icons. No text support needed.
 resvg = { version = "0.49", default-features = false }
 
-[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
-tauri-plugin-updater = "2.9.0"
-tauri-plugin-window-state = "2"
-# Opening a .ttml while the app runs hands it to the open window.
-tauri-plugin-single-instance = "2"
-
+# Linux renders with Chromium (CEF); every other platform keeps the system webview (wry).
+[target.'cfg(target_os = "linux")'.dependencies]
+tauri-runtime-cef = { version = "3.0.0-alpha.8", features = ["devtools"] }
 # System accent color (src/system_accent.rs). Both already come in through Tauri.
+ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
+futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["time"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tauri-runtime-wry = { version = "3.0.0-alpha.7", features = ["devtools"] }
+
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+tauri-plugin-updater = "3.0.0-alpha.3"
+tauri-plugin-window-state = "3.0.0-alpha.2"
+# Opening a .ttml while the app runs hands it to the open window.
+tauri-plugin-single-instance = "3.0.0-alpha.3"
+
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSColor", "NSColorSpace", "objc2-core-foundation"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSNotification", "NSString", "NSOperation", "block2"] }
 block2 = "0.6"
-
-[target.'cfg(target_os = "linux")'.dependencies]
-ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
-futures-util = { version = "0.3", default-features = false }
-tokio = { version = "1", features = ["time"] }
 
 [target.'cfg(windows)'.dependencies]
 webview2-com = "0.38"
