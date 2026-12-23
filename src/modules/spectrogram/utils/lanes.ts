@@ -11,6 +11,7 @@
 export interface LaneLine {
 	id: string;
 	isBG?: boolean;
+	isDuet?: boolean;
 	startTime: number;
 	endTime: number;
 }
@@ -27,6 +28,9 @@ export type LaneSlots = ReadonlyMap<string, LaneSlot>;
 const overlaps = (a: LaneLine, b: LaneLine) =>
 	a.startTime < b.endTime && b.startTime < a.endTime;
 
+/** Which role goes higher when lines clash: main, then duet, then background. */
+const rankOf = (line: LaneLine) => (line.isBG ? 2 : line.isDuet ? 1 : 0);
+
 /** Places one run of overlapping lines into as few rows as it needs. */
 function placeCluster(cluster: LaneLine[], slots: Map<string, LaneSlot>) {
 	const rows: LaneLine[][] = [];
@@ -39,18 +43,15 @@ function placeCluster(cluster: LaneLine[], slots: Map<string, LaneSlot>) {
 		rowOf.set(span, row);
 	};
 
-	// Main lines first, so a background line that starts early can't end up
-	// above the line it sings under.
-	const mains = cluster.filter((span) => !span.isBG);
-	for (const span of mains) place(span, 0);
-	for (const span of cluster) {
-		if (!span.isBG) continue;
+	// Highest role first, each under whatever outranks it, so who is on top
+	// never depends on who happened to start first.
+	for (const line of [...cluster].sort((a, b) => rankOf(a) - rankOf(b))) {
 		let below = 0;
-		for (const main of mains) {
-			if (overlaps(span, main))
-				below = Math.max(below, (rowOf.get(main) ?? 0) + 1);
+		for (const [other, row] of rowOf) {
+			if (rankOf(other) < rankOf(line) && overlaps(line, other))
+				below = Math.max(below, row + 1);
 		}
-		place(span, below);
+		place(line, below);
 	}
 
 	if (rows.length < 2) return;

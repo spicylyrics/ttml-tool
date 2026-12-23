@@ -47,6 +47,24 @@ describe("createLaneLayout", () => {
 		});
 	});
 
+	it("keeps a duet line under the main one, whoever starts first", () => {
+		const duet = line("two", 500, 2000, { isDuet: true });
+		expect(rowsOf([duet, line("one", 1000, 3000)])).toEqual({
+			one: "0/2",
+			two: "1/2",
+		});
+	});
+
+	it("orders main, duet and background from the top", () => {
+		expect(
+			rowsOf([
+				bg("echo", 0, 3000),
+				line("two", 500, 2500, { isDuet: true }),
+				line("one", 1000, 2000),
+			]),
+		).toEqual({ one: "0/3", two: "1/3", echo: "2/3" });
+	});
+
 	it("reuses a free row along a chain", () => {
 		expect(
 			rowsOf([
