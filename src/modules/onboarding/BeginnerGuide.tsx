@@ -32,6 +32,7 @@ import {
 } from "$/modules/lyrics-import/components/ImportSourceCards";
 import { openImportLyricsAtom } from "$/modules/lyrics-import/states";
 import { type ExportTranslation, saveTTML } from "$/modules/project/ttml-save";
+import { openExternal } from "$/modules/settings/modals/about/externalLinks";
 import { geniusApiKeyAtom } from "$/modules/settings/states";
 import {
 	metadataEditorDialogAtom,
@@ -58,6 +59,8 @@ import {
 	guideStepAtom,
 	guideWelcomeOpenAtom,
 } from "./states";
+
+const openGuideLink = (url: string) => openExternal(url, "noopener,noreferrer");
 
 const GUIDE_COPY = {
 	intro: {
@@ -237,8 +240,7 @@ export const BeginnerGuide = () => {
 		if (id === "export") {
 			await saveTTML(store, exportT, { onSaved: () => setExported(true) });
 		}
-		if (id === "test")
-			window.open(getGuideUrl("test"), "_blank", "noopener,noreferrer");
+		if (id === "test") await openGuideLink(getGuideUrl("test"));
 	}, [
 		lyrics,
 		pickAudio,
@@ -560,13 +562,7 @@ export const BeginnerGuide = () => {
 									<Button
 										size="2"
 										variant="ghost"
-										onClick={() =>
-											window.open(
-												getGuideUrl(currentId),
-												"_blank",
-												"noopener,noreferrer",
-											)
-										}
+										onClick={() => void openGuideLink(getGuideUrl(currentId))}
 									>
 										<BookOpen24Regular />{" "}
 										{t("beginnerGuide.readMore", "Full guide")}
@@ -655,11 +651,7 @@ export const BeginnerGuide = () => {
 												<Button
 													variant="soft"
 													onClick={() =>
-														window.open(
-															"https://genius.com/api-clients",
-															"_blank",
-															"noopener,noreferrer",
-														)
+														void openGuideLink("https://genius.com/api-clients")
 													}
 												>
 													{t(
