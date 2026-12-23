@@ -163,12 +163,14 @@ describe("menu actions as keyboard commands", () => {
 		);
 	});
 
-	it("lists the Time-mode word actions only in Time mode", () => {
+	it("lists the word editing actions in Edit and Time mode, not Preview", () => {
 		const { splitSelectedWord, replaceSelectedWord } = actions.MENU_ACTIONS;
 		for (const action of [splitSelectedWord, replaceSelectedWord]) {
+			expect(palette.paletteListsCommand(action.command, "edit")).toBe(true);
 			expect(palette.paletteListsCommand(action.command, "sync")).toBe(true);
-			for (const mode of ["edit", "preview"])
-				expect(palette.paletteListsCommand(action.command, mode)).toBe(false);
+			expect(palette.paletteListsCommand(action.command, "preview")).toBe(
+				false,
+			);
 		}
 	});
 });
@@ -299,7 +301,10 @@ describe("runMenuAction", () => {
 		});
 	});
 
-	it("splits and replaces the selected word in Time mode", () => {
+	it.each([
+		"Edit",
+		"Sync",
+	] as const)("splits and replaces the selected word in %s mode", (mode) => {
 		const line = ttml.newLyricLine();
 		line.words = [
 			["beau", 1000, 1200],
@@ -312,11 +317,21 @@ describe("runMenuAction", () => {
 			endTime: endTime as number,
 		}));
 		const store = storeWithLines([lineWithWords(1), line]);
-		store.set(main.toolModeAtom, main.ToolMode.Sync);
+		store.set(main.toolModeAtom, main.ToolMode[mode]);
 		const { splitSelectedWord, replaceSelectedWord } = actions.MENU_ACTIONS;
 
 		for (const action of [splitSelectedWord, replaceSelectedWord])
 			expect(isEnabled(action, store)).toBe(false);
+		store.set(
+			main.selectedWordsAtom,
+			new Set([line.words[0].id, line.words[1].id]),
+		);
+		for (const action of [splitSelectedWord, replaceSelectedWord]) {
+			expect(isEnabled(action, store)).toBe(false);
+			actions.runMenuAction(action, context(store));
+		}
+		expect(store.get(dialogs.splitWordDialogAtom)).toBe(false);
+		expect(store.get(dialogs.replaceWordDialogAtom)).toBe(false);
 		store.set(main.selectedWordsAtom, new Set([line.words[0].id]));
 
 		actions.runMenuAction(splitSelectedWord, context(store));
@@ -329,7 +344,11 @@ describe("runMenuAction", () => {
 		store.set(main.selectedWordsAtom, new Set([line.words[2].id]));
 		actions.runMenuAction(replaceSelectedWord, context(store));
 		expect(store.get(dialogs.replaceWordDialogAtom)).toBe(true);
-		expect(store.get(main.editingWordStateAtom).wordIndex).toBe(2);
+		expect(store.get(main.editingWordStateAtom)).toEqual({
+			lineIndex: 1,
+			wordIndex: 2,
+			word: "ful",
+		});
 	});
 
 	it("opens dialogs and flips toggles", () => {
