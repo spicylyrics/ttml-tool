@@ -1,6 +1,7 @@
 ---
 type: fix
 impact: 2
+highlight: false
 ---
 Disabled buttons look disabled
 
