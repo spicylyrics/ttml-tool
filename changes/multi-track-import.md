@@ -3,6 +3,6 @@ type: feature
 impact: 4
 highlight: true
 ---
-Multi-track audio import
+Listen to just the vocals
 
-Load a song with its vocals and instrumental, then switch between them in the audio bar without losing your place
+Add the song's vocals from the audio menu, then press V to flip between the two without losing your place

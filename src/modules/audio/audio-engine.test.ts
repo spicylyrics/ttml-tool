@@ -533,11 +533,11 @@ describe("multi-track audio", () => {
 	const loadVocals = async (vocals = trackBuffer(0.5)) => {
 		await engine.loadMusic(new Blob(["song"]));
 		context.decodeAudioData.mockResolvedValueOnce(vocals);
-		return engine.loadTrack("vocals", new Blob(["vocals"]));
+		return engine.loadVocals(new Blob(["vocals"]));
 	};
 
 	it("adds a track without changing what plays until it is picked", async () => {
-		expect(await loadVocals()).toEqual({ matchesSong: true });
+		expect(await loadVocals()).toEqual({ offBy: 0 });
 		const node = FakeNode.nodes[0];
 		expect(engine.musicBuffer).toBe(buffer);
 		expect(sources(node)).toEqual([]);
@@ -576,10 +576,31 @@ describe("multi-track audio", () => {
 		expect(engine.musicPlaying).toBe(true);
 	});
 
+	it("keeps how far off a stem's length is", async () => {
+		const longer = { ...trackBuffer(0.5), duration: 1.5 } as AudioBuffer;
+		expect(await loadVocals(longer)).toEqual({ offBy: 0.5 });
+		expect(globalStore.get(audioTracksAtom).vocals?.offBy).toBe(0.5);
+	});
+
+	it("flips between the song and its vocals", async () => {
+		await loadVocals();
+		const active = () => globalStore.get(activeAudioTrackAtom);
+		engine.toggleVocals();
+		expect(active()).toBe("vocals");
+		engine.toggleVocals();
+		expect(active()).toBe("song");
+	});
+
+	it("has nothing to flip to without vocals", async () => {
+		await engine.loadMusic(new Blob(["song"]));
+		engine.toggleVocals();
+		expect(globalStore.get(activeAudioTrackAtom)).toBe("song");
+	});
+
 	it("returns to the song when the playing track is removed", async () => {
 		await loadVocals();
 		engine.selectTrack("vocals");
-		engine.removeTrack("vocals");
+		engine.removeVocals();
 		expect(globalStore.get(activeAudioTrackAtom)).toBe("song");
 		expect(globalStore.get(audioTracksAtom).vocals).toBeUndefined();
 		expect(engine.musicBuffer).toBe(buffer);
@@ -589,7 +610,7 @@ describe("multi-track audio", () => {
 		await engine.loadMusic(new Blob(["song"]));
 		const decode = deferred<AudioBuffer>();
 		context.decodeAudioData.mockReturnValueOnce(decode.promise);
-		const loading = engine.loadTrack("vocals", new Blob(["vocals"]));
+		const loading = engine.loadVocals(new Blob(["vocals"]));
 		await flush();
 		await engine.loadMusic(new Blob(["next"]));
 		decode.resolve(trackBuffer(0.5));

@@ -431,7 +431,7 @@
     "preview": "Önizleme"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: aynı anda bir şarkı sözü dosyası ve bir ses dosyası açın.",
+    "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: bir şarkı sözü dosyası, bir şarkı ve vokalini açın.",
     "createProjectPrompt": {
       "title": "Proje oluşturulsun mu?",
       "description": "Sesi ve şarkı sözlerini bir proje klasöründe bir arada tutun.",
@@ -1158,6 +1158,7 @@
       "speed": "Hız",
       "resetSpeed": "Normal hız",
       "volume": "Ses düzeyi",
+      "vocals": "Yalnızca vokal",
       "all": "Tüm kısayollar"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Döküm - Hızı sıfırla",
       "transcribeVolumeDown": "Döküm - Sesi azalt",
       "transcribeVolumeUp": "Döküm - Sesi aç",
+      "transcribeToggleVocals": "Döküm - Şarkı / vokal geçişi",
       "transcribeBold": "Döküm - Kalın",
       "transcribeItalic": "Döküm - İtalik",
       "transcribeSinger1": "Döküm - Şarkıcı 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Oynatma - Hızı artır",
       "playbackRateDown": "Oynatma - Hızı azalt",
       "playbackRateReset": "Oynatma - Hızı sıfırla",
+      "toggleVocals": "Oynatma - Şarkı / vokal geçişi",
       "duplicatePaste": "Düzenle - Oynatma konumuna çoğalt",
       "auditionSelectionBefore": "Seçimi oynat (+0,5 sn önce)",
       "auditionSelection": "Seçimi oynat",
@@ -1439,16 +1442,13 @@
     "resetSpeed": "1× değerine sıfırla",
     "playPause": "Müziği oynat/duraklat",
     "expandSpectrogram": "Spektrogramı genişlet/daralt",
-    "multiTrack": "Çok parçalı içe aktarma",
-    "multiTrackDescription": "Önce şarkının tamamını, varsa ardından vokalini ve enstrümantalini ekleyin. Senkronlarken aralarında geçiş yapabilirsiniz.",
-    "chooseTrackFile": "Dosya seç",
-    "noTrackFile": "Dosya seçilmedi",
-    "removeTrack": "Parçayı kaldır",
-    "loadTracks": "Parçaları yükle",
-    "trackSwitcher": "Ses parçası",
+    "removeVocals": "Vokali kaldır",
     "trackSong": "Şarkı",
     "trackVocals": "Vokal",
-    "trackInstrumental": "Enstrümantal",
+    "vocalsOnly": "Yalnızca vokal",
+    "addTrack": "Dosya ekle",
+    "trackLonger": "şarkıdan {seconds} sn daha uzun",
+    "trackShorter": "şarkıdan {seconds} sn daha kısa",
     "trackLengthDiffers": "{name} şarkıyla aynı uzunlukta değil, bu yüzden hizalanmayabilir.",
     "trackLoadFailed": "{name} yüklenemedi"
   },

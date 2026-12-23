@@ -431,7 +431,7 @@
     "preview": "Aperçu"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# fichier a été ignoré} many {# fichiers ont été ignorés} other {# fichiers ont été ignorés}} : ouvrez un fichier de paroles et un fichier audio à la fois.",
+    "openFilesIgnored": "{count, plural, one {# fichier a été ignoré} many {# fichiers ont été ignorés} other {# fichiers ont été ignorés}} : ouvrez un fichier de paroles, un morceau et sa voix.",
     "createProjectPrompt": {
       "title": "Créer un projet ?",
       "description": "Conservez l'audio et les paroles ensemble dans un dossier de projet.",
@@ -1158,6 +1158,7 @@
       "speed": "Vitesse",
       "resetSpeed": "Vitesse normale",
       "volume": "Volume",
+      "vocals": "Voix seule",
       "all": "Tous les raccourcis"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcription - Réinitialiser la vitesse",
       "transcribeVolumeDown": "Transcription - Diminuer le volume",
       "transcribeVolumeUp": "Transcription - Augmenter le volume",
+      "transcribeToggleVocals": "Transcription - Basculer morceau / voix",
       "transcribeBold": "Transcription - Gras",
       "transcribeItalic": "Transcription - Italique",
       "transcribeSinger1": "Transcription - Interprète 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Lecture - Augmenter la vitesse",
       "playbackRateDown": "Lecture - Diminuer la vitesse",
       "playbackRateReset": "Lecture - Réinitialiser la vitesse",
+      "toggleVocals": "Lecture - Basculer morceau / voix",
       "duplicatePaste": "Édition - Dupliquer à la tête de lecture",
       "auditionSelectionBefore": "Lire la sélection (+0,5 s avant)",
       "auditionSelection": "Lire la sélection",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Revenir à 1×",
     "playPause": "Lecture / pause de la musique",
     "expandSpectrogram": "Développer / réduire le spectrogramme",
-    "multiTrack": "Importation multipiste",
-    "multiTrackDescription": "Ajoutez le morceau complet, puis ses voix et son instrumental si vous les avez. Vous pouvez passer de l'un à l'autre pendant la synchronisation.",
-    "chooseTrackFile": "Choisir un fichier",
-    "noTrackFile": "Aucun fichier choisi",
-    "removeTrack": "Retirer la piste",
-    "loadTracks": "Charger les pistes",
-    "trackSwitcher": "Piste audio",
+    "removeVocals": "Retirer la voix",
     "trackSong": "Morceau",
     "trackVocals": "Voix",
-    "trackInstrumental": "Instrumental",
-    "trackLengthDiffers": "{name} n'a pas la même durée que le morceau et risque d'être décalé.",
+    "vocalsOnly": "Voix seule",
+    "addTrack": "Ajouter un fichier",
+    "trackLonger": "{seconds} s de plus que le morceau",
+    "trackShorter": "{seconds} s de moins que le morceau",
+    "trackLengthDiffers": "{name} n'a pas la même durée que le morceau, il risque d'être décalé.",
     "trackLoadFailed": "Impossible de charger {name}"
   },
   "latencyTestDialog": {

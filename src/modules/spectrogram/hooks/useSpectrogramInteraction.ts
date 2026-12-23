@@ -201,7 +201,7 @@ export function useSpectrogramInteraction(
 			buffers = new WeakSet();
 			initializedBuffers.set(store, buffers);
 		}
-		// Vocals and instrumental are the same song, so switching keeps the view.
+		// The vocals are the same song, so switching keeps the view.
 		const song = store.get(audioTracksAtom).song?.buffer ?? audioBuffer;
 		if (audioBuffer && song && !buffers.has(song)) {
 			buffers.add(song);

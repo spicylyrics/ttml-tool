@@ -42,6 +42,7 @@ export function usePlaybackActions() {
 			slower: () => store.set(playbackRateAtom, (v) => stepPlaybackRate(v, -1)),
 			faster: () => store.set(playbackRateAtom, (v) => stepPlaybackRate(v, 1)),
 			resetSpeed: () => store.set(playbackRateAtom, 1),
+			toggleVocals: () => audioEngine.toggleVocals(),
 		};
 	}, [store, acceptSeek]);
 }

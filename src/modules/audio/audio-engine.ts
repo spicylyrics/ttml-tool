@@ -10,7 +10,6 @@ import {
 	audioTracksAtom,
 	auditionTimeAtom,
 	EQ_FREQUENCIES,
-	type ExtraTrackId,
 	equalizerEnabledAtom,
 	equalizerGainsAtom,
 	loadedAudioAtom,
@@ -18,9 +17,10 @@ import {
 import { AudioWorkerClient } from "$/modules/audio/workers/audio-worker-client";
 import { globalStore } from "$/states/store.ts";
 import { log } from "$/utils/logging";
-import { fitTrack, matchesSongLength } from "./utils/fit-track";
+import { fitTrack, lengthDifference } from "./utils/fit-track";
 import { PcmClock, replayFrame, seekFrame } from "./utils/pcm-clock";
 import { clampPlaybackRate } from "./utils/playback-rate";
+import { waveformPeaks } from "./utils/waveform-peaks";
 import type { AudioMetadata } from "./workers/types";
 import playerUrl from "./worklet/audio.worklet.ts?worker&url";
 import type {
@@ -746,11 +746,11 @@ export class AudioEngine extends EventTarget {
 	}
 
 	/**
-	 * Adds the vocals or instrumental of the loaded song. Loading another song
-	 * meanwhile rejects with an AbortError. `matchesSong` is false when the
-	 * lengths differ enough that the two may not line up.
+	 * Adds the loaded song's vocals. Loading another song meanwhile rejects with
+	 * an AbortError. `offBy` is non-zero when the lengths differ enough that the
+	 * two may not line up.
 	 */
-	async loadTrack(track: ExtraTrackId, src: Blob) {
+	async loadVocals(src: Blob) {
 		const song = this.tracks.song?.buffer;
 		if (!song) throw new Error(audioErrorMessage("noAudio"));
 		const generation = this.loadGeneration;
@@ -761,21 +761,23 @@ export class AudioEngine extends EventTarget {
 			const buffer = fitTrack(decoded, song, (channels, length, sampleRate) =>
 				this.ctx.createBuffer(channels, length, sampleRate),
 			);
+			const offBy = lengthDifference(decoded, song);
+			// Read now, while loading shows, so the first switch doesn't wait.
+			waveformPeaks(buffer);
 			globalStore.set(audioTracksAtom, {
 				...this.tracks,
-				[track]: { file: src, buffer },
+				vocals: { file: src, buffer, offBy },
 			});
-			if (globalStore.get(activeAudioTrackAtom) === track)
+			if (globalStore.get(activeAudioTrackAtom) === "vocals")
 				this.playTrack(buffer);
-			return { matchesSong: matchesSongLength(decoded, song) };
+			return { offBy };
 		} finally {
 			if (current()) globalStore.set(audioTaskStateAtom, null);
 		}
 	}
-	removeTrack(track: ExtraTrackId) {
-		if (globalStore.get(activeAudioTrackAtom) === track)
-			this.selectTrack("song");
-		const { [track]: _removed, ...rest } = this.tracks;
+	removeVocals() {
+		this.selectTrack("song");
+		const { vocals: _removed, ...rest } = this.tracks;
 		globalStore.set(audioTracksAtom, rest);
 	}
 	/** Hears and draws another track from the same spot, without stopping playback. */
@@ -784,6 +786,11 @@ export class AudioEngine extends EventTarget {
 		if (!loaded || globalStore.get(activeAudioTrackAtom) === track) return;
 		globalStore.set(activeAudioTrackAtom, track);
 		this.playTrack(loaded.buffer);
+	}
+	toggleVocals() {
+		this.selectTrack(
+			globalStore.get(activeAudioTrackAtom) === "song" ? "vocals" : "song",
+		);
 	}
 	private get tracks() {
 		return globalStore.get(audioTracksAtom);

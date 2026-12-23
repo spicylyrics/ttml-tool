@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitTrack, matchesSongLength } from "./fit-track";
+import { fitTrack, lengthDifference } from "./fit-track";
 
 const makeBuffer = (channels: number[][], sampleRate = 10): AudioBuffer => {
 	const data = channels.map((samples) => new Float32Array(samples));
@@ -68,11 +68,12 @@ describe("fitTrack", () => {
 	});
 });
 
-describe("matchesSongLength", () => {
-	it("allows encoder padding but not another version of the song", () => {
-		expect(matchesSongLength({ duration: 180.4 }, { duration: 180 })).toBe(
-			true,
-		);
-		expect(matchesSongLength({ duration: 150 }, { duration: 180 })).toBe(false);
+describe("lengthDifference", () => {
+	it("ignores encoder padding and reports what's audible, signed", () => {
+		expect(lengthDifference({ duration: 180.05 }, { duration: 180 })).toBe(0);
+		expect(
+			lengthDifference({ duration: 180.4 }, { duration: 180 }),
+		).toBeCloseTo(0.4);
+		expect(lengthDifference({ duration: 150 }, { duration: 180 })).toBe(-30);
 	});
 });

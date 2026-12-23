@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import WaveSurfer from "wavesurfer.js";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { audioBufferAtom, currentDurationAtom } from "$/modules/audio/states";
-import { monoMix } from "$/modules/audio/utils/mono-mix";
+import { waveformPeaks } from "$/modules/audio/utils/waveform-peaks";
 import { playbackClock } from "$/modules/playback-clock";
 import { lyricLinesAtom, selectedLinesAtom } from "$/states/main";
 import type { Mark } from "$/types/ttml";
@@ -276,7 +276,7 @@ export const AudioSlider = memo(() => {
 			canvasStyles.getPropertyValue("--adv-waveform-color").trim() ||
 			canvasStyles.getPropertyValue("--accent-a4").trim();
 
-		const peaks = [monoMix(audioBuffer)];
+		const peaks = [waveformPeaks(audioBuffer)];
 		const duration = audioBuffer.duration;
 
 		const ws = WaveSurfer.create({

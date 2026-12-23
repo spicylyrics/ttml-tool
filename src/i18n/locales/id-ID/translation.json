@@ -431,7 +431,7 @@
     "preview": "Pratinjau"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik dan satu file audio sekaligus.",
+    "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik, satu lagu beserta vokalnya.",
     "createProjectPrompt": {
       "title": "Buat proyek?",
       "description": "Simpan audio dan lirik bersama-sama dalam folder proyek.",
@@ -1158,6 +1158,7 @@
       "speed": "Kecepatan",
       "resetSpeed": "Kecepatan normal",
       "volume": "Volume",
+      "vocals": "Vokal saja",
       "all": "Semua pintasan"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transkripsi - Setel ulang kecepatan",
       "transcribeVolumeDown": "Transkripsi - Turunkan volume",
       "transcribeVolumeUp": "Transkripsi - Naikkan volume",
+      "transcribeToggleVocals": "Transkripsi - Ganti lagu / vokal",
       "transcribeBold": "Transkripsi - Tebal",
       "transcribeItalic": "Transkripsi - Miring",
       "transcribeSinger1": "Transkripsi - Penyanyi 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Pemutaran - Tingkatkan kecepatan",
       "playbackRateDown": "Pemutaran - Kurangi kecepatan",
       "playbackRateReset": "Pemutaran - Setel ulang kecepatan",
+      "toggleVocals": "Pemutaran - Ganti lagu / vokal",
       "duplicatePaste": "Edit - Gandakan di penunjuk putar",
       "auditionSelectionBefore": "Putar pilihan (+0,5 dtk sebelum)",
       "auditionSelection": "Putar pilihan",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Kembalikan ke 1×",
     "playPause": "Putar / jeda musik",
     "expandSpectrogram": "Perluas / ciutkan spektrogram",
-    "multiTrack": "Impor multitrek",
-    "multiTrackDescription": "Tambahkan lagu lengkap, lalu vokal dan instrumentalnya jika ada. Anda bisa beralih di antaranya saat menyinkronkan.",
-    "chooseTrackFile": "Pilih file",
-    "noTrackFile": "Belum ada file dipilih",
-    "removeTrack": "Hapus trek",
-    "loadTracks": "Muat trek",
-    "trackSwitcher": "Trek audio",
+    "removeVocals": "Hapus vokal",
     "trackSong": "Lagu",
     "trackVocals": "Vokal",
-    "trackInstrumental": "Instrumental",
-    "trackLengthDiffers": "Durasi {name} tidak sama dengan lagunya, jadi mungkin tidak pas.",
+    "vocalsOnly": "Vokal saja",
+    "addTrack": "Tambah file",
+    "trackLonger": "{seconds} dtk lebih panjang dari lagu",
+    "trackShorter": "{seconds} dtk lebih pendek dari lagu",
+    "trackLengthDiffers": "Panjang {name} tidak sama dengan lagu, jadi mungkin tidak pas.",
     "trackLoadFailed": "Tidak dapat memuat {name}"
   },
   "latencyTestDialog": {

@@ -5,14 +5,19 @@ type TrackShape = Pick<
 	"numberOfChannels" | "length" | "sampleRate"
 >;
 
-/** Vocals and instrumentals this far off the song's length are probably from another version. */
-const LENGTH_TOLERANCE_SECONDS = 1;
+/** Separated stems match to within encoder padding; more than this is audible. */
+const LENGTH_TOLERANCE_SECONDS = 0.1;
 
-export function matchesSongLength(
+/**
+ * How many seconds longer (negative: shorter) than the song a track is, or 0
+ * when they're close enough to line up.
+ */
+export function lengthDifference(
 	track: Pick<AudioBuffer, "duration">,
 	song: Pick<AudioBuffer, "duration">,
 ) {
-	return Math.abs(track.duration - song.duration) <= LENGTH_TOLERANCE_SECONDS;
+	const difference = track.duration - song.duration;
+	return Math.abs(difference) <= LENGTH_TOLERANCE_SECONDS ? 0 : difference;
 }
 
 /**

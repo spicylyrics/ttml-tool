@@ -1,8 +1,6 @@
 import { MusicNote2Filled } from "@fluentui/react-icons";
 import { Button, Flex, Text, Theme } from "@radix-ui/themes";
-import { useSetAtom } from "jotai";
 import { useRef } from "react";
-import { multiTrackImportDialogAtom } from "$/states/dialogs.ts";
 import type { useAudioSpectrogram } from "../hooks/useAudioSpectrogram";
 import { useScrollTransform } from "../hooks/useScrollTransform";
 import styles from "./AudioSpectrogram.module.css";
@@ -71,7 +69,6 @@ export function SpectrogramView({
 	setDataHeight,
 }: ReturnType<typeof useAudioSpectrogram>) {
 	const contentRef = useRef<HTMLDivElement>(null);
-	const openMultiTrack = useSetAtom(multiTrackImportDialogAtom);
 	useScrollTransform(contentRef, zoom, scrollLeft, isZooming, !!audioBuffer);
 
 	return (
@@ -105,18 +102,9 @@ export function SpectrogramView({
 										"Load an audio file to show the spectrogram",
 									)}
 								</Text>
-								<Flex gap="2" wrap="wrap" justify="center">
-									<Button variant="soft" onClick={handleLoadMusic}>
-										{t("spectrogram.loadAudio", "加载音频文件")}
-									</Button>
-									<Button
-										variant="soft"
-										color="gray"
-										onClick={() => openMultiTrack(true)}
-									>
-										{t("audioPanel.multiTrack", "Multi-track import")}
-									</Button>
-								</Flex>
+								<Button variant="soft" onClick={handleLoadMusic}>
+									{t("spectrogram.loadAudio", "加载音频文件")}
+								</Button>
 							</Flex>
 						</div>
 					) : (

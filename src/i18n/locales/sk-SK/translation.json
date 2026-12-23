@@ -431,7 +431,7 @@
     "preview": "Náhľad"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# súbor bol vynechaný} few {# súbory boli vynechané} many {# súboru bolo vynechaného} other {# súborov bolo vynechaných}}: otvárajte naraz jeden súbor s textom a jeden zvukový súbor.",
+    "openFilesIgnored": "{count, plural, one {# súbor bol vynechaný} few {# súbory boli vynechané} many {# súboru bolo vynechaného} other {# súborov bolo vynechaných}}: otvorte jeden súbor s textom, jednu skladbu a jej vokály.",
     "createProjectPrompt": {
       "title": "Vytvoriť projekt?",
       "description": "Majte zvuk a texty spolu v priečinku projektu.",
@@ -1158,6 +1158,7 @@
       "speed": "Rýchlosť",
       "resetSpeed": "Normálna rýchlosť",
       "volume": "Hlasitosť",
+      "vocals": "Iba vokály",
       "all": "Všetky skratky"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Prepis – obnoviť rýchlosť",
       "transcribeVolumeDown": "Prepis – znížiť hlasitosť",
       "transcribeVolumeUp": "Prepis – zvýšiť hlasitosť",
+      "transcribeToggleVocals": "Prepis – Prepnúť skladbu / vokály",
       "transcribeBold": "Prepis – tučné",
       "transcribeItalic": "Prepis – kurzíva",
       "transcribeSinger1": "Prepis – spevák 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Prehrávanie – zvýšiť rýchlosť",
       "playbackRateDown": "Prehrávanie – znížiť rýchlosť",
       "playbackRateReset": "Prehrávanie – obnoviť rýchlosť",
+      "toggleVocals": "Prehrávanie – Prepnúť skladbu / vokály",
       "duplicatePaste": "Úpravy – duplikovať na pozícii prehrávania",
       "auditionSelectionBefore": "Prehrať výber (+0,5 s pred)",
       "auditionSelection": "Prehrať výber",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Obnoviť na 1×",
     "playPause": "Prehrať / pozastaviť hudbu",
     "expandSpectrogram": "Rozbaliť / zbaliť spektrogram",
-    "multiTrack": "Viacstopový import",
-    "multiTrackDescription": "Pridajte celú skladbu a potom jej vokály a inštrumentál, ak ich máte. Pri synchronizácii medzi nimi môžete prepínať.",
-    "chooseTrackFile": "Vybrať súbor",
-    "noTrackFile": "Nie je vybraný žiadny súbor",
-    "removeTrack": "Odstrániť stopu",
-    "loadTracks": "Načítať stopy",
-    "trackSwitcher": "Zvuková stopa",
+    "removeVocals": "Odstrániť vokály",
     "trackSong": "Skladba",
     "trackVocals": "Vokály",
-    "trackInstrumental": "Inštrumentál",
-    "trackLengthDiffers": "{name} nemá rovnakú dĺžku ako skladba, takže nemusí časovo sedieť.",
+    "vocalsOnly": "Iba vokály",
+    "addTrack": "Pridať súbor",
+    "trackLonger": "o {seconds} s dlhšie ako skladba",
+    "trackShorter": "o {seconds} s kratšie ako skladba",
+    "trackLengthDiffers": "{name} nemá rovnakú dĺžku ako skladba, takže nemusí sedieť.",
     "trackLoadFailed": "Nepodarilo sa načítať {name}"
   },
   "latencyTestDialog": {

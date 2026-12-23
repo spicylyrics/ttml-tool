@@ -431,7 +431,7 @@
     "preview": "Vista previa"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {Se omitió # archivo} many {Se omitieron # archivos} other {Se omitieron # archivos}}: abre un archivo de letra y un archivo de audio a la vez.",
+    "openFilesIgnored": "{count, plural, one {Se omitió # archivo} many {Se omitieron # archivos} other {Se omitieron # archivos}}: abre un archivo de letra, una canción y sus voces.",
     "createProjectPrompt": {
       "title": "¿Crear un proyecto?",
       "description": "Guarda el audio y la letra juntos en una carpeta de proyecto.",
@@ -1158,6 +1158,7 @@
       "speed": "Velocidad",
       "resetSpeed": "Velocidad normal",
       "volume": "Volumen",
+      "vocals": "Solo voces",
       "all": "Todos los atajos"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcripción - Restablecer velocidad",
       "transcribeVolumeDown": "Transcripción - Bajar volumen",
       "transcribeVolumeUp": "Transcripción - Subir volumen",
+      "transcribeToggleVocals": "Transcripción - Alternar canción / voces",
       "transcribeBold": "Transcripción - Negrita",
       "transcribeItalic": "Transcripción - Cursiva",
       "transcribeSinger1": "Transcripción - Cantante 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Reproducción: aumentar la velocidad",
       "playbackRateDown": "Reproducción - Disminuir velocidad",
       "playbackRateReset": "Reproducción - Restablecer velocidad",
+      "toggleVocals": "Reproducción - Alternar canción / voces",
       "duplicatePaste": "Edición - Duplicar en el cabezal de reproducción",
       "auditionSelectionBefore": "Reproducir selección (+0,5 s antes)",
       "auditionSelection": "Reproducir selección",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Restablecer a 1×",
     "playPause": "Reproducir/pausar música",
     "expandSpectrogram": "Expandir/contraer espectrograma",
-    "multiTrack": "Importación multipista",
-    "multiTrackDescription": "Añade la canción completa y luego sus voces y su instrumental si los tienes. Puedes cambiar entre ellos mientras sincronizas.",
-    "chooseTrackFile": "Elegir archivo",
-    "noTrackFile": "Ningún archivo elegido",
-    "removeTrack": "Quitar pista",
-    "loadTracks": "Cargar pistas",
-    "trackSwitcher": "Pista de audio",
+    "removeVocals": "Quitar voces",
     "trackSong": "Canción",
     "trackVocals": "Voces",
-    "trackInstrumental": "Instrumental",
-    "trackLengthDiffers": "{name} no dura lo mismo que la canción, así que puede que no coincida.",
+    "vocalsOnly": "Solo voces",
+    "addTrack": "Añadir archivo",
+    "trackLonger": "{seconds} s más larga que la canción",
+    "trackShorter": "{seconds} s más corta que la canción",
+    "trackLengthDiffers": "{name} no dura lo mismo que la canción, así que puede que no encaje.",
     "trackLoadFailed": "No se pudo cargar {name}"
   },
   "latencyTestDialog": {

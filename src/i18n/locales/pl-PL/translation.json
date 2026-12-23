@@ -431,7 +431,7 @@
     "preview": "Podgląd"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {Pominięto # plik} few {Pominięto # pliki} many {Pominięto # plików} other {Pominięto # pliku}}: otwieraj naraz jeden plik z tekstem i jeden plik audio.",
+    "openFilesIgnored": "{count, plural, one {Pominięto # plik} few {Pominięto # pliki} many {Pominięto # plików} other {Pominięto # pliku}}: otwieraj jeden plik z tekstem, jeden utwór i jego wokal.",
     "createProjectPrompt": {
       "title": "Utworzyć projekt?",
       "description": "Trzymaj dźwięk i teksty razem w folderze projektu.",
@@ -1158,6 +1158,7 @@
       "speed": "Prędkość",
       "resetSpeed": "Normalna prędkość",
       "volume": "Głośność",
+      "vocals": "Tylko wokal",
       "all": "Wszystkie skróty"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transkrypcja – przywróć prędkość",
       "transcribeVolumeDown": "Transkrypcja – zmniejsz głośność",
       "transcribeVolumeUp": "Transkrypcja – zwiększ głośność",
+      "transcribeToggleVocals": "Transkrypcja – Przełącz utwór / wokal",
       "transcribeBold": "Transkrypcja – pogrubienie",
       "transcribeItalic": "Transkrypcja – kursywa",
       "transcribeSinger1": "Transkrypcja – wokalista 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Odtwarzanie – zwiększ prędkość",
       "playbackRateDown": "Odtwarzanie – zmniejsz prędkość",
       "playbackRateReset": "Odtwarzanie – przywróć prędkość",
+      "toggleVocals": "Odtwarzanie – Przełącz utwór / wokal",
       "duplicatePaste": "Edycja – duplikuj w pozycji odtwarzania",
       "auditionSelectionBefore": "Odtwórz zaznaczenie (+0,5 s przed)",
       "auditionSelection": "Odtwórz zaznaczenie",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Przywróć 1×",
     "playPause": "Odtwórz / wstrzymaj muzykę",
     "expandSpectrogram": "Rozwiń / zwiń spektrogram",
-    "multiTrack": "Import wielu ścieżek",
-    "multiTrackDescription": "Dodaj cały utwór, a potem jego wokal i wersję instrumentalną, jeśli je masz. Możesz przełączać się między nimi podczas synchronizacji.",
-    "chooseTrackFile": "Wybierz plik",
-    "noTrackFile": "Nie wybrano pliku",
-    "removeTrack": "Usuń ścieżkę",
-    "loadTracks": "Wczytaj ścieżki",
-    "trackSwitcher": "Ścieżka dźwiękowa",
+    "removeVocals": "Usuń wokal",
     "trackSong": "Utwór",
     "trackVocals": "Wokal",
-    "trackInstrumental": "Instrumental",
-    "trackLengthDiffers": "{name} ma inną długość niż utwór, więc może się nie pokrywać.",
+    "vocalsOnly": "Tylko wokal",
+    "addTrack": "Dodaj plik",
+    "trackLonger": "o {seconds} s dłuższy niż utwór",
+    "trackShorter": "o {seconds} s krótszy niż utwór",
+    "trackLengthDiffers": "{name} ma inną długość niż utwór, więc może się nie zgrywać.",
     "trackLoadFailed": "Nie udało się wczytać {name}"
   },
   "latencyTestDialog": {

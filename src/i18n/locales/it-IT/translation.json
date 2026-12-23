@@ -431,7 +431,7 @@
     "preview": "Anteprima"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# file è stato escluso} many {# file sono stati esclusi} other {# file sono stati esclusi}}: apri un file di testo e un file audio alla volta.",
+    "openFilesIgnored": "{count, plural, one {# file è stato escluso} many {# file sono stati esclusi} other {# file sono stati esclusi}}: apri un file di testo, un brano e la sua voce.",
     "createProjectPrompt": {
       "title": "Creare un progetto?",
       "description": "Conserva l'audio e i testi insieme in una cartella di progetto.",
@@ -1158,6 +1158,7 @@
       "speed": "Velocità",
       "resetSpeed": "Velocità normale",
       "volume": "Volume",
+      "vocals": "Solo voce",
       "all": "Tutte le scorciatoie"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Trascrizione - Ripristina velocità",
       "transcribeVolumeDown": "Trascrizione - Abbassa volume",
       "transcribeVolumeUp": "Trascrizione - Alza volume",
+      "transcribeToggleVocals": "Trascrizione - Alterna brano / voce",
       "transcribeBold": "Trascrizione - Grassetto",
       "transcribeItalic": "Trascrizione - Corsivo",
       "transcribeSinger1": "Trascrizione - Cantante 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Riproduzione - Aumenta la velocità",
       "playbackRateDown": "Riproduzione - Diminuisci velocità",
       "playbackRateReset": "Riproduzione - Ripristina velocità",
+      "toggleVocals": "Riproduzione - Alterna brano / voce",
       "duplicatePaste": "Modifica - Duplica al cursore di riproduzione",
       "auditionSelectionBefore": "Riproduci selezione (+0,5 s prima)",
       "auditionSelection": "Riproduci selezione",
@@ -1439,16 +1442,13 @@
     "resetSpeed": "Ripristina a 1×",
     "playPause": "Riproduci / metti in pausa la musica",
     "expandSpectrogram": "Espandi / comprimi lo spettrogramma",
-    "multiTrack": "Importazione multitraccia",
-    "multiTrackDescription": "Aggiungi il brano completo, poi la voce e la strumentale se le hai. Puoi passare dall'una all'altra durante la sincronizzazione.",
-    "chooseTrackFile": "Scegli file",
-    "noTrackFile": "Nessun file scelto",
-    "removeTrack": "Rimuovi traccia",
-    "loadTracks": "Carica tracce",
-    "trackSwitcher": "Traccia audio",
+    "removeVocals": "Rimuovi voce",
     "trackSong": "Brano",
     "trackVocals": "Voce",
-    "trackInstrumental": "Strumentale",
+    "vocalsOnly": "Solo voce",
+    "addTrack": "Aggiungi file",
+    "trackLonger": "{seconds} s più lungo del brano",
+    "trackShorter": "{seconds} s più corto del brano",
     "trackLengthDiffers": "{name} non dura quanto il brano, quindi potrebbe non essere allineato.",
     "trackLoadFailed": "Impossibile caricare {name}"
   },

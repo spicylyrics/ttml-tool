@@ -431,7 +431,7 @@
     "preview": "预览"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：每次请打开一个歌词文件和一个音频文件。",
+    "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：请打开一个歌词文件、一首歌曲及其人声。",
     "createProjectPrompt": {
       "title": "创建一个项目？",
       "description": "将音频和歌词放在一个项目文件夹中。",
@@ -1158,6 +1158,7 @@
       "speed": "速度",
       "resetSpeed": "正常速度",
       "volume": "音量",
+      "vocals": "仅人声",
       "all": "所有快捷键"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "听写 - 重置速度",
       "transcribeVolumeDown": "听写 - 减小音量",
       "transcribeVolumeUp": "听写 - 增大音量",
+      "transcribeToggleVocals": "听写 - 切换歌曲/人声",
       "transcribeBold": "听写 - 粗体",
       "transcribeItalic": "听写 - 斜体",
       "transcribeSinger1": "听写 - 歌手 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "播放 - 加快速度",
       "playbackRateDown": "播放 - 降低速度",
       "playbackRateReset": "播放 - 重置速度",
+      "toggleVocals": "播放 - 切换歌曲/人声",
       "duplicatePaste": "编辑 - 在播放指针处复制",
       "auditionSelectionBefore": "试听选区（含前 0.5 秒）",
       "auditionSelection": "试听选区",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "重置为 1×",
     "playPause": "播放 / 暂停音乐",
     "expandSpectrogram": "展开 / 收起频谱图",
-    "multiTrack": "多音轨导入",
-    "multiTrackDescription": "先添加完整歌曲，如有人声和伴奏也可一并添加。打轴时可以随时在它们之间切换。",
-    "chooseTrackFile": "选择文件",
-    "noTrackFile": "未选择文件",
-    "removeTrack": "移除音轨",
-    "loadTracks": "加载音轨",
-    "trackSwitcher": "音轨",
+    "removeVocals": "移除人声",
     "trackSong": "歌曲",
     "trackVocals": "人声",
-    "trackInstrumental": "伴奏",
-    "trackLengthDiffers": "{name} 与歌曲的时长不同，可能无法对齐。",
+    "vocalsOnly": "仅人声",
+    "addTrack": "添加文件",
+    "trackLonger": "比歌曲长 {seconds} 秒",
+    "trackShorter": "比歌曲短 {seconds} 秒",
+    "trackLengthDiffers": "{name} 与歌曲长度不同，可能无法对齐。",
     "trackLoadFailed": "无法加载 {name}"
   },
   "latencyTestDialog": {

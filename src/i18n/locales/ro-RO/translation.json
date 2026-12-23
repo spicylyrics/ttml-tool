@@ -431,7 +431,7 @@
     "preview": "Previzualizare"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# fișier a fost omis} few {# fișiere au fost omise} other {# de fișiere au fost omise}}: deschide câte un fișier cu versuri și un fișier audio odată.",
+    "openFilesIgnored": "{count, plural, one {# fișier a fost omis} few {# fișiere au fost omise} other {# de fișiere au fost omise}}: deschide un fișier cu versuri, o melodie și vocea ei.",
     "createProjectPrompt": {
       "title": "Creezi un proiect?",
       "description": "Păstrează sunetul și versurile împreună într-un folder de proiect.",
@@ -1158,6 +1158,7 @@
       "speed": "Viteză",
       "resetSpeed": "Viteză normală",
       "volume": "Volum",
+      "vocals": "Doar vocea",
       "all": "Toate comenzile rapide"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcriere - Resetează viteza",
       "transcribeVolumeDown": "Transcriere - Redu volumul",
       "transcribeVolumeUp": "Transcriere - Mărește volumul",
+      "transcribeToggleVocals": "Transcriere - Comută melodie / voce",
       "transcribeBold": "Transcriere - Aldin",
       "transcribeItalic": "Transcriere - Cursiv",
       "transcribeSinger1": "Transcriere - Solist 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Redare - Mărește viteza",
       "playbackRateDown": "Redare - Redu viteza",
       "playbackRateReset": "Redare - Resetează viteza",
+      "toggleVocals": "Redare - Comută melodie / voce",
       "duplicatePaste": "Editare - Duplică la cursorul de redare",
       "auditionSelectionBefore": "Redă selecția (+0,5 s înainte)",
       "auditionSelection": "Redă selecția",
@@ -1439,17 +1442,14 @@
     "resetSpeed": "Resetează la 1×",
     "playPause": "Redare / pauză muzică",
     "expandSpectrogram": "Extinde / restrânge spectrograma",
-    "multiTrack": "Import multipistă",
-    "multiTrackDescription": "Adaugă melodia completă, apoi vocea și instrumentalul, dacă le ai. Poți comuta între ele în timp ce sincronizezi.",
-    "chooseTrackFile": "Alege fișierul",
-    "noTrackFile": "Niciun fișier ales",
-    "removeTrack": "Elimină pista",
-    "loadTracks": "Încarcă pistele",
-    "trackSwitcher": "Pistă audio",
+    "removeVocals": "Elimină vocea",
     "trackSong": "Melodie",
     "trackVocals": "Voce",
-    "trackInstrumental": "Instrumental",
-    "trackLengthDiffers": "{name} nu are aceeași durată ca melodia, deci s-ar putea să nu se alinieze.",
+    "vocalsOnly": "Doar vocea",
+    "addTrack": "Adaugă fișier",
+    "trackLonger": "cu {seconds} s mai lung decât melodia",
+    "trackShorter": "cu {seconds} s mai scurt decât melodia",
+    "trackLengthDiffers": "{name} nu are aceeași durată cu melodia, așa că s-ar putea să nu se potrivească.",
     "trackLoadFailed": "Nu s-a putut încărca {name}"
   },
   "latencyTestDialog": {

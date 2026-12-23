@@ -35,14 +35,14 @@ export const activeLineIdsAtom = selectAtom(
 /** The audio being heard and drawn: the song, or the track picked instead of it. */
 export const audioBufferAtom = atom<AudioBuffer | null>(null);
 
-/** Extra versions of the song that multi-track import adds. */
-export type ExtraTrackId = "vocals" | "instrumental";
-export type AudioTrackId = "song" | ExtraTrackId;
-export const EXTRA_TRACK_IDS: ExtraTrackId[] = ["vocals", "instrumental"];
+/** The song, or its vocals on their own, loaded next to it. */
+export type AudioTrackId = "song" | "vocals";
 
 export interface LoadedAudioTrack {
 	file: Blob;
 	buffer: AudioBuffer;
+	/** Seconds longer (negative: shorter) than the song, when it may not line up. */
+	offBy?: number;
 }
 /** Everything loaded, `song` first. The audio engine is the only writer. */
 export const audioTracksAtom = atom<

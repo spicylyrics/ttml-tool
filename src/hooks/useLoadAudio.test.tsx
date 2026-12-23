@@ -7,8 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("$/modules/audio/audio-engine", () => ({
 	audioEngine: {
 		loadMusic: vi.fn(async () => undefined),
-		loadTrack: vi.fn(async () => ({ matchesSong: true })),
-		removeTrack: vi.fn(),
+		loadVocals: vi.fn(async () => ({ offBy: 0 })),
 	},
 }));
 vi.mock("$/modules/project/autosave/autosave", () => ({
@@ -173,67 +172,92 @@ describe("audio picker and window-drop entry points", () => {
 		expect(audioEngine.loadMusic).toHaveBeenCalledOnce();
 	});
 
-	describe("multi-track import", () => {
+	describe("vocals", () => {
 		const song = new File(["s"], "song.mp3");
-		const vocals = new File(["v"], "vocals.mp3");
+		const vocals = new File(["v"], "song (Vocals).mp3");
+		const instrumental = new File(["i"], "song (Instrumental).mp3");
 		const setLoadedSong = (file: File) =>
 			store.set(audioTracksAtom, {
 				song: { file, buffer: {} as AudioBuffer },
 			});
-
-		it("loads the song first, then each chosen track", async () => {
-			vi.mocked(audioEngine.loadMusic).mockImplementationOnce(async () => {
-				setLoadedSong(song);
+		const loadsAsSong = () =>
+			vi.mocked(audioEngine.loadMusic).mockImplementationOnce(async (file) => {
+				setLoadedSong(file as File);
 				return {} as AudioBuffer;
 			});
-			await act(async () =>
-				opener.loadTracks({ song, vocals, instrumental: null }),
-			);
-			expect(audioEngine.loadMusic).toHaveBeenCalledWith(song);
-			expect(audioEngine.loadTrack).toHaveBeenCalledExactlyOnceWith(
-				"vocals",
-				vocals,
-			);
-			expect(audioEngine.removeTrack).toHaveBeenCalledWith("instrumental");
+		const open = async (...files: File[]) => {
+			await act(async () => opener.openPickedFiles(files));
+		};
+
+		it("loads the song first, then the vocals picked with it", async () => {
+			loadsAsSong();
+			await open(vocals, song);
+			expect(audioEngine.loadMusic).toHaveBeenCalledExactlyOnceWith(song);
+			expect(audioEngine.loadVocals).toHaveBeenCalledExactlyOnceWith(vocals);
 			expect(store.get(pendingAudioFileAtom)).toBe(song);
 		});
 
-		it("adds a track to the open song without reloading it", async () => {
+		it("adds vocals to the loaded song without reloading it", async () => {
 			setLoadedSong(song);
-			await act(async () =>
-				opener.loadTracks({ song, vocals, instrumental: null }),
-			);
+			await open(vocals, instrumental);
 			expect(audioEngine.loadMusic).not.toHaveBeenCalled();
-			expect(audioEngine.loadTrack).toHaveBeenCalledOnce();
+			expect(audioEngine.loadVocals).toHaveBeenCalledExactlyOnceWith(vocals);
+			expect(toast.info).toHaveBeenCalledWith("dialog.openFilesIgnored");
 		});
 
-		it("skips the tracks when the song fails to load", async () => {
+		it("has the instrumental stand in for a missing song", async () => {
+			loadsAsSong();
+			await open(vocals, instrumental);
+			expect(audioEngine.loadMusic).toHaveBeenCalledExactlyOnceWith(
+				instrumental,
+			);
+			expect(audioEngine.loadVocals).toHaveBeenCalledExactlyOnceWith(vocals);
+		});
+
+		it("skips the vocals when the song fails to load", async () => {
 			vi.mocked(audioEngine.loadMusic).mockRejectedValueOnce(
 				new Error("decode failed"),
 			);
-			await act(async () =>
-				opener.loadTracks({ song, vocals, instrumental: null }),
-			);
-			expect(audioEngine.loadTrack).not.toHaveBeenCalled();
+			await open(song, vocals);
+			expect(audioEngine.loadVocals).not.toHaveBeenCalled();
 		});
 
-		it("warns about a different length and still loads the next track", async () => {
+		it("warns about a different length", async () => {
 			setLoadedSong(song);
-			vi.mocked(audioEngine.loadTrack)
-				.mockResolvedValueOnce({ matchesSong: false })
-				.mockRejectedValueOnce(new Error("decode failed"));
-			await act(async () =>
-				opener.loadTracks({ song, vocals, instrumental: vocals }),
-			);
+			vi.mocked(audioEngine.loadVocals).mockResolvedValueOnce({ offBy: -3 });
+			vi.mocked(openFileWithDialog).mockResolvedValueOnce(vocals);
+			await act(async () => opener.pickVocals());
+			expect(audioEngine.loadVocals).toHaveBeenCalledExactlyOnceWith(vocals);
 			expect(toast.warn).toHaveBeenCalledWith("audioPanel.trackLengthDiffers");
+		});
+
+		it("says when the vocals can't be read", async () => {
+			setLoadedSong(song);
+			vi.mocked(audioEngine.loadVocals).mockRejectedValueOnce(
+				new Error("decode failed"),
+			);
+			vi.mocked(openFileWithDialog).mockResolvedValueOnce(vocals);
+			await act(async () => opener.pickVocals());
 			expect(toast.error).toHaveBeenCalledWith("audioPanel.trackLoadFailed");
 		});
 
+		it("drops a pick made for a song that has since changed", async () => {
+			setLoadedSong(song);
+			vi.mocked(openFileWithDialog).mockImplementationOnce(async () => {
+				setLoadedSong(new File(["n"], "next.mp3"));
+				return vocals;
+			});
+			await act(async () => opener.pickVocals());
+			expect(audioEngine.loadVocals).not.toHaveBeenCalled();
+		});
+
 		it("refuses a file that isn't audio", async () => {
+			setLoadedSong(song);
 			vi.mocked(openFileWithDialog).mockResolvedValueOnce(
 				new File([], "notes.txt"),
 			);
-			expect(await opener.pickTrackFile()).toBeNull();
+			await act(async () => opener.pickVocals());
+			expect(audioEngine.loadVocals).not.toHaveBeenCalled();
 			expect(toast.error).toHaveBeenCalledWith("error.unsupportedFileFormat");
 		});
 	});
