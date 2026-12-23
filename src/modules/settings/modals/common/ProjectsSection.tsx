@@ -1,5 +1,6 @@
 import { Folder24Regular, Save24Regular } from "@fluentui/react-icons";
 import { Box, Card, Flex, Heading, Switch, Text } from "@radix-ui/themes";
+import { isTauri } from "@tauri-apps/api/core";
 import type { CommonSettings } from "./useCommonSettings";
 export const ProjectsSection = ({
 	folderProjectsAutosave,
@@ -18,6 +19,15 @@ export const ProjectsSection = ({
 	<Flex direction="column" gap="2">
 		<Heading size="4">{t("settings.group.projects", "Projects")}</Heading>
 
+		{!isTauri() && (
+			<Text size="2" color="gray">
+				{t(
+					"error.folderProjectRequiresDesktop",
+					"The project folder feature is only available in the desktop app",
+				)}
+			</Text>
+		)}
+
 		<Card>
 			<Text as="label">
 				<Flex gap="3" align="center">
@@ -29,8 +39,9 @@ export const ProjectsSection = ({
 									{t("settings.files.folderProjects", "Folder projects")}
 								</Text>
 								<Switch
-									checked={folderProjectsEnabled}
+									checked={isTauri() && folderProjectsEnabled}
 									onCheckedChange={setFolderProjectsEnabled}
+									disabled={!isTauri()}
 								/>
 							</Flex>
 							<Text size="1" color="gray">
@@ -59,9 +70,9 @@ export const ProjectsSection = ({
 									)}
 								</Text>
 								<Switch
-									checked={folderProjectsAutosave}
+									checked={isTauri() && folderProjectsAutosave}
 									onCheckedChange={setFolderProjectsAutosave}
-									disabled={!folderProjectsEnabled}
+									disabled={!isTauri() || !folderProjectsEnabled}
 								/>
 							</Flex>
 							<Text size="1" color="gray">

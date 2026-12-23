@@ -422,7 +422,12 @@ const RecentTab = ({
 	);
 
 	return (
-		<ScrollArea type="auto" scrollbars="vertical" style={{ flexGrow: 1 }}>
+		<ScrollArea
+			type="auto"
+			scrollbars="vertical"
+			className={styles.list}
+			style={{ flexGrow: 1 }}
+		>
 			<Flex direction="column" gap="2" pr="3">
 				{visible.length === 0 ? (
 					<Text size="2" color="gray" align="center" my="4" as="div">
@@ -635,6 +640,7 @@ const LinkedTab = ({
 				<ScrollArea
 					type="auto"
 					scrollbars="vertical"
+					className={styles.list}
 					style={{ maxHeight: "46vh" }}
 				>
 					<Flex direction="column" gap="2" pr="3">
@@ -794,6 +800,7 @@ const WorkspaceTab = ({
 				<ScrollArea
 					type="auto"
 					scrollbars="vertical"
+					className={styles.list}
 					style={{ maxHeight: "46vh" }}
 				>
 					<Flex direction="column" gap="2" pr="3">
