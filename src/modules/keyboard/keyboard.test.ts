@@ -490,15 +490,117 @@ describe("layout-aware shortcuts", () => {
 		["AZERTY", "KeyQ", "a", "KeyA"],
 		["Dvorak", "Semicolon", "s", "KeyS"],
 		["Colemak", "KeyK", "e", "KeyE"],
-	])("follows the character on %s", (_, physical, character, binding) => {
-		const callback = vi.fn();
-		const wrongPosition = vi.fn();
-		cleanups.push(keyboard.registerKeyBindings([binding], callback));
-		cleanups.push(keyboard.registerKeyBindings([physical], wrongPosition));
+	])("follows the character with Ctrl and the position without on %s", (_, physical, character, binding) => {
+		const run = {
+			plainPosition: vi.fn(),
+			plainLetter: vi.fn(),
+			ctrlPosition: vi.fn(),
+			ctrlLetter: vi.fn(),
+		};
+		for (const [keys, callback] of [
+			[[physical], run.plainPosition],
+			[[binding], run.plainLetter],
+			[["Control", physical], run.ctrlPosition],
+			[["Control", binding], run.ctrlLetter],
+		] as const) {
+			cleanups.push(keyboard.registerKeyBindings([...keys], callback));
+		}
 		key("keydown", physical, 10, { key: character });
 		key("keyup", physical, 20, { key: character });
+		expect(run.plainPosition).toHaveBeenCalledOnce();
+		expect(run.plainLetter).not.toHaveBeenCalled();
+
+		key("keydown", "ControlLeft", 30, { key: "Control", ctrlKey: true });
+		key("keydown", physical, 40, { key: character, ctrlKey: true });
+		key("keyup", physical, 50, { key: character, ctrlKey: true });
+		key("keyup", "ControlLeft", 60, { key: "Control" });
+		expect(run.ctrlLetter).toHaveBeenCalledOnce();
+		expect(run.ctrlPosition).not.toHaveBeenCalled();
+		expect(run.plainPosition).toHaveBeenCalledOnce();
+	});
+
+	it.each([
+		{
+			layout: "Colemak",
+			sync: [
+				["KeyF", "t"],
+				["KeyG", "d"],
+				["KeyH", "h"],
+			],
+			// The letters F and G, and the semicolon on the QWERTY P key.
+			others: [
+				["KeyE", "f"],
+				["KeyT", "g"],
+				["KeyP", ";"],
+			],
+		},
+		{
+			layout: "Dvorak",
+			sync: [
+				["KeyF", "u"],
+				["KeyG", "i"],
+				["KeyH", "d"],
+			],
+			// The letters F, G and H.
+			others: [
+				["KeyY", "f"],
+				["KeyU", "g"],
+				["KeyJ", "h"],
+			],
+		},
+	])("keeps the default sync keys side by side on $layout", ({
+		sync,
+		others,
+	}) => {
+		const pressed: string[] = [];
+		for (const command of [
+			commands.cmdSyncStart,
+			commands.cmdSyncNext,
+			commands.cmdSyncEnd,
+		]) {
+			cleanups.push(
+				keyboard.registerKeyBindings(command.defaultKeys, () =>
+					pressed.push(command.id),
+				),
+			);
+		}
+		for (const [code, character] of [...sync, ...others]) {
+			key("keydown", code, 0, { key: character });
+			key("keyup", code, 0, { key: character });
+		}
+		expect(pressed).toEqual(["syncStart", "syncNext", "syncEnd"]);
+	});
+
+	it("keeps Shift shortcuts on their position", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["Shift", "KeyF"], callback));
+		key("keydown", "ShiftLeft", 0, { key: "Shift", shiftKey: true });
+		key("keydown", "KeyF", 10, { key: "T", shiftKey: true });
 		expect(callback).toHaveBeenCalledOnce();
-		expect(wrongPosition).not.toHaveBeenCalled();
+	});
+
+	it("prints plain shortcuts as the layout does and Ctrl ones by letter", async () => {
+		const map = new Map([
+			["KeyF", "t"],
+			["KeyP", ";"],
+			["KeyZ", "я"],
+		]);
+		vi.stubGlobal("navigator", {
+			userAgent: "Windows",
+			keyboard: { getLayoutMap: async () => map },
+		});
+		try {
+			window.dispatchEvent(new Event("focus"));
+			await Promise.resolve();
+			expect(keyboard.formatKeyBindings(["KeyF"])).toBe("T");
+			expect(keyboard.formatKeyBindings(["Shift", "KeyF"])).toBe("Shift+T");
+			expect(keyboard.formatKeyBindings(["Shift", "KeyP"])).toBe("Shift+;");
+			expect(keyboard.formatKeyBindings(["Control", "KeyF"])).toBe("Ctrl+F");
+			expect(keyboard.formatKeyBindings(["KeyZ"])).toBe("Z");
+		} finally {
+			map.clear();
+			vi.stubGlobal("navigator", { userAgent: "Windows" });
+		}
 	});
 
 	it.each([
@@ -520,12 +622,12 @@ describe("layout-aware shortcuts", () => {
 		expect(callback).toHaveBeenCalledOnce();
 	});
 
-	it("records logical keys and dispatches double presses on them", async () => {
+	it("records positions for plain keys and letters with Ctrl", async () => {
 		const recording = keyboard.recordShortcut();
 		key("keydown", "KeyY", 0, { key: "z" });
 		key("keyup", "KeyY", 10, { key: "z" });
 		const binding = await recording;
-		expect(binding).toEqual(["KeyZ"]);
+		expect(binding).toEqual(["KeyY"]);
 		const callback = vi.fn();
 		cleanups.push(keyboard.registerDoubleKeyBindings(binding, callback));
 		for (const time of [20, 100]) {
@@ -533,6 +635,13 @@ describe("layout-aware shortcuts", () => {
 			key("keyup", "KeyY", time + 10, { key: "z" });
 		}
 		expect(callback).toHaveBeenCalledOnce();
+
+		const chord = keyboard.recordShortcut();
+		key("keydown", "ControlLeft", 200, { key: "Control", ctrlKey: true });
+		key("keydown", "KeyY", 210, { key: "z", ctrlKey: true });
+		key("keyup", "KeyY", 220, { key: "z", ctrlKey: true });
+		key("keyup", "ControlLeft", 230, { key: "Control" });
+		expect(await chord).toEqual(["Control", "KeyZ"]);
 	});
 
 	it("cleans up the original key when modifiers change before release", () => {
@@ -553,9 +662,17 @@ describe("layout-aware shortcuts", () => {
 			["Space", " ", "Space"],
 			["ShiftLeft", "Shift", "Shift"],
 		]) {
-			expect(keyboard.shortcutKeyFromEvent({ code, key: keyValue })).toBe(
-				expected,
-			);
+			for (const ctrlKey of [false, true]) {
+				expect(
+					keyboard.shortcutKeyFromEvent({
+						code,
+						key: keyValue,
+						ctrlKey,
+						metaKey: false,
+						altKey: false,
+					}),
+				).toBe(expected);
+			}
 		}
 	});
 
@@ -572,7 +689,17 @@ describe("layout-aware shortcuts", () => {
 		["macOS Option+W", "KeyW", "∑"],
 		["AltGr+E", "KeyE", "€"],
 	])("keeps %s on its physical key", (_, code, keyValue) => {
-		expect(keyboard.shortcutKeyFromEvent({ code, key: keyValue })).toBe(code);
+		for (const altKey of [false, true]) {
+			expect(
+				keyboard.shortcutKeyFromEvent({
+					code,
+					key: keyValue,
+					ctrlKey: false,
+					metaKey: false,
+					altKey,
+				}),
+			).toBe(code);
+		}
 	});
 
 	it("dispatches dead keys by position", () => {
@@ -599,6 +726,83 @@ describe("layout-aware shortcuts", () => {
 		key("keyup", "KeyZ", 5, { key: "z" });
 		key("keydown", "KeyZ", 10, { key: "Process" });
 		key("keyup", "KeyZ", 15, { key: "Process" });
+		expect(callback).not.toHaveBeenCalled();
+	});
+});
+
+describe("modifiers whose release never arrives", () => {
+	const noModifiers = {
+		ctrlKey: false,
+		metaKey: false,
+		altKey: false,
+		shiftKey: false,
+	};
+
+	it.each([
+		["F", "KeyF", "כ"],
+		["G", "KeyG", "ע"],
+		["H", "KeyH", "י"],
+		["Q", "KeyQ", "/"],
+		["W", "KeyW", "'"],
+	])("runs %s on a Hebrew layout", (_, code, character) => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings([code], callback));
+		key("keydown", code, 0, { key: character, ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it.each([
+		["Win+Space", ["MetaLeft"]],
+		["Alt+Shift", ["AltLeft", "ShiftLeft"]],
+	])("recovers when %s switches the layout", (_, modifiers) => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyF"], callback));
+		// The OS takes the switch, so the page never sees these keys go up.
+		for (const code of modifiers) key("keydown", code, 0);
+		key("keydown", "KeyF", 100, { key: "כ", ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+		expect(callback).toHaveBeenCalledWith(
+			expect.objectContaining({ downTime: 100, downTimeOffset: 0 }),
+		);
+	});
+
+	it("recovers in keyup mode", () => {
+		createStore().set(
+			keyboard.keyBindingTriggerModeAtom,
+			keyboard.KeyBindingTriggerMode.KeyUp,
+		);
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyF"], callback));
+		key("keydown", "MetaLeft", 0);
+		key("keydown", "KeyF", 100, { key: "כ", ...noModifiers });
+		key("keyup", "KeyF", 150, { key: "כ", ...noModifiers });
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it("keeps the modifiers that are still held", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["Shift", "KeyF"], callback));
+		key("keydown", "AltLeft", 0);
+		key("keydown", "ShiftLeft", 10);
+		key("keydown", "KeyF", 100, {
+			key: "F",
+			...noModifiers,
+			shiftKey: true,
+		});
+		expect(callback).toHaveBeenCalledOnce();
+	});
+
+	it("does not run a plain shortcut while AltGr is held", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyE"], callback));
+		key("keydown", "ControlLeft", 0);
+		key("keydown", "AltRight", 0);
+		// Browsers report AltGr as AltGraph, with ctrlKey and altKey off.
+		key("keydown", "KeyE", 50, {
+			key: "€",
+			...noModifiers,
+			getModifierState: (name: string) => name === "AltGraph",
+		} as Partial<KeyboardEventInit>);
 		expect(callback).not.toHaveBeenCalled();
 	});
 });

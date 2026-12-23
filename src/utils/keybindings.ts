@@ -91,9 +91,32 @@ const KEY_LABELS: Record<string, string> = {
 	NumpadEnter: "Num Enter",
 };
 
-function formatKeyName(key: string): string {
+/**
+ * What each key prints on the current layout, where the browser can tell
+ * (Chromium and WebView2). Elsewhere letters keep their QWERTY names.
+ */
+let layoutLabels: ReadonlyMap<string, string> | undefined;
+
+function loadLayoutLabels() {
+	const { keyboard } = navigator as {
+		keyboard?: { getLayoutMap?(): Promise<ReadonlyMap<string, string>> };
+	};
+	keyboard
+		?.getLayoutMap?.()
+		.then((map) => {
+			layoutLabels = map;
+		})
+		// Blocked in some frames and permission policies; fall back quietly.
+		.catch(() => {});
+}
+
+function formatKeyName(key: string, byLetter: boolean): string {
 	const label = KEY_LABELS[key];
 	if (label) return label;
+	if (!byLetter && /^Key[A-Z]$/.test(key)) {
+		const printed = layoutLabels?.get(key);
+		if (printed && /^[!-~]$/.test(printed)) return printed.toUpperCase();
+	}
 	const match = /^(?:Key([A-Z])|Digit(\d)|Numpad(\d))$/.exec(key);
 	if (match) return match[1] ?? match[2] ?? `Num ${match[3]}`;
 	return key;
@@ -115,6 +138,7 @@ export function formatKeyBindingsAsArray(cfg: KeyBindingsConfig): string[] {
 		if (indexB !== -1) return 1;
 		return a.localeCompare(b);
 	});
+	const byLetter = followsLetter(sorted);
 	return sorted.map((key) => {
 		if (navigator.userAgent.includes("Mac")) {
 			if (key === "Control") return "⌃";
@@ -126,7 +150,7 @@ export function formatKeyBindingsAsArray(cfg: KeyBindingsConfig): string[] {
 			if (key === "Meta" && navigator.userAgent.includes("Windows"))
 				return "Win";
 		}
-		return formatKeyName(key);
+		return formatKeyName(key, byLetter);
 	});
 }
 
@@ -162,8 +186,19 @@ export function normalizeKeyCode(code: string): string {
 }
 
 /**
- * The binding key an event presses. Letters A-Z follow the character the
- * layout types, so Ctrl+Z is the key printed Z on QWERTZ, AZERTY or Dvorak.
+ * Whether a shortcut's letters follow what the layout types. Shortcuts with
+ * Ctrl, Cmd or Alt are known by their letter; plain and Shift ones by where
+ * the fingers rest.
+ */
+export function followsLetter(modifiers: readonly string[]): boolean {
+	return ["Control", "Meta", "Alt"].some((key) => modifiers.includes(key));
+}
+
+/**
+ * The binding key an event presses. Plain and Shift shortcuts keep their
+ * physical position, so the sync keys F, G and H stay side by side on Colemak,
+ * Dvorak or AZERTY. With Ctrl, Cmd or Alt, letters A-Z follow the character the
+ * layout types, so Ctrl+Z is the key printed Z.
  * Every other key keeps its physical position: digits and punctuation move
  * between layouts, dead keys type nothing, and macOS Option or AltGr turn
  * letters into other characters (Option+C types ç), so matching their
@@ -171,9 +206,11 @@ export function normalizeKeyCode(code: string): string {
  * physical too, since their letters are not A-Z.
  */
 export function shortcutKeyFromEvent(
-	event: Pick<KeyboardEvent, "code" | "key">,
+	event: Pick<KeyboardEvent, "code" | "key" | "ctrlKey" | "metaKey" | "altKey">,
 ): string {
-	if (/^[a-z]$/i.test(event.key)) return `Key${event.key.toUpperCase()}`;
+	const byLetter = event.ctrlKey || event.metaKey || event.altKey;
+	if (byLetter && /^[a-z]$/i.test(event.key))
+		return `Key${event.key.toUpperCase()}`;
 	return normalizeKeyCode(event.code);
 }
 
@@ -217,6 +254,28 @@ function clearPressingKeys() {
 	pressingKeys.clear();
 	keyDownTimes.clear();
 	heldKeyCodes.clear();
+}
+
+/**
+ * Switching the keyboard layout (Win+Space, Alt+Shift) can swallow a modifier's
+ * keyup, and a modifier stuck as held turns every plain shortcut into an unbound
+ * chord. The flags on the event say what is really down. AltGr is skipped: it
+ * turns the Ctrl and Alt flags off while it is held.
+ */
+function releaseStaleModifiers(evt: KeyboardEvent) {
+	if (evt.getModifierState?.("AltGraph")) return;
+	const held: Record<string, boolean> = {
+		Control: evt.ctrlKey,
+		Meta: evt.metaKey,
+		Alt: evt.altKey,
+		Shift: evt.shiftKey,
+	};
+	for (const [code, key] of heldKeyCodes) {
+		if (held[key] !== false) continue;
+		pressingKeys.delete(key);
+		keyDownTimes.delete(key);
+		heldKeyCodes.delete(code);
+	}
 }
 
 /**
@@ -299,6 +358,7 @@ window.addEventListener("keydown", (evt) => {
 	const inDialog = isBehindOpenDialog(evt);
 	if (inDialog) dialogDownCodes.add(evt.code);
 	else dialogDownCodes.delete(evt.code);
+	releaseStaleModifiers(evt);
 	if (pressingKeys.size === 0) {
 		downTime = evt.timeStamp;
 	}
@@ -344,6 +404,9 @@ window.addEventListener("keyup", (evt) => {
 });
 window.addEventListener("blur", clearPressingKeys);
 window.addEventListener("focus", clearPressingKeys);
+// The layout can change while another window has focus.
+window.addEventListener("focus", loadLayoutLabels);
+loadLayoutLabels();
 
 export function forceInvokeKeyBindingAtom(
 	store: ReturnType<typeof createStore>,

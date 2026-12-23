@@ -212,15 +212,23 @@ describe("layouts and labels", () => {
 			}),
 		).toBe("Ctrl+Q");
 		expect(
-			labels.capShortcutKey("KeyY", { layout: "qwertz", canDetect: false }),
+			labels.capShortcutKey("KeyY", { layout: "qwertz", canDetect: false }, [
+				"Control",
+			]),
 		).toBe("KeyZ");
-		expect(labels.capShortcutKey("KeyQ", reported)).toBe("KeyA");
+		expect(labels.capShortcutKey("KeyQ", reported, ["Control"])).toBe("KeyA");
+		expect(labels.capShortcutKey("KeyQ", reported)).toBe("KeyQ");
+		expect(labels.formatViewCombo(["Shift", "KeyQ"], reported)).toBe("Shift+A");
 		expect(
-			labels.capShortcutKey("KeyZ", {
-				layout: "qwerty",
-				canDetect: true,
-				labels: new Map([["KeyZ", "я"]]),
-			}),
+			labels.capShortcutKey(
+				"KeyZ",
+				{
+					layout: "qwerty",
+					canDetect: true,
+					labels: new Map([["KeyZ", "я"]]),
+				},
+				["Control"],
+			),
 		).toBe("KeyZ");
 		const azerty = { layout: "azerty" as const, canDetect: false };
 		expect(labels.capShortcutKey("Quote", azerty)).toBe("Quote");
