@@ -14,7 +14,7 @@ export interface SelectedWordTarget {
 	word: string;
 }
 
-/** The one selected word (the Time-mode sync cursor), or null. */
+/** The one selected word in Edit or Time mode, or null. */
 export const selectedWordTargetAtom = atom((get): SelectedWordTarget | null => {
 	const selected = get(selectedWordsAtom);
 	if (selected.size !== 1) return null;
