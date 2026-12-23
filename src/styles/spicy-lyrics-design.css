@@ -258,13 +258,15 @@
 }
 
 /* An uncolored solid button is the one loud thing on a screen: a near-white
-   fill with dark ink. Radix stamps data-accent-color="" when no color is set. */
+   fill with dark ink. Radix stamps data-accent-color="" when no color is set.
+   Disabled buttons are left out, or this fill would beat Radix's greyed-out
+   style; :where() keeps the specificity the map above relies on. */
 :root[data-design="spicy-lyrics"][data-design-accent="brand"]
 	.radix-themes:is(.dark, .dark-theme)
 	.rt-BaseButton.rt-variant-solid:is(
 		:not([data-accent-color]),
 		[data-accent-color=""]
-	) {
+	):where(:not(:disabled, [data-disabled])) {
 	background-color: var(--sl-primary);
 	color: var(--sl-primary-ink);
 }
@@ -275,7 +277,7 @@
 		.rt-BaseButton.rt-variant-solid:is(
 			:not([data-accent-color]),
 			[data-accent-color=""]
-		):not(:disabled):hover {
+		):not(:disabled, [data-disabled]):hover {
 		background-color: var(--sl-primary-hover);
 	}
 }
@@ -284,7 +286,9 @@
    loudest thing in this palette. */
 :root[data-design="spicy-lyrics"]
 	.radix-themes:is(.dark, .dark-theme)
-	.rt-BaseButton.rt-variant-solid[data-accent-color="red"] {
+	.rt-BaseButton.rt-variant-solid[data-accent-color="red"]:where(
+		:not(:disabled, [data-disabled])
+	) {
 	background-color: var(--red-a4);
 	color: var(--red-11);
 }
@@ -293,7 +297,8 @@
 	:root[data-design="spicy-lyrics"]
 		.radix-themes:is(.dark, .dark-theme)
 		.rt-BaseButton.rt-variant-solid[data-accent-color="red"]:not(
-			:disabled
+			:disabled,
+			[data-disabled]
 		):hover {
 		background-color: var(--red-a5);
 	}
