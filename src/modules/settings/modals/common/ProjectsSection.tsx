@@ -19,6 +19,15 @@ export const ProjectsSection = ({
 	<Flex direction="column" gap="2">
 		<Heading size="4">{t("settings.group.projects", "Projects")}</Heading>
 
+		{!isTauri() && (
+			<Text size="2" color="gray">
+				{t(
+					"error.folderProjectRequiresDesktop",
+					"The project folder feature is only available in the desktop app",
+				)}
+			</Text>
+		)}
+
 		<Card>
 			<Text as="label">
 				<Flex gap="3" align="center">
