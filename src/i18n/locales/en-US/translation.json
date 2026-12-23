@@ -2029,16 +2029,7 @@
     "openGitHub": "Open on GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Separate lanes",
-    "settingDesc": "Draw background lines in their own row under the main lines. Lanes are view-only: change a line's role in Edit mode.",
-    "menu": "Lanes",
-    "visibleLanes": "Show lanes",
-    "duetLane": "Separate duet lane",
-    "lane": {
-      "main": "Main",
-      "duet": "Duet",
-      "bg": "Background"
-    }
+    "toggle": "Separate overlapping lines"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Line and last word end. Alt-drag to move only one.",

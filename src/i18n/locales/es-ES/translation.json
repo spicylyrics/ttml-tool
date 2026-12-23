@@ -2029,16 +2029,7 @@
     "openGitHub": "Abrir en GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Pistas separadas",
-    "settingDesc": "Muestra las líneas de voces de fondo en su propia pista bajo las líneas principales. Las pistas solo sirven para ver: cambia el rol de una línea en el modo de edición.",
-    "menu": "Pistas",
-    "visibleLanes": "Mostrar pistas",
-    "duetLane": "Pista aparte para el dueto",
-    "lane": {
-      "main": "Principal",
-      "duet": "Dueto",
-      "bg": "Fondo"
-    }
+    "toggle": "Separar líneas superpuestas"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Fin de la línea y de la última palabra. Arrastra con Alt para mover solo uno.",

@@ -2029,16 +2029,7 @@
     "openGitHub": "Åbn på GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Separate spor",
-    "settingDesc": "Vis baggrundslinjer i deres eget spor under hovedlinjerne. Spor er kun til visning: skift en linjes rolle i redigeringstilstand.",
-    "menu": "Spor",
-    "visibleLanes": "Vis spor",
-    "duetLane": "Separat duetspor",
-    "lane": {
-      "main": "Hoved",
-      "duet": "Duet",
-      "bg": "Baggrund"
-    }
+    "toggle": "Adskil overlappende linjer"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Slut på linje og sidste ord. Træk med Alt for kun at flytte det ene.",

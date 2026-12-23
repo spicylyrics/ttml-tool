@@ -2029,16 +2029,7 @@
     "openGitHub": "Abrir no GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Faixas separadas",
-    "settingDesc": "Mostra as linhas de vocais de apoio em uma faixa própria abaixo das linhas principais. As faixas são só para visualização: mude a função de uma linha no modo de edição.",
-    "menu": "Faixas",
-    "visibleLanes": "Mostrar faixas",
-    "duetLane": "Faixa separada para dueto",
-    "lane": {
-      "main": "Principal",
-      "duet": "Dueto",
-      "bg": "Apoio"
-    }
+    "toggle": "Separar linhas sobrepostas"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Fim da linha e da última palavra. Arraste com Alt para mover só um.",

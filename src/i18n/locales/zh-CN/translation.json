@@ -2029,16 +2029,7 @@
     "openGitHub": "在 GitHub 上打开"
   },
   "spectrogramLanes": {
-    "settingTitle": "分轨显示",
-    "settingDesc": "将背景人声行显示在主歌词行下方的独立轨道中。轨道仅用于查看：请在编辑模式中更改行的角色。",
-    "menu": "轨道",
-    "visibleLanes": "显示轨道",
-    "duetLane": "对唱单独分轨",
-    "lane": {
-      "main": "主唱",
-      "duet": "对唱",
-      "bg": "背景人声"
-    }
+    "toggle": "分开显示重叠的行"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "行尾与最后一个词的结尾。按住 Alt 拖动只移动其中一个。",
