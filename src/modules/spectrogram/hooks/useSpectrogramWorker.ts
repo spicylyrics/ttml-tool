@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { monoMix } from "$/modules/audio/utils/mono-mix";
+import { playbackSamples } from "$/modules/audio/utils/playback-samples";
 import { LRUCache } from "$/modules/spectrogram/utils/lru-cache";
 import type {
 	SpectrogramWorker,
@@ -40,7 +40,8 @@ export class SpectrogramWorkerClient {
 	private queued = new Map<number, TileRequest>();
 	private initTimer: ReturnType<typeof setTimeout> | undefined;
 
-	constructor(audioData: Float32Array, sampleRate: number) {
+	/** The worker takes ownership of any channel that isn't in shared memory. */
+	constructor(channels: Float32Array[], sampleRate: number) {
 		this.worker = new Worker(
 			new URL("../workers/spectrogram.worker.ts", import.meta.url),
 			{ type: "module" },
@@ -73,8 +74,10 @@ export class SpectrogramWorkerClient {
 			REQUEST_TIMEOUT_MS,
 		);
 		this.worker.postMessage(
-			{ type: "INIT", audioData, sampleRate, generation: 0 },
-			[audioData.buffer],
+			{ type: "INIT", channels, sampleRate, generation: 0 },
+			channels.flatMap(({ buffer }) =>
+				buffer instanceof ArrayBuffer ? [buffer] : [],
+			),
 		);
 	}
 
@@ -182,10 +185,8 @@ export const useSpectrogramWorker = (
 		configuration.current = "";
 		setLastTileTimestamp((value) => value + 1);
 		if (!audioBuffer) return;
-		const mix = monoMix(audioBuffer);
 		const client = new SpectrogramWorkerClient(
-			// The worker takes ownership, and a mono mix is the playing buffer itself.
-			audioBuffer.numberOfChannels < 2 ? mix.slice() : mix,
+			playbackSamples(audioBuffer).channels,
 			audioBuffer.sampleRate,
 		);
 		clientRef.current = client;
