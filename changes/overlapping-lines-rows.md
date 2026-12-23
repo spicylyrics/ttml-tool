@@ -5,4 +5,4 @@ highlight: true
 ---
 Overlapping lines no longer cover each other
 
-Only lines that overlap share the spectrogram's height, with an on/off button in its side bar
+Replaces Separate lanes: only overlapping lines share the spectrogram's height, toggled from its side bar

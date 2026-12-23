@@ -2,7 +2,10 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import type { FC } from "react";
 import { memo, useContext, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { currentTimeAtom } from "$/modules/audio/states/index.ts";
+import {
+	audioPlayingAtom,
+	currentTimeAtom,
+} from "$/modules/audio/states/index.ts";
 import { lineDisplayNumbersAtom } from "$/modules/lyric-editor/states/document-structure.ts";
 import {
 	type ProcessedLyricLine,
@@ -40,7 +43,12 @@ import {
 	timeShiftPreviewOffsetAtom,
 	timeShiftPreviewScopeAtom,
 } from "$/states/dialogs.ts";
-import { selectedLinesAtom, showUnselectedLinesAtom } from "$/states/main.ts";
+import {
+	selectedLinesAtom,
+	showUnselectedLinesAtom,
+	ToolMode,
+	toolModeAtom,
+} from "$/states/main.ts";
 import { globalStore } from "$/states/store.ts";
 import { type LineEndLabels, LyricLineSegment } from "./LyricLineSegment";
 import styles from "./LyricTimelineOverlay.module.css";
@@ -99,9 +107,12 @@ const LyricTimelineOverlayImpl: FC<LyricTimelineOverlayProps> = ({
 	// Committed lines only: a drag preview changes rows once it's let go.
 	const layOutLanes = useMemo(() => createLaneLayout(), []);
 	const lanesEnabled = useAtomValue(spectrogramLanesEnabledAtom);
+	const playing = useAtomValue(audioPlayingAtom);
+	// Rows wait for a pause during a sync pass, so key presses never move them.
+	const holdRows = useAtomValue(toolModeAtom) === ToolMode.Sync && playing;
 	const slots = useMemo(
-		() => (lanesEnabled ? layOutLanes(processedLines) : NO_SLOTS),
-		[lanesEnabled, layOutLanes, processedLines],
+		() => (lanesEnabled ? layOutLanes(processedLines, holdRows) : NO_SLOTS),
+		[lanesEnabled, layOutLanes, processedLines, holdRows],
 	);
 	const boundaries = useMemo(
 		() => buildLaneBoundaries(processedLines, slots),

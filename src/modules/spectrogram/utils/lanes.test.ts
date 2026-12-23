@@ -75,25 +75,19 @@ describe("createLaneLayout", () => {
 		).toEqual({});
 	});
 
-	it("keeps the rows still while a line is re-synced", () => {
+	it("holds the rows until the hold is released", () => {
 		const layout = createLaneLayout();
 		const next = line("b", 2000, 4000);
 		expect(rowsOf([line("a", 0, 2000), next], layout)).toEqual({});
-		// The new start and the old end briefly run over the next line.
-		const half = line("a", 500, 2600, { syncInProgress: true });
-		expect(rowsOf([half, next], layout)).toEqual({});
-		expect(rowsOf([line("a", 500, 2600), next], layout)).toEqual({
-			a: "0/2",
-			b: "1/2",
-		});
+		// The new end of a re-synced line runs over the next line's old start.
+		const resynced = [line("a", 300, 2300), next];
+		expect([...layout(resynced, true)]).toEqual([]);
+		expect(rowsOf(resynced, layout)).toEqual({ a: "0/2", b: "1/2" });
 	});
 
-	it("shows a line being synced for the first time where it is", () => {
-		const half = line("echo", 500, 900, { isBG: true, syncInProgress: true });
-		expect(rowsOf([line("a", 0, 2000), half])).toEqual({
-			a: "0/2",
-			echo: "1/2",
-		});
+	it("lays out on first use even while held", () => {
+		const lines = [line("a", 0, 2000), bg("echo", 500, 900)];
+		expect([...createLaneLayout()(lines, true).keys()]).toEqual(["a", "echo"]);
 	});
 });
 

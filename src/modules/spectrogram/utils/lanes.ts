@@ -5,7 +5,7 @@
  *
  * Rows come from the committed line times only, never from the view, the
  * selection or a drag preview, so nothing changes height while you scroll, zoom
- * or drag.
+ * or drag. They also hold still during a sync pass.
  */
 
 export interface LaneLine {
@@ -13,8 +13,6 @@ export interface LaneLine {
 	isBG?: boolean;
 	startTime: number;
 	endTime: number;
-	/** Keyboard sync is in the middle of this line. */
-	syncInProgress?: boolean;
 }
 
 /** Row `row` (from the top) of `rows` equal ones. */
@@ -26,20 +24,14 @@ export interface LaneSlot {
 /** Only lines that have to share the height are listed. */
 export type LaneSlots = ReadonlyMap<string, LaneSlot>;
 
-interface Span {
-	id: string;
-	isBG: boolean;
-	start: number;
-	end: number;
-}
-
-const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+const overlaps = (a: LaneLine, b: LaneLine) =>
+	a.startTime < b.endTime && b.startTime < a.endTime;
 
 /** Places one run of overlapping lines into as few rows as it needs. */
-function placeCluster(cluster: Span[], slots: Map<string, LaneSlot>) {
-	const rows: Span[][] = [];
-	const rowOf = new Map<Span, number>();
-	const place = (span: Span, from: number) => {
+function placeCluster(cluster: LaneLine[], slots: Map<string, LaneSlot>) {
+	const rows: LaneLine[][] = [];
+	const rowOf = new Map<LaneLine, number>();
+	const place = (span: LaneLine, from: number) => {
 		let row = from;
 		while (rows[row]?.some((other) => overlaps(span, other))) row++;
 		if (!rows[row]) rows[row] = [];
@@ -66,54 +58,42 @@ function placeCluster(cluster: Span[], slots: Map<string, LaneSlot>) {
 		slots.set(span.id, { row, rows: rows.length });
 }
 
-function layoutSpans(spans: Span[]): LaneSlots {
+function layoutLanes(lines: readonly LaneLine[]): LaneSlots {
 	const slots = new Map<string, LaneSlot>();
-	let cluster: Span[] = [];
+	let cluster: LaneLine[] = [];
 	let clusterEnd = 0;
-	for (const span of spans.sort((a, b) => a.start - b.start)) {
+	// Untimed lines draw nothing, so they take no room.
+	const timed = lines.filter((line) => line.endTime > line.startTime);
+	for (const line of timed.sort((a, b) => a.startTime - b.startTime)) {
 		// Ending where the next one starts is touching, not overlapping.
-		if (cluster.length > 0 && span.start >= clusterEnd) {
+		if (cluster.length > 0 && line.startTime >= clusterEnd) {
 			placeCluster(cluster, slots);
 			cluster = [];
 		}
-		clusterEnd = cluster.length > 0 ? Math.max(clusterEnd, span.end) : span.end;
-		cluster.push(span);
+		clusterEnd =
+			cluster.length > 0 ? Math.max(clusterEnd, line.endTime) : line.endTime;
+		cluster.push(line);
 	}
 	placeCluster(cluster, slots);
 	return slots;
 }
 
 /**
- * Returns the layout for each new set of lines. A line being re-synced counts
- * with the times it had before, so key presses don't move the rows around
- * while its old and new times are mixed.
+ * Returns the layout for each new set of lines. While `hold` is set the last
+ * one stays: sync presses move one edge at a time, so a line being re-timed
+ * often runs over its neighbor's old times for a moment.
  */
 export function createLaneLayout() {
-	const settled = new Map<string, Span>();
-
-	return (lines: readonly LaneLine[]): LaneSlots => {
-		const spans: Span[] = [];
-		for (const line of lines) {
-			const before = line.syncInProgress ? settled.get(line.id) : undefined;
-			const span = before ?? {
-				id: line.id,
-				isBG: Boolean(line.isBG),
-				start: line.startTime,
-				end: line.endTime,
-			};
-			// Untimed lines draw nothing, so they take no room.
-			if (!(span.end > span.start)) continue;
-			if (!line.syncInProgress) settled.set(line.id, span);
-			spans.push(span);
-		}
-		return layoutSpans(spans);
+	let last: LaneSlots | undefined;
+	return (lines: readonly LaneLine[], hold = false): LaneSlots => {
+		if (!hold || !last) last = layoutLanes(lines);
+		return last;
 	};
 }
 
 export interface LaneBoundaries {
 	starts: Map<number, string[]>;
 	ends: Map<number, string[]>;
-	byId: Map<string, LaneLine>;
 	slots: LaneSlots;
 }
 
@@ -124,19 +104,17 @@ export function buildLaneBoundaries(
 ): LaneBoundaries {
 	const starts = new Map<number, string[]>();
 	const ends = new Map<number, string[]>();
-	const byId = new Map<string, LaneLine>();
 	const add = (map: Map<number, string[]>, time: number, id: string) => {
 		const ids = map.get(time);
 		if (ids) ids.push(id);
 		else map.set(time, [id]);
 	};
 	for (const line of lines) {
-		byId.set(line.id, line);
 		if (!(line.endTime > line.startTime)) continue;
 		add(starts, line.startTime, line.id);
 		add(ends, line.endTime, line.id);
 	}
-	return { starts, ends, byId, slots };
+	return { starts, ends, slots };
 }
 
 const FULL: LaneSlot = { row: 0, rows: 1 };

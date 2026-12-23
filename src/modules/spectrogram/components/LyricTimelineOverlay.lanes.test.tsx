@@ -3,9 +3,15 @@ import { createStore, Provider } from "jotai";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
+import { audioPlayingAtom } from "$/modules/audio/states";
 import { spectrogramScrollLeftAtom } from "$/modules/spectrogram/states";
 import { spectrogramLanesEnabledAtom } from "$/modules/spectrogram/states/lanes";
-import { lyricLinesAtom, showUnselectedLinesAtom } from "$/states/main";
+import {
+	lyricLinesAtom,
+	showUnselectedLinesAtom,
+	ToolMode,
+	toolModeAtom,
+} from "$/states/main";
 import { type LyricLine, newLyricLine, newLyricWord } from "$/types/ttml";
 import { LyricTimelineOverlay } from "./LyricTimelineOverlay";
 
@@ -83,6 +89,27 @@ describe("spectrogram overlay rows", () => {
 			expect(boxes(container).every(([, , height]) => height === "")).toBe(
 				true,
 			);
+		} finally {
+			act(() => root.unmount());
+		}
+	});
+
+	it("holds the rows while syncing and updates them on pause", () => {
+		const { store, container, root, alone, main } = setup();
+		try {
+			act(() => {
+				store.set(toolModeAtom, ToolMode.Sync);
+				store.set(audioPlayingAtom, true);
+			});
+			act(() =>
+				store.set(lyricLinesAtom, {
+					metadata: [],
+					lyricLines: [alone, main],
+				}),
+			);
+			expect(boxes(container)[1]).toEqual(["main", "0%", "50%"]);
+			act(() => store.set(audioPlayingAtom, false));
+			expect(boxes(container)[1]).toEqual(["main", "", ""]);
 		} finally {
 			act(() => root.unmount());
 		}
