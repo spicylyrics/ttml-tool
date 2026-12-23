@@ -1,5 +1,84 @@
 [
 	{
+		"version": "0.28.0-1",
+		"summary": "Vocals and overlapping lines",
+		"color": "cyan",
+		"date": "2026-12-23",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "feature",
+				"title": "Listen to just the vocals",
+				"body": "Add the song's vocals from the audio menu, then press V to flip between the two without losing your place",
+				"highlight": true,
+				"impact": 4
+			},
+			{
+				"type": "feature",
+				"title": "Overlapping lines no longer cover each other",
+				"body": "Replaces Separate lanes: only overlapping lines share the spectrogram's height, toggled from its side bar",
+				"highlight": true,
+				"impact": 4
+			},
+			{
+				"type": "change",
+				"title": "Sync keys stay in place on every keyboard layout",
+				"body": "Plain and Shift shortcuts now follow the key's position, so re-record custom ones if your layout isn't QWERTY",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Shortcuts survive a keyboard layout switch",
+				"body": "Switching with Win+Space or Alt+Shift no longer leaves a modifier stuck and blocks every shortcut",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Open desktop links in the default browser",
+				"body": "Full guide, testing steps, Genius API Clients and Urban Dictionary links now open in your default browser on desktop",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Disabled buttons look disabled",
+				"body": "Buttons you can't press yet are greyed out in the Spicy Lyrics design instead of looking ready to click",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Word editing shortcuts in Edit mode",
+				"body": "Use the assigned Split word and Replace word shortcuts in both Edit and Time mode",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "The in-app guide starts with your song",
+				"body": "It no longer asks you to read the whole guide first, and each step still links to its own page",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Long file names no longer hide the delete button",
+				"body": "Names in the Projects window are cut to fit, so the buttons on each row stay in view",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Project folder settings are desktop-only",
+				"body": "Folder projects and auto save for project files now stay disabled in the web app and remain available on desktop",
+				"highlight": false,
+				"impact": 2
+			}
+		]
+	},
+	{
 		"version": "0.27.0",
 		"summary": "Transcribe tab and better romanization",
 		"color": "iris",
