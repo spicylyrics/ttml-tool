@@ -31,7 +31,11 @@ import {
 	isProjectManifest,
 	isSafeProjectFileName,
 } from "./manifest";
-import { resolveManifestFiles, splitDirPath } from "./project-folder-sync";
+import {
+	getMainProjectDir,
+	resolveManifestFiles,
+	splitDirPath,
+} from "./project-folder-sync";
 import { getSongInfo } from "./project-naming";
 import { upsertRecentProject } from "./recent-projects";
 import {
@@ -213,7 +217,8 @@ export async function loadProjectFromDir(
 
 	store.set(activeProjectDirAtom, dir);
 	store.set(activeProjectManifestAtom, nextManifest);
-	if (!linked) await rememberProjectWorkspace(store, dir);
+	if (!linked)
+		await rememberProjectWorkspace(store, getMainProjectDir(dir, nextManifest));
 
 	if (audioFile) {
 		try {

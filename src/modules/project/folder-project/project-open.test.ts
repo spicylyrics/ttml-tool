@@ -71,6 +71,7 @@ vi.mock("./manifest", () => ({
 	isSafeProjectFileName: () => true,
 }));
 vi.mock("./project-folder-sync", () => ({
+	getMainProjectDir: (dir: string) => dir,
 	resolveManifestFiles: vi.fn(async () => recentProject),
 }));
 vi.mock("./project-naming", () => ({ getSongInfo: vi.fn() }));

@@ -451,6 +451,9 @@
     "openProject": {
       "title": "Selecciona la carpeta del proyecto"
     },
+    "replaceAudio": {
+      "title": "Elige el nuevo archivo de audio"
+    },
     "saveProject": {
       "title": "Selecciona o crea una carpeta de proyecto"
     },
@@ -491,7 +494,38 @@
     "searchPlaceholder": "Buscar por nombre o ubicación",
     "removeLinkTitle": "¿Quitar proyecto vinculado?",
     "removeLinkDescription": "La entrada del proyecto se elimina de la app. Tus archivos TTML y de audio no se borran.",
-    "showBackup": "Mostrar ubicación de la copia de seguridad"
+    "removeLinkKeepFiles": "Guardar los datos del proyecto y la copia del TTML original en la carpeta old",
+    "showBackup": "Mostrar ubicación de la copia de seguridad",
+    "relocateProject": "Reubicar carpeta del proyecto",
+    "relocateSuccess": "Carpeta del proyecto actualizada",
+    "relocateInvalid": "Esa carpeta no contiene un proyecto válido",
+    "relocateDifferentProject": "Esa carpeta pertenece a otro proyecto",
+    "relocateFailed": "No se pudo reubicar el proyecto",
+    "removeRecent": "Quitar de proyectos recientes",
+    "removeRecentTitle": "¿Quitar proyecto reciente?",
+    "removeRecentDescription": "El proyecto se quita de esta lista. Tus archivos TTML y de audio no se borran.",
+    "groupDetails": "Detalles",
+    "name": "Nombre",
+    "groupFiles": "Archivos",
+    "audio": "Audio",
+    "lyrics": "Letra",
+    "lineCount": "{count, plural, one {# línea} many {# líneas} other {# líneas}}",
+    "searchProjects": "Buscar proyectos",
+    "versions": "Versiones",
+    "mainVersion": "Versión principal",
+    "versionOpen": "Abierta",
+    "versionCount": "{count, plural, one {# versión} many {# versiones} other {# versiones}}",
+    "switchVersion": "Abrir una versión",
+    "openVersion": "Cambiar",
+    "versionName": "Nombre de la versión",
+    "versionPlaceholder": "Nombre de la versión, p. ej. Censurada",
+    "newVersion": "Nueva versión",
+    "versionHint": "Guarda este proyecto y copia su letra y su audio en una subcarpeta que puedes editar por separado",
+    "createVersion": "Crear",
+    "replaceAudio": "Cambiar audio",
+    "groupOptions": "Opciones",
+    "keepOldFiles": "Mantener archivos viejos",
+    "keepOldFilesDesc": "Al reemplazar el audio o la letra, mueve el archivo viejo a la carpeta old, ordenado por fecha y hora"
   },
   "projectBrowser": {
     "fileMissing": "{file} (falta)",
@@ -1401,6 +1435,10 @@
     "folderProjectOpenFailed": "No se pudo abrir la carpeta del proyecto: {reason}",
     "ttmlGenerateFailed": "No se pudo generar el TTML",
     "folderProjectCleanupFailed": "Guardado, pero no se pudo eliminar un archivo anterior del proyecto",
+    "projectVersionInvalidName": "Escribe un nombre de versión que sirva como nombre de carpeta",
+    "projectVersionExists": "Ya existe un archivo o carpeta llamado {name} en este proyecto",
+    "projectVersionCreateFailed": "No se pudo crear la versión",
+    "projectKeepOldFailed": "No se pudo mover el archivo viejo a old",
     "openFolderFailed": "No se pudo abrir la carpeta"
   },
   "success": {

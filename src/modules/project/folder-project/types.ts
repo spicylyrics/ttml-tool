@@ -24,6 +24,8 @@ export interface ProjectManifest {
 	song?: ProjectSongInfo;
 	folderName?: string;
 	linked?: LinkedProjectFiles;
+	/** Set on an alternate version (e.g. "Censored"), which lives in a subfolder of the main project. */
+	variant?: string;
 	createdAt?: number;
 	updatedAt?: number;
 }
