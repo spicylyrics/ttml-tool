@@ -71,11 +71,6 @@
     "progress": "Pasul {current} din {total}",
     "tuck": "Ascunde",
     "exit": "Ieși din ghid",
-    "beforeStart": {
-      "title": "Înainte să începi:",
-      "text": "Poți adapta aspectul editorului după preferințe. Dă clic mai jos pentru a deschide setările. Încearcă aranjarea simplă sau treci la cea avansată pentru control complet.",
-      "link": "Personalizează aspectul editorului"
-    },
     "status": {
       "complete": "Gata. Instrumentul a detectat că acest pas este finalizat."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Încheie ghidul",
     "steps": {
-      "intro": {
-        "title": "Citește mai întâi ghidul complet",
-        "description": "Acest ghid integrat este un însoțitor practic al ghidului TTML complet. Citește ghidul complet pentru concepte, apoi ține acest panou deschis în timp ce le aplici în editor.",
-        "waiting": "Citește ghidul complet, apoi continuă când ești gata să începi."
-      },
       "audio": {
         "title": "Importă melodia",
         "description": "Alege exact înregistrarea pentru care creezi versurile. Ghidul continuă după ce sunetul termină de încărcat.",

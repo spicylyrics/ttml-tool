@@ -9,9 +9,6 @@
 		}
 	},
 	"beginnerGuide": {
-		"beforeStart": {
-			"text": "Puedes adaptar el aspecto del editor a tu gusto. Haz clic abajo para abrir la configuración. Prueba la disposición sencilla o cambia a la avanzada para tener el control completo."
-		},
 		"genius": {
 			"step2": "2. Selecciona New API Client, ponle cualquier nombre reconocible y llena el campo obligatorio del sitio web de la app."
 		},

@@ -71,11 +71,6 @@
     "progress": "Krok {current} z {total}",
     "tuck": "Schovať",
     "exit": "Ukončiť sprievodcu",
-    "beforeStart": {
-      "title": "Skôr než začnete:",
-      "text": "Vzhľad editora si môžete upraviť podľa seba. Nižšie otvorte nastavenia a vyskúšajte jednoduché rozloženie alebo prepnite na pokročilé pre úplnú kontrolu.",
-      "link": "Prispôsobiť vzhľad editora"
-    },
     "status": {
       "complete": "Hotovo. Nástroj zistil, že tento krok je dokončený."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Dokončiť sprievodcu",
     "steps": {
-      "intro": {
-        "title": "Najprv si prečítajte celého sprievodcu",
-        "description": "Tento vstavaný sprievodca je praktickým doplnkom celého sprievodcu TTML. Koncepty nájdete v celom sprievodcovi; tento panel majte otvorený, kým ich uplatňujete v editore.",
-        "waiting": "Prečítajte si celého sprievodcu a pokračujte, keď budete pripravení začať."
-      },
       "audio": {
         "title": "Importujte skladbu",
         "description": "Vyberte presne tú nahrávku, pre ktorú text vytvárate. Sprievodca bude pokračovať, keď sa zvuk načíta.",

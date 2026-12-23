@@ -71,11 +71,6 @@
     "progress": "Étape {current} sur {total}",
     "tuck": "Replier",
     "exit": "Quitter le guide",
-    "beforeStart": {
-      "title": "Avant de commencer :",
-      "text": "Vous pouvez adapter l’apparence de l’éditeur à vos préférences. Cliquez ci-dessous pour ouvrir les paramètres. Essayez la disposition simple, ou passez à la disposition avancée pour tout contrôler.",
-      "link": "Personnaliser l'apparence de l'éditeur"
-    },
     "status": {
       "complete": "Terminé. L'outil a détecté que cette étape est terminée."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Terminer le guide",
     "steps": {
-      "intro": {
-        "title": "Lisez d'abord le guide complet",
-        "description": "Ce guide intégré accompagne concrètement le guide TTML complet. Lisez le guide complet pour les concepts, puis gardez ce panneau ouvert pendant que vous les appliquez dans l'éditeur.",
-        "waiting": "Lisez le guide complet, puis continuez lorsque vous êtes prêt à commencer."
-      },
       "audio": {
         "title": "Importez la chanson",
         "description": "Choisissez exactement l'enregistrement pour lequel vous créez les paroles. Le guide continuera une fois l'audio chargé.",

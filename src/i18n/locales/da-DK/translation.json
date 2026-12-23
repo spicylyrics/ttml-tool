@@ -71,11 +71,6 @@
     "progress": "Trin {current} af {total}",
     "tuck": "Gem væk",
     "exit": "Afslut guide",
-    "beforeStart": {
-      "title": "Før du starter:",
-      "text": "Du kan tilpasse editorens udseende. Åbn indstillingerne nedenfor. Prøv det enkle layout, eller skift til det avancerede for fuld kontrol.",
-      "link": "Tilpas editorens udseende"
-    },
     "status": {
       "complete": "Færdig. Værktøjet har registreret, at dette trin er fuldført."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Afslut guiden",
     "steps": {
-      "intro": {
-        "title": "Læs hele guiden først",
-        "description": "Denne indbyggede guide er en praktisk ledsager til den fulde TTML-guide. Læs den fulde guide for begreberne, og hold derefter dette panel åbent, mens du anvender dem i editoren.",
-        "waiting": "Læs hele guiden, og fortsæt, når du er klar til at begynde."
-      },
       "audio": {
         "title": "Importér sangen",
         "description": "Vælg præcis den indspilning, du laver sangtekst til. Guiden fortsætter, når lyden er færdig med at indlæse.",

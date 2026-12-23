@@ -34,11 +34,7 @@ import { openImportLyricsAtom } from "$/modules/lyrics-import/states";
 import { type ExportTranslation, saveTTML } from "$/modules/project/ttml-save";
 import { openExternal } from "$/modules/settings/modals/about/externalLinks";
 import { geniusApiKeyAtom } from "$/modules/settings/states";
-import {
-	metadataEditorDialogAtom,
-	settingsDialogAtom,
-	settingsTabAtom,
-} from "$/states/dialogs";
+import { metadataEditorDialogAtom } from "$/states/dialogs";
 import { ToolMode, toolModeAtom } from "$/states/main";
 import {
 	GUIDE_STEP_IDS,
@@ -63,10 +59,6 @@ import {
 const openGuideLink = (url: string) => openExternal(url, "noopener,noreferrer");
 
 const GUIDE_COPY = {
-	intro: {
-		title: "Read the full guide first",
-		text: "This built-in guide is a hands-on companion to the full TTML guide. Read the full guide for the concepts, then keep this panel open while you apply them in the editor.",
-	},
 	audio: {
 		title: "Import the song",
 		text: "Choose the exact recording you are making lyrics for. The guide will continue once the audio finishes loading.",
@@ -132,8 +124,6 @@ export const BeginnerGuide = () => {
 	const openImport = useSetAtom(openImportLyricsAtom);
 	const setMetadata = useSetAtom(metadataEditorDialogAtom);
 	const setToolMode = useSetAtom(toolModeAtom);
-	const setSettingsOpen = useSetAtom(settingsDialogAtom);
-	const setSettingsTab = useSetAtom(settingsTabAtom);
 	const { loadAudio: pickAudio } = useLoadAudio();
 	const { onOpenFile } = useTopMenuActions();
 	const exitGuide = useSetAtom(exitBeginnerGuideAtom);
@@ -269,23 +259,21 @@ export const BeginnerGuide = () => {
 			? "beginnerGuide.steps.review.waitingEmptyLines"
 			: `beginnerGuide.steps.${currentId}.waiting`;
 	const waitingText =
-		currentId === "intro"
-			? "Read the full guide, then continue when you are ready to begin."
-			: currentId === "audio"
-				? "Use “Choose audio” below, then wait for loading to finish."
-				: currentId === "lyrics"
-					? "Choose a source below and import the lyrics from the import screen."
-					: currentId === "review"
-						? hasNoEmptyLyricLines(lyrics)
-							? "The structure is valid. Finish reading the lyrics, then confirm your review."
-							: "At least one empty lyric line remains. Delete or fill it before confirming."
-						: currentId === "sync"
-							? "Open Time mode and keep timing; this completes when every applicable word has a valid start and end."
-							: currentId === "songwriters"
-								? "Open metadata and add at least one songwriter."
-								: currentId === "export"
-									? "Choose Save TTML and complete the file picker."
-									: "Open the local testing instructions, verify the file in Spicy Lyrics, then finish the guide.";
+		currentId === "audio"
+			? "Use “Choose audio” below, then wait for loading to finish."
+			: currentId === "lyrics"
+				? "Choose a source below and import the lyrics from the import screen."
+				: currentId === "review"
+					? hasNoEmptyLyricLines(lyrics)
+						? "The structure is valid. Finish reading the lyrics, then confirm your review."
+						: "At least one empty lyric line remains. Delete or fill it before confirming."
+					: currentId === "sync"
+						? "Open Time mode and keep timing; this completes when every applicable word has a valid start and end."
+						: currentId === "songwriters"
+							? "Open metadata and add at least one songwriter."
+							: currentId === "export"
+								? "Choose Save TTML and complete the file picker."
+								: "Open the local testing instructions, verify the file in Spicy Lyrics, then finish the guide.";
 
 	useEffect(() => {
 		if (!panelOpen) return;
@@ -479,56 +467,6 @@ export const BeginnerGuide = () => {
 											copy.text,
 										)}
 									</Text>
-									{currentId === "intro" && (
-										<Box
-											mt="2"
-											p="2"
-											style={{
-												borderLeft: "2px solid var(--accent-8)",
-												background: "var(--gray-a3)",
-												borderRadius: "var(--radius-1)",
-											}}
-										>
-											<Text
-												size="1"
-												weight="bold"
-												style={{
-													display: "block",
-													marginBottom: "2px",
-													color: "var(--accent-11)",
-												}}
-											>
-												{t(
-													"beginnerGuide.beforeStart.title",
-													"Before you start:",
-												)}
-											</Text>
-											<Text size="1" color="gray">
-												{t(
-													"beginnerGuide.beforeStart.text",
-													"You can change how the editor looks to suit you. Click below to open the settings. Try the simple layout, or switch to the advanced layout for full control.",
-												)}{" "}
-												<a
-													href="#"
-													onClick={(e) => {
-														e.preventDefault();
-														setSettingsTab("appearance");
-														setSettingsOpen(true);
-													}}
-													style={{
-														color: "var(--accent-11)",
-														textDecoration: "underline",
-														fontWeight: "bold",
-													}}
-												>
-													{t(
-														"beginnerGuide.beforeStart.link",
-														"Customize editor appearance",
-													)}
-												</a>
-											</Text>
-										</Box>
-									)}
 								</Box>
 								<Card
 									variant="surface"
@@ -567,7 +505,7 @@ export const BeginnerGuide = () => {
 										<BookOpen24Regular />{" "}
 										{t("beginnerGuide.readMore", "Full guide")}
 									</Button>
-									{currentId === "intro" || stepComplete ? (
+									{stepComplete ? (
 										<Button
 											size="2"
 											color={stepComplete ? "green" : undefined}
