@@ -25,8 +25,15 @@ export interface LaneSlot {
 /** Only lines that have to share the height are listed. */
 export type LaneSlots = ReadonlyMap<string, LaneSlot>;
 
+/**
+ * Synced lines often clip each other by a few milliseconds. Nobody can see
+ * that, and it must not cost a whole row.
+ */
+const SLIVER_MS = 50;
+
 const overlaps = (a: LaneLine, b: LaneLine) =>
-	a.startTime < b.endTime && b.startTime < a.endTime;
+	Math.min(a.endTime, b.endTime) - Math.max(a.startTime, b.startTime) >
+	SLIVER_MS;
 
 /** Which role goes higher when lines clash: main, then duet, then background. */
 const rankOf = (line: LaneLine) => (line.isBG ? 2 : line.isDuet ? 1 : 0);
@@ -66,8 +73,8 @@ function layoutLanes(lines: readonly LaneLine[]): LaneSlots {
 	// Untimed lines draw nothing, so they take no room.
 	const timed = lines.filter((line) => line.endTime > line.startTime);
 	for (const line of timed.sort((a, b) => a.startTime - b.startTime)) {
-		// Ending where the next one starts is touching, not overlapping.
-		if (cluster.length > 0 && line.startTime >= clusterEnd) {
+		// Touching, or clipping by a sliver, is not overlapping.
+		if (cluster.length > 0 && line.startTime + SLIVER_MS >= clusterEnd) {
 			placeCluster(cluster, slots);
 			cluster = [];
 		}

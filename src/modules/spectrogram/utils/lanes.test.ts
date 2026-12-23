@@ -87,6 +87,26 @@ describe("createLaneLayout", () => {
 		).toEqual({ a: "0/3", y: "1/3", x: "2/3" });
 	});
 
+	it("does not count overlaps too short to see", () => {
+		expect(rowsOf([line("a", 0, 1050), line("b", 1000, 2000)])).toEqual({});
+		expect(rowsOf([line("a", 0, 1051), line("b", 1000, 2000)])).toEqual({
+			a: "0/2",
+			b: "1/2",
+		});
+	});
+
+	it("gives a short line a free row it only clips", () => {
+		// It runs 29 ms into the main line before and 4 ms into the one after.
+		expect(
+			rowsOf([
+				bg("long", 0, 4000),
+				line("before", 600, 2661),
+				bg("short", 2632, 3311),
+				line("after", 3307, 4900),
+			]),
+		).toEqual({ before: "0/2", long: "1/2", short: "0/2", after: "0/2" });
+	});
+
 	it("ignores untimed lines", () => {
 		expect(
 			rowsOf([line("a", 0, 2000), line("new", 0, 0), line("half", 500, 500)]),
