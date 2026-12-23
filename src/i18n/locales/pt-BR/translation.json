@@ -431,7 +431,7 @@
     "preview": "Prévia"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# arquivo ficou de fora} many {# arquivos ficaram de fora} other {# arquivos ficaram de fora}}: abra um arquivo de letra e um arquivo de áudio por vez.",
+    "openFilesIgnored": "{count, plural, one {# arquivo ficou de fora} many {# arquivos ficaram de fora} other {# arquivos ficaram de fora}}: abra um arquivo de letra, uma música e seus vocais.",
     "createProjectPrompt": {
       "title": "Criar um projeto?",
       "description": "Mantenha o áudio e a letra juntos em uma pasta do projeto.",
@@ -1158,6 +1158,7 @@
       "speed": "Velocidade",
       "resetSpeed": "Velocidade normal",
       "volume": "Volume",
+      "vocals": "Só vocais",
       "all": "Todos os atalhos"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcrição - Redefinir velocidade",
       "transcribeVolumeDown": "Transcrição - Diminuir volume",
       "transcribeVolumeUp": "Transcrição - Aumentar volume",
+      "transcribeToggleVocals": "Transcrição - Alternar música / vocais",
       "transcribeBold": "Transcrição - Negrito",
       "transcribeItalic": "Transcrição - Itálico",
       "transcribeSinger1": "Transcrição - Cantor 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Reprodução - Aumentar velocidade",
       "playbackRateDown": "Reprodução - Diminuir velocidade",
       "playbackRateReset": "Reprodução - Redefinir velocidade",
+      "toggleVocals": "Reprodução - Alternar música / vocais",
       "duplicatePaste": "Edição - Duplicar no cursor de reprodução",
       "auditionSelectionBefore": "Reproduzir seleção (+0,5 s antes)",
       "auditionSelection": "Reproduzir seleção",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Substituir",
     "resetSpeed": "Voltar para 1×",
     "playPause": "Reproduzir / pausar música",
-    "expandSpectrogram": "Expandir / recolher espectrograma"
+    "expandSpectrogram": "Expandir / recolher espectrograma",
+    "removeVocals": "Remover vocais",
+    "trackSong": "Música",
+    "trackVocals": "Vocais",
+    "vocalsOnly": "Só vocais",
+    "addTrack": "Adicionar arquivo",
+    "trackLonger": "{seconds} s mais longo que a música",
+    "trackShorter": "{seconds} s mais curto que a música",
+    "trackLengthDiffers": "{name} não tem a mesma duração da música, então pode não se alinhar.",
+    "trackLoadFailed": "Não foi possível carregar {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Insira um deslocamento em milissegundos inteiros",

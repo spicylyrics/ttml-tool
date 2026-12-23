@@ -431,7 +431,7 @@
     "preview": "Forhåndsvisning"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# fil blev udeladt} other {# filer blev udeladt}}: åbn én tekstfil og én lydfil ad gangen.",
+    "openFilesIgnored": "{count, plural, one {# fil blev udeladt} other {# filer blev udeladt}}: åbn én tekstfil, én sang og dens vokal.",
     "createProjectPrompt": {
       "title": "Opret et projekt?",
       "description": "Hold lyden og sangteksten sammen i en projektmappe.",
@@ -1158,6 +1158,7 @@
       "speed": "Hastighed",
       "resetSpeed": "Normal hastighed",
       "volume": "Lydstyrke",
+      "vocals": "Kun vokal",
       "all": "Alle genveje"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transskription - Nulstil hastighed",
       "transcribeVolumeDown": "Transskription - Skru ned",
       "transcribeVolumeUp": "Transskription - Skru op",
+      "transcribeToggleVocals": "Transskription - Skift sang / vokal",
       "transcribeBold": "Transskription - Fed",
       "transcribeItalic": "Transskription - Kursiv",
       "transcribeSinger1": "Transskription - Sanger 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Afspilning - Øg hastighed",
       "playbackRateDown": "Afspilning - Reducer hastighed",
       "playbackRateReset": "Afspilning - Nulstil hastighed",
+      "toggleVocals": "Afspilning - Skift sang / vokal",
       "duplicatePaste": "Rediger - Duplikér ved afspilningsmarkør",
       "auditionSelectionBefore": "Afspil markering (+0,5 s før)",
       "auditionSelection": "Afspil markering",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Erstat",
     "resetSpeed": "Nulstil til 1×",
     "playPause": "Afspil / pause musik",
-    "expandSpectrogram": "Udvid / skjul spektrogram"
+    "expandSpectrogram": "Udvid / skjul spektrogram",
+    "removeVocals": "Fjern vokal",
+    "trackSong": "Sang",
+    "trackVocals": "Vokal",
+    "vocalsOnly": "Kun vokal",
+    "addTrack": "Tilføj fil",
+    "trackLonger": "{seconds} s længere end sangen",
+    "trackShorter": "{seconds} s kortere end sangen",
+    "trackLengthDiffers": "{name} har ikke samme længde som sangen, så den passer måske ikke.",
+    "trackLoadFailed": "Kunne ikke indlæse {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Indtast en forskydning i hele millisekunder",

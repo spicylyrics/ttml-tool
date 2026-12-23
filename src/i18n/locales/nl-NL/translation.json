@@ -431,7 +431,7 @@
     "preview": "Voorbeeld"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# bestand is overgeslagen} other {# bestanden zijn overgeslagen}}: open één songtekstbestand en één audiobestand tegelijk.",
+    "openFilesIgnored": "{count, plural, one {# bestand is overgeslagen} other {# bestanden zijn overgeslagen}}: open één songtekstbestand, één nummer en de zang ervan.",
     "createProjectPrompt": {
       "title": "Een project aanmaken?",
       "description": "Bewaar de audio en songteksten bij elkaar in een projectmap.",
@@ -1158,6 +1158,7 @@
       "speed": "Snelheid",
       "resetSpeed": "Normale snelheid",
       "volume": "Volume",
+      "vocals": "Alleen zang",
       "all": "Alle sneltoetsen"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcriptie - Snelheid herstellen",
       "transcribeVolumeDown": "Transcriptie - Volume omlaag",
       "transcribeVolumeUp": "Transcriptie - Volume omhoog",
+      "transcribeToggleVocals": "Transcriptie - Wissel nummer / zang",
       "transcribeBold": "Transcriptie - Vet",
       "transcribeItalic": "Transcriptie - Cursief",
       "transcribeSinger1": "Transcriptie - Zanger 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Afspelen - Snelheid verhogen",
       "playbackRateDown": "Afspelen - Snelheid verlagen",
       "playbackRateReset": "Afspelen - Snelheid herstellen",
+      "toggleVocals": "Afspelen - Wissel nummer / zang",
       "duplicatePaste": "Bewerken - Dupliceren bij afspeelkop",
       "auditionSelectionBefore": "Selectie afspelen (+0,5 s ervoor)",
       "auditionSelection": "Selectie afspelen",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Vervangen",
     "resetSpeed": "Terug naar 1×",
     "playPause": "Muziek afspelen / onderbreken",
-    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram"
+    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram",
+    "removeVocals": "Zang verwijderen",
+    "trackSong": "Nummer",
+    "trackVocals": "Zang",
+    "vocalsOnly": "Alleen zang",
+    "addTrack": "Bestand toevoegen",
+    "trackLonger": "{seconds} s langer dan het nummer",
+    "trackShorter": "{seconds} s korter dan het nummer",
+    "trackLengthDiffers": "{name} is niet even lang als het nummer, dus het loopt mogelijk niet gelijk.",
+    "trackLoadFailed": "Kan {name} niet laden"
   },
   "latencyTestDialog": {
     "invalidOffset": "Voer een verschuiving in hele milliseconden in",

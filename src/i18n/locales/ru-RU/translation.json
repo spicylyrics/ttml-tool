@@ -431,7 +431,7 @@
     "preview": "Предпросмотр"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# файл пропущен} few {# файла пропущено} many {# файлов пропущено} other {# файла пропущено}}: открывайте за раз один файл с текстом и один аудиофайл.",
+    "openFilesIgnored": "{count, plural, one {# файл пропущен} few {# файла пропущено} many {# файлов пропущено} other {# файла пропущено}}: открывайте один файл с текстом, одну песню и её вокал.",
     "createProjectPrompt": {
       "title": "Создать проект?",
       "description": "Храните аудио и тексты песен вместе в папке проекта.",
@@ -1158,6 +1158,7 @@
       "speed": "Скорость",
       "resetSpeed": "Обычная скорость",
       "volume": "Громкость",
+      "vocals": "Только вокал",
       "all": "Все сочетания клавиш"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Расшифровка – сбросить скорость",
       "transcribeVolumeDown": "Расшифровка – уменьшить громкость",
       "transcribeVolumeUp": "Расшифровка – увеличить громкость",
+      "transcribeToggleVocals": "Расшифровка – переключить песню / вокал",
       "transcribeBold": "Расшифровка – полужирный",
       "transcribeItalic": "Расшифровка – курсив",
       "transcribeSinger1": "Расшифровка – исполнитель 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Воспроизведение — увеличить скорость",
       "playbackRateDown": "Воспроизведение — уменьшить скорость",
       "playbackRateReset": "Воспроизведение — сбросить скорость",
+      "toggleVocals": "Воспроизведение — переключить песню / вокал",
       "duplicatePaste": "Правка — дублировать в позиции воспроизведения",
       "auditionSelectionBefore": "Воспроизвести выделенное (+0,5 с до)",
       "auditionSelection": "Воспроизвести выделенное",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Заменить",
     "resetSpeed": "Сбросить до 1×",
     "playPause": "Воспроизведение / пауза музыки",
-    "expandSpectrogram": "Развернуть/свернуть спектрограмму"
+    "expandSpectrogram": "Развернуть/свернуть спектрограмму",
+    "removeVocals": "Убрать вокал",
+    "trackSong": "Песня",
+    "trackVocals": "Вокал",
+    "vocalsOnly": "Только вокал",
+    "addTrack": "Добавить файл",
+    "trackLonger": "на {seconds} с длиннее песни",
+    "trackShorter": "на {seconds} с короче песни",
+    "trackLengthDiffers": "Длина {name} не совпадает с песней, поэтому дорожки могут расходиться.",
+    "trackLoadFailed": "Не удалось загрузить {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Введите сдвиг в целых миллисекундах",

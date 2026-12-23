@@ -24,6 +24,8 @@ vi.mock("$/modules/audio/states/index.ts", async () => {
 		audioCoverArtAtom: atom(null),
 		audioErrorAtom: atom(null),
 		audioTaskStateAtom: atom(null),
+		audioTracksAtom: atom({}),
+		activeAudioTrackAtom: atom("song"),
 		auditionTimeAtom: atom(null),
 		loadedAudioAtom: atom(new Blob()),
 		EQ_FREQUENCIES: [100],
@@ -39,10 +41,12 @@ vi.mock("$/states/store.ts", async () => {
 import { globalStore } from "$/states/store";
 import { AudioEngine } from "./audio-engine";
 import {
+	activeAudioTrackAtom,
 	audioBufferAtom,
 	audioCoverArtAtom,
 	audioErrorAtom,
 	audioTaskStateAtom,
+	audioTracksAtom,
 } from "./states";
 
 function deferred<T>() {
@@ -509,5 +513,116 @@ describe("scrubbing", () => {
 			throw new Error("No scrub source");
 		expect(init.scrub.channels[0]).toBeInstanceOf(Float32Array);
 		expect(init.scrub.channels[0].length).toBeGreaterThan(0);
+	});
+});
+
+describe("multi-track audio", () => {
+	const trackBuffer = (level: number, length = 1000) => {
+		const data = new Float32Array(length).fill(level);
+		return {
+			...buffer,
+			length,
+			duration: length / 1000,
+			getChannelData: () => data,
+		} as AudioBuffer;
+	};
+	const sources = (node: FakeNode) =>
+		node.commands.flatMap((command) =>
+			command.type === "source" ? [command.channels[0][0]] : [],
+		);
+	const loadVocals = async (vocals = trackBuffer(0.5)) => {
+		await engine.loadMusic(new Blob(["song"]));
+		context.decodeAudioData.mockResolvedValueOnce(vocals);
+		return engine.loadVocals(new Blob(["vocals"]));
+	};
+
+	it("adds a track without changing what plays until it is picked", async () => {
+		expect(await loadVocals()).toEqual({ offBy: 0 });
+		const node = FakeNode.nodes[0];
+		expect(engine.musicBuffer).toBe(buffer);
+		expect(sources(node)).toEqual([]);
+		expect(globalStore.get(audioTaskStateAtom)).toBeNull();
+
+		engine.selectTrack("vocals");
+		expect(sources(node)).toEqual([0.5]);
+		expect(globalStore.get(audioBufferAtom)?.getChannelData(0)[0]).toBe(0.5);
+		engine.selectTrack("song");
+		expect(sources(node)).toEqual([0.5, 0.25]);
+		expect(engine.musicBuffer).toBe(buffer);
+	});
+
+	it("keeps playing from the same spot when switching", async () => {
+		await loadVocals();
+		const play = engine.play();
+		await flush();
+		const node = FakeNode.nodes[0];
+		node.report();
+		await play;
+		const paused = vi.fn();
+		engine.addEventListener("music-pause", paused);
+		engine.selectTrack("vocals");
+		expect(node.lastState).toMatchObject({ frame: 128, playing: true });
+		expect(engine.musicPlaying).toBe(true);
+		expect(paused).not.toHaveBeenCalled();
+	});
+
+	it("does not cancel a Play that is still starting", async () => {
+		await loadVocals();
+		const play = engine.play();
+		await flush();
+		engine.selectTrack("vocals");
+		FakeNode.nodes[0].report();
+		await play;
+		expect(engine.musicPlaying).toBe(true);
+	});
+
+	it("keeps how far off a stem's length is", async () => {
+		const longer = { ...trackBuffer(0.5), duration: 1.5 } as AudioBuffer;
+		expect(await loadVocals(longer)).toEqual({ offBy: 0.5 });
+		expect(globalStore.get(audioTracksAtom).vocals?.offBy).toBe(0.5);
+	});
+
+	it("flips between the song and its vocals", async () => {
+		await loadVocals();
+		const active = () => globalStore.get(activeAudioTrackAtom);
+		engine.toggleVocals();
+		expect(active()).toBe("vocals");
+		engine.toggleVocals();
+		expect(active()).toBe("song");
+	});
+
+	it("has nothing to flip to without vocals", async () => {
+		await engine.loadMusic(new Blob(["song"]));
+		engine.toggleVocals();
+		expect(globalStore.get(activeAudioTrackAtom)).toBe("song");
+	});
+
+	it("returns to the song when the playing track is removed", async () => {
+		await loadVocals();
+		engine.selectTrack("vocals");
+		engine.removeVocals();
+		expect(globalStore.get(activeAudioTrackAtom)).toBe("song");
+		expect(globalStore.get(audioTracksAtom).vocals).toBeUndefined();
+		expect(engine.musicBuffer).toBe(buffer);
+	});
+
+	it("drops a track whose song was replaced while it decoded", async () => {
+		await engine.loadMusic(new Blob(["song"]));
+		const decode = deferred<AudioBuffer>();
+		context.decodeAudioData.mockReturnValueOnce(decode.promise);
+		const loading = engine.loadVocals(new Blob(["vocals"]));
+		await flush();
+		await engine.loadMusic(new Blob(["next"]));
+		decode.resolve(trackBuffer(0.5));
+		await expect(loading).rejects.toMatchObject({ name: "AbortError" });
+		expect(globalStore.get(audioTracksAtom).vocals).toBeUndefined();
+	});
+
+	it("clears the tracks when another song loads", async () => {
+		await loadVocals();
+		engine.selectTrack("vocals");
+		await engine.loadMusic(new Blob(["next"]));
+		expect(Object.keys(globalStore.get(audioTracksAtom))).toEqual(["song"]);
+		expect(globalStore.get(activeAudioTrackAtom)).toBe("song");
 	});
 });

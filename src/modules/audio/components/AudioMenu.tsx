@@ -1,4 +1,8 @@
-import { MusicNote2Filled } from "@fluentui/react-icons";
+import {
+	DismissRegular,
+	MicFilled,
+	MusicNote2Filled,
+} from "@fluentui/react-icons";
 import {
 	Button,
 	IconButton,
@@ -12,8 +16,11 @@ import { useAtom, useAtomValue } from "jotai";
 import { type ComponentProps, type FC, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLoadAudio } from "$/hooks/useLoadAudio";
+import { audioEngine } from "$/modules/audio/audio-engine";
 import {
 	audioCoverArtAtom,
+	audioTaskStateAtom,
+	audioTracksAtom,
 	currentDurationAtom,
 	loadedAudioAtom,
 	playbackRateAtom,
@@ -125,6 +132,77 @@ const SpeedControl: FC = () => {
 	);
 };
 
+/** The song's vocals, and whether they may not line up. */
+const VocalsSlot: FC = () => {
+	const { t, i18n } = useTranslation();
+	const { pickVocals } = useLoadAudio();
+	const vocals = useAtomValue(audioTracksAtom).vocals;
+	const busy = useAtomValue(audioTaskStateAtom) !== null;
+	const label = t("audioPanel.trackVocals", "Vocals");
+	const name = vocals?.file instanceof File ? vocals.file.name : null;
+	const offBy = vocals?.offBy ?? 0;
+	const seconds = Math.abs(offBy).toLocaleString(i18n.language, {
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1,
+	});
+
+	return (
+		<>
+			<div className={styles.stemIcon} aria-hidden>
+				<MicFilled />
+			</div>
+			<div className={styles.songText}>
+				<Text size="2" weight="medium">
+					{label}
+				</Text>
+				{name && (
+					<Text size="1" color="gray" className={styles.songName} title={name}>
+						{name}
+					</Text>
+				)}
+				{offBy !== 0 && (
+					<Text size="1" color="amber">
+						{offBy > 0
+							? t(
+									"audioPanel.trackLonger",
+									"{seconds} s longer than the song",
+									{
+										seconds,
+									},
+								)
+							: t(
+									"audioPanel.trackShorter",
+									"{seconds} s shorter than the song",
+									{ seconds },
+								)}
+					</Text>
+				)}
+			</div>
+			{vocals ? (
+				<IconButton
+					size="2"
+					variant="ghost"
+					color="gray"
+					aria-label={t("audioPanel.removeVocals", "Remove vocals")}
+					onClick={() => audioEngine.removeVocals()}
+				>
+					<DismissRegular />
+				</IconButton>
+			) : (
+				<Button
+					size="2"
+					variant="soft"
+					color="gray"
+					disabled={busy}
+					onClick={() => void pickVocals()}
+				>
+					{t("audioPanel.addTrack", "Add file")}
+				</Button>
+			)}
+		</>
+	);
+};
+
 /** The song being synced, with load or replace. Sits next to the trigger. */
 const SongSlot: FC = () => {
 	const { t } = useTranslation();
@@ -134,7 +212,6 @@ const SongSlot: FC = () => {
 	const duration = useAtomValue(currentDurationAtom);
 	const loaded = audio.size > 0;
 	const name = audio instanceof File ? audio.name : null;
-
 	if (!loaded) {
 		return (
 			<div className={styles.song}>
@@ -152,6 +229,8 @@ const SongSlot: FC = () => {
 
 	return (
 		<div className={styles.song}>
+			{/* Above the song, so Replace stays where the hand expects it. */}
+			<VocalsSlot />
 			{cover ? (
 				<img className={styles.cover} src={cover} alt="" />
 			) : (
@@ -201,7 +280,7 @@ export const AudioMenu: FC = () => {
 			<Popover.Content
 				side="top"
 				align="start"
-				width="300px"
+				width="320px"
 				className={styles.content}
 			>
 				<div className={styles.controls}>

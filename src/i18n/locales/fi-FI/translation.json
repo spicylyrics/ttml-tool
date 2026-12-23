@@ -431,7 +431,7 @@
     "preview": "Esikatselu"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa kerralla yksi sanoitustiedosto ja yksi äänitiedosto.",
+    "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa yksi sanoitustiedosto, yksi kappale ja sen laulu.",
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
       "description": "Säilytä ääni ja sanat yhdessä projektikansiossa.",
@@ -1158,6 +1158,7 @@
       "speed": "Nopeus",
       "resetSpeed": "Normaali nopeus",
       "volume": "Äänenvoimakkuus",
+      "vocals": "Vain laulu",
       "all": "Kaikki pikanäppäimet"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Litterointi - Nollaa nopeus",
       "transcribeVolumeDown": "Litterointi - Vähennä äänenvoimakkuutta",
       "transcribeVolumeUp": "Litterointi - Lisää äänenvoimakkuutta",
+      "transcribeToggleVocals": "Litterointi - Vaihda kappale / laulu",
       "transcribeBold": "Litterointi - Lihavointi",
       "transcribeItalic": "Litterointi - Kursivointi",
       "transcribeSinger1": "Litterointi - Laulaja 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Toisto - Lisää nopeutta",
       "playbackRateDown": "Toisto - Vähennä nopeutta",
       "playbackRateReset": "Toisto - Nollaa nopeus",
+      "toggleVocals": "Toisto - Vaihda kappale / laulu",
       "duplicatePaste": "Muokkaus - Monista toistokohdistimen kohdalle",
       "auditionSelectionBefore": "Toista valinta (+0,5 s ennen)",
       "auditionSelection": "Toista valinta",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Korvaa",
     "resetSpeed": "Palauta 1×",
     "playPause": "Toista / keskeytä musiikki",
-    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi"
+    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi",
+    "removeVocals": "Poista laulu",
+    "trackSong": "Kappale",
+    "trackVocals": "Laulu",
+    "vocalsOnly": "Vain laulu",
+    "addTrack": "Lisää tiedosto",
+    "trackLonger": "{seconds} s kappaletta pidempi",
+    "trackShorter": "{seconds} s kappaletta lyhyempi",
+    "trackLengthDiffers": "{name} ei ole samanpituinen kuin kappale, joten ne eivät välttämättä kohdistu.",
+    "trackLoadFailed": "Tiedostoa {name} ei voitu ladata"
   },
   "latencyTestDialog": {
     "invalidOffset": "Anna siirtymä kokonaisina millisekunteina",

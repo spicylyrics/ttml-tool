@@ -29,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { AudioMenu } from "$/modules/audio/components/AudioMenu";
 import { AudioSlider } from "$/modules/audio/components/AudioSlider";
+import { VocalsToggle } from "$/modules/audio/components/VocalsToggle";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import {
 	audioPlayingAtom,
@@ -48,6 +49,7 @@ import {
 	keyPlayPauseAtom,
 	keySeekBackwardAtom,
 	keySeekForwardAtom,
+	keyToggleVocalsAtom,
 	keyVolumeDownAtom,
 	keyVolumeUpAtom,
 } from "$/states/keybindings.ts";
@@ -69,6 +71,7 @@ const AudioPlaybackKeyBinding = memo(() => {
 	useKeyBindingAtom(keyPlaybackRateUpAtom, actions.faster, [actions]);
 	useKeyBindingAtom(keyPlaybackRateDownAtom, actions.slower, [actions]);
 	useKeyBindingAtom(keyPlaybackRateResetAtom, actions.resetSpeed, [actions]);
+	useKeyBindingAtom(keyToggleVocalsAtom, actions.toggleVocals, [actions]);
 
 	return null;
 });
@@ -204,6 +207,7 @@ export const AudioControls: FC = memo(() => {
 								{audioPlaying ? <PauseFilled /> : <PlayFilled />}
 							</IconButton>
 						</Tooltip>
+						<VocalsToggle />
 						<CurrentTimeLabel />
 						<AudioSlider />
 						<Text size="2" style={timeLabelStyle}>

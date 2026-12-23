@@ -1,10 +1,13 @@
 import i18next from "i18next";
 import {
 	type AudioTaskType,
+	type AudioTrackId,
+	activeAudioTrackAtom,
 	audioBufferAtom,
 	audioCoverArtAtom,
 	audioErrorAtom,
 	audioTaskStateAtom,
+	audioTracksAtom,
 	auditionTimeAtom,
 	EQ_FREQUENCIES,
 	equalizerEnabledAtom,
@@ -14,8 +17,10 @@ import {
 import { AudioWorkerClient } from "$/modules/audio/workers/audio-worker-client";
 import { globalStore } from "$/states/store.ts";
 import { log } from "$/utils/logging";
+import { fitTrack, lengthDifference } from "./utils/fit-track";
 import { PcmClock, replayFrame, seekFrame } from "./utils/pcm-clock";
 import { clampPlaybackRate } from "./utils/playback-rate";
+import { waveformPeaks } from "./utils/waveform-peaks";
 import type { AudioMetadata } from "./workers/types";
 import playerUrl from "./worklet/audio.worklet.ts?worker&url";
 import type {
@@ -46,6 +51,32 @@ function audioErrorMessage(key: keyof typeof AUDIO_ERRORS) {
 	return (
 		i18next.t(`audio.error.${key}`, AUDIO_ERRORS[key]) || AUDIO_ERRORS[key]
 	);
+}
+
+/**
+ * With cross-origin isolation the audio sits in shared memory, so the renderer
+ * and the worklet's scrubber read one copy. WebKit (Linux and macOS desktop)
+ * reports isolation but has no SharedArrayBuffer, so there each gets its own.
+ */
+function copyForPlayback(buffer: AudioBuffer) {
+	const shared =
+		globalThis.crossOriginIsolated === true &&
+		typeof SharedArrayBuffer === "function";
+	const channels = Array.from(
+		{ length: buffer.numberOfChannels },
+		(_, channel) => {
+			const data = buffer.getChannelData(channel);
+			if (!shared) return data.slice();
+			const copy = new Float32Array(new SharedArrayBuffer(data.byteLength));
+			copy.set(data);
+			return copy;
+		},
+	);
+	return {
+		shared,
+		channels,
+		scrubChannels: shared ? channels : channels.map((data) => data.slice()),
+	};
 }
 
 export class AudioEngine extends EventTarget {
@@ -635,6 +666,8 @@ export class AudioEngine extends EventTarget {
 		this.musicBuffer = null;
 		this.musicMetadata = null;
 		this.musicClock.reset(++this.musicGeneration, 0);
+		globalStore.set(audioTracksAtom, {});
+		globalStore.set(activeAudioTrackAtom, "song");
 		globalStore.set(audioBufferAtom, null);
 		globalStore.set(loadedAudioAtom, new Blob([]));
 		globalStore.set(audioTaskStateAtom, null);
@@ -689,6 +722,104 @@ export class AudioEngine extends EventTarget {
 			});
 		return this.signalsmithBytes;
 	}
+	/** Decodes a file, converting it first if the browser can't read it. */
+	private async decodeFile(src: Blob, current: () => boolean) {
+		const assertCurrent = () => {
+			if (!current())
+				throw new DOMException("Audio load replaced", "AbortError");
+		};
+		const bytes = await src.arrayBuffer();
+		assertCurrent();
+		let buffer: AudioBuffer;
+		try {
+			buffer = await this.ctx.decodeAudioData(bytes);
+		} catch {
+			assertCurrent();
+			const wav = await this.workerClient.transcodeToWav(src, current);
+			assertCurrent();
+			const wavBytes = await wav.arrayBuffer();
+			assertCurrent();
+			buffer = await this.ctx.decodeAudioData(wavBytes);
+		}
+		assertCurrent();
+		return buffer;
+	}
+
+	/**
+	 * Adds the loaded song's vocals. Loading another song meanwhile rejects with
+	 * an AbortError. `offBy` is non-zero when the lengths differ enough that the
+	 * two may not line up.
+	 */
+	async loadVocals(src: Blob) {
+		const song = this.tracks.song?.buffer;
+		if (!song) throw new Error(audioErrorMessage("noAudio"));
+		const generation = this.loadGeneration;
+		const current = () => generation === this.loadGeneration;
+		globalStore.set(audioTaskStateAtom, { type: "LOADING", progress: 0 });
+		try {
+			const decoded = await this.decodeFile(src, current);
+			const buffer = fitTrack(decoded, song, (channels, length, sampleRate) =>
+				this.ctx.createBuffer(channels, length, sampleRate),
+			);
+			const offBy = lengthDifference(decoded, song);
+			// Read now, while loading shows, so the first switch doesn't wait.
+			waveformPeaks(buffer);
+			globalStore.set(audioTracksAtom, {
+				...this.tracks,
+				vocals: { file: src, buffer, offBy },
+			});
+			if (globalStore.get(activeAudioTrackAtom) === "vocals")
+				this.playTrack(buffer);
+			return { offBy };
+		} finally {
+			if (current()) globalStore.set(audioTaskStateAtom, null);
+		}
+	}
+	removeVocals() {
+		this.selectTrack("song");
+		const { vocals: _removed, ...rest } = this.tracks;
+		globalStore.set(audioTracksAtom, rest);
+	}
+	/** Hears and draws another track from the same spot, without stopping playback. */
+	selectTrack(track: AudioTrackId) {
+		const loaded = this.tracks[track];
+		if (!loaded || globalStore.get(activeAudioTrackAtom) === track) return;
+		globalStore.set(activeAudioTrackAtom, track);
+		this.playTrack(loaded.buffer);
+	}
+	toggleVocals() {
+		this.selectTrack(
+			globalStore.get(activeAudioTrackAtom) === "song" ? "vocals" : "song",
+		);
+	}
+	private get tracks() {
+		return globalStore.get(audioTracksAtom);
+	}
+	private playTrack(buffer: AudioBuffer) {
+		const { shared, channels, scrubChannels } = copyForPlayback(buffer);
+		const command = (data: Float32Array[]) =>
+			({ type: "source", channels: data }) satisfies RendererCommand &
+				PlayerCommand;
+		const transfer = (data: Float32Array[]) =>
+			shared ? [] : data.map((channel) => channel.buffer);
+		// Straight to the renderer, so it has the track before the voices restart.
+		this.renderer?.postMessage(command(channels), transfer(channels));
+		this.node?.port.postMessage(
+			command(scrubChannels),
+			transfer(scrubChannels),
+		);
+		this.musicBuffer = buffer;
+		globalStore.set(audioBufferAtom, buffer);
+		// Restarting drops what was already rendered from the previous track. A
+		// drag restarts the voice on release, and a pending Play must not be cancelled.
+		if (
+			(this.playing || this.auditionPlaying) &&
+			this.scrubFrame === null &&
+			this.pendingStarts.size === 0
+		)
+			this.refreshVoices();
+	}
+
 	async loadMusic(src: Blob): Promise<AudioBuffer> {
 		this.unloadMusic();
 		const generation = this.loadGeneration;
@@ -721,20 +852,7 @@ export class AudioEngine extends EventTarget {
 		let renderer: Worker | null = null;
 		let rejectInit: ((error: Error) => void) | null = null;
 		const operation = async () => {
-			let buffer: AudioBuffer;
-			const bytes = await src.arrayBuffer();
-			assertCurrent();
-			try {
-				buffer = await this.ctx.decodeAudioData(bytes);
-			} catch {
-				assertCurrent();
-				const wav = await this.workerClient.transcodeToWav(src, current);
-				assertCurrent();
-				const wavBytes = await wav.arrayBuffer();
-				assertCurrent();
-				buffer = await this.ctx.decodeAudioData(wavBytes);
-			}
-			assertCurrent();
+			const buffer = await this.decodeFile(src, current);
 			const wasm = await this.withTimeout(
 				this.prepareWorklet(),
 				audioErrorMessage("workletInit"),
@@ -774,27 +892,7 @@ export class AudioEngine extends EventTarget {
 				() => abort.signal.removeEventListener("abort", cancelReady),
 			);
 			ownedNode.connect(this.eqEntryPoint);
-			// With cross-origin isolation the song sits in shared memory, so the
-			// renderer and the worklet's scrubber read one copy. WebKit (Linux and
-			// macOS desktop) reports isolation but has no SharedArrayBuffer, so
-			// there each gets its own copy.
-			const shared =
-				globalThis.crossOriginIsolated === true &&
-				typeof SharedArrayBuffer === "function";
-			const channels = Array.from(
-				{ length: buffer.numberOfChannels },
-				(_, channel) => {
-					const data = buffer.getChannelData(channel);
-					if (!shared) return data.slice();
-					const copy = new Float32Array(new SharedArrayBuffer(data.byteLength));
-					copy.set(data);
-					return copy;
-				},
-			);
-			// Copied before `channels` is transferred to the renderer below.
-			const scrubChannels = shared
-				? channels
-				: channels.map((data) => data.slice());
+			const { shared, channels, scrubChannels } = copyForPlayback(buffer);
 			const signalsmithWasm = await this.scrubWasm();
 			assertCurrent();
 			renderer = new Worker(
@@ -845,6 +943,7 @@ export class AudioEngine extends EventTarget {
 			this.renderer = renderer;
 			this.playerReady = ready;
 			this.musicBuffer = buffer;
+			globalStore.set(audioTracksAtom, { song: { file: src, buffer } });
 			globalStore.set(audioBufferAtom, buffer);
 			globalStore.set(loadedAudioAtom, src);
 			globalStore.set(audioTaskStateAtom, null);

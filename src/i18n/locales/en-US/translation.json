@@ -431,7 +431,7 @@
     "preview": "Preview"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file and one audio file at a time.",
+    "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file, one song and its vocals.",
     "createProjectPrompt": {
       "title": "Create a project?",
       "description": "Keep the audio and lyrics together in a project folder.",
@@ -1158,6 +1158,7 @@
       "speed": "Speed",
       "resetSpeed": "Normal speed",
       "volume": "Volume",
+      "vocals": "Vocals only",
       "all": "All shortcuts"
     }
   },
@@ -1250,6 +1251,7 @@
       "transcribeResetSpeed": "Transcribe - Reset speed",
       "transcribeVolumeDown": "Transcribe - Volume down",
       "transcribeVolumeUp": "Transcribe - Volume up",
+      "transcribeToggleVocals": "Transcribe - Switch song / vocals",
       "transcribeBold": "Transcribe - Bold",
       "transcribeItalic": "Transcribe - Italic",
       "transcribeSinger1": "Transcribe - Singer 1",
@@ -1292,6 +1294,7 @@
       "playbackRateUp": "Playback - Increase speed",
       "playbackRateDown": "Playback - Decrease speed",
       "playbackRateReset": "Playback - Reset speed",
+      "toggleVocals": "Playback - Switch song / vocals",
       "duplicatePaste": "Edit - Duplicate at playhead",
       "auditionSelectionBefore": "Play selection (+0.5 s before)",
       "auditionSelection": "Play selection",
@@ -1438,7 +1441,16 @@
     "replaceAudio": "Replace",
     "resetSpeed": "Reset to 1×",
     "playPause": "Play / pause music",
-    "expandSpectrogram": "Expand / collapse spectrogram"
+    "expandSpectrogram": "Expand / collapse spectrogram",
+    "removeVocals": "Remove vocals",
+    "trackSong": "Song",
+    "trackVocals": "Vocals",
+    "vocalsOnly": "Vocals only",
+    "addTrack": "Add file",
+    "trackLonger": "{seconds} s longer than the song",
+    "trackShorter": "{seconds} s shorter than the song",
+    "trackLengthDiffers": "{name} isn't the same length as the song, so it may not line up.",
+    "trackLoadFailed": "Couldn't load {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Enter an offset in whole milliseconds",
