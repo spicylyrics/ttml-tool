@@ -71,11 +71,6 @@
     "progress": "Adım {current}/{total}",
     "tuck": "Gizle",
     "exit": "Rehberden çık",
-    "beforeStart": {
-      "title": "Başlamadan önce:",
-      "text": "Düzenleyicinin görünümünü kendinize göre ayarlayabilirsiniz. Aşağıdan ayarları açıp basit düzeni deneyin veya tam kontrol için gelişmiş düzene geçin.",
-      "link": "Düzenleyici görünümünü özelleştir"
-    },
     "status": {
       "complete": "Tamam. Araç bu adımın tamamlandığını algıladı."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Rehberi bitir",
     "steps": {
-      "intro": {
-        "title": "Önce tam rehberi okuyun",
-        "description": "Bu yerleşik rehber, tam TTML rehberinin uygulamalı bir yardımcısıdır. Kavramlar için tam rehberi okuyun, ardından bunları düzenleyicide uygularken bu paneli açık tutun.",
-        "waiting": "Tam rehberi okuyun, başlamaya hazır olduğunuzda devam edin."
-      },
       "audio": {
         "title": "Şarkıyı içe aktarın",
         "description": "Şarkı sözlerini hazırladığınız kaydın tam olarak kendisini seçin. Ses yüklendiğinde rehber devam eder.",

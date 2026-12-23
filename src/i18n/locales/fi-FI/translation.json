@@ -71,11 +71,6 @@
     "progress": "Vaihe {current}/{total}",
     "tuck": "Piilota",
     "exit": "Poistu oppaasta",
-    "beforeStart": {
-      "title": "Ennen kuin aloitat:",
-      "text": "Voit muokata editorin ulkoasua. Avaa asetukset alta. Kokeile yksinkertaista asettelua tai vaihda edistyneeseen, jos haluat hallita kaikkia asetuksia.",
-      "link": "Muokkaa editorin ulkoasua"
-    },
     "status": {
       "complete": "Valmis. Työkalu havaitsi, että tämä vaihe on suoritettu."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Viimeistele opas",
     "steps": {
-      "intro": {
-        "title": "Lue ensin koko opas",
-        "description": "Tämä sisäänrakennettu opas on käytännön apu koko TTML-oppaan rinnalle. Lue käsitteet koko oppaasta ja pidä tämä paneeli auki, kun sovellat niitä editorissa.",
-        "waiting": "Lue koko opas ja jatka, kun olet valmis aloittamaan."
-      },
       "audio": {
         "title": "Tuo kappale",
         "description": "Valitse juuri se tallenne, jolle teet sanoitukset. Opas jatkuu, kun ääni on latautunut.",

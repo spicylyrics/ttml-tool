@@ -71,11 +71,6 @@
     "progress": "Langkah {current} dari {total}",
     "tuck": "Sembunyikan",
     "exit": "Keluar dari panduan",
-    "beforeStart": {
-      "title": "Sebelum memulai:",
-      "text": "Anda dapat menyesuaikan tampilan editor. Buka pengaturan di bawah. Coba tata letak sederhana, atau gunakan tata letak lanjutan untuk kontrol penuh.",
-      "link": "Sesuaikan tampilan editor"
-    },
     "status": {
       "complete": "Selesai. Alat mendeteksi langkah ini sudah selesai."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Selesaikan panduan",
     "steps": {
-      "intro": {
-        "title": "Baca panduan lengkap terlebih dahulu",
-        "description": "Panduan bawaan ini adalah pendamping praktis untuk panduan TTML lengkap. Baca panduan lengkap untuk memahami konsepnya, lalu biarkan panel ini terbuka saat Anda menerapkannya di editor.",
-        "waiting": "Baca panduan lengkap, lalu lanjutkan saat Anda siap memulai."
-      },
       "audio": {
         "title": "Impor lagu",
         "description": "Pilih rekaman yang tepat untuk lirik yang Anda buat. Panduan akan berlanjut setelah audio selesai dimuat.",

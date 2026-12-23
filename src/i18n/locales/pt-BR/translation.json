@@ -71,11 +71,6 @@
     "progress": "Etapa {current} de {total}",
     "tuck": "Recolher",
     "exit": "Sair do guia",
-    "beforeStart": {
-      "title": "Antes de começar:",
-      "text": "Você pode adaptar a aparência do editor. Clique abaixo para abrir as configurações. Experimente o layout simples ou mude para o avançado para ter controle completo.",
-      "link": "Personalizar a aparência do editor"
-    },
     "status": {
       "complete": "Pronto. A ferramenta detectou que esta etapa foi concluída."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Concluir guia",
     "steps": {
-      "intro": {
-        "title": "Leia o guia completo primeiro",
-        "description": "Este guia integrado é um complemento prático ao guia completo de TTML. Leia o guia completo para entender os conceitos e mantenha este painel aberto enquanto os aplica no editor.",
-        "waiting": "Leia o guia completo e continue quando estiver pronto para começar."
-      },
       "audio": {
         "title": "Importe a música",
         "description": "Escolha exatamente a gravação para a qual está fazendo a letra. O guia continuará quando o áudio terminar de carregar.",

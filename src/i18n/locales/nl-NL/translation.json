@@ -71,11 +71,6 @@
     "progress": "Stap {current} van {total}",
     "tuck": "Wegstoppen",
     "exit": "Gids afsluiten",
-    "beforeStart": {
-      "title": "Voordat je begint:",
-      "text": "Je kunt het uiterlijk van de editor aanpassen. Open hieronder de instellingen. Probeer de eenvoudige indeling, of kies de geavanceerde indeling voor volledige controle.",
-      "link": "Uiterlijk van de editor aanpassen"
-    },
     "status": {
       "complete": "Klaar. De tool heeft gedetecteerd dat deze stap voltooid is."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Gids voltooien",
     "steps": {
-      "intro": {
-        "title": "Lees eerst de volledige gids",
-        "description": "Deze ingebouwde gids is een praktische aanvulling op de volledige TTML-gids. Lees de volledige gids voor de concepten en houd dit paneel open terwijl je ze in de editor toepast.",
-        "waiting": "Lees de volledige gids en ga verder wanneer je klaar bent om te beginnen."
-      },
       "audio": {
         "title": "Importeer het nummer",
         "description": "Kies precies de opname waarvoor je de songtekst maakt. De gids gaat verder zodra het geluid is geladen.",

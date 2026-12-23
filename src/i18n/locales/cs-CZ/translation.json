@@ -71,11 +71,6 @@
     "progress": "Krok {current} z {total}",
     "tuck": "Schovat",
     "exit": "Ukončit průvodce",
-    "beforeStart": {
-      "title": "Než začnete:",
-      "text": "Vzhled editoru si můžete upravit podle sebe. Níže otevřete nastavení a vyzkoušejte jednoduché rozložení, nebo přepněte na pokročilé pro plnou kontrolu.",
-      "link": "Přizpůsobit vzhled editoru"
-    },
     "status": {
       "complete": "Hotovo. Nástroj zjistil, že je tento krok dokončen."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Dokončit průvodce",
     "steps": {
-      "intro": {
-        "title": "Nejdřív si přečtěte celý průvodce",
-        "description": "Tento vestavěný průvodce je praktickým doplňkem celého průvodce TTML. Koncepty najdete v celém průvodci; tento panel mějte otevřený, zatímco je uplatňujete v editoru.",
-        "waiting": "Přečtěte si celý průvodce a pokračujte, až budete připraveni začít."
-      },
       "audio": {
         "title": "Importujte skladbu",
         "description": "Vyberte přesně tu nahrávku, pro kterou text vytváříte. Průvodce bude pokračovat, jakmile se zvuk načte.",

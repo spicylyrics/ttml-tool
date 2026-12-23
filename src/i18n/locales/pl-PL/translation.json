@@ -71,11 +71,6 @@
     "progress": "Krok {current} z {total}",
     "tuck": "Schowaj",
     "exit": "Zamknij przewodnik",
-    "beforeStart": {
-      "title": "Zanim zaczniesz:",
-      "text": "Dostosuj wygląd edytora do siebie. Otwórz ustawienia poniżej i wypróbuj prosty układ lub przełącz na zaawansowany, aby mieć pełną kontrolę.",
-      "link": "Dostosuj wygląd edytora"
-    },
     "status": {
       "complete": "Gotowe. Narzędzie wykryło, że ten krok jest ukończony."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Zakończ przewodnik",
     "steps": {
-      "intro": {
-        "title": "Najpierw przeczytaj pełny przewodnik",
-        "description": "Ten wbudowany przewodnik to praktyczne uzupełnienie pełnego przewodnika TTML. Przeczytaj pełny przewodnik, aby poznać zasady, a potem trzymaj ten panel otwarty, stosując je w edytorze.",
-        "waiting": "Przeczytaj pełny przewodnik i kontynuuj, gdy zechcesz zacząć."
-      },
       "audio": {
         "title": "Zaimportuj utwór",
         "description": "Wybierz dokładnie to nagranie, dla którego tworzysz tekst. Przewodnik przejdzie dalej, gdy dźwięk się wczyta.",
