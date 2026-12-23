@@ -2029,16 +2029,7 @@
     "openGitHub": "GitHub'da aç"
   },
   "spectrogramLanes": {
-    "settingTitle": "Ayrı şeritler",
-    "settingDesc": "Arka vokal satırlarını ana satırların altında kendi şeritlerinde göster. Şeritler yalnızca görüntü içindir: bir satırın rolünü Düzenle modunda değiştirin.",
-    "menu": "Şeritler",
-    "visibleLanes": "Şeritleri göster",
-    "duetLane": "Ayrı düet şeridi",
-    "lane": {
-      "main": "Ana",
-      "duet": "Düet",
-      "bg": "Arka vokal"
-    }
+    "toggle": "Çakışan satırları ayır"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Satırın ve son kelimenin sonu. Yalnızca birini taşımak için Alt ile sürükleyin.",

@@ -2,12 +2,9 @@
 import { createStore, Provider } from "jotai";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { spectrogramScrollLeftAtom } from "$/modules/spectrogram/states";
-import {
-	spectrogramHiddenLanesAtom,
-	spectrogramLanesEnabledAtom,
-} from "$/modules/spectrogram/states/lanes";
+import { spectrogramLanesEnabledAtom } from "$/modules/spectrogram/states/lanes";
 import { lyricLinesAtom, showUnselectedLinesAtom } from "$/states/main";
 import { type LyricLine, newLyricLine, newLyricWord } from "$/types/ttml";
 import { LyricTimelineOverlay } from "./LyricTimelineOverlay";
@@ -36,22 +33,17 @@ const makeLine = (
 	words: [{ ...newLyricWord(), word, startTime, endTime }],
 });
 
-function setup(lanes: boolean) {
+function setup() {
 	vi.clearAllMocks();
-	// The flag persists through atomWithStorage, which re-reads storage on mount.
-	const values = new Map<string, string>();
-	vi.stubGlobal("localStorage", {
-		getItem: (key: string) => values.get(key) ?? null,
-		setItem: (key: string, value: string) => values.set(key, value),
-		removeItem: (key: string) => values.delete(key),
-	});
+	// The toggle persists, so one test must not leave it off for the next.
+	localStorage.clear();
 	const store = createStore();
+	const alone = makeLine("alone", 0, 500);
 	const main = makeLine("main", 1000, 3000);
 	const bg = makeLine("echo", 1500, 2500, true);
-	store.set(lyricLinesAtom, { metadata: [], lyricLines: [main, bg] });
+	store.set(lyricLinesAtom, { metadata: [], lyricLines: [alone, main, bg] });
 	store.set(showUnselectedLinesAtom, true);
 	store.set(spectrogramScrollLeftAtom, 0);
-	store.set(spectrogramLanesEnabledAtom, lanes);
 	const container = document.createElement("div");
 	const root = createRoot(container);
 	act(() =>
@@ -61,61 +53,68 @@ function setup(lanes: boolean) {
 			</Provider>,
 		),
 	);
-	return { store, container, root, main, bg };
+	return { store, container, root, alone, main, bg };
 }
 
-const laneText = (container: HTMLElement, lane: string) =>
-	container.querySelector(`[data-lane="${lane}"]`)?.textContent;
+/** Each line box as [text, top, height]. */
+const boxes = (container: HTMLElement) =>
+	[...container.querySelectorAll<HTMLElement>('[aria-label="Lyric Line"]')].map(
+		(box) => [box.textContent, box.style.top, box.style.height],
+	);
 
-describe("spectrogram overlay lanes", () => {
-	afterEach(() => {
-		vi.unstubAllGlobals();
-	});
-
-	it("renders no lanes while the flag is off", () => {
-		const { container, root } = setup(false);
+describe("spectrogram overlay rows", () => {
+	it("splits the height only between lines that overlap", () => {
+		const { container, root } = setup();
 		try {
-			expect(container.querySelector("[data-lane]")).toBeNull();
-			expect(container.textContent).toBe("mainecho");
+			expect(boxes(container)).toEqual([
+				["alone", "", ""],
+				["main", "0%", "50%"],
+				["echo", "50%", "50%"],
+			]);
 		} finally {
 			act(() => root.unmount());
 		}
 	});
 
-	it("draws main and background lines in their own lanes", () => {
-		const { container, root } = setup(true);
+	it("draws every line full height while turned off", () => {
+		const { store, container, root } = setup();
 		try {
-			expect(laneText(container, "main")).toBe("main");
-			expect(laneText(container, "bg")).toBe("echo");
-			const lanes = container.querySelectorAll<HTMLElement>("[data-lane]");
-			expect([...lanes].map((lane) => lane.style.top)).toEqual(["0%", "50%"]);
-			expect(lanes[0].style.height).toBe("50%");
+			act(() => store.set(spectrogramLanesEnabledAtom, false));
+			expect(boxes(container).every(([, , height]) => height === "")).toBe(
+				true,
+			);
 		} finally {
 			act(() => root.unmount());
 		}
 	});
 
-	it("hides a lane and gives its space to the rest", () => {
-		const { store, container, root } = setup(true);
+	it("gives the height back once the overlap is gone", () => {
+		const { store, container, root, alone, main } = setup();
 		try {
-			act(() => store.set(spectrogramHiddenLanesAtom, new Set(["bg"])));
-			expect(laneText(container, "bg")).toBeUndefined();
-			expect(container.textContent).toBe("main");
-			const lane = container.querySelector<HTMLElement>('[data-lane="main"]');
-			expect(lane?.style.height).toBe("100%");
+			act(() =>
+				store.set(lyricLinesAtom, {
+					metadata: [],
+					lyricLines: [alone, main],
+				}),
+			);
+			expect(boxes(container)).toEqual([
+				["alone", "", ""],
+				["main", "", ""],
+			]);
 		} finally {
 			act(() => root.unmount());
 		}
 	});
 
 	it("re-renders only the edited line on a timing change", () => {
-		const { store, container, root, main, bg } = setup(true);
+		const { store, root, alone, main, bg } = setup();
 		try {
-			expect(renderWord).toHaveBeenCalledTimes(2);
+			expect(renderWord).toHaveBeenCalledTimes(3);
 			act(() =>
 				store.set(lyricLinesAtom, {
 					metadata: [],
 					lyricLines: [
+						alone,
 						main,
 						{
 							...bg,
@@ -126,11 +125,11 @@ describe("spectrogram overlay lanes", () => {
 				}),
 			);
 			expect(renderWord.mock.calls.map(([word]) => word)).toEqual([
+				"alone",
 				"main",
 				"echo",
 				"echo",
 			]);
-			expect(laneText(container, "bg")).toBe("echo");
 		} finally {
 			act(() => root.unmount());
 		}

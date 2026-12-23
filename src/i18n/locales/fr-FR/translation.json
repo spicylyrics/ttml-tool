@@ -2029,16 +2029,7 @@
     "openGitHub": "Ouvrir sur GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Pistes séparées",
-    "settingDesc": "Affiche les lignes de chœurs sur leur propre piste sous les lignes principales. Les pistes servent uniquement à l'affichage : changez le rôle d'une ligne en mode édition.",
-    "menu": "Pistes",
-    "visibleLanes": "Afficher les pistes",
-    "duetLane": "Piste séparée pour le duo",
-    "lane": {
-      "main": "Principale",
-      "duet": "Duo",
-      "bg": "Chœurs"
-    }
+    "toggle": "Séparer les lignes qui se chevauchent"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Fin de la ligne et du dernier mot. Glissez avec Alt pour n'en déplacer qu'un.",

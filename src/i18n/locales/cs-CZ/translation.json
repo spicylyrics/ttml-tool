@@ -2029,16 +2029,7 @@
     "openGitHub": "Otevřít na GitHubu"
   },
   "spectrogramLanes": {
-    "settingTitle": "Oddělené stopy",
-    "settingDesc": "Zobrazí doprovodné řádky ve vlastní stopě pod hlavními řádky. Stopy slouží jen k zobrazení: roli řádku změníte v režimu úprav.",
-    "menu": "Stopy",
-    "visibleLanes": "Zobrazit stopy",
-    "duetLane": "Samostatná stopa pro duet",
-    "lane": {
-      "main": "Hlavní",
-      "duet": "Duet",
-      "bg": "Doprovod"
-    }
+    "toggle": "Oddělit překrývající se řádky"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Konec řádku a posledního slova. Tažením s Alt posunete jen jedno.",

@@ -2029,16 +2029,7 @@
     "openGitHub": "Deschide pe GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Piste separate",
-    "settingDesc": "Afișează versurile vocilor de fundal pe o pistă proprie, sub versurile principale. Pistele sunt doar pentru afișare: schimbă rolul unui vers în modul editare.",
-    "menu": "Piste",
-    "visibleLanes": "Arată pistele",
-    "duetLane": "Pistă separată pentru duet",
-    "lane": {
-      "main": "Principal",
-      "duet": "Duet",
-      "bg": "Fundal"
-    }
+    "toggle": "Separă rândurile suprapuse"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Finalul rândului și al ultimului cuvânt. Trage cu Alt ca să muți doar unul.",

@@ -2029,16 +2029,7 @@
     "openGitHub": "Buka di GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Jalur terpisah",
-    "settingDesc": "Tampilkan baris vokal latar di jalurnya sendiri di bawah baris utama. Jalur hanya untuk tampilan: ubah peran baris di mode edit.",
-    "menu": "Jalur",
-    "visibleLanes": "Tampilkan jalur",
-    "duetLane": "Jalur duet terpisah",
-    "lane": {
-      "main": "Utama",
-      "duet": "Duet",
-      "bg": "Latar"
-    }
+    "toggle": "Pisahkan baris yang tumpang tindih"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Akhir baris dan kata terakhir. Seret dengan Alt untuk menggeser salah satunya saja.",

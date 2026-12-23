@@ -1,191 +1,127 @@
 import { describe, expect, it } from "vitest";
 import {
-	assignLanes,
 	buildLaneBoundaries,
-	createLaneLayoutCache,
-	getLaneBands,
+	createLaneLayout,
 	isTouchingLaneEnd,
 	isTouchingLaneStart,
 	type LaneLine,
-	laneKindOf,
 } from "./lanes";
 
 const line = (
 	id: string,
 	startTime: number,
 	endTime: number,
-	flags: { isBG?: boolean; isDuet?: boolean } = {},
-): LaneLine => ({ id, startTime, endTime, ...flags });
+	extra: Partial<LaneLine> = {},
+): LaneLine => ({ id, startTime, endTime, ...extra });
+const bg = (id: string, startTime: number, endTime: number) =>
+	line(id, startTime, endTime, { isBG: true });
 
-const off = { duetLanes: false };
-const on = { duetLanes: true };
-
-describe("laneKindOf", () => {
-	it("sends background lines to the background lane on either duet side", () => {
-		expect(laneKindOf({ isBG: true }, off)).toBe("bg");
-		expect(laneKindOf({ isBG: true, isDuet: true }, on)).toBe("bg");
-	});
-
-	it("keeps duet lines in the main lane unless duet lanes are on", () => {
-		expect(laneKindOf({ isDuet: true }, off)).toBe("main");
-		expect(laneKindOf({ isDuet: true }, on)).toBe("duet");
-		expect(laneKindOf({}, on)).toBe("main");
-	});
-});
-
-describe("assignLanes", () => {
-	it("returns no lanes for an empty song", () => {
-		const layout = assignLanes([], off);
-		expect(layout.lanes).toEqual([]);
-		expect(layout.laneOf.size).toBe(0);
-	});
-
-	it("uses a single lane when there are no background lines", () => {
-		const layout = assignLanes([line("a", 0, 1), line("b", 1, 2)], off);
-		expect(layout.lanes).toEqual(["main"]);
-	});
-
-	it("puts a main line and its background line in separate lanes", () => {
-		const layout = assignLanes(
-			[line("a", 0, 1000), line("b", 200, 800, { isBG: true })],
-			off,
-		);
-		expect(layout.lanes).toEqual(["main", "bg"]);
-		expect(layout.laneOf.get("a")).toBe("main");
-		expect(layout.laneOf.get("b")).toBe("bg");
-	});
-
-	it("keeps consecutive background lines together in the background lane", () => {
-		const layout = assignLanes(
-			[
-				line("a", 0, 1000),
-				line("b", 100, 400, { isBG: true }),
-				line("c", 500, 900, { isBG: true }),
-			],
-			off,
-		);
-		expect(layout.laneOf.get("b")).toBe("bg");
-		expect(layout.laneOf.get("c")).toBe("bg");
-	});
-
-	it("places a standalone background line with no main line before it", () => {
-		const layout = assignLanes(
-			[line("a", 0, 500, { isBG: true }), line("b", 600, 1000)],
-			off,
-		);
-		expect(layout.lanes).toEqual(["main", "bg"]);
-		expect(layout.laneOf.get("a")).toBe("bg");
-	});
-
-	it("orders lanes main, duet, background and only lists used lanes", () => {
-		const lines = [
-			line("bg", 0, 1, { isBG: true }),
-			line("duet", 0, 1, { isDuet: true }),
-			line("main", 0, 1),
-		];
-		expect(assignLanes(lines, on).lanes).toEqual(["main", "duet", "bg"]);
-		expect(assignLanes(lines, off).lanes).toEqual(["main", "bg"]);
-		expect(assignLanes([line("d", 0, 1, { isDuet: true })], on).lanes).toEqual([
-			"duet",
-		]);
-	});
-});
-
-describe("createLaneLayoutCache", () => {
-	it("keeps the layout identity while only times change", () => {
-		const cache = createLaneLayoutCache();
-		const first = cache(
-			[line("a", 0, 1000), line("b", 0, 1000, { isBG: true })],
-			off,
-		);
-		const synced = cache(
-			[line("a", 10, 990), line("b", 50, 900, { isBG: true })],
-			off,
-		);
-		expect(synced).toBe(first);
-	});
-
-	it("rebuilds when a role, the line order, the count or duet lanes change", () => {
-		const cache = createLaneLayoutCache();
-		const base = [line("a", 0, 1), line("b", 1, 2, { isDuet: true })];
-		const first = cache(base, off);
-
-		const roleChanged = cache(
-			[line("a", 0, 1), line("b", 1, 2, { isBG: true })],
-			off,
-		);
-		expect(roleChanged).not.toBe(first);
-		expect(roleChanged.laneOf.get("b")).toBe("bg");
-
-		const reordered = cache(
-			[line("b", 1, 2, { isBG: true }), line("a", 0, 1)],
-			off,
-		);
-		expect(reordered).not.toBe(roleChanged);
-
-		const added = cache([...base, line("c", 2, 3)], off);
-		expect(added.laneOf.get("c")).toBe("main");
-
-		const duet = cache([...base, line("c", 2, 3)], on);
-		expect(duet).not.toBe(added);
-		expect(duet.laneOf.get("b")).toBe("duet");
-	});
-});
-
-describe("getLaneBands", () => {
-	const layout = assignLanes(
-		[
-			line("a", 0, 1),
-			line("b", 0, 1, { isDuet: true }),
-			line("c", 0, 1, { isBG: true }),
-		],
-		on,
+/** "row/rows" per line that shares the height. */
+const rowsOf = (lines: LaneLine[], layout = createLaneLayout()) =>
+	Object.fromEntries(
+		[...layout(lines)].map(([id, { row, rows }]) => [id, `${row}/${rows}`]),
 	);
 
-	it("splits the height evenly between lanes", () => {
-		expect(getLaneBands(layout, new Set())).toEqual([
-			{ kind: "main", top: 0, height: 100 / 3 },
-			{ kind: "duet", top: 100 / 3, height: 100 / 3 },
-			{ kind: "bg", top: 200 / 3, height: 100 / 3 },
-		]);
+describe("createLaneLayout", () => {
+	it("leaves lines that don't overlap at full height", () => {
+		expect(
+			rowsOf([line("a", 0, 1000), line("b", 1000, 2000), bg("c", 3000, 4000)]),
+		).toEqual({});
 	});
 
-	it("gives hidden lanes' space to the remaining lanes", () => {
-		expect(getLaneBands(layout, new Set(["duet"]))).toEqual([
-			{ kind: "main", top: 0, height: 50 },
-			{ kind: "bg", top: 50, height: 50 },
-		]);
-		expect(getLaneBands(layout, new Set(["main", "duet", "bg"]))).toEqual([]);
+	it("splits only the lines that overlap", () => {
+		expect(
+			rowsOf([
+				line("a", 0, 1000),
+				line("b", 1000, 3000),
+				line("c", 2000, 4000),
+				line("d", 4000, 5000),
+			]),
+		).toEqual({ b: "0/2", c: "1/2" });
+	});
+
+	it("keeps a background line under its main, even when it starts first", () => {
+		expect(rowsOf([bg("echo", 500, 2000), line("a", 1000, 3000)])).toEqual({
+			a: "0/2",
+			echo: "1/2",
+		});
+	});
+
+	it("reuses a free row along a chain", () => {
+		expect(
+			rowsOf([
+				line("a", 0, 2000),
+				line("b", 1500, 3500),
+				line("c", 3000, 5000),
+			]),
+		).toEqual({ a: "0/2", b: "1/2", c: "0/2" });
+	});
+
+	it("gives three lines at once a row each", () => {
+		expect(
+			rowsOf([line("a", 0, 3000), line("b", 500, 2500), bg("c", 1000, 2000)]),
+		).toEqual({ a: "0/3", b: "1/3", c: "2/3" });
+	});
+
+	it("never puts two overlapping background lines in one row", () => {
+		expect(
+			rowsOf([line("a", 0, 1000), bg("x", 800, 3000), bg("y", 500, 2000)]),
+		).toEqual({ a: "0/3", y: "1/3", x: "2/3" });
+	});
+
+	it("ignores untimed lines", () => {
+		expect(
+			rowsOf([line("a", 0, 2000), line("new", 0, 0), line("half", 500, 500)]),
+		).toEqual({});
+	});
+
+	it("keeps the rows still while a line is re-synced", () => {
+		const layout = createLaneLayout();
+		const next = line("b", 2000, 4000);
+		expect(rowsOf([line("a", 0, 2000), next], layout)).toEqual({});
+		// The new start and the old end briefly run over the next line.
+		const half = line("a", 500, 2600, { syncInProgress: true });
+		expect(rowsOf([half, next], layout)).toEqual({});
+		expect(rowsOf([line("a", 500, 2600), next], layout)).toEqual({
+			a: "0/2",
+			b: "1/2",
+		});
+	});
+
+	it("shows a line being synced for the first time where it is", () => {
+		const half = line("echo", 500, 900, { isBG: true, syncInProgress: true });
+		expect(rowsOf([line("a", 0, 2000), half])).toEqual({
+			a: "0/2",
+			echo: "1/2",
+		});
 	});
 });
 
-describe("lane-aware touching", () => {
+describe("touching edges", () => {
 	const lines = [
 		line("a", 0, 1000),
-		line("bg", 1000, 2000, { isBG: true }),
-		line("b", 2000, 3000),
+		line("b", 1000, 3000),
+		line("c", 2000, 4000),
+		line("d", 4000, 5000),
 	];
-	const { laneOf } = assignLanes(lines, off);
-	const boundaries = buildLaneBoundaries(lines, laneOf);
+	const boundaries = buildLaneBoundaries(lines, createLaneLayout()(lines));
 
-	it("ignores lines in other lanes", () => {
-		expect(isTouchingLaneEnd(boundaries.get("main"), lines[0])).toBe(false);
-		expect(isTouchingLaneStart(boundaries.get("bg"), lines[1])).toBe(false);
+	it("counts lines that share any height", () => {
+		// A full-height line meets a half-height one in either row.
+		expect(isTouchingLaneEnd(boundaries, lines[0])).toBe(true);
+		expect(isTouchingLaneStart(boundaries, lines[3])).toBe(true);
 	});
 
-	it("matches lines in the same lane", () => {
-		const shifted = line("a", 0, 2000);
-		expect(isTouchingLaneEnd(boundaries.get("main"), shifted)).toBe(true);
-		expect(isTouchingLaneStart(boundaries.get("main"), lines[2])).toBe(false);
-		expect(isTouchingLaneStart(boundaries.get("main"), lines[2], -1000)).toBe(
-			true,
-		);
-	});
-
-	it("does not count a zero-length line as touching itself", () => {
-		const point = [line("p", 500, 500)];
-		const own = buildLaneBoundaries(point, assignLanes(point, off).laneOf);
-		expect(isTouchingLaneStart(own.get("main"), point[0])).toBe(false);
-		expect(isTouchingLaneEnd(own.get("main"), point[0])).toBe(false);
+	it("ignores lines in another row", () => {
+		const stacked = [
+			line("a", 0, 2000),
+			line("b", 1000, 3000),
+			line("c", 2000, 4000),
+		];
+		const rows = buildLaneBoundaries(stacked, createLaneLayout()(stacked));
+		// c takes a's row again, so those two touch and b doesn't.
+		expect(isTouchingLaneEnd(rows, stacked[0])).toBe(true);
+		expect(isTouchingLaneStart(rows, stacked[2])).toBe(true);
+		expect(isTouchingLaneEnd(rows, stacked[1])).toBe(false);
 	});
 });

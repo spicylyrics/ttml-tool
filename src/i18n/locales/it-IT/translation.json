@@ -2029,16 +2029,7 @@
     "openGitHub": "Apri su GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Tracce separate",
-    "settingDesc": "Mostra i versi dei cori su una traccia propria sotto i versi principali. Le tracce servono solo alla visualizzazione: cambia il ruolo di un verso in modalità modifica.",
-    "menu": "Tracce",
-    "visibleLanes": "Mostra tracce",
-    "duetLane": "Traccia separata per il duetto",
-    "lane": {
-      "main": "Principale",
-      "duet": "Duetto",
-      "bg": "Cori"
-    }
+    "toggle": "Separa le righe sovrapposte"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Fine della riga e dell'ultima parola. Trascina con Alt per spostarne solo una.",

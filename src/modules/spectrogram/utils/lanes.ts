@@ -1,190 +1,173 @@
 /**
- * Lane layout for the spectrogram overlay: main, duet and background lines
- * each get their own horizontal band, like tracks in a video editor.
+ * Row layout for the spectrogram overlay. Lines that overlap in time split the
+ * height between them; everything else keeps all of it, the way a calendar
+ * shows meetings that clash.
  *
- * A line's lane depends only on its role flags, never on its timing, so a sync
- * press can't move a line to another lane or change any lane's height.
+ * Rows come from the committed line times only, never from the view, the
+ * selection or a drag preview, so nothing changes height while you scroll, zoom
+ * or drag.
  */
-
-export type SpectrogramLaneKind = "main" | "duet" | "bg";
-
-/** Top to bottom. */
-export const SPECTROGRAM_LANE_ORDER: readonly SpectrogramLaneKind[] = [
-	"main",
-	"duet",
-	"bg",
-];
-
-/** i18n key and English fallback for each lane's name. */
-export const LANE_LABELS: Record<
-	SpectrogramLaneKind,
-	{ key: string; fallback: string }
-> = {
-	main: { key: "spectrogramLanes.lane.main", fallback: "Main" },
-	duet: { key: "spectrogramLanes.lane.duet", fallback: "Duet" },
-	bg: { key: "spectrogramLanes.lane.bg", fallback: "Background" },
-};
 
 export interface LaneLine {
 	id: string;
 	isBG?: boolean;
-	isDuet?: boolean;
 	startTime: number;
 	endTime: number;
+	/** Keyboard sync is in the middle of this line. */
+	syncInProgress?: boolean;
 }
 
-export interface LaneLayoutOptions {
-	/** Give duet (v2) main lines their own lane instead of sharing the main lane. */
-	duetLanes: boolean;
+/** Row `row` (from the top) of `rows` equal ones. */
+export interface LaneSlot {
+	row: number;
+	rows: number;
 }
 
-export interface LaneLayout {
-	/** Lanes that hold at least one line, top to bottom. */
-	lanes: readonly SpectrogramLaneKind[];
-	laneOf: ReadonlyMap<string, SpectrogramLaneKind>;
+/** Only lines that have to share the height are listed. */
+export type LaneSlots = ReadonlyMap<string, LaneSlot>;
+
+interface Span {
+	id: string;
+	isBG: boolean;
+	start: number;
+	end: number;
 }
 
-export interface LaneBand {
-	kind: SpectrogramLaneKind;
-	/** Percent of the overlay height. */
-	top: number;
-	height: number;
-}
+const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
 
-/**
- * Every background line goes to the background lane, whether it follows a
- * main line, follows another background line (consecutive), or has no main
- * line before it at all (standalone). Background lines share one lane on both
- * duet sides, because the exported agent belongs to the enclosing main line.
- */
-export function laneKindOf(
-	line: Pick<LaneLine, "isBG" | "isDuet">,
-	options: LaneLayoutOptions,
-): SpectrogramLaneKind {
-	if (line.isBG) return "bg";
-	if (options.duetLanes && line.isDuet) return "duet";
-	return "main";
-}
+/** Places one run of overlapping lines into as few rows as it needs. */
+function placeCluster(cluster: Span[], slots: Map<string, LaneSlot>) {
+	const rows: Span[][] = [];
+	const rowOf = new Map<Span, number>();
+	const place = (span: Span, from: number) => {
+		let row = from;
+		while (rows[row]?.some((other) => overlaps(span, other))) row++;
+		if (!rows[row]) rows[row] = [];
+		rows[row].push(span);
+		rowOf.set(span, row);
+	};
 
-export function assignLanes(
-	lines: readonly LaneLine[],
-	options: LaneLayoutOptions,
-): LaneLayout {
-	const laneOf = new Map<string, SpectrogramLaneKind>();
-	const used = new Set<SpectrogramLaneKind>();
-	for (const line of lines) {
-		const kind = laneKindOf(line, options);
-		laneOf.set(line.id, kind);
-		used.add(kind);
+	// Main lines first, so a background line that starts early can't end up
+	// above the line it sings under.
+	const mains = cluster.filter((span) => !span.isBG);
+	for (const span of mains) place(span, 0);
+	for (const span of cluster) {
+		if (!span.isBG) continue;
+		let below = 0;
+		for (const main of mains) {
+			if (overlaps(span, main))
+				below = Math.max(below, (rowOf.get(main) ?? 0) + 1);
+		}
+		place(span, below);
 	}
-	return {
-		lanes: SPECTROGRAM_LANE_ORDER.filter((kind) => used.has(kind)),
-		laneOf,
-	};
+
+	if (rows.length < 2) return;
+	for (const [span, row] of rowOf)
+		slots.set(span.id, { row, rows: rows.length });
+}
+
+function layoutSpans(spans: Span[]): LaneSlots {
+	const slots = new Map<string, LaneSlot>();
+	let cluster: Span[] = [];
+	let clusterEnd = 0;
+	for (const span of spans.sort((a, b) => a.start - b.start)) {
+		// Ending where the next one starts is touching, not overlapping.
+		if (cluster.length > 0 && span.start >= clusterEnd) {
+			placeCluster(cluster, slots);
+			cluster = [];
+		}
+		clusterEnd = cluster.length > 0 ? Math.max(clusterEnd, span.end) : span.end;
+		cluster.push(span);
+	}
+	placeCluster(cluster, slots);
+	return slots;
 }
 
 /**
- * Returns the previous layout object while no line was added, removed,
- * reordered or given a new role, so a sync press (which only changes times)
- * keeps the same layout identity and nothing downstream re-renders for it.
+ * Returns the layout for each new set of lines. A line being re-synced counts
+ * with the times it had before, so key presses don't move the rows around
+ * while its old and new times are mixed.
  */
-export function createLaneLayoutCache() {
-	let lastLines: readonly LaneLine[] | null = null;
-	let lastDuetLanes = false;
-	let lastLayout: LaneLayout | null = null;
+export function createLaneLayout() {
+	const settled = new Map<string, Span>();
 
-	const sameRoles = (
-		lines: readonly LaneLine[],
-		options: LaneLayoutOptions,
-	) => {
-		if (!lastLines || !lastLayout) return false;
-		if (lastDuetLanes !== options.duetLanes) return false;
-		if (lastLines.length !== lines.length) return false;
-		for (let index = 0; index < lines.length; index++) {
-			const line = lines[index];
-			const previous = lastLines[index];
-			if (line === previous) continue;
-			if (
-				line.id !== previous.id ||
-				Boolean(line.isBG) !== Boolean(previous.isBG) ||
-				Boolean(line.isDuet) !== Boolean(previous.isDuet)
-			) {
-				return false;
-			}
+	return (lines: readonly LaneLine[]): LaneSlots => {
+		const spans: Span[] = [];
+		for (const line of lines) {
+			const before = line.syncInProgress ? settled.get(line.id) : undefined;
+			const span = before ?? {
+				id: line.id,
+				isBG: Boolean(line.isBG),
+				start: line.startTime,
+				end: line.endTime,
+			};
+			// Untimed lines draw nothing, so they take no room.
+			if (!(span.end > span.start)) continue;
+			if (!line.syncInProgress) settled.set(line.id, span);
+			spans.push(span);
 		}
-		return true;
+		return layoutSpans(spans);
 	};
-
-	return (lines: readonly LaneLine[], options: LaneLayoutOptions) => {
-		if (!sameRoles(lines, options) || !lastLayout) {
-			lastLayout = assignLanes(lines, options);
-		}
-		lastLines = lines;
-		lastDuetLanes = options.duetLanes;
-		return lastLayout;
-	};
-}
-
-/** Splits the overlay height evenly between the lanes that are not hidden. */
-export function getLaneBands(
-	layout: LaneLayout,
-	hidden: ReadonlySet<SpectrogramLaneKind>,
-): LaneBand[] {
-	const visible = layout.lanes.filter((kind) => !hidden.has(kind));
-	const height = visible.length > 0 ? 100 / visible.length : 0;
-	return visible.map((kind, index) => ({ kind, top: index * height, height }));
 }
 
 export interface LaneBoundaries {
-	starts: Map<number, number>;
-	ends: Map<number, number>;
+	starts: Map<number, string[]>;
+	ends: Map<number, string[]>;
 	byId: Map<string, LaneLine>;
+	slots: LaneSlots;
 }
 
-/** Per-lane start and end counts, so lines only square corners with lines in their own lane. */
+/** Which lines start and end at each time, for squaring off touching edges. */
 export function buildLaneBoundaries(
 	lines: readonly LaneLine[],
-	laneOf: ReadonlyMap<string, SpectrogramLaneKind>,
-): Map<SpectrogramLaneKind, LaneBoundaries> {
-	const result = new Map<SpectrogramLaneKind, LaneBoundaries>();
+	slots: LaneSlots,
+): LaneBoundaries {
+	const starts = new Map<number, string[]>();
+	const ends = new Map<number, string[]>();
+	const byId = new Map<string, LaneLine>();
+	const add = (map: Map<number, string[]>, time: number, id: string) => {
+		const ids = map.get(time);
+		if (ids) ids.push(id);
+		else map.set(time, [id]);
+	};
 	for (const line of lines) {
-		const kind = laneOf.get(line.id) ?? "main";
-		let lane = result.get(kind);
-		if (!lane) {
-			lane = { starts: new Map(), ends: new Map(), byId: new Map() };
-			result.set(kind, lane);
-		}
-		lane.starts.set(line.startTime, (lane.starts.get(line.startTime) ?? 0) + 1);
-		lane.ends.set(line.endTime, (lane.ends.get(line.endTime) ?? 0) + 1);
-		lane.byId.set(line.id, line);
+		byId.set(line.id, line);
+		if (!(line.endTime > line.startTime)) continue;
+		add(starts, line.startTime, line.id);
+		add(ends, line.endTime, line.id);
 	}
-	return result;
+	return { starts, ends, byId, slots };
 }
 
-/** Whether another line in the same lane ends where this one starts. */
+const FULL: LaneSlot = { row: 0, rows: 1 };
+
+/** Whether any other line in `ids` covers some of the same height as `id`. */
+function meets(slots: LaneSlots, id: string, ids: string[] | undefined) {
+	const a = slots.get(id) ?? FULL;
+	return !!ids?.some((other) => {
+		if (other === id) return false;
+		const b = slots.get(other) ?? FULL;
+		return (
+			a.row * b.rows < (b.row + 1) * a.rows &&
+			b.row * a.rows < (a.row + 1) * b.rows
+		);
+	});
+}
+
+/** Whether another line ends where this one starts, next to it on screen. */
 export function isTouchingLaneStart(
-	lane: LaneBoundaries | undefined,
+	{ ends, slots }: LaneBoundaries,
 	line: LaneLine,
 	offset = 0,
 ): boolean {
-	if (!lane) return false;
-	const time = Math.max(0, line.startTime + offset);
-	return (
-		(lane.ends.get(time) ?? 0) >
-		Number(lane.byId.get(line.id)?.endTime === time)
-	);
+	return meets(slots, line.id, ends.get(Math.max(0, line.startTime + offset)));
 }
 
-/** Whether another line in the same lane starts where this one ends. */
+/** Whether another line starts where this one ends, next to it on screen. */
 export function isTouchingLaneEnd(
-	lane: LaneBoundaries | undefined,
+	{ starts, slots }: LaneBoundaries,
 	line: LaneLine,
 	offset = 0,
 ): boolean {
-	if (!lane) return false;
-	const time = Math.max(0, line.endTime + offset);
-	return (
-		(lane.starts.get(time) ?? 0) >
-		Number(lane.byId.get(line.id)?.startTime === time)
-	);
+	return meets(slots, line.id, starts.get(Math.max(0, line.endTime + offset)));
 }

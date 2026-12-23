@@ -2029,16 +2029,7 @@
     "openGitHub": "Avaa GitHubissa"
   },
   "spectrogramLanes": {
-    "settingTitle": "Erilliset raidat",
-    "settingDesc": "Näytä taustalaulurivit omalla raidallaan päärivien alla. Raidat ovat vain näyttöä varten: vaihda rivin rooli muokkaustilassa.",
-    "menu": "Raidat",
-    "visibleLanes": "Näytä raidat",
-    "duetLane": "Erillinen duettoraita",
-    "lane": {
-      "main": "Pää",
-      "duet": "Duetto",
-      "bg": "Tausta"
-    }
+    "toggle": "Erota päällekkäiset rivit"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Rivin ja viimeisen sanan loppu. Siirrä vain toista Alt-vedolla.",

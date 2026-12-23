@@ -2029,16 +2029,7 @@
     "openGitHub": "Openen op GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Aparte sporen",
-    "settingDesc": "Toon achtergrondregels in een eigen spoor onder de hoofdregels. Sporen zijn alleen voor weergave: wijzig de rol van een regel in de bewerkmodus.",
-    "menu": "Sporen",
-    "visibleLanes": "Sporen tonen",
-    "duetLane": "Apart duetspoor",
-    "lane": {
-      "main": "Hoofd",
-      "duet": "Duet",
-      "bg": "Achtergrond"
-    }
+    "toggle": "Overlappende regels scheiden"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Einde van de regel en het laatste woord. Sleep met Alt om er maar één te verplaatsen.",

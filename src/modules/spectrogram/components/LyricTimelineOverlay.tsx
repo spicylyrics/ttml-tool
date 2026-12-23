@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import type { FC, ReactNode } from "react";
+import type { FC } from "react";
 import { memo, useContext, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { currentTimeAtom } from "$/modules/audio/states/index.ts";
@@ -17,16 +17,13 @@ import {
 	spectrogramScrollLeftAtom,
 	spectrogramZoomAtom,
 } from "$/modules/spectrogram/states/index.ts";
-import {
-	spectrogramHiddenLanesAtom,
-	spectrogramLaneLayoutAtom,
-} from "$/modules/spectrogram/states/lanes.ts";
+import { spectrogramLanesEnabledAtom } from "$/modules/spectrogram/states/lanes.ts";
 import {
 	buildLaneBoundaries,
-	getLaneBands,
+	createLaneLayout,
 	isTouchingLaneEnd,
 	isTouchingLaneStart,
-	type SpectrogramLaneKind,
+	type LaneSlots,
 } from "$/modules/spectrogram/utils/lanes.ts";
 import { getUpdatedLineForMergedEnd } from "$/modules/spectrogram/utils/line-end-handles.ts";
 import { pickNumberedLines } from "$/modules/spectrogram/utils/line-number-labels.ts";
@@ -48,13 +45,13 @@ import { globalStore } from "$/states/store.ts";
 import { type LineEndLabels, LyricLineSegment } from "./LyricLineSegment";
 import styles from "./LyricTimelineOverlay.module.css";
 import { SpectrogramContext } from "./SpectrogramContext.ts";
-import laneStyles from "./SpectrogramLanes.module.css";
 
 interface LyricTimelineOverlayProps {
 	clientWidth: number;
 	hiddenLineIds?: Set<string> | null;
 }
 
+const NO_SLOTS: LaneSlots = new Map();
 const SNAP_THRESHOLD_PX = 7;
 /** A press has to travel this far before it counts as a drag, so a shaky click edits nothing. */
 const DRAG_THRESHOLD_PX = 4;
@@ -86,29 +83,6 @@ const LyricTimelineOverlayImpl: FC<LyricTimelineOverlayProps> = ({
 		}),
 		[t],
 	);
-	const boundaries = useMemo(() => {
-		const starts = new Map<number, number>();
-		const ends = new Map<number, number>();
-		const byId = new Map<string, ProcessedLyricLine>();
-		for (const line of processedLines) {
-			starts.set(line.startTime, (starts.get(line.startTime) ?? 0) + 1);
-			ends.set(line.endTime, (ends.get(line.endTime) ?? 0) + 1);
-			byId.set(line.id, line);
-		}
-		return { starts, ends, byId };
-	}, [processedLines]);
-	const touchingStart = (line: ProcessedLyricLine, offset = 0) =>
-		(boundaries.ends.get(Math.max(0, line.startTime + offset)) ?? 0) >
-		Number(
-			boundaries.byId.get(line.id)?.endTime ===
-				Math.max(0, line.startTime + offset),
-		);
-	const touchingEnd = (line: ProcessedLyricLine, offset = 0) =>
-		(boundaries.starts.get(Math.max(0, line.endTime + offset)) ?? 0) >
-		Number(
-			boundaries.byId.get(line.id)?.startTime ===
-				Math.max(0, line.endTime + offset),
-		);
 	const [timelineDrag, setTimelineDrag] = useAtom(timelineDragAtom);
 	const setPreviewLine = useSetAtom(previewLineAtom);
 	useEffect(() => () => setTimelineDrag(null), [setTimelineDrag]);
@@ -122,19 +96,24 @@ const LyricTimelineOverlayImpl: FC<LyricTimelineOverlayProps> = ({
 	const previewOffset = useAtomValue(timeShiftPreviewOffsetAtom);
 	const previewScope = useAtomValue(timeShiftPreviewScopeAtom);
 	const previewRange = useAtomValue(timeShiftPreviewCustomRangeAtom);
-	const laneLayout = useAtomValue(spectrogramLaneLayoutAtom);
-	const hiddenLanes = useAtomValue(spectrogramHiddenLanesAtom);
-	const laneBands = useMemo(
-		() => (laneLayout ? getLaneBands(laneLayout, hiddenLanes) : null),
-		[laneLayout, hiddenLanes],
+	// Committed lines only: a drag preview changes rows once it's let go.
+	const layOutLanes = useMemo(() => createLaneLayout(), []);
+	const lanesEnabled = useAtomValue(spectrogramLanesEnabledAtom);
+	const slots = useMemo(
+		() => (lanesEnabled ? layOutLanes(processedLines) : NO_SLOTS),
+		[lanesEnabled, layOutLanes, processedLines],
 	);
-	const laneBoundaries = useMemo(
-		() =>
-			laneLayout
-				? buildLaneBoundaries(processedLines, laneLayout.laneOf)
-				: null,
-		[processedLines, laneLayout],
+	const boundaries = useMemo(
+		() => buildLaneBoundaries(processedLines, slots),
+		[processedLines, slots],
 	);
+	/** A line's share of the height, when it has to share it. */
+	const laneStyleOf = (id: string) => {
+		const slot = slots.get(id);
+		return (
+			slot && { top: (slot.row * 100) / slot.rows, height: 100 / slot.rows }
+		);
+	};
 
 	useEffect(() => {
 		if (!timelineDrag) {
@@ -475,84 +454,31 @@ const LyricTimelineOverlayImpl: FC<LyricTimelineOverlayProps> = ({
 		}
 	}
 
-	if (laneLayout && laneBands && laneBoundaries) {
-		const laneChildren = new Map<SpectrogramLaneKind, ReactNode[]>(
-			laneBands.map((band) => [band.kind, []]),
-		);
-		const laneOfLine = (line: ProcessedLyricLine) =>
-			laneLayout.laneOf.get(line.id) ?? "main";
-		for (const line of linesToRender) {
-			const shown = previewLine?.id === line.id ? previewLine : line;
-			const lane = laneBoundaries.get(laneOfLine(line));
-			laneChildren
-				.get(laneOfLine(line))
-				?.push(
+	return (
+		<div className={styles.overlay}>
+			{linesToRender.map((line) => {
+				const shown = previewLine?.id === line.id ? previewLine : line;
+				return (
 					<LyricLineSegment
 						key={line.id}
 						line={line}
-						isTouchingStart={isTouchingLaneStart(lane, shown)}
-						isTouchingEnd={isTouchingLaneEnd(lane, shown)}
+						isTouchingStart={isTouchingLaneStart(boundaries, shown)}
+						isTouchingEnd={isTouchingLaneEnd(boundaries, shown)}
 						lineEndLabels={lineEndLabels}
 						lineNumber={lineNumberOf(line.id)}
-					/>,
+						{...laneStyleOf(line.id)}
+					/>
 				);
-		}
-		for (const line of ghostLines) {
-			const lane = laneBoundaries.get(laneOfLine(line));
-			laneChildren
-				.get(laneOfLine(line))
-				?.push(
-					<LyricLineSegment
-						key={`ghost-${line.id}`}
-						line={line}
-						isTouchingStart={isTouchingLaneStart(lane, line, previewOffset)}
-						isTouchingEnd={isTouchingLaneEnd(lane, line, previewOffset)}
-						isGhost
-						offset={previewOffset}
-					/>,
-				);
-		}
-
-		return (
-			<div className={styles.overlay}>
-				{laneBands.map((band) => (
-					<div
-						key={band.kind}
-						className={laneStyles.lane}
-						data-lane={band.kind}
-						style={{ top: `${band.top}%`, height: `${band.height}%` }}
-					>
-						{laneChildren.get(band.kind)}
-					</div>
-				))}
-			</div>
-		);
-	}
-
-	return (
-		<div className={styles.overlay}>
-			{linesToRender.map((line) => (
-				<LyricLineSegment
-					key={line.id}
-					line={line}
-					isTouchingStart={touchingStart(
-						previewLine?.id === line.id ? previewLine : line,
-					)}
-					isTouchingEnd={touchingEnd(
-						previewLine?.id === line.id ? previewLine : line,
-					)}
-					lineEndLabels={lineEndLabels}
-					lineNumber={lineNumberOf(line.id)}
-				/>
-			))}
+			})}
 			{ghostLines.map((line) => (
 				<LyricLineSegment
 					key={`ghost-${line.id}`}
 					line={line}
-					isTouchingStart={touchingStart(line, previewOffset)}
-					isTouchingEnd={touchingEnd(line, previewOffset)}
+					isTouchingStart={isTouchingLaneStart(boundaries, line, previewOffset)}
+					isTouchingEnd={isTouchingLaneEnd(boundaries, line, previewOffset)}
 					isGhost
 					offset={previewOffset}
+					{...laneStyleOf(line.id)}
 				/>
 			))}
 		</div>
