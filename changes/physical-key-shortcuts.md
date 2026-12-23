@@ -5,4 +5,4 @@ highlight: false
 ---
 Sync keys stay in place on every keyboard layout
 
-Shortcuts without Ctrl, Cmd or Alt now follow the key's position, while ones like `Ctrl+Z` follow the letter
+Plain and Shift shortcuts now follow the key's position, so re-record custom ones if your layout isn't QWERTY
