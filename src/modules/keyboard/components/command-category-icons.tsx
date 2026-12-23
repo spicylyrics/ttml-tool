@@ -1,4 +1,5 @@
 import {
+	DocumentText20Regular,
 	Edit20Regular,
 	Eye20Regular,
 	Folder20Regular,
@@ -25,4 +26,5 @@ export const COMMAND_CATEGORY_ICONS: Record<string, ReactNode> = {
 	Preview: <Play20Regular />,
 	Tools: <Wrench20Regular />,
 	Help: <QuestionCircle20Regular />,
+	Transcribe: <DocumentText20Regular />,
 };

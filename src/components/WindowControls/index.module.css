@@ -26,3 +26,8 @@
 	width: 0;
 	flex: 1;
 }
+
+/* The middle holds the mode switcher; extras hang off it without moving it. */
+.titleSlot {
+	position: relative;
+}

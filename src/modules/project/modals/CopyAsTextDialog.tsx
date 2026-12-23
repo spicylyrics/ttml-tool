@@ -12,10 +12,8 @@ import { atomWithStorage } from "jotai/utils";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-	LyricMarkupEditor,
-	type LyricMarkupFormat,
-} from "$/components/LyricMarkupEditor";
+import { LyricMarkupEditor } from "$/components/LyricMarkupEditor";
+import { PLAIN_TEXT_MARKUP } from "$/components/LyricMarkupEditor/plain-text-format";
 import { OptionPicker } from "$/components/OptionPicker";
 import {
 	type BackgroundPlacement,
@@ -24,6 +22,7 @@ import {
 	type LyricsTextOptions,
 	type LyricsTextStyle,
 	lyricsToText,
+	resolveOptions,
 	STYLE_KEYS,
 	styleOf,
 } from "$/modules/project/logic/lyrics-text";
@@ -38,19 +37,6 @@ const copyAsTextOptionsAtom = atomWithStorage<LyricsTextOptions>(
 	undefined,
 	{ getOnInit: true },
 );
-
-/** Headers as pills, everything else as plain rows: no prefixes, no splits. */
-const PREVIEW_FORMAT: LyricMarkupFormat = {
-	mode: "lyric",
-	lineSeparatorMode: "interleaved-line",
-	lineSeparator: "|",
-	swapTransAndRoman: false,
-	wordSeparator: "",
-	enableSpecialPrefix: false,
-	bgLyricPrefix: "",
-	duetLyricPrefix: "",
-	makeSections: true,
-};
 
 export const CopyAsTextDialog = () => {
 	const [open, setOpen] = useAtom(copyAsTextDialogAtom);
@@ -75,8 +61,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 		romanization: lyrics.lyricLines.some((line) => !!line.romanLyric.trim()),
 	}));
 	const current = useMemo(() => {
-		// Older saved options may miss a field added since.
-		const merged = { ...LYRICS_TEXT_STYLES.plain, ...options };
+		const merged = resolveOptions(options);
 		// A text this song doesn't have falls back to the original.
 		if (merged.lines !== "original" && !available[merged.lines])
 			merged.lines = "original";
@@ -152,7 +137,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 					<LyricMarkupEditor
 						value={text}
 						onChange={setText}
-						format={PREVIEW_FORMAT}
+						format={PLAIN_TEXT_MARKUP}
 						ariaLabel={t("copyAsText.textLabel", "Text to copy")}
 						textOnly
 					/>
@@ -217,10 +202,7 @@ function CopyAsTextBody({ onDone }: { onDone: () => void }) {
 							)}
 							{toggle(
 								"voiceTags",
-								t(
-									"copyAsText.voiceTags",
-									"Bold duet lines, italic background vocals",
-								),
+								t("copyAsText.voiceTags", "Italics and bold for other singers"),
 							)}
 						</Flex>
 						<Flex direction="column" gap="2" align="start">

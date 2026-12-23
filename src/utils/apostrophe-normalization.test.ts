@@ -13,6 +13,16 @@ describe("normalizeApostrophes", () => {
 		expect(normalizeApostrophes("`´ʻʼ՚‘’‚‛′‵＇")).toBe("''''''''''''");
 	});
 
+	it("turns a low quote that ends a word into a comma", () => {
+		expect(normalizeApostrophes("wait‚ what‚ ")).toBe("wait, what, ");
+		expect(normalizeApostrophes("stay‚")).toBe("stay,");
+	});
+
+	it("keeps a low quote that opens a quotation an apostrophe", () => {
+		expect(normalizeApostrophes("say ‚hello‘")).toBe("say 'hello'");
+		expect(normalizeApostrophes("‚hello")).toBe("'hello");
+	});
+
 	it("leaves unrelated text unchanged while normalizing apostrophe-like characters", () => {
 		expect(normalizeApostrophes('"Keep — punctuation, 1′ 2″"')).toBe(
 			'"Keep — punctuation, 1\' 2″"',

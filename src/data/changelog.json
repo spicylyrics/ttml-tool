@@ -1,5 +1,91 @@
 [
 	{
+		"version": "0.27.0",
+		"summary": "Transcribe tab and better romanization",
+		"color": "iris",
+		"date": "2026-12-23",
+		"entries": [
+			{
+				"type": "feature",
+				"title": "Transcribe tab for writing lyrics while the song plays",
+				"body": "Type lyrics as the song plays, with Genius checks, a singers helper, romanization and translation",
+				"highlight": true
+			},
+			{
+				"type": "change",
+				"title": "Genius text follows the Genius guides",
+				"body": "Capitals, apostrophes, headers, repeated parts and singer formatting now match what Genius asks for",
+				"highlight": true
+			},
+			{
+				"type": "change",
+				"title": "End time or duration choice is remembered",
+				"body": "The ribbon's end time field keeps showing Duration after a restart if you switched it there",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Spicy preview lines no longer overlap",
+				"body": "Opening another song no longer leaves long lines drawn over the lines below them",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Time stretch retimes the whole song",
+				"body": "It now starts on **All lines** unless you selected several, instead of only moving the line you last clicked",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Single-word lines keep their timing when you export",
+				"body": "A one-word line in a word-synced song was exported as plain text and never showed in Spicy Lyrics",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Commas no longer turn into apostrophes",
+				"body": "Some pasted lyrics use a low quote that looks like a comma, and it now becomes a real comma",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Waveform and spectrogram show both channels",
+				"body": "Sound that is only on the right side no longer looks silent in the audio bar or the spectrogram",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Korean and Japanese romanization read more words right",
+				"body": "Korean ll and ㄴ-insertion, Japanese 二人, 一歩, 明後日, 側, cchi and particles after names now match standard spelling",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Fix warning buttons in Spicy Lyrics preview",
+				"body": "The buttons for untimed lines and timing problems are now clickable",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Inserted words start where their neighbor does",
+				"body": "A word added in Edit mode takes its neighbor's timing instead of 00:00, and the insert button no longer selects the line",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Auto-romanization reads rare kanji and fixes capitals",
+				"body": "Older and rare kanji now get a reading, and English words in Korean lines stay as you typed them",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Text editors number background lines like the line list",
+				"body": "Background lines share their main line's number in Edit as text, the import screen and search results",
+				"highlight": false
+			}
+		]
+	},
+	{
 		"version": "0.26.0",
 		"summary": "Appearance, fonts, sections",
 		"color": "blue",

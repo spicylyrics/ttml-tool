@@ -1,7 +1,8 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import type { LyricLine } from "../../../types/ttml";
 import { newLyricLine, newLyricWord } from "../../../types/ttml";
-import {
+import exportTTMLText, {
 	collectFollowingBackgroundLines,
 	getITunesTiming,
 	hasExportableLineContent,
@@ -32,6 +33,81 @@ describe("shouldExportAsLineSynced", () => {
 		];
 
 		expect(shouldExportAsLineSynced(line)).toBe(false);
+	});
+});
+
+describe("exportTTMLText line-synced lines", () => {
+	const timed = (
+		words: [string, number, number][],
+		isLineSynced: boolean,
+		extra: Partial<LyricLine> = {},
+	): LyricLine => ({
+		...newLyricLine(),
+		startTime: words[0][1],
+		endTime: words[words.length - 1][2],
+		isLineSynced,
+		words: words.map(([word, startTime, endTime]) => ({
+			...newLyricWord(),
+			word,
+			startTime,
+			endTime,
+		})),
+		...extra,
+	});
+	const lyric = (lines: LyricLine[]) => ({
+		metadata: [],
+		lyricLines: lines,
+	});
+
+	it("wraps a stale one-word line in a span when the song is word-timed", () => {
+		const xml = exportTTMLText(
+			lyric([
+				timed(
+					[
+						["Some", 1000, 1300],
+						[" ", 0, 0],
+						["words", 1300, 1800],
+					],
+					false,
+				),
+				timed([["Bitch", 2000, 2500]], true),
+			]),
+		);
+		expect(xml).toContain('itunes:timing="Word"');
+		expect(xml).toContain(
+			'<span begin="00:02.000" end="00:02.500">Bitch</span>',
+		);
+	});
+
+	it("keeps a stale one-word background line timed in a word-timed song", () => {
+		const xml = exportTTMLText(
+			lyric([
+				timed(
+					[
+						["Some", 1000, 1300],
+						[" ", 0, 0],
+						["words", 1300, 1800],
+					],
+					false,
+				),
+				timed([["Ah", 1400, 1700]], true, { isBG: true }),
+			]),
+		);
+		expect(xml).toContain(
+			'<span begin="00:01.400" end="00:01.700">(Ah)</span>',
+		);
+	});
+
+	it("still writes plain text when every timed line is line-synced", () => {
+		const xml = exportTTMLText(
+			lyric([
+				timed([["Whole line", 1000, 2000]], true),
+				timed([["Yeah", 2000, 2500]], true),
+			]),
+		);
+		expect(xml).toContain('itunes:timing="Line"');
+		expect(xml).toContain(">Yeah</p>");
+		expect(xml).not.toContain("<span");
 	});
 });
 
