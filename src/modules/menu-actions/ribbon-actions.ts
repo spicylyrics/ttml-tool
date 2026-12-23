@@ -29,6 +29,7 @@ import {
 	syncAutoScrollAtom,
 	timingOverviewAutoScrollAtom,
 } from "$/modules/settings/states/sync.ts";
+import { multiTrackImportDialogAtom } from "$/states/dialogs.ts";
 import {
 	lyricLinesAtom,
 	selectedLinesAtom,
@@ -275,5 +276,11 @@ export const RIBBON_ACTIONS = {
 		"Audio",
 		[key("spectrogram.loadAudio"), "Load audio file"],
 		{ run: ({ loadAudio }) => loadAudio() },
+	),
+	multiTrackImport: defineAction(
+		"multiTrackImport",
+		"Audio",
+		[key("audioPanel.multiTrack"), "Multi-track import"],
+		{ run: ({ store }) => store.set(multiTrackImportDialogAtom, true) },
 	),
 } satisfies Record<string, MenuAction>;

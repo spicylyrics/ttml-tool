@@ -1,7 +1,11 @@
 import { useAtom, useStore } from "jotai";
 import { useAtomValue } from "jotai/index";
 import { useCallback, useEffect, useRef } from "react";
-import { audioBufferAtom, currentTimeAtom } from "$/modules/audio/states";
+import {
+	audioBufferAtom,
+	audioTracksAtom,
+	currentTimeAtom,
+} from "$/modules/audio/states";
 import {
 	spectrogramScrollLeftAtom,
 	spectrogramZoomAtom,
@@ -197,8 +201,10 @@ export function useSpectrogramInteraction(
 			buffers = new WeakSet();
 			initializedBuffers.set(store, buffers);
 		}
-		if (audioBuffer && !buffers.has(audioBuffer)) {
-			buffers.add(audioBuffer);
+		// Vocals and instrumental are the same song, so switching keeps the view.
+		const song = store.get(audioTracksAtom).song?.buffer ?? audioBuffer;
+		if (audioBuffer && song && !buffers.has(song)) {
+			buffers.add(song);
 			setScrollLeft(0);
 			targetScrollLeftRef.current = 0;
 			currentScrollLeftRef.current = 0;

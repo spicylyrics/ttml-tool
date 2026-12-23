@@ -1438,7 +1438,19 @@
     "replaceAudio": "Заменить",
     "resetSpeed": "Сбросить до 1×",
     "playPause": "Воспроизведение / пауза музыки",
-    "expandSpectrogram": "Развернуть/свернуть спектрограмму"
+    "expandSpectrogram": "Развернуть/свернуть спектрограмму",
+    "multiTrack": "Импорт нескольких дорожек",
+    "multiTrackDescription": "Добавьте песню целиком, а затем её вокал и инструментал, если они есть. Между ними можно переключаться во время синхронизации.",
+    "chooseTrackFile": "Выбрать файл",
+    "noTrackFile": "Файл не выбран",
+    "removeTrack": "Убрать дорожку",
+    "loadTracks": "Загрузить дорожки",
+    "trackSwitcher": "Аудиодорожка",
+    "trackSong": "Песня",
+    "trackVocals": "Вокал",
+    "trackInstrumental": "Инструментал",
+    "trackLengthDiffers": "Длина {name} отличается от длины песни, поэтому дорожка может не совпасть.",
+    "trackLoadFailed": "Не удалось загрузить {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Введите сдвиг в целых миллисекундах",

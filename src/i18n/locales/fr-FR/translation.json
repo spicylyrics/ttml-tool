@@ -1438,7 +1438,19 @@
     "replaceAudio": "Remplacer",
     "resetSpeed": "Revenir à 1×",
     "playPause": "Lecture / pause de la musique",
-    "expandSpectrogram": "Développer / réduire le spectrogramme"
+    "expandSpectrogram": "Développer / réduire le spectrogramme",
+    "multiTrack": "Importation multipiste",
+    "multiTrackDescription": "Ajoutez le morceau complet, puis ses voix et son instrumental si vous les avez. Vous pouvez passer de l'un à l'autre pendant la synchronisation.",
+    "chooseTrackFile": "Choisir un fichier",
+    "noTrackFile": "Aucun fichier choisi",
+    "removeTrack": "Retirer la piste",
+    "loadTracks": "Charger les pistes",
+    "trackSwitcher": "Piste audio",
+    "trackSong": "Morceau",
+    "trackVocals": "Voix",
+    "trackInstrumental": "Instrumental",
+    "trackLengthDiffers": "{name} n'a pas la même durée que le morceau et risque d'être décalé.",
+    "trackLoadFailed": "Impossible de charger {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Saisissez un décalage en millisecondes entières",

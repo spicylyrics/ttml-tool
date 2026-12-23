@@ -1438,7 +1438,19 @@
     "replaceAudio": "Ganti",
     "resetSpeed": "Kembalikan ke 1×",
     "playPause": "Putar / jeda musik",
-    "expandSpectrogram": "Perluas / ciutkan spektrogram"
+    "expandSpectrogram": "Perluas / ciutkan spektrogram",
+    "multiTrack": "Impor multitrek",
+    "multiTrackDescription": "Tambahkan lagu lengkap, lalu vokal dan instrumentalnya jika ada. Anda bisa beralih di antaranya saat menyinkronkan.",
+    "chooseTrackFile": "Pilih file",
+    "noTrackFile": "Belum ada file dipilih",
+    "removeTrack": "Hapus trek",
+    "loadTracks": "Muat trek",
+    "trackSwitcher": "Trek audio",
+    "trackSong": "Lagu",
+    "trackVocals": "Vokal",
+    "trackInstrumental": "Instrumental",
+    "trackLengthDiffers": "Durasi {name} tidak sama dengan lagunya, jadi mungkin tidak pas.",
+    "trackLoadFailed": "Tidak dapat memuat {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Masukkan offset dalam milidetik bulat",

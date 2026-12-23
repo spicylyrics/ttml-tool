@@ -1438,7 +1438,19 @@
     "replaceAudio": "Înlocuiește",
     "resetSpeed": "Resetează la 1×",
     "playPause": "Redare / pauză muzică",
-    "expandSpectrogram": "Extinde / restrânge spectrograma"
+    "expandSpectrogram": "Extinde / restrânge spectrograma",
+    "multiTrack": "Import multipistă",
+    "multiTrackDescription": "Adaugă melodia completă, apoi vocea și instrumentalul, dacă le ai. Poți comuta între ele în timp ce sincronizezi.",
+    "chooseTrackFile": "Alege fișierul",
+    "noTrackFile": "Niciun fișier ales",
+    "removeTrack": "Elimină pista",
+    "loadTracks": "Încarcă pistele",
+    "trackSwitcher": "Pistă audio",
+    "trackSong": "Melodie",
+    "trackVocals": "Voce",
+    "trackInstrumental": "Instrumental",
+    "trackLengthDiffers": "{name} nu are aceeași durată ca melodia, deci s-ar putea să nu se alinieze.",
+    "trackLoadFailed": "Nu s-a putut încărca {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Introdu un decalaj în milisecunde întregi",

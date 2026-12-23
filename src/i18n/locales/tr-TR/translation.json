@@ -1438,7 +1438,19 @@
     "replaceAudio": "Değiştir",
     "resetSpeed": "1× değerine sıfırla",
     "playPause": "Müziği oynat/duraklat",
-    "expandSpectrogram": "Spektrogramı genişlet/daralt"
+    "expandSpectrogram": "Spektrogramı genişlet/daralt",
+    "multiTrack": "Çok parçalı içe aktarma",
+    "multiTrackDescription": "Önce şarkının tamamını, varsa ardından vokalini ve enstrümantalini ekleyin. Senkronlarken aralarında geçiş yapabilirsiniz.",
+    "chooseTrackFile": "Dosya seç",
+    "noTrackFile": "Dosya seçilmedi",
+    "removeTrack": "Parçayı kaldır",
+    "loadTracks": "Parçaları yükle",
+    "trackSwitcher": "Ses parçası",
+    "trackSong": "Şarkı",
+    "trackVocals": "Vokal",
+    "trackInstrumental": "Enstrümantal",
+    "trackLengthDiffers": "{name} şarkıyla aynı uzunlukta değil, bu yüzden hizalanmayabilir.",
+    "trackLoadFailed": "{name} yüklenemedi"
   },
   "latencyTestDialog": {
     "invalidOffset": "Tam milisaniye cinsinden bir kayma girin",

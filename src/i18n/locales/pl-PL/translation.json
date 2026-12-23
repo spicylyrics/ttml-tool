@@ -1438,7 +1438,19 @@
     "replaceAudio": "Zastąp",
     "resetSpeed": "Przywróć 1×",
     "playPause": "Odtwórz / wstrzymaj muzykę",
-    "expandSpectrogram": "Rozwiń / zwiń spektrogram"
+    "expandSpectrogram": "Rozwiń / zwiń spektrogram",
+    "multiTrack": "Import wielu ścieżek",
+    "multiTrackDescription": "Dodaj cały utwór, a potem jego wokal i wersję instrumentalną, jeśli je masz. Możesz przełączać się między nimi podczas synchronizacji.",
+    "chooseTrackFile": "Wybierz plik",
+    "noTrackFile": "Nie wybrano pliku",
+    "removeTrack": "Usuń ścieżkę",
+    "loadTracks": "Wczytaj ścieżki",
+    "trackSwitcher": "Ścieżka dźwiękowa",
+    "trackSong": "Utwór",
+    "trackVocals": "Wokal",
+    "trackInstrumental": "Instrumental",
+    "trackLengthDiffers": "{name} ma inną długość niż utwór, więc może się nie pokrywać.",
+    "trackLoadFailed": "Nie udało się wczytać {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Wpisz przesunięcie w pełnych milisekundach",

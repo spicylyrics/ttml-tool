@@ -8,7 +8,7 @@ import {
 	Text,
 	Tooltip,
 } from "@radix-ui/themes";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { type ComponentProps, type FC, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLoadAudio } from "$/hooks/useLoadAudio";
@@ -24,6 +24,7 @@ import {
 	clampPlaybackRate,
 	MAX_PLAYBACK_RATE,
 } from "$/modules/audio/utils/playback-rate";
+import { multiTrackImportDialogAtom } from "$/states/dialogs.ts";
 import styles from "./AudioMenu.module.css";
 
 /** Speeds people sync at: slowed down for fast lines, or a little faster to check. */
@@ -134,6 +135,20 @@ const SongSlot: FC = () => {
 	const duration = useAtomValue(currentDurationAtom);
 	const loaded = audio.size > 0;
 	const name = audio instanceof File ? audio.name : null;
+	const openMultiTrack = useSetAtom(multiTrackImportDialogAtom);
+	const multiTrack = (
+		<Popover.Close>
+			<Button
+				size="2"
+				variant="soft"
+				color="gray"
+				className={styles.loadWide}
+				onClick={() => openMultiTrack(true)}
+			>
+				{t("audioPanel.multiTrack", "Multi-track import")}
+			</Button>
+		</Popover.Close>
+	);
 
 	if (!loaded) {
 		return (
@@ -146,6 +161,7 @@ const SongSlot: FC = () => {
 						{t("spectrogram.loadAudio", "Load audio file")}
 					</Button>
 				</Popover.Close>
+				{multiTrack}
 			</div>
 		);
 	}
@@ -177,6 +193,7 @@ const SongSlot: FC = () => {
 					{t("audioPanel.replaceAudio", "Replace")}
 				</Button>
 			</Popover.Close>
+			{multiTrack}
 		</div>
 	);
 };

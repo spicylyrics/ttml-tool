@@ -1438,7 +1438,19 @@
     "replaceAudio": "Erstat",
     "resetSpeed": "Nulstil til 1×",
     "playPause": "Afspil / pause musik",
-    "expandSpectrogram": "Udvid / skjul spektrogram"
+    "expandSpectrogram": "Udvid / skjul spektrogram",
+    "multiTrack": "Import af flere spor",
+    "multiTrackDescription": "Tilføj hele sangen og derefter dens vokal og instrumental, hvis du har dem. Du kan skifte mellem dem, mens du synkroniserer.",
+    "chooseTrackFile": "Vælg fil",
+    "noTrackFile": "Ingen fil valgt",
+    "removeTrack": "Fjern spor",
+    "loadTracks": "Indlæs spor",
+    "trackSwitcher": "Lydspor",
+    "trackSong": "Sang",
+    "trackVocals": "Vokal",
+    "trackInstrumental": "Instrumental",
+    "trackLengthDiffers": "{name} er ikke lige så lang som sangen, så den passer måske ikke tidsmæssigt.",
+    "trackLoadFailed": "Kunne ikke indlæse {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Indtast en forskydning i hele millisekunder",

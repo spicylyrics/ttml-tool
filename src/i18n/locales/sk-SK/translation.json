@@ -1438,7 +1438,19 @@
     "replaceAudio": "Nahradiť",
     "resetSpeed": "Obnoviť na 1×",
     "playPause": "Prehrať / pozastaviť hudbu",
-    "expandSpectrogram": "Rozbaliť / zbaliť spektrogram"
+    "expandSpectrogram": "Rozbaliť / zbaliť spektrogram",
+    "multiTrack": "Viacstopový import",
+    "multiTrackDescription": "Pridajte celú skladbu a potom jej vokály a inštrumentál, ak ich máte. Pri synchronizácii medzi nimi môžete prepínať.",
+    "chooseTrackFile": "Vybrať súbor",
+    "noTrackFile": "Nie je vybraný žiadny súbor",
+    "removeTrack": "Odstrániť stopu",
+    "loadTracks": "Načítať stopy",
+    "trackSwitcher": "Zvuková stopa",
+    "trackSong": "Skladba",
+    "trackVocals": "Vokály",
+    "trackInstrumental": "Inštrumentál",
+    "trackLengthDiffers": "{name} nemá rovnakú dĺžku ako skladba, takže nemusí časovo sedieť.",
+    "trackLoadFailed": "Nepodarilo sa načítať {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Zadajte posun v celých milisekundách",

@@ -1438,7 +1438,19 @@
     "replaceAudio": "替换",
     "resetSpeed": "重置为 1×",
     "playPause": "播放 / 暂停音乐",
-    "expandSpectrogram": "展开 / 收起频谱图"
+    "expandSpectrogram": "展开 / 收起频谱图",
+    "multiTrack": "多音轨导入",
+    "multiTrackDescription": "先添加完整歌曲，如有人声和伴奏也可一并添加。打轴时可以随时在它们之间切换。",
+    "chooseTrackFile": "选择文件",
+    "noTrackFile": "未选择文件",
+    "removeTrack": "移除音轨",
+    "loadTracks": "加载音轨",
+    "trackSwitcher": "音轨",
+    "trackSong": "歌曲",
+    "trackVocals": "人声",
+    "trackInstrumental": "伴奏",
+    "trackLengthDiffers": "{name} 与歌曲的时长不同，可能无法对齐。",
+    "trackLoadFailed": "无法加载 {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "请输入整数毫秒的偏移值",

@@ -1438,7 +1438,19 @@
     "replaceAudio": "Vervangen",
     "resetSpeed": "Terug naar 1×",
     "playPause": "Muziek afspelen / onderbreken",
-    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram"
+    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram",
+    "multiTrack": "Meersporenimport",
+    "multiTrackDescription": "Voeg het volledige nummer toe en daarna de zang en de instrumentale versie als je die hebt. Je kunt ertussen wisselen tijdens het synchroniseren.",
+    "chooseTrackFile": "Bestand kiezen",
+    "noTrackFile": "Geen bestand gekozen",
+    "removeTrack": "Spoor verwijderen",
+    "loadTracks": "Sporen laden",
+    "trackSwitcher": "Audiospoor",
+    "trackSong": "Nummer",
+    "trackVocals": "Zang",
+    "trackInstrumental": "Instrumentaal",
+    "trackLengthDiffers": "{name} is niet even lang als het nummer en loopt misschien niet gelijk.",
+    "trackLoadFailed": "Kan {name} niet laden"
   },
   "latencyTestDialog": {
     "invalidOffset": "Voer een verschuiving in hele milliseconden in",

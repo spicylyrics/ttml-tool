@@ -1438,7 +1438,19 @@
     "replaceAudio": "Korvaa",
     "resetSpeed": "Palauta 1×",
     "playPause": "Toista / keskeytä musiikki",
-    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi"
+    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi",
+    "multiTrack": "Moniraitatuonti",
+    "multiTrackDescription": "Lisää koko kappale ja sitten sen laulu ja instrumentaali, jos sinulla on ne. Voit vaihtaa niiden välillä synkronoinnin aikana.",
+    "chooseTrackFile": "Valitse tiedosto",
+    "noTrackFile": "Tiedostoa ei ole valittu",
+    "removeTrack": "Poista raita",
+    "loadTracks": "Lataa raidat",
+    "trackSwitcher": "Ääniraita",
+    "trackSong": "Kappale",
+    "trackVocals": "Laulu",
+    "trackInstrumental": "Instrumentaali",
+    "trackLengthDiffers": "{name} ei ole yhtä pitkä kuin kappale, joten se ei ehkä osu kohdalleen.",
+    "trackLoadFailed": "Tiedostoa {name} ei voitu ladata"
   },
   "latencyTestDialog": {
     "invalidOffset": "Anna siirtymä kokonaisina millisekunteina",

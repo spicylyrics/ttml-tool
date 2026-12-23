@@ -29,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { AudioMenu } from "$/modules/audio/components/AudioMenu";
 import { AudioSlider } from "$/modules/audio/components/AudioSlider";
+import { TrackSwitcher } from "$/modules/audio/components/TrackSwitcher";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import {
 	audioPlayingAtom,
@@ -204,6 +205,7 @@ export const AudioControls: FC = memo(() => {
 								{audioPlaying ? <PauseFilled /> : <PlayFilled />}
 							</IconButton>
 						</Tooltip>
+						<TrackSwitcher />
 						<CurrentTimeLabel />
 						<AudioSlider />
 						<Text size="2" style={timeLabelStyle}>
