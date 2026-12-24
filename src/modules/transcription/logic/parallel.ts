@@ -25,7 +25,11 @@ interface Section {
 
 const isHeader = (row: string) => !!getSectionHeader(row.trim());
 
-function sections(rows: readonly string[], skip = 0): Section[] {
+function sections(
+	rows: readonly string[],
+	skip = 0,
+	blankLead = false,
+): Section[] {
 	const result: Section[] = [{ type: "", all: [], body: [] }];
 	for (let row = skip; row < rows.length; row++) {
 		const text = rows[row].trim();
@@ -42,8 +46,20 @@ function sections(rows: readonly string[], skip = 0): Section[] {
 		while (end > 0 && !rows[section.all[end - 1]].trim()) end--;
 		section.body = section.all.slice(0, end);
 	}
-	return result.filter((section) => section.header || section.body.length);
+	return result.filter(
+		(section) =>
+			section.header ||
+			section.body.length ||
+			(blankLead && section.all.length > 0),
+	);
 }
+
+/**
+ * The other text's sections, to match with the original's. Rows still blank
+ * before any header count when the original has lines there too.
+ */
+const ownSections = (rows: readonly string[], wanted: readonly Section[]) =>
+	sections(rows, 0, !!wanted[0] && !wanted[0].header);
 
 /** Where the original's lyrics start, past its title header. */
 function titleRows(rows: readonly string[]) {
@@ -198,8 +214,8 @@ export function syncParallel(
 export function originalRows(current: string, original: string): string[] {
 	const mine = current.split("\n");
 	const rows = original.split("\n");
-	const own = sections(mine);
 	const wanted = sections(rows, titleRows(rows));
+	const own = ownSections(mine, wanted);
 	const paired = pair(own, wanted);
 	const result = mine.map(() => "");
 	own.forEach((section, index) => {
@@ -338,8 +354,8 @@ export function sectionRows(text: string, row: number) {
 export function originalRowNumbers(current: string, original: string) {
 	const mine = current.split("\n");
 	const rows = original.split("\n");
-	const own = sections(mine);
 	const wanted = sections(rows, titleRows(rows));
+	const own = ownSections(mine, wanted);
 	const paired = pair(own, wanted);
 	const result = mine.map(() => -1);
 	own.forEach((section, index) => {

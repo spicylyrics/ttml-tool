@@ -76,6 +76,7 @@ import {
 import { error } from "$/utils/logging";
 import {
 	hasLyricsToPullAtom,
+	hasOriginalTextAtom,
 	hasTranscriptTextAtom,
 	singerCountAtom,
 	transcriptViewAtom,
@@ -242,6 +243,9 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const hasText = !!text.trim();
 	const setHasText = useSetAtom(hasTranscriptTextAtom);
 	useEffect(() => setHasText(hasText), [hasText, setHasText]);
+	const hasOriginal = !!doc.original.trim();
+	const setHasOriginal = useSetAtom(hasOriginalTextAtom);
+	useEffect(() => setHasOriginal(hasOriginal), [hasOriginal, setHasOriginal]);
 	const setViewAtom = useSetAtom(transcriptViewAtom);
 	useEffect(() => setViewAtom(view), [view, setViewAtom]);
 	const setSingerCount = useSetAtom(singerCountAtom);
@@ -551,7 +555,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						"transcription.views.romanizeHint",
 						"Fills the empty rows with a romanization of the original, line by line. Needs the original text first.",
 					),
-					disabled: romanizing || !filled,
+					disabled: romanizing || !hasOriginal,
 					run: (current) => {
 						void romanize();
 						return current;
@@ -597,6 +601,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[
 			doc,
 			hasLyrics,
+			hasOriginal,
 			romanizing,
 			romanize,
 			pullText,
@@ -904,7 +909,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[
 				cmdTranscribeRomanize.id,
 				() => {
-					if (view === "romanization" && hasText && !romanizing)
+					if (view === "romanization" && hasOriginal && !romanizing)
 						void romanize();
 				},
 			],
@@ -931,6 +936,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		copyText,
 		editorView,
 		format,
+		hasOriginal,
 		hasText,
 		isOriginal,
 		pullText,
