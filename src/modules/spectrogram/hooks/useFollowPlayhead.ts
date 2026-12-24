@@ -13,6 +13,7 @@ import {
 import {
 	spectrogramFollowEngagedAtom,
 	spectrogramFollowModeAtom,
+	spectrogramScrubbingAtom,
 } from "../states/follow-playhead";
 import { computeFollowScrollLeft } from "../utils/follow-playhead";
 
@@ -28,7 +29,9 @@ const ZOOM_SCROLL_GRACE_MS = 500;
  * Following pauses while the user scrolls, drags or holds the mouse on the
  * spectrogram, and re-arms on play or after FOLLOW_IDLE_RESUME_MS without
  * input. Re-arming alone doesn't move the view; the next playhead update
- * does, so a paused song stays where the user scrolled to.
+ * does, so a paused song stays where the user scrolled to. Dragging the
+ * playhead holds the view even if following re-arms mid-drag, as pressing play
+ * does.
  *
  * Zooming pauses page mode too. In continuous mode it keeps following: the
  * zoom anchors on the playhead instead of the cursor (see
@@ -67,7 +70,7 @@ export function useFollowPlayhead(
 		setSuspended(false);
 
 		const follow = () => {
-			if (suspended) return;
+			if (suspended || store.get(spectrogramScrubbingAtom)) return;
 			const target = computeFollowScrollLeft({
 				mode,
 				playheadSeconds: store.get(currentTimeAtom) / 1000,
