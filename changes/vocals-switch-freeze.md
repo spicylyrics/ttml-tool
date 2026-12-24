@@ -6,4 +6,4 @@ beta-only: true
 ---
 Switching to the vocals no longer freezes
 
-Flipping between the song and its vocals stopped stalling the app for a moment, most noticeably in Firefox
+The app no longer stalls, and the spectrogram swaps over at once instead of loading again
