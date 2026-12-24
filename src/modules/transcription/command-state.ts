@@ -18,6 +18,8 @@ export const hasLyricsToPullAtom = atom((get) =>
 
 /** Written by the Transcribe tab, which holds the text. */
 export const hasTranscriptTextAtom = atom(false);
+/** Romanize reads the original, whatever the shown text holds. */
+export const hasOriginalTextAtom = atom(false);
 
 /** Written by the Transcribe tab too. */
 export const singerCountAtom = atom(0);
@@ -40,8 +42,7 @@ export const TRANSCRIBE_ENABLED_ATOMS: ReadonlyMap<
 		cmdTranscribeRomanize.id,
 		atom(
 			(get) =>
-				get(transcriptViewAtom) === "romanization" &&
-				get(hasTranscriptTextAtom),
+				get(transcriptViewAtom) === "romanization" && get(hasOriginalTextAtom),
 		),
 	],
 	[cmdTranscribeCopy.id, hasTranscriptTextAtom],
