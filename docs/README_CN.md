@@ -1,12 +1,12 @@
 <div align=center>
 
-<img src="./public/logo.svg" align="center" width="256">
+<img src="../public/logo.svg" align="center" width="256">
 
 # Spicy Lyrics TTML Tool
 
 一个逐词歌词编辑器的分支，专为 [Spicy Lyrics 生态](https://spicylyrics.org/)制作。
 
-[English](./README.md) | 简体中文
+[English](../README.md) | 简体中文
 
 </div>
 
@@ -34,10 +34,10 @@
 - **Discord 动态（桌面版，可选）**：在 Discord 上显示当前歌曲、模式和进度，网页版可通过 PreMiD 显示。
 - **外观与多语言**：可调整编辑器外观，并提供社区翻译的多语言界面。
 
-完整功能列表见 [英文 README](./README.md)。
+完整功能列表见 [英文 README](../README.md)。
 
 ## 贡献
 
-欢迎提交代码、翻译、问题报告和建议。请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。翻译文件位于 [`src/i18n/locales/`](./src/i18n/locales/)。
+欢迎提交代码、翻译、问题报告和建议。请先阅读 [CONTRIBUTING.md](../.github/CONTRIBUTING.md)。翻译文件位于 [`src/i18n/locales/`](../src/i18n/locales/)。
 
 有问题或想法，也可以在 [Spicy Lyrics Discord](https://discord.com/invite/uqgXU5wh8j) 的 [#ttml-tool](https://discord.com/channels/1369992682214264993/1558259984318603334) 频道发帖（先加入服务器，频道链接才能打开）。

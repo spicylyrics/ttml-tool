@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds the spectrogram renderer (wasm/spectrogram) and copies the serial
+// Rebuilds the spectrogram renderer (src/modules/spectrogram/wasm) and copies the serial
 // and threaded builds into src/modules/spectrogram/vendor. Needs Rust nightly,
 // wasm-pack and Python 3; the app itself builds from the committed files.
 import { spawnSync } from "node:child_process";
@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const crate = join(root, "wasm", "spectrogram");
+const crate = join(root, "src", "modules", "spectrogram", "wasm");
 const vendor = join(root, "src", "modules", "spectrogram", "vendor");
 const files = [
 	"wasm_spectrogram.js",
