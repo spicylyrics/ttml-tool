@@ -20,6 +20,7 @@ import { log } from "$/utils/logging";
 import { fitTrack, lengthDifference } from "./utils/fit-track";
 import { PcmClock, replayFrame, seekFrame } from "./utils/pcm-clock";
 import { clampPlaybackRate } from "./utils/playback-rate";
+import { playbackSamples, prepareSamples } from "./utils/playback-samples";
 import { waveformPeaks } from "./utils/waveform-peaks";
 import type { AudioMetadata } from "./workers/types";
 import playerUrl from "./worklet/audio.worklet.ts?worker&url";
@@ -54,24 +55,11 @@ function audioErrorMessage(key: keyof typeof AUDIO_ERRORS) {
 }
 
 /**
- * With cross-origin isolation the audio sits in shared memory, so the renderer
- * and the worklet's scrubber read one copy. WebKit (Linux and macOS desktop)
- * reports isolation but has no SharedArrayBuffer, so there each gets its own.
+ * The renderer and the worklet's scrubber read one copy in shared memory, and
+ * each gets its own where memory can't be shared.
  */
 function copyForPlayback(buffer: AudioBuffer) {
-	const shared =
-		globalThis.crossOriginIsolated === true &&
-		typeof SharedArrayBuffer === "function";
-	const channels = Array.from(
-		{ length: buffer.numberOfChannels },
-		(_, channel) => {
-			const data = buffer.getChannelData(channel);
-			if (!shared) return data.slice();
-			const copy = new Float32Array(new SharedArrayBuffer(data.byteLength));
-			copy.set(data);
-			return copy;
-		},
-	);
+	const { shared, channels } = playbackSamples(buffer);
 	return {
 		shared,
 		channels,
@@ -764,6 +752,7 @@ export class AudioEngine extends EventTarget {
 			const offBy = lengthDifference(decoded, song);
 			// Read now, while loading shows, so the first switch doesn't wait.
 			waveformPeaks(buffer);
+			prepareSamples(buffer);
 			globalStore.set(audioTracksAtom, {
 				...this.tracks,
 				vocals: { file: src, buffer, offBy },

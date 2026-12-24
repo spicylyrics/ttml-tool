@@ -1,5 +1,7 @@
+import { useAtomValue } from "jotai";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { monoMix } from "$/modules/audio/utils/mono-mix";
+import { audioTracksAtom } from "$/modules/audio/states";
+import { playbackSamples } from "$/modules/audio/utils/playback-samples";
 import { LRUCache } from "$/modules/spectrogram/utils/lru-cache";
 import type {
 	SpectrogramWorker,
@@ -12,6 +14,13 @@ const MAX_CACHED_BYTES = 128 * 1024 * 1024;
 const MAX_PENDING_TILES = 32;
 const MAX_IN_FLIGHT_TILES = 2;
 const REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * Whether this many tiles fit the cache. Past it, drawing tracks ahead would
+ * push out tiles that are on screen, and those would push back.
+ */
+export const fitsTileCache = (count: number, width: number, height: number) =>
+	count <= MAX_CACHED_TILES && count * width * height * 4 <= MAX_CACHED_BYTES;
 
 export type TileEntry = {
 	bitmap: ImageBitmap;
@@ -40,7 +49,8 @@ export class SpectrogramWorkerClient {
 	private queued = new Map<number, TileRequest>();
 	private initTimer: ReturnType<typeof setTimeout> | undefined;
 
-	constructor(audioData: Float32Array, sampleRate: number) {
+	/** The worker takes ownership of any channel that isn't in shared memory. */
+	constructor(channels: Float32Array[], sampleRate: number) {
 		this.worker = new Worker(
 			new URL("../workers/spectrogram.worker.ts", import.meta.url),
 			{ type: "module" },
@@ -73,8 +83,10 @@ export class SpectrogramWorkerClient {
 			REQUEST_TIMEOUT_MS,
 		);
 		this.worker.postMessage(
-			{ type: "INIT", audioData, sampleRate, generation: 0 },
-			[audioData.buffer],
+			{ type: "INIT", channels, sampleRate, generation: 0 },
+			channels.flatMap(({ buffer }) =>
+				buffer instanceof ArrayBuffer ? [buffer] : [],
+			),
 		);
 	}
 
@@ -145,12 +157,30 @@ export class SpectrogramWorkerClient {
 	}
 }
 
+/** One track's worker, kept while the track is loaded so a switch is instant. */
+type TrackSpectrogram = {
+	id: number;
+	client: SpectrogramWorkerClient;
+	/** What tiles were last asked for with; a change drops those in flight. */
+	configuration: string;
+	revision: number;
+	activeRequests: Map<string, object>;
+};
+
 export const useSpectrogramWorker = (
 	audioBuffer: AudioBuffer | null,
 	paletteData: Uint8Array,
 ) => {
-	const clientRef = useRef<SpectrogramWorkerClient | null>(null);
-	const tileCache = useRef(
+	const { song, vocals } = useAtomValue(audioTracksAtom);
+	const songBuffer = song?.buffer;
+	const vocalsBuffer = vocals?.buffer;
+	const tracks = useRef(new Map<AudioBuffer, TrackSpectrogram>());
+	const nextId = useRef(0);
+	// Set during render, so a switch paints the other track's tiles at once.
+	const shown = useRef(audioBuffer);
+	shown.current = audioBuffer;
+	// One cache for every track, so a second track doesn't double the memory.
+	const cache = useRef(
 		new LRUCache<string, TileEntry>(
 			MAX_CACHED_TILES,
 			(_key, entry) => entry.bitmap.close(),
@@ -158,61 +188,83 @@ export const useSpectrogramWorker = (
 			(entry) => entry.width * entry.height * 4,
 		),
 	);
-	const activeRequests = useRef(new Map<string, object>());
-	const configuration = useRef("");
-	const revision = useRef(0);
+	/** The shown track's tiles. */
+	const tileCache = useRef({
+		get: (key: string) => {
+			const track = shown.current && tracks.current.get(shown.current);
+			return track ? cache.current.get(`${track.id}:${key}`) : undefined;
+		},
+	});
 	const [lastTileTimestamp, setLastTileTimestamp] = useState(0);
 	const paletteDataRef = useRef(paletteData);
 
 	useEffect(() => {
 		paletteDataRef.current = paletteData;
-		revision.current++;
-		configuration.current = "";
-		activeRequests.current.clear();
-		tileCache.current.clear();
-		clientRef.current?.cancelQueued();
-		clientRef.current?.setPalette(paletteData);
+		cache.current.clear();
+		for (const track of tracks.current.values()) {
+			track.revision++;
+			track.activeRequests.clear();
+			track.client.cancelQueued();
+			track.client.setPalette(paletteData);
+		}
 		setLastTileTimestamp((value) => value + 1);
 	}, [paletteData]);
 
 	useEffect(() => {
-		tileCache.current.clear();
-		activeRequests.current.clear();
-		revision.current++;
-		configuration.current = "";
-		setLastTileTimestamp((value) => value + 1);
-		if (!audioBuffer) return;
-		const mix = monoMix(audioBuffer);
-		const client = new SpectrogramWorkerClient(
-			// The worker takes ownership, and a mono mix is the playing buffer itself.
-			audioBuffer.numberOfChannels < 2 ? mix.slice() : mix,
-			audioBuffer.sampleRate,
+		const loaded = new Set(
+			[audioBuffer, songBuffer, vocalsBuffer].filter((buffer) => !!buffer),
 		);
-		clientRef.current = client;
-		client.setPalette(paletteDataRef.current);
-		return () => {
-			clientRef.current = null;
-			revision.current++;
-			client.terminate();
-			tileCache.current.clear();
-			activeRequests.current.clear();
-		};
-	}, [audioBuffer]);
+		for (const [buffer, track] of tracks.current) {
+			if (loaded.has(buffer)) continue;
+			track.client.terminate();
+			tracks.current.delete(buffer);
+			cache.current.clear();
+		}
+		for (const buffer of loaded) {
+			if (tracks.current.has(buffer)) continue;
+			const client = new SpectrogramWorkerClient(
+				playbackSamples(buffer).channels,
+				buffer.sampleRate,
+			);
+			client.setPalette(paletteDataRef.current);
+			tracks.current.set(buffer, {
+				id: nextId.current++,
+				client,
+				configuration: "",
+				revision: 0,
+				activeRequests: new Map(),
+			});
+		}
+		setLastTileTimestamp((value) => value + 1);
+	}, [audioBuffer, songBuffer, vocalsBuffer]);
 
-	const requestTileIfNeeded = useCallback(
-		async (params: TileGenerationParams) => {
-			const client = clientRef.current;
-			if (!client) return;
+	useEffect(
+		() => () => {
+			for (const track of tracks.current.values()) track.client.terminate();
+			tracks.current.clear();
+			cache.current.clear();
+		},
+		[],
+	);
+
+	const requestTile = useCallback(
+		async (buffer: AudioBuffer, params: TileGenerationParams) => {
+			const track = tracks.current.get(buffer);
+			if (!track) return;
+			const { client, activeRequests } = track;
 			const config = `${params.tileWidthPx}:${params.height}:${params.gain}:${params.paletteId}:${params.fftSize ?? 1024}:${params.frequencyScale ?? "linear"}:${params.topFrequency ?? "full"}`;
-			if (configuration.current !== config) {
-				configuration.current = config;
-				revision.current++;
+			if (track.configuration !== config) {
+				track.configuration = config;
+				track.revision++;
 				client.cancelQueued();
-				activeRequests.current.clear();
+				activeRequests.clear();
 			}
-			const currentRevision = revision.current;
-			const cacheKey = `tile-${params.tileIndex}`;
-			const entry = tileCache.current.get(cacheKey);
+			const revision = track.revision;
+			const current = () =>
+				tracks.current.get(buffer) === track && track.revision === revision;
+			const requestKey = `tile-${params.tileIndex}`;
+			const cacheKey = `${track.id}:${requestKey}`;
+			const entry = cache.current.get(cacheKey);
 			if (
 				entry &&
 				entry.width >= params.tileWidthPx &&
@@ -224,19 +276,16 @@ export const useSpectrogramWorker = (
 				entry.topFrequency === params.topFrequency
 			)
 				return;
-			if (activeRequests.current.has(cacheKey)) return;
+			if (activeRequests.has(requestKey)) return;
 			const identity = {};
-			activeRequests.current.set(cacheKey, identity);
+			activeRequests.set(requestKey, identity);
 			try {
 				const bitmap = await client.getTile(params);
-				if (
-					clientRef.current !== client ||
-					revision.current !== currentRevision
-				) {
+				if (!current()) {
 					bitmap.close();
 					return;
 				}
-				tileCache.current.set(cacheKey, {
+				cache.current.set(cacheKey, {
 					bitmap,
 					width: params.tileWidthPx,
 					height: params.height,
@@ -246,21 +295,35 @@ export const useSpectrogramWorker = (
 					frequencyScale: params.frequencyScale,
 					topFrequency: params.topFrequency,
 				});
-				setLastTileTimestamp((value) => value + 1);
+				// A tile drawn ahead for a hidden track changes nothing on screen.
+				if (shown.current === buffer)
+					setLastTileTimestamp((value) => value + 1);
 			} catch (error) {
 				if (
-					clientRef.current === client &&
-					revision.current === currentRevision &&
+					current() &&
 					error instanceof Error &&
 					error.message !== "Spectrogram request superseded"
 				)
 					console.error("Spectrogram tile failed", error);
 			} finally {
-				if (activeRequests.current.get(cacheKey) === identity)
-					activeRequests.current.delete(cacheKey);
+				if (activeRequests.get(requestKey) === identity)
+					activeRequests.delete(requestKey);
 			}
 		},
 		[],
+	);
+
+	const requestTileIfNeeded = useCallback(
+		(params: TileGenerationParams, drawAhead = false) => {
+			const current = shown.current;
+			if (!current) return;
+			requestTile(current, params);
+			if (!drawAhead) return;
+			// The other track's copy of this stretch, ready before the switch.
+			for (const buffer of tracks.current.keys())
+				if (buffer !== current) requestTile(buffer, params);
+		},
+		[requestTile],
 	);
 
 	return { tileCache, requestTileIfNeeded, lastTileTimestamp };

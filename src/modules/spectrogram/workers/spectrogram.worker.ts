@@ -1,3 +1,4 @@
+import { monoMix } from "$/modules/audio/utils/mono-mix";
 import {
 	FREQUENCY_SCALE_CODES,
 	TOP_FREQUENCY_LIMITS,
@@ -63,7 +64,13 @@ ctx.onmessage = async (event) => {
 
 	switch (msg.type) {
 		case "INIT":
-			fullAudioData = msg.audioData;
+			// Mixed here: on the page it froze every switch of track.
+			fullAudioData = monoMix({
+				numberOfChannels: msg.channels.length,
+				length: msg.channels[0].length,
+				getChannelData: (channel) =>
+					msg.channels[channel] as Float32Array<ArrayBuffer>,
+			});
 			audioSampleRate = msg.sampleRate;
 			ctx.postMessage({ type: "INIT_COMPLETE", generation: msg.generation });
 			break;
