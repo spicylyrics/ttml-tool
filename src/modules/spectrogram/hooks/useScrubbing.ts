@@ -2,6 +2,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { useCallback, useEffect, useRef } from "react";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { audioBufferAtom, currentTimeAtom } from "$/modules/audio/states";
+import { spectrogramScrubbingAtom } from "../states/follow-playhead";
 
 /**
  * Dragging the playhead or ruler scrubs the song. The time under the pointer
@@ -15,6 +16,7 @@ export function useScrubbing(
 ) {
 	const audioBuffer = useAtomValue(audioBufferAtom);
 	const setCurrentTime = useSetAtom(currentTimeAtom);
+	const setScrubbing = useSetAtom(spectrogramScrubbingAtom);
 	const scrubbingRef = useRef(false);
 	const clientXRef = useRef(0);
 	// Latest values for the window listeners, which live for the whole drag.
@@ -46,10 +48,11 @@ export function useScrubbing(
 	const handleEnd = useCallback(() => {
 		if (!scrubbingRef.current) return;
 		scrubbingRef.current = false;
+		setScrubbing(false);
 		audioEngine.endScrub();
 		window.removeEventListener("mousemove", handleMove);
 		window.removeEventListener("mouseup", handleEnd);
-	}, [handleMove]);
+	}, [handleMove, setScrubbing]);
 
 	// The view moved under a still pointer (wheel scroll, zoom).
 	// biome-ignore lint/correctness/useExhaustiveDependencies: re-run on view changes
@@ -64,12 +67,13 @@ export function useScrubbing(
 			if (event.button !== 0) return;
 			event.preventDefault();
 			scrubbingRef.current = true;
+			setScrubbing(true);
 			audioEngine.beginScrub();
 			handleMove(event.nativeEvent);
 			window.addEventListener("mousemove", handleMove);
 			window.addEventListener("mouseup", handleEnd);
 		},
-		[handleMove, handleEnd],
+		[handleMove, handleEnd, setScrubbing],
 	);
 
 	return { handleScrubStart };
