@@ -15,6 +15,14 @@ beforeAll(async () => {
 const romanize = (...syllables: string[]) =>
 	romanizeJapaneseLine(tokenizer, syllables);
 
+/** The text cut where the word finder says words start. */
+const words = (text: string) => {
+	const starts = [...japaneseWordStarts(tokenizer, text)];
+	return [0, ...starts].map((start, index) =>
+		text.slice(start, starts[index] ?? text.length),
+	);
+};
+
 describe("Japanese romanization", () => {
 	it("reads kanji in context and gaps between words, Genius style", () => {
 		expect(
@@ -166,13 +174,34 @@ describe("Japanese romanization", () => {
 		]);
 	});
 
+	it("reads the text after emoji side by side", () => {
+		// One emoji, a run, a skin tone and a flag.
+		for (const emoji of ["🎵", "🎵🎵🎵", "👍🏽", "🇯🇵"])
+			expect(romanize("君", emoji, "の", "君", "を")).toEqual([
+				"kimi",
+				`${emoji} `,
+				"no ",
+				"kimi ",
+				"o",
+			]);
+		// Two runs, and one between words that are respelled for the dictionary.
+		expect(romanize("君🎵🎵。君を🎵🎵")).toEqual(["kimi🎵🎵. kimi o🎵🎵"]);
+		expect(romanize("嘘憑き🎵🎵踠いて君を")).toEqual([
+			"usotsuki🎵🎵 mogaite kimi o",
+		]);
+	});
+
+	it("finds the words after emoji side by side", () => {
+		expect(words("君🎵🎵の君を")).toEqual(["君🎵🎵", "の", "君", "を"]);
+		expect(words("嘘憑き🎵🎵踠いて君を")).toEqual([
+			"嘘憑き🎵🎵",
+			"踠いて",
+			"君",
+			"を",
+		]);
+	});
+
 	it("finds where words start, particles apart", () => {
-		const words = (text: string) => {
-			const starts = [...japaneseWordStarts(tokenizer, text)];
-			return [0, ...starts].map((start, index) =>
-				text.slice(start, starts[index] ?? text.length),
-			);
-		};
 		expect(words("君の名前を呼んでいた")).toEqual([
 			"君",
 			"の",

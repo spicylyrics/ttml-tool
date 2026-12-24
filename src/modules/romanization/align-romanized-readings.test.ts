@@ -44,6 +44,12 @@ describe("pasted romaji over kanji, placed by the dictionary's readings", () => 
 		expect(align(romaji, ...parts)).toEqual(expected);
 	});
 
+	it("places romaji after emoji side by side", () => {
+		expect(
+			align("kimi no namae o", "君", "🎵🎵", "の", "名", "前", "を"),
+		).toEqual(["kimi ", "", "no ", "na", "mae ", "o"]);
+	});
+
 	it("keeps the page's letters where its spelling differs", () => {
 		// The dictionary reads 方式 "houshiki"; the page spells it "hoshiki".
 		expect(align("hoshiki", "方", "式")).toEqual(["ho", "shiki"]);
