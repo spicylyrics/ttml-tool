@@ -283,6 +283,59 @@ describe("rolled sync keys", () => {
 		});
 	});
 
+	it("times a chord from its own key, not from the modifier held before it", () => {
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["Shift", "KeyF"], callback));
+		key("keydown", "ShiftLeft", 100, { shiftKey: true });
+		for (const time of [400, 3000]) {
+			key("keydown", "KeyF", time, { shiftKey: true });
+			key("keyup", "KeyF", time + 50, { shiftKey: true });
+			expect(callback).toHaveBeenLastCalledWith({
+				downTime: time,
+				downTimeOffset: 0,
+				triggerTime: time,
+			});
+		}
+	});
+
+	it.each([
+		["the key", "KeyF"],
+		["the modifier", "ShiftLeft"],
+	])("in keyup mode, times a chord from its key when %s comes up first", (_first, released) => {
+		createStore().set(
+			keyboard.keyBindingTriggerModeAtom,
+			keyboard.KeyBindingTriggerMode.KeyUp,
+		);
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["Shift", "KeyF"], callback));
+		key("keydown", "ShiftLeft", 100, { shiftKey: true });
+		key("keydown", "KeyF", 400, { shiftKey: true });
+		key("keyup", released, 460);
+		expect(callback).toHaveBeenCalledExactlyOnceWith({
+			downTime: 400,
+			downTimeOffset: 60,
+			triggerTime: 460,
+		});
+	});
+
+	it("in keyup mode, times a rolled key from its own press", () => {
+		createStore().set(
+			keyboard.keyBindingTriggerModeAtom,
+			keyboard.KeyBindingTriggerMode.KeyUp,
+		);
+		const callback = vi.fn();
+		cleanups.push(keyboard.registerKeyBindings(["KeyG"], callback));
+		key("keydown", "KeyH", 100);
+		key("keydown", "KeyG", 400);
+		key("keyup", "KeyH", 420);
+		key("keyup", "KeyG", 460);
+		expect(callback).toHaveBeenCalledExactlyOnceWith({
+			downTime: 400,
+			downTimeOffset: 60,
+			triggerTime: 460,
+		});
+	});
+
 	it("keeps held modifiers and exact chords", () => {
 		const plain = vi.fn();
 		const shifted = vi.fn();
