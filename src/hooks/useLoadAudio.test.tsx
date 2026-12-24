@@ -139,6 +139,19 @@ describe("audio picker and window-drop entry points", () => {
 		expect(maybePromptCreateProject).not.toHaveBeenCalled();
 	});
 
+	it("says nothing when another song replaces one that is still loading", async () => {
+		vi.mocked(audioEngine.loadMusic).mockRejectedValueOnce(
+			new DOMException("Audio load replaced", "AbortError"),
+		);
+		let opened: boolean | undefined;
+		await act(async () => {
+			opened = await opener.openAudioFile(new File([], "first.mp3"));
+		});
+		expect(opened).toBe(false);
+		expect(toast.error).not.toHaveBeenCalled();
+		expect(store.get(pendingAudioFileAtom)).toBeNull();
+	});
+
 	it("opens a lyric file picked from Load audio as lyrics", async () => {
 		const lyric = new File([], "song.ttml");
 		vi.mocked(openFileWithDialog).mockResolvedValueOnce([lyric]);
