@@ -90,6 +90,11 @@ export class SpectrogramWorkerClient {
 		);
 	}
 
+	/** Once failed, a client answers nothing more; make a new one to try again. */
+	get failed() {
+		return this.failure !== null;
+	}
+
 	private drain() {
 		if (!this.ready || this.failure) return;
 		while (this.pending.size < MAX_IN_FLIGHT_TILES && this.queued.size > 0) {
@@ -221,7 +226,9 @@ export const useSpectrogramWorker = (
 			cache.current.clear();
 		}
 		for (const buffer of loaded) {
-			if (tracks.current.has(buffer)) continue;
+			// A worker that failed gets another try on each switch, so it can't loop.
+			const loadedTrack = tracks.current.get(buffer);
+			if (loadedTrack && !loadedTrack.client.failed) continue;
 			const client = new SpectrogramWorkerClient(
 				playbackSamples(buffer).channels,
 				buffer.sampleRate,
