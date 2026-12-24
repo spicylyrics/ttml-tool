@@ -44,10 +44,12 @@ export function useFollowPlayhead(
 ) {
 	const store = useStore();
 	const mode = useAtomValue(spectrogramFollowModeAtom);
-	const audioBuffer = useAtomValue(audioBufferAtom);
+	// Not the buffer: switching to the vocals swaps it for one of the same
+	// length, and must leave the view where the user put it.
+	const durationSeconds = useAtomValue(audioBufferAtom)?.duration;
 
 	useEffect(() => {
-		if (mode === "off" || !audioBuffer) return;
+		if (mode === "off" || !durationSeconds) return;
 
 		// The scroll container's parent also holds the ruler and the scrub
 		// handle, which seek with the mouse and must pause following too.
@@ -77,7 +79,7 @@ export function useFollowPlayhead(
 				zoom: store.get(spectrogramZoomAtom),
 				viewWidth: store.get(spectrogramContainerWidthAtom),
 				scrollLeft: store.get(spectrogramScrollLeftAtom),
-				durationSeconds: audioBuffer.duration,
+				durationSeconds,
 			});
 			if (target === null) return;
 			ownScrollLeft = target;
@@ -148,5 +150,5 @@ export function useFollowPlayhead(
 			window.removeEventListener("pointerup", onPointerUp);
 			window.removeEventListener("pointercancel", onPointerUp);
 		};
-	}, [mode, audioBuffer, store, scrollContainerRef]);
+	}, [mode, durationSeconds, store, scrollContainerRef]);
 }

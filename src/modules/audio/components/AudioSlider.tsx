@@ -206,6 +206,8 @@ export const AudioSlider = memo(() => {
 
 	const [sliderWidthPx, setSliderWidthPx] = useState(0);
 	const isDraggingRef = useRef(false);
+	// A drag on this waveform, not on the spectrogram's playhead.
+	const isScrubbingRef = useRef(false);
 
 	const toggleMark = useCallback(
 		(timeMs: number) => {
@@ -256,12 +258,21 @@ export const AudioSlider = memo(() => {
 		[currentDuration, sliderWidthPx, toggleMark],
 	);
 
+	const endWaveformScrub = useCallback(() => {
+		if (!isScrubbingRef.current) return;
+		isScrubbingRef.current = false;
+		audioEngine.endScrub();
+	}, []);
+
 	const destroyWaveSurfer = useCallback(() => {
+		// A waveform destroyed mid-drag never sends "dragend", and the engine
+		// would hold playback for it forever.
+		endWaveformScrub();
 		if (waveSurferRef.current) {
 			waveSurferRef.current.destroy();
 			waveSurferRef.current = null;
 		}
-	}, []);
+	}, [endWaveformScrub]);
 
 	const createWaveSurfer = useCallback(() => {
 		if (!wsContainerRef.current || !audioBuffer) {
@@ -296,18 +307,19 @@ export const AudioSlider = memo(() => {
 		ws.on("interaction", (time) => audioEngine.seekMusic(time));
 		// A click seeks; a drag scrubs, so the song sounds under the pointer.
 		ws.on("dragstart", (x) => {
+			isScrubbingRef.current = true;
 			audioEngine.beginScrub();
 			audioEngine.scrubTo(x * duration);
 		});
 		ws.on("drag", (x) => audioEngine.scrubTo(x * duration));
 		ws.on("dragend", (x) => {
 			audioEngine.scrubTo(x * duration);
-			audioEngine.endScrub();
+			endWaveformScrub();
 		});
 		waveSurferRef.current = ws;
 		ws.setTime(playbackClock.getSnapshot());
 		return ws;
-	}, [audioBuffer]);
+	}, [audioBuffer, endWaveformScrub]);
 
 	useEffect(() => {
 		const container = wsContainerRef.current;

@@ -618,6 +618,21 @@ describe("multi-track audio", () => {
 		expect(globalStore.get(audioTracksAtom).vocals).toBeUndefined();
 	});
 
+	it("keeps the last vocals picked, not the last to finish decoding", async () => {
+		await engine.loadMusic(new Blob(["song"]));
+		const slow = deferred<AudioBuffer>();
+		context.decodeAudioData.mockReturnValueOnce(slow.promise);
+		const first = engine.loadVocals(new Blob(["first"]));
+		await flush();
+		context.decodeAudioData.mockResolvedValueOnce(trackBuffer(0.5));
+		await engine.loadVocals(new Blob(["second"]));
+		slow.resolve(trackBuffer(0.75));
+		await expect(first).rejects.toMatchObject({ name: "AbortError" });
+		expect(
+			globalStore.get(audioTracksAtom).vocals?.buffer.getChannelData(0)[0],
+		).toBe(0.5);
+	});
+
 	it("clears the tracks when another song loads", async () => {
 		await loadVocals();
 		engine.selectTrack("vocals");

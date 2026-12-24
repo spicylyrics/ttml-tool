@@ -12,6 +12,7 @@
 import { type Atom, atom, useAtomValue, useStore } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
 import {
+	type DragEvent,
 	type MouseEvent,
 	type PropsWithChildren,
 	useMemo,
@@ -109,6 +110,11 @@ export const LyricWordViewEditSpan = ({
 		}
 	}
 
+	// "dragend" never arrives once the list unmounts the dragged word's line, so
+	// the atom can outlive the drag. A dropped file must not move the words then.
+	const isWordDrag = (evt: DragEvent<HTMLSpanElement>) =>
+		store.get(isDraggingAtom) && !evt.dataTransfer.types.includes("Files");
+
 	return (
 		<span
 			{...props}
@@ -139,7 +145,7 @@ export const LyricWordViewEditSpan = ({
 				blockDragRef.current = false;
 			}}
 			onDragOver={(evt) => {
-				if (!store.get(isDraggingAtom)) return;
+				if (!isWordDrag(evt)) return;
 				if (isWordSelected) return;
 				evt.preventDefault();
 				evt.dataTransfer.dropEffect = "move";
@@ -158,7 +164,8 @@ export const LyricWordViewEditSpan = ({
 			onDrop={(evt) => {
 				evt.currentTarget.classList.remove(styles.dropLeft);
 				evt.currentTarget.classList.remove(styles.dropRight);
-				if (!store.get(isDraggingAtom)) return;
+				if (!isWordDrag(evt)) return;
+				store.set(isDraggingAtom, false);
 				if (isWordSelected) return;
 
 				const rect = evt.currentTarget.getBoundingClientRect();

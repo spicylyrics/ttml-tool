@@ -205,6 +205,16 @@ describe("audio picker and window-drop entry points", () => {
 			expect(toast.info).toHaveBeenCalledWith("dialog.openFilesIgnored");
 		});
 
+		it("keeps a new song's stems off the loaded song when lyrics come with them", async () => {
+			setLoadedSong(song);
+			await open(new File([""], "next.ttml"), vocals, instrumental);
+			expect(audioEngine.loadMusic).toHaveBeenCalledExactlyOnceWith(
+				instrumental,
+			);
+			expect(audioEngine.loadVocals).toHaveBeenCalledExactlyOnceWith(vocals);
+			expect(toast.info).not.toHaveBeenCalled();
+		});
+
 		it("has the instrumental stand in for a missing song", async () => {
 			loadsAsSong();
 			await open(vocals, instrumental);

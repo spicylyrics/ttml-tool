@@ -179,6 +179,7 @@ export class AudioEngine extends EventTarget {
 	private renderer: Worker | null = null;
 	private playerReady: Promise<void> | null = null;
 	private loadGeneration = 0;
+	private vocalsGeneration = 0;
 	private loadAbort: AbortController | null = null;
 	private workletReady: Promise<void> | null = null;
 	private wasmBytes: Promise<ArrayBuffer> | null = null;
@@ -734,15 +735,17 @@ export class AudioEngine extends EventTarget {
 	}
 
 	/**
-	 * Adds the loaded song's vocals. Loading another song meanwhile rejects with
-	 * an AbortError. `offBy` is non-zero when the lengths differ enough that the
+	 * Adds the loaded song's vocals. Loading another song or other vocals
+	 * meanwhile rejects with an AbortError. `offBy` is non-zero when the lengths differ enough that the
 	 * two may not line up.
 	 */
 	async loadVocals(src: Blob) {
 		const song = this.tracks.song?.buffer;
 		if (!song) throw new Error(audioErrorMessage("noAudio"));
 		const generation = this.loadGeneration;
-		const current = () => generation === this.loadGeneration;
+		const request = ++this.vocalsGeneration;
+		const current = () =>
+			generation === this.loadGeneration && request === this.vocalsGeneration;
 		globalStore.set(audioTaskStateAtom, { type: "LOADING", progress: 0 });
 		try {
 			const decoded = await this.decodeFile(src, current);

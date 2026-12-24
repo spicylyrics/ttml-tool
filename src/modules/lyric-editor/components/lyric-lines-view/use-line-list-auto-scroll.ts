@@ -28,6 +28,12 @@ import type { useLineListScrolling } from "./use-line-list-scrolling";
 /** How long after the pointer last moved over the list auto-scroll waits. */
 const POINTER_AIM_HOLD_MS = 1000;
 
+/** Scrolling away from a field can unmount its line and lose what was typed. */
+const isFieldFocused = () => {
+	const tag = document.activeElement?.tagName;
+	return tag === "INPUT" || tag === "TEXTAREA";
+};
+
 export function useLineListAutoScroll({
 	viewElRef,
 	toolMode,
@@ -103,6 +109,7 @@ export function useLineListAutoScroll({
 				if (!store.get(audioPlayingAtom)) return;
 				if (store.get(selectedLinesAtom).size > 0) return;
 				if (isPointerDownRef.current) return;
+				if (isFieldFocused()) return;
 				// Still aiming; the playback tick follows again once it stops.
 				if (Date.now() - pointerMovedAtRef.current < POINTER_AIM_HOLD_MS)
 					return;
@@ -357,9 +364,7 @@ export function useLineListAutoScroll({
 			if (store.get(selectedLinesAtom).size > 0) return;
 			// Skip if user interacted/scrolled within last 3.5s
 			if (Date.now() - userScrolledAtRef.current < AUTO_SCROLL_PAUSE_MS) return;
-			// Skip if an input or textarea is focused
-			const activeTag = document.activeElement?.tagName;
-			if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+			if (isFieldFocused()) return;
 
 			const lines = store.get(lyricLinesAtom).lyricLines;
 			const index = findCurrentLineIndex(lines, currentTime, syncFocusMainLine);
