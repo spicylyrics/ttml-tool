@@ -108,6 +108,16 @@ describe("useFollowPlayhead", () => {
 		expect(scrollLeft()).toBe(1410);
 	});
 
+	it("stays where the user scrolled when switching to the vocals", () => {
+		seek(50000);
+		act(() => store.set(spectrogramScrollLeftAtom, 1000));
+		// The vocals are fitted to the song, so only the buffer changes.
+		act(() => store.set(audioBufferAtom, { duration: 100 } as AudioBuffer));
+		expect(scrollLeft()).toBe(1000);
+		seek(50100);
+		expect(scrollLeft()).toBe(1000);
+	});
+
 	it("pauses on wheel and resumes as soon as playback starts", () => {
 		act(() => {
 			panel.dispatchEvent(new Event("wheel"));
