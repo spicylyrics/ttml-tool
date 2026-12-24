@@ -116,11 +116,12 @@ export function useLoadAudio() {
 
 	/**
 	 * Loads a song and the vocals that came with it. Vocals alone join the loaded
-	 * song; with none loaded, another of the files stands in as the song.
+	 * song; with none loaded, or with lyrics opened alongside for a song of their
+	 * own, another of the files stands in as the song.
 	 */
 	const openAudio = useCallback(
-		async ({ song, vocals, instrumental }: PickedAudio) => {
-			if (!song && !store.get(audioTracksAtom).song) {
+		async ({ song, vocals, instrumental }: PickedAudio, withLyrics = false) => {
+			if (!song && (withLyrics || !store.get(audioTracksAtom).song)) {
 				song = instrumental ?? vocals;
 				if (song === vocals) vocals = undefined;
 			} else if (!song && instrumental) toastLeftOut(1);
@@ -143,7 +144,7 @@ export function useLoadAudio() {
 				openLyricFile(
 					lyric,
 					undefined,
-					audio ? () => void openAudio(audio) : undefined,
+					audio ? () => void openAudio(audio, true) : undefined,
 				);
 			else if (audio) void openAudio(audio);
 		},
