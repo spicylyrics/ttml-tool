@@ -15,11 +15,14 @@ import {
 	Text,
 	TextField,
 } from "@radix-ui/themes";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLyricLinesWhileOpen } from "$/hooks/useLyricLinesWhileOpen.ts";
+import {
+	useAtomValueWhileOpen,
+	useLyricLinesWhileOpen,
+} from "$/hooks/useLyricLinesWhileOpen.ts";
 import {
 	timeShiftDialogAtom,
 	timeShiftPreviewActiveAtom,
@@ -36,7 +39,7 @@ export const TimeShiftDialog = () => {
 	const { t } = useTranslation();
 	const [open, setOpen] = useAtom(timeShiftDialogAtom);
 	const lyricLines = useLyricLinesWhileOpen(open);
-	const selectedLines = useAtomValue(selectedLinesAtom);
+	const selectedLines = useAtomValueWhileOpen(selectedLinesAtom, open);
 	const setLyricLines = useSetImmerAtom(lyricLinesAtom);
 
 	const setPreviewOffset = useSetAtom(timeShiftPreviewOffsetAtom);
