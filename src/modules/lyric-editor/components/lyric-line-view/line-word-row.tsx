@@ -22,6 +22,7 @@ import { insertedWordTime } from "../../utils/normalize-line-time.ts";
 import { typedLineToWords } from "../../utils/typed-line-words.ts";
 import { getWordConnections } from "../../utils/word-connections.ts";
 import styles from "../index.module.css";
+import { insertWordDrafts } from "../lyric-line-view-states.ts";
 import LyricWordView from "../lyric-word-view.tsx";
 import { RomanWordView } from "../roman-word-view.tsx";
 import type { LyricLineViewState } from "./use-line-view";
@@ -184,6 +185,12 @@ export function LineWordRow({
 					style={{
 						alignSelf: "center",
 					}}
+					defaultValue={insertWordDrafts.get(line.id)}
+					onChange={(evt) => {
+						const { value } = evt.currentTarget;
+						if (value) insertWordDrafts.set(line.id, value);
+						else insertWordDrafts.delete(line.id);
+					}}
 					onKeyDown={(evt) => {
 						if (evt.nativeEvent.isComposing) return;
 						if (evt.key === "Enter") {
@@ -214,6 +221,7 @@ export function LineWordRow({
 								);
 							});
 							evt.currentTarget.value = "";
+							insertWordDrafts.delete(line.id);
 						}
 					}}
 				/>
