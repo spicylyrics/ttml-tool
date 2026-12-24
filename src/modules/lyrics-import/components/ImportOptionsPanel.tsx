@@ -9,6 +9,7 @@ import {
 	Checkbox,
 	Flex,
 	Select,
+	Spinner,
 	Switch,
 	Text,
 	TextField,
@@ -120,6 +121,7 @@ export function ImportOptionsPanel({
 	makeSections,
 	onMakeSectionsChange,
 	canProcess,
+	loadingDictionary,
 	canRestore,
 	canSplit,
 	showSongwriters,
@@ -132,6 +134,7 @@ export function ImportOptionsPanel({
 	onMakeSectionsChange: (makeSections: boolean) => void;
 	/** Off with no text, or while the Japanese dictionary loads. */
 	canProcess: boolean;
+	loadingDictionary: boolean;
 	canRestore: boolean;
 	canSplit: boolean;
 	showSongwriters: boolean;
@@ -161,7 +164,7 @@ export function ImportOptionsPanel({
 			>
 				<Flex direction="column" gap="1">
 					<ToolButton
-						icon={<SparkleRegular />}
+						icon={loadingDictionary ? <Spinner size="1" /> : <SparkleRegular />}
 						label={t("textImportDialog.processLyrics", "Process lyrics")}
 						description={t(
 							"importLyrics.processHint",
