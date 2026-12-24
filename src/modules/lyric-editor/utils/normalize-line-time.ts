@@ -20,8 +20,9 @@ export function normalizeLineTime(line: LyricLine) {
 	line.endTime = last.endTime || line.endTime;
 }
 
-/** Whether none of the line's sung words has a time yet. */
-export const isUntimedLine = (line: LyricLine) => !line.words.some(isTimedText);
+/** Whether neither the line's start nor any of its sung words has a time yet. */
+export const isUntimedLine = (line: LyricLine) =>
+	line.startTime === 0 && !line.words.some(isTimedText);
 
 /**
  * Sets one edge of a word, and moves the line's edge along when this word set
