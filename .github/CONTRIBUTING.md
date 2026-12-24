@@ -56,7 +56,7 @@ Include screenshots for visual changes and clear reproduction steps for bug
 fixes. Do not mix refactors with unrelated feature work.
 
 Every user-visible feature or fix needs a note in `changes/<short-slug>.md`
-(format in [`changes/README.md`](changes/README.md)). CI fails without one;
+(format in [`changes/README.md`](../changes/README.md)). CI fails without one;
 PRs with no user-visible change get the `no-changelog` label instead. Notes are
 compiled into `src/data/changelog.json` at release time, and GitHub Release
 notes are generated from it.
@@ -126,5 +126,5 @@ endpoints, or alter Winget publishing secrets/workflows without maintainer
 approval. Tagged releases publish immutable GitHub assets; ordinary branch
 builds are GitHub Actions artifacts only.
 
-Winget manifests are generated from `winget/package.json` and submitted by CI.
+Winget manifests are generated from `src-tauri/packaging/winget/package.json` and submitted by CI.
 Do not edit generated manifests in the Winget fork by hand.

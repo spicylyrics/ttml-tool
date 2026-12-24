@@ -8,7 +8,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join-5865f2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/uqgXU5wh8j)
 
-### [Open in your browser](https://tool.spicylyrics.org/) · [Download](#get-it) · [Guide](https://guides.spicylyrics.org/) · [Report a bug](https://github.com/spicylyrics/ttml-tool/issues)
+### [Open in your browser](https://tool.spicylyrics.org/) · [Download](#get-it) · [Guide](https://guides.spicylyrics.org/) · [Report a bug](https://github.com/spicylyrics/ttml-tool/issues) · [简体中文](./docs/README_CN.md)
 
 </div>
 
@@ -83,7 +83,7 @@ The desktop app on Linux runs on WebKitGTK, which draws this app's effects much 
   sudo pacman -U ./amll-ttml-tool-bin-*-x86_64.pkg.tar.zst
   ```
 
-  To build from source instead, use the `amll-ttml-tool-git` AUR package in [`packaging/archlinux`](./packaging/archlinux).
+  To build from source instead, use the `amll-ttml-tool-git` AUR package in [`src-tauri/packaging/archlinux`](./src-tauri/packaging/archlinux).
 - **AppImage (unsupported):** still published so existing installs keep updating, but it mixes Ubuntu's WebKitGTK and GLib with your system's GStreamer and GPU driver, which breaks on some distros. Move to the Flatpak.
 
 On Linux the app starts with lighter visual effects: no blur, glows, dialog animations or moving preview background. Change it in **Preferences → Appearance → Visual effects**.
@@ -98,7 +98,7 @@ flatpak override --user --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 io.github.spicyl
 
 ## Help out
 
-Bug reports, ideas, code and translations are all welcome. Start with [CONTRIBUTING.md](./CONTRIBUTING.md), [open an issue](https://github.com/spicylyrics/ttml-tool/issues), or post in [#ttml-tool](https://discord.com/channels/1369992682214264993/1558259984318603334) on the [Discord](https://discord.com/invite/uqgXU5wh8j) (join first, then the channel link works). To add a language, copy [`en-US`](./src/i18n/locales/en-US/translation.json) and register it in [`src/i18n/index.ts`](./src/i18n/index.ts).
+Bug reports, ideas, code and translations are all welcome. Start with [CONTRIBUTING.md](./.github/CONTRIBUTING.md), [open an issue](https://github.com/spicylyrics/ttml-tool/issues), or post in [#ttml-tool](https://discord.com/channels/1369992682214264993/1558259984318603334) on the [Discord](https://discord.com/invite/uqgXU5wh8j) (join first, then the channel link works). To add a language, copy [`en-US`](./src/i18n/locales/en-US/translation.json) and register it in [`src/i18n/index.ts`](./src/i18n/index.ts).
 
 ## License
 
