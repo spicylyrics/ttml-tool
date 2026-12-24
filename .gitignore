@@ -15,8 +15,7 @@ dist-ssr
 /.tauri
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+.vscode/
 .idea
 .million
 .DS_Store
