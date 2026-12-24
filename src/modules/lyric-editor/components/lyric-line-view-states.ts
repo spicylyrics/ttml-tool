@@ -17,3 +17,8 @@ export const timingCopyPlacementAtom = atom<{
 	sourceLineIds: string[];
 	snapshots: LineTimingSnapshot[];
 } | null>(null);
+/**
+ * Text typed into a line's "Insert word" field but not added yet, by line ID.
+ * The list unmounts lines scrolled far away, which would lose it.
+ */
+export const insertWordDrafts = new Map<string, string>();

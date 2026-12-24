@@ -144,4 +144,43 @@ describe("useSpectrogramWorker", () => {
 		);
 		act(() => root.unmount());
 	});
+
+	it("starts a failed worker again on the next switch, not before", () => {
+		vi.stubGlobal("Worker", FakeWorker);
+		const song = buffer();
+		const vocals = buffer();
+		const store = createStore();
+		store.set(audioTracksAtom, {
+			song: { file, buffer: song },
+			vocals: { file, buffer: vocals, offBy: 0 },
+		});
+		const Harness: FC<{ shown: AudioBuffer }> = ({ shown }) => {
+			useSpectrogramWorker(shown, palette);
+			return null;
+		};
+		const root = createRoot(document.createElement("div"));
+		const show = (shown: AudioBuffer) =>
+			act(() =>
+				root.render(
+					<Provider store={store}>
+						<Harness shown={shown} />
+					</Provider>,
+				),
+			);
+		show(song);
+		act(() =>
+			workers[0].onmessage?.({
+				data: { type: "FATAL_ERROR", message: "out of memory" },
+			}),
+		);
+		show(song);
+		expect(workers).toHaveLength(2);
+
+		show(vocals);
+		expect(workers).toHaveLength(3);
+		show(song);
+		expect(workers).toHaveLength(3);
+		expect(terminations()).toEqual([1, 0, 0]);
+		act(() => root.unmount());
+	});
 });

@@ -230,7 +230,6 @@ const repeatingCallbacks = new WeakSet<KeyBindingCallback>();
 const dialogCallbacks = new WeakSet<KeyBindingCallback>();
 /** Keys that went down behind a dialog, so their release can't reach the editor after it closes. */
 const dialogDownCodes = new Set<string>();
-let downTime = 0;
 
 const MODIFIER_ORDER = ["Control", "Meta", "Alt", "Shift"];
 export function getShortcutKey(cfg: KeyBindingsConfig | Set<string>) {
@@ -279,6 +278,17 @@ function releaseStaleModifiers(evt: KeyboardEvent) {
 }
 
 /**
+ * When the held shortcut was pressed. A modifier may be held long before the
+ * key it goes with, or through several of them, so it only counts on its own.
+ */
+function shortcutDownTime(evt: KeyboardEvent) {
+	const held = [...keyDownTimes];
+	const keys = held.filter(([key]) => !MODIFIER_ORDER.includes(key));
+	const times = (keys.length > 0 ? keys : held).map(([, time]) => time);
+	return times.length > 0 ? Math.min(...times) : evt.timeStamp;
+}
+
+/**
  * Fast syncing rolls keys: G goes down before H comes up. The held H would turn
  * the press into an unbound "G + H" and drop it, so fall back to the pressed key
  * with only the held modifiers.
@@ -291,7 +301,7 @@ function dispatchPressingKeys(
 ) {
 	const joined = getShortcutKey(pressingKeys);
 	if (registeredKeyBindings.has(joined) || MODIFIER_ORDER.includes(code)) {
-		triggerCallbacks(joined, evt, downTime, repeat, dialogOnly);
+		triggerCallbacks(joined, evt, shortcutDownTime(evt), repeat, dialogOnly);
 		return;
 	}
 	const modifiers = [...pressingKeys].filter((key) =>
@@ -359,9 +369,6 @@ window.addEventListener("keydown", (evt) => {
 	if (inDialog) dialogDownCodes.add(evt.code);
 	else dialogDownCodes.delete(evt.code);
 	releaseStaleModifiers(evt);
-	if (pressingKeys.size === 0) {
-		downTime = evt.timeStamp;
-	}
 
 	const code = shortcutKeyFromEvent(evt);
 	heldKeyCodes.set(evt.code, code);

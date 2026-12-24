@@ -92,6 +92,7 @@ vi.mock("./types", () => ({
 }));
 
 import { readTextFile } from "@tauri-apps/plugin-fs";
+import { toast } from "react-toastify";
 import { beforeEach } from "vitest";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { loadProjectAudioFile } from "./audio-io";
@@ -171,6 +172,24 @@ describe("loadProjectFromDir", () => {
 		expect(ok).toBe(true);
 		expect(audioEngine.loadMusic).toHaveBeenCalledWith(audio);
 		expect(audioEngine.unloadMusic).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		[new DOMException("Audio load replaced", "AbortError"), 0],
+		[new Error("decode failed"), 1],
+	])("reports %s from loading the audio %i times", async (error, times) => {
+		vi.mocked(toast.error).mockClear();
+		vi.mocked(resolveManifestFiles).mockResolvedValue({
+			version: 1,
+			name: "Song",
+			audioFile: "audio.mp3",
+			lyricFile: "",
+		} as never);
+		vi.mocked(loadProjectAudioFile).mockResolvedValue(new File([], "a.mp3"));
+		vi.mocked(audioEngine.loadMusic).mockRejectedValueOnce(error);
+		const store = { get: () => false, set: vi.fn() };
+		await loadProjectFromDir("C:/Projects/Song", store as never, (key) => key);
+		expect(toast.error).toHaveBeenCalledTimes(times);
 	});
 
 	it("rejects a linked manifest outside the linked projects folder", async () => {

@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { audioTracksAtom } from "$/modules/audio/states";
 import { maybePromptCreateProject } from "$/modules/project/folder-project/project-create";
+import { isAbortError } from "$/utils/abort-error";
 import { AUDIO_EXTENSIONS, AUDIO_FILE_FILTERS } from "$/utils/audio-formats";
 import type { DialogPlace } from "$/utils/dialog-folders";
 import {
@@ -49,6 +50,7 @@ export function useLoadAudio() {
 				if (loaded) maybePromptCreateProject(store);
 				return loaded;
 			} catch (error) {
+				if (isAbortError(error)) return false;
 				logError(`Failed to load audio: ${file.name}`, error);
 				toast.error(t("error.openFileFailed", "Failed to open file"));
 				return false;
@@ -72,7 +74,7 @@ export function useLoadAudio() {
 						),
 					);
 			} catch (error) {
-				if (error instanceof Error && error.name === "AbortError") return;
+				if (isAbortError(error)) return;
 				logError(`Failed to load vocals: ${file.name}`, error);
 				toast.error(
 					t("audioPanel.trackLoadFailed", "Couldn't load {name}", {
