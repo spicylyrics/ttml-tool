@@ -15,6 +15,13 @@ const MAX_PENDING_TILES = 32;
 const MAX_IN_FLIGHT_TILES = 2;
 const REQUEST_TIMEOUT_MS = 60_000;
 
+/**
+ * Whether this many tiles fit the cache. Past it, drawing tracks ahead would
+ * push out tiles that are on screen, and those would push back.
+ */
+export const fitsTileCache = (count: number, width: number, height: number) =>
+	count <= MAX_CACHED_TILES && count * width * height * 4 <= MAX_CACHED_BYTES;
+
 export type TileEntry = {
 	bitmap: ImageBitmap;
 	width: number;
@@ -240,11 +247,10 @@ export const useSpectrogramWorker = (
 		[],
 	);
 
-	const requestTileIfNeeded = useCallback(
-		async (params: TileGenerationParams) => {
-			const buffer = shown.current;
-			const track = buffer && tracks.current.get(buffer);
-			if (!buffer || !track) return;
+	const requestTile = useCallback(
+		async (buffer: AudioBuffer, params: TileGenerationParams) => {
+			const track = tracks.current.get(buffer);
+			if (!track) return;
 			const { client, activeRequests } = track;
 			const config = `${params.tileWidthPx}:${params.height}:${params.gain}:${params.paletteId}:${params.fftSize ?? 1024}:${params.frequencyScale ?? "linear"}:${params.topFrequency ?? "full"}`;
 			if (track.configuration !== config) {
@@ -289,7 +295,9 @@ export const useSpectrogramWorker = (
 					frequencyScale: params.frequencyScale,
 					topFrequency: params.topFrequency,
 				});
-				setLastTileTimestamp((value) => value + 1);
+				// A tile drawn ahead for a hidden track changes nothing on screen.
+				if (shown.current === buffer)
+					setLastTileTimestamp((value) => value + 1);
 			} catch (error) {
 				if (
 					current() &&
@@ -303,6 +311,19 @@ export const useSpectrogramWorker = (
 			}
 		},
 		[],
+	);
+
+	const requestTileIfNeeded = useCallback(
+		(params: TileGenerationParams, drawAhead = false) => {
+			const current = shown.current;
+			if (!current) return;
+			requestTile(current, params);
+			if (!drawAhead) return;
+			// The other track's copy of this stretch, ready before the switch.
+			for (const buffer of tracks.current.keys())
+				if (buffer !== current) requestTile(buffer, params);
+		},
+		[requestTile],
 	);
 
 	return { tileCache, requestTileIfNeeded, lastTileTimestamp };

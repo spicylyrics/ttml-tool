@@ -1,5 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { useSpectrogramWorker } from "$/modules/spectrogram/hooks/useSpectrogramWorker.ts";
+import {
+	fitsTileCache,
+	type useSpectrogramWorker,
+} from "$/modules/spectrogram/hooks/useSpectrogramWorker.ts";
 import type { TileComponentProps } from "../components/TileComponent.tsx";
 import type { FrequencyScale, TopFrequency } from "./frequency-scale";
 
@@ -72,21 +75,31 @@ export function updateVisibleSpectrogramTiles({
 		if (i >= 0 && i < totalTiles) indices.push(i);
 	}
 	const center = (firstVisibleIndex + lastVisibleIndex) / 2;
+	// Only what's on screen is drawn ahead for the track that isn't shown.
+	const inView = (i: number) => i >= firstVisibleIndex && i < lastVisibleIndex;
+	const drawAhead = fitsTileCache(
+		indices.length + indices.filter(inView).length,
+		targetLodWidth,
+		dataHeight,
+	);
 	for (const i of [...indices].sort(
 		(a, b) => Math.abs(a - center) - Math.abs(b - center),
 	)) {
-		requestTileIfNeeded({
-			tileIndex: i,
-			startTime: i * TILE_DURATION_S,
-			endTime: (i + 1) * TILE_DURATION_S,
-			gain,
-			height: dataHeight,
-			tileWidthPx: targetLodWidth,
-			paletteId: currentPaletteId,
-			fftSize,
-			frequencyScale,
-			topFrequency,
-		});
+		requestTileIfNeeded(
+			{
+				tileIndex: i,
+				startTime: i * TILE_DURATION_S,
+				endTime: (i + 1) * TILE_DURATION_S,
+				gain,
+				height: dataHeight,
+				tileWidthPx: targetLodWidth,
+				paletteId: currentPaletteId,
+				fftSize,
+				frequencyScale,
+				topFrequency,
+			},
+			drawAhead && inView(i),
+		);
 	}
 
 	for (const i of indices) {
