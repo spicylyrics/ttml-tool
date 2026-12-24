@@ -50,6 +50,7 @@ import { useLineDragDrop } from "./lyric-lines-view/use-line-drag-drop.ts";
 import { useLineListAutoScroll } from "./lyric-lines-view/use-line-list-auto-scroll.ts";
 import { useLineListScrolling } from "./lyric-lines-view/use-line-list-scrolling.ts";
 import { useLineListSelection } from "./lyric-lines-view/use-line-list-selection.ts";
+import { useSaveFieldOnScrollAway } from "./lyric-lines-view/use-save-field-on-scroll-away.ts";
 
 export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 	const editLyric = useAtomValue(lyricLinesOnlyAtom);
@@ -90,6 +91,7 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 	}, [store]);
 
 	useLineDragDrop({ viewElRef, editLyric, toolMode, store, editLyricLines });
+	useSaveFieldOnScrollAway(viewElRef, editLyric.length > 0);
 
 	// A new view first draws the top of the song, then jumps to its saved line
 	// and fills in around it over a few frames. Keep it hidden until it has
