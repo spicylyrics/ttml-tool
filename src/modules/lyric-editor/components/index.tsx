@@ -254,7 +254,9 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 				ref={viewElRef}
 			>
 				<ViewportList
-					overscan={25}
+					// Rows kept mounted past each edge. Each one is re-rendered on edits
+					// and walked on every repaint, so keep about a screenful.
+					overscan={8}
 					items={visibleItems}
 					ref={restoreEditorAnchorOnListReady}
 					viewportRef={viewElRef}
