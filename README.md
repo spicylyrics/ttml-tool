@@ -1,27 +1,71 @@
-<div align=center>
+![Spicy Lyrics TTML Tool: word-by-word lyrics, timed to the millisecond](docs/readme/banner.webp)
 
-<img src="./public/logo.svg" align="center" width="256">
+<div align="center">
 
-# Spicy Lyrics TTML Tool
+[![Latest release](https://img.shields.io/github/v/release/spicylyrics/ttml-tool?style=for-the-badge&color=8b5cf6&label=release)](https://github.com/spicylyrics/ttml-tool/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/spicylyrics/ttml-tool/total?style=for-the-badge&color=3ddc84)](https://github.com/spicylyrics/ttml-tool/releases)
+[![GitHub stars](https://img.shields.io/github/stars/spicylyrics/ttml-tool?style=for-the-badge&color=f5be31&logo=github)](https://github.com/spicylyrics/ttml-tool/stargazers)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865f2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/uqgXU5wh8j)
 
-A fork of the word-by-word lyrics editor designed specifically for the [Spicy Lyrics ecosystem](https://spicylyrics.org/).
-
-<img width="1312" alt="image" src="https://github.com/user-attachments/assets/4db81b29-df0c-4f6e-819a-3b956b28247c">
-<img width="1312" alt="image" src="https://github.com/user-attachments/assets/929eefee-ebda-43db-ad04-c0f099077053">
-<img width="1312" alt="image" src="https://github.com/user-attachments/assets/7c80902e-45a9-42ae-b980-f5500069acb8">
+### [Open in your browser](https://tool.spicylyrics.org/) · [Download](#get-it) · [Guide](https://guides.spicylyrics.org/) · [Report a bug](https://github.com/spicylyrics/ttml-tool/issues)
 
 </div>
 
-## Usage
+The editor for making synced lyrics for [Spicy Lyrics](https://spicylyrics.org/): write the words, tap them to the song, check how they look, export a TTML. It runs in your browser with nothing to install, or as a desktop app.
 
-> [!WARNING]
-> This tool is not recommended for mobile phones or small screens, as the operation can be very cumbersome.
+## Tap along, word by word
 
-You can use the online version of this tool by visiting [https://tool.spicylyrics.org/](https://tool.spicylyrics.org/).
+Three keys under your left hand: **F** starts a word, **G** moves to the next, **H** ends it. Slow the song down when it gets fast.
 
-You can also use the Tauri desktop version built via GitHub Actions; see the [Latest Release](https://github.com/spicylyrics/ttml-tool/releases/latest) for details.
+![Tapping a line in time with the song](docs/readme/sync.webp)
 
-### Linux
+## See the sound, drag the edges
+
+Every word sits on a spectrogram of the song. Drag an edge until it matches what you hear.
+
+![Dragging the edge of a word on the spectrogram](docs/readme/spectrogram.webp)
+
+## Start from nothing
+
+The Transcribe tab is a text box with the song beside it. Play, pause and jump back without leaving the keyboard. Or bring lyrics in from plain text, LRCLIB or Genius.
+
+![Typing lyrics while pausing the song with Esc](docs/readme/transcribe.webp)
+
+## Preview it before anyone else does
+
+Background vocals sit under their line, duet parts move to the other side, just like in Spicy Lyrics.
+
+![Preview with a background vocal and a duet line](docs/readme/duet.png)
+
+## And the rest
+
+| Also | What you get |
+| --- | --- |
+| **Syllable splitting** | Engines for English, Polish, Spanish, French, German, Indonesian, Italian, Portuguese, Russian, Japanese and CJK. Your manual splits are remembered. |
+| **Romanization** | Japanese, Mandarin, Cantonese, Korean, Cyrillic and Greek, worked out on your device. |
+| **Sections** | Rename, move and reuse the timing of a `[Chorus]`. |
+| **Fixing timing** | Shift, stretch, snap to the playhead, and checks for untimed or overlapping words. |
+| **Credits** | Find songwriters on MusicBrainz and Genius. |
+| **Your work** | Folder projects on desktop, a list of songs to sync, backup and restore. |
+| **Your look** | Themes, custom colors, 16 languages, Discord Rich Presence on desktop. |
+
+## Get it
+
+| Platform | How |
+| --- | --- |
+| **Web** | [tool.spicylyrics.org](https://tool.spicylyrics.org/). Chrome and Firefox both work. |
+| **Windows** | `x64-setup.exe` or `.msi` from the [latest release](https://github.com/spicylyrics/ttml-tool/releases/latest) |
+| **macOS** | `.dmg` for Apple Silicon (`aarch64`) or Intel (`x64`) |
+| **Linux** | Flatpak, or a `.pkg.tar.zst` for Arch. [Details below](#linux). |
+
+> [!NOTE]
+> Made for desktop screens. It gets very cramped on a phone.
+
+## Linux
+
+<details>
+<summary><b>Install and troubleshooting</b></summary>
 
 The desktop app on Linux runs on WebKitGTK, which draws this app's effects much slower than Chrome or Firefox do. If it feels laggy on your machine, the [website](https://tool.spicylyrics.org/) in Chrome or Firefox is the smoothest option today.
 
@@ -50,43 +94,12 @@ If the window stays black or blank on Wayland, try turning off WebKitGTK's compo
 flatpak override --user --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 io.github.spicylyrics.TTMLTool
 ```
 
-## New Editor Features over the Original AMLL TTML Tool
+</details>
 
-- **Folder Projects** — The opt-in desktop feature keeps lyrics and audio together in a project folder with a `project.json` manifest, recent projects, workspace scanning, project-wide Ctrl+S saving, and file tracking that survives renames made outside the app. Linked projects leave the TTML and audio where they are, and only an explicit save writes back to the original, after keeping a one-time backup.
-- **Guided Beginner Workflow** — Learn audio import, lyric review, timing, credits, export, and local testing through focused, state-aware steps using your own song; move the guide around the viewport or tuck it into a compact edge tab while working.
-- **Compact Lyric Workspace** — Use edge-to-edge audio and lyric areas, visually connected word and romanization groups, and compact whitespace chips sized by their space count, with an optional legacy label style.
-- **Discord Rich Presence & PreMiD Bridge** — The opt-in Tauri integration shares the current file or track, editor mode, line progress, playback state, and speed-aware timeline with Discord, preserves per-project elapsed time across app restarts, and exposes the same live state to PreMiD on the website while retaining a compatibility fallback for the original editor.
-- **Combine Words Across Lyrics** — Preview a word combination, apply it to matching sequences throughout the project, and optionally ignore case and surrounding punctuation.
-- **Header-Free Timing Tools** — Copy line and word timings onto existing lyrics or snap any selected timing block to the playhead without relying on imported Genius headers.
-- **Remembered Desktop Window** — Restore the previous window size, maximized state, and fullscreen state across desktop app launches without persisting its position or visibility.
-- **Inline Time-Tab Editing** — Double-click a synced word to edit it directly in Time mode, or edit per-word romanizations inline when displayed.
-- **Songs to sync** — Maintain a persistent local queue of songs to sync with notes, progress tracking, and completed history.
-- **Smarter Lyrics Splitting** — Choose dedicated syllabification engines for English, Polish, Spanish, French, German, Indonesian, Italian, Portuguese, Russian, Japanese, and CJK lyrics; Auto Segment suggests an engine from the lyric language, while legacy fallbacks remain available.
-- **Learned Word Splits** — Remember manual split boundaries and automatically reuse them for future occurrences of the same word.
-- **Persistent Split Options** — The Split Word dialog remembers its last-used options, reducing repeated setup while correcting multiple words.
-- **Spicy Lyrics Preview** — A high-fidelity Spicy Lyrics renderer with animated, custom, and cover-art backgrounds; karaoke, Simple Lyrics, and line-synced layouts; automatic scrolling; and an optional FPS counter.
-- **Time Stretch** — Scale every TTML timestamp to fit a new song duration, with support for reading durations from audio files.
-- **Unified Lyrics Import** — Choose Plain Text, LRCLIB, or Genius from clear cards in the empty editor, then use one consistent preparation, replacement-confirmation, and formatting workflow.
-- **Genius sections & section tools** — Keep headers such as `[Chorus]` and `[Verse]` as sections you rename in place and drag to move, with Apply timings and Snap to playhead for whole sections.
-- **Songwriter Finder** — Look up a song's writers on MusicBrainz and Genius, compare both sources, and add them by legal or credited name.
-- **Backup & Restore** — Export and restore selected settings, keybindings, appearance assets, projects and history in a portable backup file.
-- **Bouncy Word Indicator** — Long-duration syllables in Sync mode get a subtle bouncing dot, making held words easier to spot while timing.
-- **Toxi Lyrics Engine** — High-fidelity jump-down animations, instant-on bloom with smooth fade-out, and adjustable wipe softness.
-- **144Hz+ Rendering** — A dedicated interpolation engine for ultra-high refresh rates that bypasses React bottlenecks.
-- **Millisecond Precision Sync** — Interpolated high-resolution performance markers for frame-accurate timing.
-- **Cinematic Backgrounds** — Hardware-accelerated Mesh Gradient backgrounds running at 60 FPS.
-- **Snap to Playhead** — One-click synchronization that snaps lyric start times directly to the audio playhead position.
-- **Auto-Lyric Sanitizer** — Automatically strips Genius tags and cleans empty lines on import.
-- **On-Device Romanization** — One Romanization panel fills per-word romanization for Japanese, Mandarin, Cantonese, Korean, Cyrillic and Greek lyrics without sending anything online, reading kanji in context and writing Genius-style romaji, or lines it up from a pasted romanized lyric page.
-- **Pre-Export Validator** — Checks for untimed or overlapping lyrics before saving.
-- **Integrated Audio Bridge** — Built-in FFmpeg.wasm MP3-to-FLAC conversion to reduce decoding drift.
-- **Appearance Editor** — More than 40 visual parameters and theme presets for customizing the editor.
-- **Global Localization** — Full i18n support with community-driven translations.
+## Help out
 
-## Contribution
+Bug reports, ideas, code and translations are all welcome. Start with [CONTRIBUTING.md](./CONTRIBUTING.md), [open an issue](https://github.com/spicylyrics/ttml-tool/issues), or post in [#ttml-tool](https://discord.com/channels/1369992682214264993/1558259984318603334) on the [Discord](https://discord.com/invite/uqgXU5wh8j) (join first, then the channel link works). To add a language, copy [`en-US`](./src/i18n/locales/en-US/translation.json) and register it in [`src/i18n/index.ts`](./src/i18n/index.ts).
 
-All active code and translation contributions are welcome! We also welcome bug reports and suggestions! See [CONTRIBUTING.md](./CONTRIBUTING.md).
+## License
 
-For questions, bug reports and ideas, you can also post in [#ttml-tool](https://discord.com/channels/1369992682214264993/1558259984318603334) on the [Spicy Lyrics Discord](https://discord.com/invite/uqgXU5wh8j) (join first, then the channel link works).
-
-If you want to provide a new language translation, please refer to [`./src/i18n/index.ts`](./src/i18n/index.ts) and [`./src/i18n/locales/en-US/translation.json`](./src/i18n/locales/en-US/translation.json)!
+[AGPL-3.0](LICENSE). A fork of [AMLL TTML Tool](https://github.com/amll-dev/amll-ttml-tool), which this project is built on.
