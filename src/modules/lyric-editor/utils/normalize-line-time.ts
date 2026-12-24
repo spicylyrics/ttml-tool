@@ -38,7 +38,8 @@ export function setWordEdge(
 	const isStart = edge === "startTime";
 	const passes = (value: number) =>
 		isStart ? value <= line.startTime : value >= line.endTime;
-	const ownsEdge = passes(word[edge]);
+	// A word with no time yet has 0 here, which didn't set an edge that has one.
+	const ownsEdge = passes(word[edge]) && (word[edge] > 0 || line[edge] === 0);
 	word[edge] = time;
 	if (!ownsEdge && !passes(time)) return;
 	const edges = line.words.filter(isTimedText).map((item) => item[edge]);

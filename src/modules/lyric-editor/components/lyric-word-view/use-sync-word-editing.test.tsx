@@ -149,4 +149,22 @@ describe("useSyncWordEditing time commits", () => {
 			500, 5000,
 		]);
 	});
+
+	it("keeps a line's own start when a word without a time gets one", () => {
+		const untimed: [number, number] = [0, 0];
+		expect(
+			typeTimes(
+				[untimed, untimed],
+				[80_000, 90_000],
+				[[0, "start", "01:25.000"]],
+			),
+		).toEqual([80_000, 90_000]);
+		expect(
+			typeTimes(
+				[[1000, 2000], untimed],
+				[500, 4000],
+				[[1, "start", "00:03.000"]],
+			),
+		).toEqual([500, 4000]);
+	});
 });
