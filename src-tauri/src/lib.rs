@@ -849,22 +849,6 @@ pub fn run() {
                     }
                 }
             }
-            #[cfg(target_os = "linux")]
-            {
-                use tauri::Manager;
-
-                // CEF on Linux leaves the X11 input focus on the GTK toplevel, so the
-                // browser window never receives keyboard events. Re-focus the webview
-                // whenever the window becomes active; see tauri-apps/tauri#16351.
-                if let Some(main_window) = app.get_webview_window("main") {
-                    let window_for_focus = main_window.clone();
-                    main_window.on_window_event(move |evt| {
-                        if let tauri::WindowEvent::Focused(true) = evt {
-                            let _ = window_for_focus.set_focus();
-                        }
-                    });
-                }
-            }
             system_accent::watch_system_accent(app.handle());
             show_main_window_if_frontend_stalls(app);
             Ok(())

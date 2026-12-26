@@ -8,6 +8,12 @@ edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+[features]
+# The Tauri CLI builds with this feature so release binaries serve the bundled
+# frontend; a manual `cargo build --release --features custom-protocol` does the
+# same without running the full bundler.
+custom-protocol = ["tauri/custom-protocol"]
+
 [lib]
 name = "amll_ttml_tool_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
@@ -35,8 +41,10 @@ tauri-plugin-persisted-scope = "3.0.0-alpha.3"
 resvg = { version = "0.49", default-features = false }
 
 # Linux renders with Chromium (CEF); every other platform keeps the system webview (wry).
+# Vendored from tauri-runtime-cef 3.0.0-alpha.8 with a Linux keyboard-focus fix
+# (tauri-apps/tauri#16251, #16351); re-sync the vendor dir when bumping Tauri.
 [target.'cfg(target_os = "linux")'.dependencies]
-tauri-runtime-cef = { version = "3.0.0-alpha.8", features = ["devtools"] }
+tauri-runtime-cef = { path = "vendor/tauri-runtime-cef", features = ["devtools"] }
 # System accent color (src/system_accent.rs). Both already come in through Tauri.
 ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
 futures-util = { version = "0.3", default-features = false }
