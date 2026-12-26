@@ -14,6 +14,7 @@ import {
 	lyricLinesAtom,
 	ToolMode,
 } from "$/states/main";
+import { getSynchronizableUnits } from "../../utils/lyric-states";
 import { lastLineDragEndAtom, lineDragAtom } from "../lyric-line-view-states";
 import type { LyricLineViewState } from "./use-line-view";
 
@@ -70,6 +71,11 @@ export function useLineInteractions({
 
 		const now = Date.now();
 		if (now - store.get(lastLineDragEndAtom) < 250) return;
+		const timing = toolMode === ToolMode.Sync;
+		// Picking lines on purpose: with a word still selected, Delete and nudge
+		// would act on that word instead of the lines.
+		if (timing && (evt.ctrlKey || evt.metaKey || evt.shiftKey))
+			setSelectedWords((state) => state.clear());
 		if (evt.ctrlKey || evt.metaKey) {
 			setSelectedLines((v) => {
 				if (v.has(line.id)) {
@@ -113,7 +119,12 @@ export function useLineInteractions({
 				}
 			});
 			setSelectedWords((state) => {
+				// The sync keys do nothing without a word, so a click beside the
+				// words keeps the line's word, or starts at its first one.
+				const units = timing ? getSynchronizableUnits(line) : [];
+				if (units.some((unit) => state.has(unit.id))) return;
 				state.clear();
+				if (units[0]) state.add(units[0].id);
 			});
 		}
 	};
