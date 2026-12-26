@@ -1,5 +1,124 @@
 [
 	{
+		"version": "1.0.0-1",
+		"summary": "No more lost edits",
+		"color": "orange",
+		"date": "2026-12-26",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Auto-scroll waits while you type",
+				"body": "Pausing mid-edit during playback no longer jumps to the playing line and drops what you typed",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Updating no longer loses unsaved lyrics",
+				"body": "Your work is saved before the app closes to update, and opens again by itself in the new version",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Scrolling away no longer drops what you typed",
+				"body": "Text and times you were editing are saved when their line scrolls out of view, as when you click away",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Playback survives switching vocals mid-drag",
+				"body": "Pressing `V` while dragging on the audio bar no longer leaves the song silent until you drag again",
+				"highlight": false,
+				"impact": 3,
+				"betaOnly": true
+			},
+			{
+				"type": "fix",
+				"title": "Typing a word's time moves its line too",
+				"body": "Lines timed by typing no longer start at 0, which made the preview jump to them between other lines",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Dragged lines land where you point after scrolling",
+				"body": "Using the mouse wheel while dragging a line no longer drops it at the spot from before the scroll",
+				"highlight": false,
+				"impact": 3
+			},
+			{
+				"type": "fix",
+				"title": "Dropping a file on a word no longer moves words",
+				"body": "After dragging a word far down the song, a dropped file could move the selected words onto the line under it",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Unfinished words survive scrolling away",
+				"body": "Text in a line's **Insert word** field is still there when you scroll back or switch modes",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Sync shortcuts with a modifier stamp the right time",
+				"body": "Holding `Shift`, `Ctrl` or `Alt` before the key no longer makes the timestamp too early",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Starting a line from a later word gives it a start time",
+				"body": "Pressing `F` on any word of an untimed line no longer leaves that line starting at 0",
+				"highlight": false,
+				"impact": 2
+			},
+			{
+				"type": "fix",
+				"title": "Switching vocals keeps the spectrogram in place",
+				"body": "The view stays where you scrolled it instead of jumping back to the playhead",
+				"highlight": false,
+				"impact": 2,
+				"betaOnly": true
+			},
+			{
+				"type": "fix",
+				"title": "The last vocals you add are the ones you get",
+				"body": "Adding other vocals while the first were still loading could leave you with the first",
+				"highlight": false,
+				"impact": 1,
+				"betaOnly": true
+			},
+			{
+				"type": "fix",
+				"title": "No error when you switch songs while one is loading",
+				"body": "Opening another song or project before the first finishes no longer says the file failed to open",
+				"highlight": false,
+				"impact": 1
+			},
+			{
+				"type": "fix",
+				"title": "Switching tracks brings back a failed spectrogram",
+				"body": "If the spectrogram stopped drawing, switching between the song and its vocals starts it again",
+				"highlight": false,
+				"impact": 1,
+				"betaOnly": true
+			},
+			{
+				"type": "fix",
+				"title": "Stems dropped with lyrics load as a new song",
+				"body": "Opening lyrics, an instrumental and vocals together no longer adds those vocals to the song already loaded",
+				"highlight": false,
+				"impact": 1,
+				"betaOnly": true
+			}
+		]
+	},
+	{
 		"version": "0.28.0-2",
 		"summary": "Crash fix, lighter syncing",
 		"color": "violet",
