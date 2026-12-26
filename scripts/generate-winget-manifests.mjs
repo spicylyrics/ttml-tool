@@ -21,7 +21,10 @@ const installerUrl = readArgument("--installer-url");
 const installerSha256 = readArgument("--installer-sha256").toUpperCase();
 const outputRoot = resolve(readArgument("--output"));
 const metadata = JSON.parse(
-	readFileSync(join(process.cwd(), "winget", "package.json"), "utf8"),
+	readFileSync(
+		join(process.cwd(), "src-tauri", "packaging", "winget", "package.json"),
+		"utf8",
+	),
 );
 const manifestVersion = "1.12.0";
 const manifestDirectory = join(

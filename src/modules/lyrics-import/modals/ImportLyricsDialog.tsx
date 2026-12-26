@@ -7,7 +7,7 @@ import {
 	Text,
 	VisuallyHidden,
 } from "@radix-ui/themes";
-import { atom, useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
+import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import {
 	useCallback,
 	useDeferredValue,
@@ -86,17 +86,16 @@ import {
 	enableSpecialPrefixAtom,
 	fetchImportedSongwritersAtom,
 	importLyricsSourceAtom,
+	importTextAtom,
 	importTextFormatAtom,
+	originalTextAtom,
+	pickedTrackAtom,
 	processStepsAtom,
 	wordSeparatorAtom,
 } from "../states";
 import { prioritizeMatchingTracks } from "../track-duration";
 import styles from "./ImportLyricsDialog.module.css";
 
-// Kept outside the dialog so closing it doesn't lose a draft.
-const importTextAtom = atom("");
-const originalTextAtom = atom<string | null>(null);
-const pickedTrackAtom = atom<ImportTrack | null>(null);
 const NO_JOINED_ROWS: JoinedBackgroundRow[] = [];
 
 /**

@@ -220,6 +220,11 @@ export function useSpicyVirtualList(
 		const options = optionsRef.current;
 		if (!v || !options) return;
 		options.count = lines.length;
+		// A new function makes the virtualizer rebuild its positions from these
+		// lines' ids. With the same count it would keep the old lines' sizes: a new
+		// row of the same height is then never recorded, and the next rebuild puts
+		// it back at its estimate, drawn over the lines after it.
+		options.getItemKey = (index) => linesRef.current[index]?.id ?? index;
 		v.setOptions(options);
 		v._willUpdate();
 		publish(v);

@@ -13,6 +13,7 @@ import {
 	type ImportLineSeparatorMode,
 	type ImportTextFormat,
 } from "./logic/import-text";
+import type { ImportTrack } from "./logic/online-sources";
 
 export const fetchImportedSongwritersAtom = atomWithStorage(
 	"importLyrics.fetchSongwriters",
@@ -60,6 +61,20 @@ export const importLyricsSourceAtom = atomWithStorage<ImportSourceId>(
 	undefined,
 	{ getOnInit: true },
 );
+
+// Kept outside the dialog so closing it doesn't lose a draft.
+export const importTextAtom = atom("");
+export const originalTextAtom = atom<string | null>(null);
+export const pickedTrackAtom = atom<ImportTrack | null>(null);
+
+/** Open the import screen on pasted text with this text in the box. */
+export const openImportWithTextAtom = atom(null, (_get, set, text: string) => {
+	set(importTextAtom, text);
+	set(originalTextAtom, null);
+	set(pickedTrackAtom, null);
+	set(importLyricsSourceAtom, "plainText");
+	set(importLyricsDialogAtom, true);
+});
 
 /** Open the import screen, optionally on a given source. */
 export const openImportLyricsAtom = atom(

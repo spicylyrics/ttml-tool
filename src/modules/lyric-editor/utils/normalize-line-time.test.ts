@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { type LyricLine, newLyricLine, newLyricWord } from "$/types/ttml";
-import { deleteWordsFromLines, normalizeLineTime } from "./normalize-line-time";
+import {
+	deleteWordsFromLines,
+	insertedWordTime,
+	normalizeLineTime,
+} from "./normalize-line-time";
 
 const word = (text: string, start: number, end: number) => ({
 	...newLyricWord(),
@@ -68,5 +72,35 @@ describe("deleteWordsFromLines", () => {
 		const l = line(0, 9999, word("a", 100, 200));
 		deleteWordsFromLines([l], new Set(["other"]));
 		expect(l.endTime).toBe(9999);
+	});
+});
+
+describe("insertedWordTime", () => {
+	const words = [
+		word("I", 1000, 1500),
+		word(" ", 0, 0),
+		word("love", 2000, 2500),
+		word(" ", 0, 0),
+	];
+
+	it("starts where the word it goes in front of starts", () => {
+		expect(insertedWordTime(words, 2)).toBe(2000);
+	});
+
+	it("starts where the previous word ends when inserted before a space", () => {
+		expect(insertedWordTime(words, 1)).toBe(1500);
+	});
+
+	it("skips a trailing space when adding at the end", () => {
+		expect(insertedWordTime(words, words.length)).toBe(2500);
+	});
+
+	it("takes the next word's start when nothing is timed before it", () => {
+		const leading = [word(" ", 0, 0), word("go", 700, 900)];
+		expect(insertedWordTime(leading, 0)).toBe(700);
+	});
+
+	it("stays at 0 on a line with no timing", () => {
+		expect(insertedWordTime([word("go", 0, 0)], 1)).toBe(0);
 	});
 });

@@ -19,7 +19,7 @@ import {
 	keyUndoAtom,
 	keyUnselectAllAtom,
 } from "$/states/keybindings";
-import { toolModeAtom } from "$/states/main";
+import { ToolMode, toolModeAtom } from "$/states/main";
 import { useKeyBindingAtom } from "$/utils/keybindings";
 import { HeaderFileInfo } from "./HeaderFileInfo";
 import { EditMenu } from "./modals/EditMenu";
@@ -61,16 +61,29 @@ export const TopMenu: FC = () => {
 	useKeyBindingAtom(keyNewFileAtom, menu.onNewFile, [menu.onNewFile]);
 	useKeyBindingAtom(keyOpenFileAtom, menu.onOpenFile, [menu.onOpenFile]);
 	useKeyBindingAtom(keySaveFileAtom, menu.onSaveFile, [menu.onSaveFile]);
-	useKeyBindingAtom(keyUndoAtom, menu.onUndo, [menu.onUndo]);
-	useKeyBindingAtom(keyRedoAtom, menu.onRedo, [menu.onRedo]);
-	useKeyBindingAtom(cmdRedoAlternate.atom, menu.onRedo, [menu.onRedo]);
+	// Transcribe shows none of the lyrics, so the keys that rewrite them stay
+	// quiet there: Ctrl+Z just outside its text box mustn't undo unseen work.
+	const unlessTranscribing = (action: () => void) => () => {
+		if (store.get(toolModeAtom) !== ToolMode.Transcribe) action();
+	};
+	useKeyBindingAtom(keyUndoAtom, unlessTranscribing(menu.onUndo), [
+		menu.onUndo,
+	]);
+	useKeyBindingAtom(keyRedoAtom, unlessTranscribing(menu.onRedo), [
+		menu.onRedo,
+	]);
+	useKeyBindingAtom(cmdRedoAlternate.atom, unlessTranscribing(menu.onRedo), [
+		menu.onRedo,
+	]);
 	useKeyBindingAtom(keyUnselectAllAtom, menu.onUnselectAll, [
 		menu.onUnselectAll,
 	]);
 	useKeyBindingAtom(keySelectAllAtom, menu.onSelectAll, [menu.onSelectAll]);
-	useKeyBindingAtom(keyDeleteSelectionAtom, menu.onDeleteSelection, [
-		menu.onDeleteSelection,
-	]);
+	useKeyBindingAtom(
+		keyDeleteSelectionAtom,
+		unlessTranscribing(menu.onDeleteSelection),
+		[menu.onDeleteSelection],
+	);
 	// Waits for a second press when Auto segment is set to "Press twice to run".
 	// Only in its command's modes: Sync mode uses E for "next word and play".
 	useKeyBindingAtom(keyAutoSegmentAtom, () => {

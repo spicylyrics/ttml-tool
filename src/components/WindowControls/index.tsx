@@ -142,7 +142,10 @@ export default function WindowControls(props: WindowControlsProps) {
 					data-tauri-drag-region
 				/>
 			</div>
-			<div className={styles.slot} data-tauri-drag-region>
+			<div
+				className={`${styles.slot} ${styles.titleSlot}`}
+				data-tauri-drag-region
+			>
 				{props.titleChildren}
 			</div>
 			<div className={styles.rightSide}>

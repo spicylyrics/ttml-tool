@@ -26,11 +26,12 @@ import {
 } from "$/modules/keyboard/commands";
 import { COMMAND_CATEGORY_ICONS } from "$/modules/keyboard/components/command-category-icons";
 import { useCommand } from "$/modules/keyboard/hooks";
-import { getAllCommands } from "$/modules/keyboard/registry";
+import { getAllCommands, isCommandListed } from "$/modules/keyboard/registry";
 import type { KeyBindingCommand } from "$/modules/keyboard/types";
 import { ACTION_BY_COMMAND_ID } from "$/modules/menu-actions/all-actions";
 import { settingsSearchKeywords } from "$/modules/settings/logic/settings-search";
 import { getSettingsPages } from "$/modules/settings/modals/pages";
+import { TRANSCRIBE_ENABLED_ATOMS } from "$/modules/transcription/command-state";
 import { settingsDialogAtom, settingsTabAtom } from "$/states/dialogs.ts";
 import { toolModeAtom } from "$/states/main.ts";
 import {
@@ -170,6 +171,7 @@ const PaletteSearch = ({
 		// palette is modal, so what's read here can't change while it's open.
 		const commandItems = getAllCommands()
 			.filter((command) => {
+				if (!isCommandListed(store.get, command)) return false;
 				const action = ACTION_BY_COMMAND_ID.get(command.id);
 				if (!action) return paletteListsCommand(command, toolMode);
 				if (action.paletteHidden || !commandRunsInMode(command, toolMode))
@@ -178,6 +180,8 @@ const PaletteSearch = ({
 			})
 			.map((command): PaletteItem => {
 				const action = ACTION_BY_COMMAND_ID.get(command.id);
+				const enabledAtom =
+					action?.enabledAtom ?? TRANSCRIBE_ENABLED_ATOMS.get(command.id);
 				return {
 					id: `command:${command.id}`,
 					kind: "command",
@@ -187,9 +191,7 @@ const PaletteSearch = ({
 						.filter(Boolean)
 						.join(" "),
 					command,
-					disabled: action?.enabledAtom
-						? !store.get(action.enabledAtom)
-						: false,
+					disabled: enabledAtom ? !store.get(enabledAtom) : false,
 					checked: action?.checkedAtom
 						? store.get(action.checkedAtom)
 						: undefined,

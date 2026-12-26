@@ -84,8 +84,25 @@ describe("commandRunsInMode", () => {
 		expect(
 			registry
 				.getAllCommands()
-				.filter((command) => commandRunsInMode(command, "transcribe")),
+				.filter((command) => commandRunsInMode(command, "nope")),
 		).toEqual([]);
+		// Transcribe lists only its own actions, the mode switches and the palette.
+		expect(
+			registry
+				.getAllCommands()
+				.filter(
+					(command) =>
+						command.category !== "Transcribe" &&
+						commandRunsInMode(command, "transcribe"),
+				)
+				.map((command) => command.id),
+		).toEqual([
+			"switchEditMode",
+			"switchSyncMode",
+			"switchPreviewMode",
+			"openCommandPalette",
+			"openCommandPaletteAlternate",
+		]);
 	});
 });
 

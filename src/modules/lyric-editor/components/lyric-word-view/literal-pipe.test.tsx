@@ -181,4 +181,59 @@ describe("literal pipes in former shortcut entry points", () => {
 			view.cleanup();
 		}
 	});
+
+	it("renders insert buttons with data-lyric-line-interactive and inserts a word before the first word", () => {
+		const wordAtom = atom({
+			...newLyricWord(),
+			word: "While",
+			startTime: 1000,
+			endTime: 1500,
+		});
+		const view = mount(
+			(store, line) => (
+				<LineWordRow
+					lineIndex={0}
+					t={
+						((key: string, fallback?: string) =>
+							fallback ?? key) as ComponentProps<typeof LineWordRow>["t"]
+					}
+					line={line}
+					words={[wordAtom]}
+					toolMode={ToolMode.Edit}
+					editLyricLines={(recipe) =>
+						store.set(
+							lyricLinesAtom,
+							produce(store.get(lyricLinesAtom), recipe),
+						)
+					}
+					showTimestamps={false}
+					store={store}
+					wordsContainerRef={{ current: null }}
+					showWordRomanizationInput={false}
+					wordTexts={["While"]}
+					editingRomanWordIndexAtom={atom<number | null>(null)}
+					legacySpaceLabels={false}
+					syncWordWrap={false}
+					enableInsert={true}
+				/>
+			),
+			false,
+		);
+		try {
+			const buttons = view.container.querySelectorAll<HTMLButtonElement>(
+				"button[data-lyric-line-interactive]",
+			);
+			expect(buttons.length).toBeGreaterThanOrEqual(2);
+			act(() => {
+				buttons[0].click();
+			});
+			const words = view.store.get(lyricLinesAtom).lyricLines[0].words;
+			expect(words.length).toBe(2);
+			expect(words[0].word).toBe("");
+			expect(words[0].startTime).toBe(words[1].startTime);
+			expect(words[1].word).toBe("original");
+		} finally {
+			view.cleanup();
+		}
+	});
 });

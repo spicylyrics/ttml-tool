@@ -157,7 +157,13 @@ export default function exportTTMLText(
 		"http://music.apple.com/lyric-ttml-internal",
 	);
 
-	ttRoot.setAttribute("itunes:timing", getITunesTiming(lyric));
+	const songTiming = getITunesTiming(lyric);
+	ttRoot.setAttribute("itunes:timing", songTiming);
+	// In a song timed word by word, a bare one-word line has no timed word for
+	// Spicy Lyrics to read and is skipped, so only a Line or untimed song writes
+	// plain text.
+	const writesPlainText = (line: LyricLine) =>
+		songTiming !== "Word" && shouldExportAsLineSynced(line);
 
 	doc.appendChild(ttRoot);
 
@@ -282,7 +288,7 @@ export default function exportTTMLText(
 
 			if (exportAsStandaloneBackground) {
 				// The line is emitted below as x-bg inside an otherwise empty p.
-			} else if (shouldExportAsLineSynced(line)) {
+			} else if (writesPlainText(line)) {
 				lineP.appendChild(
 					doc.createTextNode(line.words.map((word) => word.word).join("")),
 				);
@@ -323,7 +329,7 @@ export default function exportTTMLText(
 				const bgLineSpan = doc.createElement("span");
 				bgLineSpan.setAttribute("ttm:role", "x-bg");
 
-				if (shouldExportAsLineSynced(bgLine)) {
+				if (writesPlainText(bgLine)) {
 					bgLineSpan.appendChild(
 						doc.createTextNode(
 							`(${bgLine.words.map((word) => word.word).join("")})`,

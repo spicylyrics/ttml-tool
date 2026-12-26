@@ -3,9 +3,19 @@ import type { TTMLLyric } from "$/types/ttml";
 const APOSTROPHE_LIKE_CHARACTERS =
 	/[`´\u02BB\u02BC\u055A\u2018\u2019\u201A\u201B\u2032\u2035\uFF07]/g;
 
-/** Converts common apostrophe-like characters to the ASCII apostrophe. */
+/**
+ * U+201A looks exactly like a comma, and pasted lyrics use it as one. An
+ * opening quote is followed by the quoted text, so one that ends a word is a
+ * comma.
+ */
+const LOOKALIKE_COMMA = /(?<=[^\s‘’‚‛])‚(?=\s|$)/g;
+
+/**
+ * Converts common apostrophe-like characters to the ASCII apostrophe, and a
+ * low quote standing in for a comma to a real comma.
+ */
 export const normalizeApostrophes = (text: string): string =>
-	text.replace(APOSTROPHE_LIKE_CHARACTERS, "'");
+	text.replace(LOOKALIKE_COMMA, ",").replace(APOSTROPHE_LIKE_CHARACTERS, "'");
 
 /**
  * Converts Cyrillic Е/е only when it is embedded in an otherwise Latin word.

@@ -35,7 +35,12 @@ import {
 } from "$/modules/onboarding/states";
 import { folderProjectsEnabledAtom } from "$/modules/settings/states/index.ts";
 import { importLyricsDialogAtom, projectsDialogAtom } from "$/states/dialogs";
-import { lyricLinesAtom, ToolMode, toolModeAtom } from "$/states/main.ts";
+import {
+	lyricLinesAtom,
+	previousToolModeAtom,
+	ToolMode,
+	toolModeAtom,
+} from "$/states/main.ts";
 import { lyricLinesOnlyAtom } from "../states/document-structure.ts";
 import { ApplySectionTimingsDialog } from "./ApplySectionTimingsDialog.tsx";
 import styles from "./index.module.css";
@@ -62,6 +67,8 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 	const setGuideStep = useSetAtom(guideStepAtom);
 	const setImportLyrics = useSetAtom(importLyricsDialogAtom);
 	const setProjectsDialog = useSetAtom(projectsDialogAtom);
+	const setToolMode = useSetAtom(toolModeAtom);
+	const setPreviousToolMode = useSetAtom(previousToolModeAtom);
 	const folderProjectsEnabled = useAtomValue(folderProjectsEnabledAtom);
 	const { onOpenFile } = useTopMenuActions();
 
@@ -153,6 +160,16 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 			>
 				{t("beginnerGuide.empty.start", "Start guide")}
 			</Button>
+			{/* Ways to get lyrics in: type them (the plain-text tab), import, open. */}
+			<Button
+				variant="soft"
+				onClick={() => {
+					setPreviousToolMode(toolMode);
+					setToolMode(ToolMode.Transcribe);
+				}}
+			>
+				{t("beginnerGuide.empty.write", "Write the lyrics first")}
+			</Button>
 			<Button variant="soft" onClick={() => setImportLyrics(true)}>
 				{t("beginnerGuide.empty.import", "Import lyrics")}
 			</Button>
@@ -193,27 +210,23 @@ export const LyricLinesView: FC = forwardRef<HTMLDivElement>((_props, ref) => {
 							"Add lines from the ribbon above, or open or import lyrics from the File menu.",
 						)}
 					</Text>
-					{folderProjectsEnabled ? (
-						// Four actions don't fit one row in the panel, so they get an even
-						// 2x2 grid instead of wrapping one button onto its own line.
-						<Grid
-							columns="2"
-							gap="2"
-							mt="2"
-							width="100%"
-							maxWidth="24rem"
-							className={styles.emptyActions}
-						>
-							{emptyActions}
+					{/* Four or five actions don't fit one row in the panel, so they get
+					    an even 2-column grid instead of wrapping one onto its own line. */}
+					<Grid
+						columns="2"
+						gap="2"
+						mt="2"
+						width="100%"
+						maxWidth="24rem"
+						className={styles.emptyActions}
+					>
+						{emptyActions}
+						{folderProjectsEnabled && (
 							<Button variant="outline" onClick={() => setProjectsDialog(true)}>
 								{t("topBar.menu.projects", "Projects")}
 							</Button>
-						</Grid>
-					) : (
-						<Flex gap="2" wrap="wrap" justify="center" mt="2">
-							{emptyActions}
-						</Flex>
-					)}
+						)}
+					</Grid>
 				</Flex>
 			</Flex>
 		);

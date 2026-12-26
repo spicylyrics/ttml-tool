@@ -72,20 +72,23 @@ export function parseChangeNote(source, filename = "Change note") {
 // SemVer, and they are never betas.
 const isBetaRelease = (release) => /-\d+$/.test(release.version ?? "");
 
-/** The compiled betas a stable version finishes: 0.23.0 takes every 0.23.0-N. */
+/**
+ * The compiled betas a stable version finishes: 0.23.0 takes every 0.23.0-N,
+ * and also the betas of an older cycle that never got its own stable release
+ * (a new cycle started while it was open).
+ */
 export function betasOf(releases, version) {
 	if (isBetaVersion(version)) return [];
 	return releases.filter(
 		(release) =>
 			isBetaRelease(release) &&
-			parseReleaseVersion(release.version).base === version,
+			compareVersions(parseReleaseVersion(release.version).base, version) <= 0,
 	);
 }
 
 /**
  * The version CI validates pending notes as: the next beta while a beta cycle
- * is open (a stable compile would refuse to skip it), otherwise a far-future
- * stable version.
+ * is open, otherwise a far-future stable version.
  */
 export function checkVersion(releases) {
 	const newest = releases[0]?.version;
@@ -126,15 +129,6 @@ export function createRelease(
 	}
 	const beta = isBetaVersion(version);
 	const cycle = betasOf(releases, version);
-	if (!beta) {
-		const stray = releases.find(
-			(release) => isBetaRelease(release) && !cycle.includes(release),
-		);
-		if (stray)
-			throw new Error(
-				`v${stray.version} is a beta of another version; release or drop it before v${version}.`,
-			);
-	}
 	if (!notes.length && !cycle.length)
 		throw new Error(
 			"No change notes found in changes/*.md (README.md is excluded).",

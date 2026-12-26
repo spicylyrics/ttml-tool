@@ -117,7 +117,14 @@ export function slIconElement(name: SlIconName, label?: string): HTMLElement {
 	sl.innerHTML = slGlyphMarkup(name);
 	const fallback = document.createElement("span");
 	fallback.className = styles.fallback;
-	fallback.innerHTML = fallbackHtml(name);
+	const drawn = fallbackMarkup.get(name);
+	if (drawn !== undefined) fallback.innerHTML = drawn;
+	// The first drawing needs a React render of its own, which does nothing while
+	// React is busy (an editor built in an effect), so it waits for that to end.
+	else
+		queueMicrotask(() => {
+			fallback.innerHTML = fallbackHtml(name);
+		});
 	icon.append(sl, fallback);
 	return icon;
 }

@@ -12,7 +12,10 @@ if (!version || !outputRoot)
 	throw new Error("Both --version and --output are required.");
 
 const metadata = JSON.parse(
-	readFileSync(join(process.cwd(), "winget", "package.json"), "utf8"),
+	readFileSync(
+		join(process.cwd(), "src-tauri", "packaging", "winget", "package.json"),
+		"utf8",
+	),
 );
 const manifestDirectory = join(
 	resolve(outputRoot),

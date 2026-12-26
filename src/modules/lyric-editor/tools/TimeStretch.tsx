@@ -18,6 +18,7 @@ import { lyricLinesAtom, selectedLinesAtom } from "$/states/main";
 import { openFileWithDialog } from "$/utils/fileDialog.ts";
 import { DurationField } from "./TimeStretch/DurationField";
 import {
+	defaultStretchScope,
 	formatDurationInput,
 	parseDurationInput,
 	readAudioDurationMs,
@@ -46,6 +47,7 @@ export const TimeStretchDialog = () => {
 	const durationReadId = useRef(0);
 
 	const hasSelection = selectedLines.size > 0;
+	const defaultScope = defaultStretchScope(selectedLines.size);
 	const totalLines = lyricLines.lyricLines.length;
 	const currentSongDuration = useAtomValue(currentDurationAtom);
 	const currentSongAvailable = currentSongDuration > 0;
@@ -75,13 +77,13 @@ export const TimeStretchDialog = () => {
 			setOldTemporaryAudioError("");
 			setNewTemporaryAudioError("");
 			setReadingTemporaryAudio(false);
-			setScope(hasSelection ? "selected" : "all");
+			setScope(defaultScope);
 			setCustomStart("1");
 			setCustomEnd(totalLines.toString());
 		} else {
 			durationReadId.current += 1;
 		}
-	}, [open, store, hasSelection, totalLines]);
+	}, [open, store, defaultScope, totalLines]);
 
 	const fillFromCurrentSong = (setValue: (value: string) => void) => {
 		const duration = store.get(currentDurationAtom);

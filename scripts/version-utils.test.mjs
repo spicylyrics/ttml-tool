@@ -39,7 +39,10 @@ test("numbers betas and finishes them as stable", () => {
 	assert.equal(bumpVersion("0.23.0-1", "beta"), "0.23.0-2");
 	assert.equal(bumpVersion("0.23.0-3", "stable"), "0.23.0");
 	assert.throws(() => bumpVersion("0.22.0", "beta"), /beta minor/);
-	assert.throws(() => bumpVersion("0.23.0-1", "beta", "minor"), /alone/);
+	// A new cycle can start while one is open; the old one stays unreleased.
+	assert.equal(bumpVersion("0.23.0-1", "beta", "minor"), "0.24.0-1");
+	assert.equal(bumpVersion("0.23.1-2", "beta", "minor"), "0.24.0-1");
+	assert.equal(bumpVersion("0.23.0-2", "beta", "patch"), "0.23.1-1");
 	assert.throws(() => bumpVersion("0.23.0-1", "patch"), /is a beta/);
 	assert.throws(() => bumpVersion("0.23.0", "stable"), /already a stable/);
 });

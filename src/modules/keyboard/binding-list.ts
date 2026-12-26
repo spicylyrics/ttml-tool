@@ -15,7 +15,7 @@ import {
 	setDoublePressResolver,
 	setExtraKeyBindingsResolver,
 } from "$/utils/keybindings";
-import { getAllCommands } from "./registry";
+import { getAllCommands, isCommandListed } from "./registry";
 import { doublePressAtom } from "./states";
 import type { KeyBindingCommand, KeyBindingsConfig } from "./types";
 
@@ -149,10 +149,12 @@ export function keyBindingListAtom(
 
 /** Every registered action with its live list, for conflict checks and views. */
 export const allKeyBindingListsAtom = atom((get) =>
-	getAllCommands().map((command) => ({
-		command,
-		lists: get(keyBindingListAtom(command)),
-	})),
+	getAllCommands()
+		.filter((command) => isCommandListed(get, command))
+		.map((command) => ({
+			command,
+			lists: get(keyBindingListAtom(command)),
+		})),
 );
 
 function findCommandByAtom(binding: unknown): KeyBindingCommand | undefined {

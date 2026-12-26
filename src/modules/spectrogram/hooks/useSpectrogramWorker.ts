@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { monoMix } from "$/modules/audio/utils/mono-mix";
 import { LRUCache } from "$/modules/spectrogram/utils/lru-cache";
 import type {
 	SpectrogramWorker,
@@ -181,8 +182,10 @@ export const useSpectrogramWorker = (
 		configuration.current = "";
 		setLastTileTimestamp((value) => value + 1);
 		if (!audioBuffer) return;
+		const mix = monoMix(audioBuffer);
 		const client = new SpectrogramWorkerClient(
-			audioBuffer.getChannelData(0).slice(),
+			// The worker takes ownership, and a mono mix is the playing buffer itself.
+			audioBuffer.numberOfChannels < 2 ? mix.slice() : mix,
 			audioBuffer.sampleRate,
 		);
 		clientRef.current = client;

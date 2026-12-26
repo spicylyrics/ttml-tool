@@ -21,7 +21,7 @@ import {
 } from "$/utils/keybindings";
 import { allKeyBindingListsAtom, keyBindingListAtom } from "../binding-list";
 import { findKeyBindingConflicts } from "../conflicts";
-import { getAllCommands } from "../registry";
+import { getAllCommands, isCommandListed } from "../registry";
 import { shortcutSearchAtom, shortcutShowAllAtom } from "../states";
 import type { KeyBindingCommand } from "../types";
 import { matchShortcutSearch } from "../view/key-index";
@@ -164,7 +164,9 @@ export const AutoKeyBindingSettingsPanel = () => {
 	const bindingsAtom = useMemo(
 		() =>
 			atom((get) =>
-				commands.map((command) => ({ command, keys: get(command.atom) })),
+				commands
+					.filter((command) => isCommandListed(get, command))
+					.map((command) => ({ command, keys: get(command.atom) })),
 			),
 		[commands],
 	);

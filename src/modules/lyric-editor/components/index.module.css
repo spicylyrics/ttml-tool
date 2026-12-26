@@ -789,3 +789,8 @@
 	white-space: normal;
 	text-wrap: balance;
 }
+
+/* An odd last action takes the whole row instead of leaving a gap. */
+.emptyActions > :last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}

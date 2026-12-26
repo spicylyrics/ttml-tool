@@ -28,7 +28,14 @@ export const AudioMetadataPrefill = () => {
 				store.set(applyLoadedAudioMetadataAtom, { audio, projectId, song });
 			})
 			.catch(() => {
-				// Untagged or unsupported audio still gets a filename search fallback.
+				// Unreadable tags are still an answer: whoever waits for them falls
+				// back to the file name.
+				if (cancelled || store.get(loadedAudioAtom) !== audio) return;
+				store.set(applyLoadedAudioMetadataAtom, {
+					audio,
+					projectId,
+					song: {},
+				});
 			});
 		return () => {
 			cancelled = true;

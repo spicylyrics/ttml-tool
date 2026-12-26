@@ -39,6 +39,13 @@ export const isLatinOnly = (text: string) =>
 	/\p{Script=Latin}/u.test(text) && !/(?=\p{L})\P{Script=Latin}/u.test(text);
 
 /**
+ * A letter of Latin, or of a script nothing here romanizes (Armenian, Thai):
+ * a word with one stays as written when there is no reading for it.
+ */
+const STAYS_AS_WRITTEN =
+	/(?![\p{Script=Common}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Greek}])\p{L}/u;
+
+/**
  * Applies new per-word romanization to a line, keeping or replacing what is
  * there, and rebuilds the line romanization. Undefined when nothing changes.
  */
@@ -71,6 +78,18 @@ export function mergeLineRomanization(
 			keptOld = true;
 			return word;
 		}
+		// A word in a script nothing here reads comes back as written, which
+		// doesn't replace a romanization someone gave it.
+		if (
+			next.trim() === word.word.trim() &&
+			next !== word.romanWord &&
+			hasRomanization(word.romanWord) &&
+			!/\p{Script=Latin}/u.test(word.word) &&
+			STAYS_AS_WRITTEN.test(word.word)
+		) {
+			keptOld = true;
+			return word;
+		}
 		return { ...word, romanWord: next };
 	});
 	const romanLyric =
@@ -98,10 +117,14 @@ const endsSentence = (chars: readonly string[], at: number) =>
 	"!?！？。".includes(chars[at]) ||
 	(chars[at] === "." && chars[at - 1] !== "." && chars[at + 1] !== ".");
 
+const LATIN_WORDS = /[\p{Script=Latin}\p{M}\p{N}'’]+/gu;
+const LATIN_WORD_CHAR = /[\p{Script=Latin}\p{M}\p{N}'’]/u;
+
 /**
  * Genius style: the first romanized word of the line and of every sentence
  * in it starts with a capital (sou kanzentai? AI? nante → Sou kanzentai? AI?
- * Nante). Words already in Latin letters stay as written ("Oh yeah ...").
+ * Nante). Words already in Latin letters stay as written ("Oh yeah ..."), and
+ * so does a syllable left unchanged.
  */
 export function capitalizeLine(
 	romanized: readonly string[],
@@ -110,27 +133,41 @@ export function capitalizeLine(
 	let starts = true;
 	return romanized.map((text, index) => {
 		const original = syllables[index] ?? "";
-		// A word already in Latin letters is read for where sentences end, but
-		// left as written, whether or not it was copied in yet.
-		const latin = /^[^\p{L}]*\p{Script=Latin}/u.test(original);
-		const capitalizes = text !== original && !latin;
-		const chars = Array.from(latin ? original : text);
+		// Words that stay as written, and punctuation, are read for where
+		// sentences end whether or not they were copied in.
+		const read =
+			text ||
+			(STAYS_AS_WRITTEN.test(original) || !/\p{L}/u.test(original)
+				? original
+				: "");
+		// Decided word by word: one syllable can hold a whole line.
+		const written = new Set<string>(original.match(LATIN_WORDS));
+		const changed = text !== "" && text !== original;
+		const chars = Array.from(read);
 		chars.forEach((char, at) => {
 			if (/\p{L}/u.test(char)) {
-				if (starts && capitalizes) chars[at] = char.toUpperCase();
+				if (starts && changed) {
+					// The whole word, so 'cause and 2am match the source.
+					let from = at;
+					while (from > 0 && LATIN_WORD_CHAR.test(chars[from - 1])) from--;
+					let to = at;
+					while (to < chars.length && LATIN_WORD_CHAR.test(chars[to])) to++;
+					if (!written.has(chars.slice(from, to).join("")))
+						chars[at] = char.toUpperCase();
+				}
 				starts = false;
 			} else if (endsSentence(chars, at)) {
 				starts = true;
 			}
 		});
-		return latin ? text : chars.join("");
+		return text ? chars.join("") : "";
 	});
 }
 
 /**
- * One line's romanization, one entry per syllable, as it's written into the
- * file. Words already in Latin letters ("Oh yeah") count as their own
- * romanization, so the romanized line reads in full in Spicy Lyrics.
+ * One line's romanization, one entry per syllable. Words already in Latin
+ * letters ("Oh yeah"), or in a script nothing here romanizes, count as their
+ * own romanization, so the romanized line reads in full in Spicy Lyrics.
  */
 export async function romanizeLine(
 	syllables: readonly string[],
@@ -140,7 +177,7 @@ export async function romanizeLine(
 		(await romanizeSyllables(syllables, language)).map(
 			(text, index) =>
 				text ||
-				(/\p{Script=Latin}/u.test(syllables[index]) ? syllables[index] : ""),
+				(STAYS_AS_WRITTEN.test(syllables[index]) ? syllables[index] : ""),
 		),
 		syllables,
 	);

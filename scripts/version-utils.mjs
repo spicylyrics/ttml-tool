@@ -63,17 +63,17 @@ export function compareVersions(a, b) {
 
 /**
  * The next version: `patch`/`minor`/`major` from a stable version, `beta`
- * for the next beta (`beta minor` starts one from a stable version), and
- * `stable` to finish a beta cycle (0.23.0-3 -> 0.23.0).
+ * for the next beta (`beta minor` starts a new cycle, from a stable version
+ * or from an open beta, 0.23.0-2 -> 0.24.0-1), and `stable` to finish a beta
+ * cycle (0.23.0-3 -> 0.23.0).
  */
 export function bumpVersion(version, type, betaOf) {
 	const current = parseReleaseVersion(version);
 	if (type === "beta") {
 		if (current.beta !== null) {
-			if (betaOf)
-				throw new Error(
-					`Already on a beta of ${current.base}; run "beta" alone for the next one.`,
-				);
+			// Starts the next cycle and leaves this one unreleased. The next stable
+			// compile folds its beta notes in.
+			if (betaOf) return `${bumpVersion(current.base, betaOf)}-1`;
 			if (current.beta >= BETA_MAX)
 				throw new Error(`Beta numbers stop at ${BETA_MAX}.`);
 			return `${current.base}-${current.beta + 1}`;

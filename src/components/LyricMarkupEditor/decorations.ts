@@ -70,7 +70,10 @@ export function buildDecorationSpecs(
 					from,
 					to,
 					category: line.category,
-					label: text(from + 1, to - 1).trim(),
+					// Voice tags in a name (`Verse 1: <i>Rin</i>`) are formatting, not text.
+					label: text(from + 1, to - 1)
+						.replace(/<\/?[ib]>/gi, "")
+						.trim(),
 				});
 			} else if (span.type === "subSeparator" && span.sub) {
 				specs.push({ type: "subLabel", from, to, sub: span.sub });

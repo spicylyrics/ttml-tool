@@ -16,7 +16,7 @@ import {
 	PlayFilled,
 } from "@fluentui/react-icons";
 import { Card, Flex, IconButton, Inset, Text, Tooltip } from "@radix-ui/themes";
-import { useAtom, useAtomValue, useStore } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import {
 	type CSSProperties,
 	type FC,
@@ -29,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { AudioMenu } from "$/modules/audio/components/AudioMenu";
 import { AudioSlider } from "$/modules/audio/components/AudioSlider";
+import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
 import {
 	audioPlayingAtom,
 	currentDurationAtom,
@@ -36,14 +37,8 @@ import {
 	playbackRateAtom,
 	preservesPitchAtom,
 	scrubAudioAtom,
-	seekStepAtom,
 	volumeAtom,
 } from "$/modules/audio/states";
-import { stepPlaybackRate } from "$/modules/audio/utils/playback-rate";
-import {
-	createRepeatThrottle,
-	seekTarget,
-} from "$/modules/audio/utils/seek-step";
 import { AuditionKeyBinding } from "$/modules/keyboard/components/AuditionKeyBinding";
 import { AudioSpectrogram } from "$/modules/spectrogram/components/AudioSpectrogram";
 import {
@@ -56,64 +51,24 @@ import {
 	keyVolumeDownAtom,
 	keyVolumeUpAtom,
 } from "$/states/keybindings.ts";
-import {
-	type KeyBindingEvent,
-	useKeyBindingAtom,
-} from "$/utils/keybindings.ts";
+import { useKeyBindingAtom } from "$/utils/keybindings.ts";
 import { msToTimestamp } from "$/utils/timestamp.ts";
 
 const AudioPlaybackKeyBinding = memo(() => {
-	const store = useStore();
+	const actions = usePlaybackActions();
 
-	useKeyBindingAtom(keyPlayPauseAtom, () => {
-		if (audioEngine.musicPlaying) audioEngine.pauseMusic();
-		else audioEngine.resumeOrSeekMusic();
-	}, []);
-
-	// Holding a seek key keeps seeking, throttled so it stays steerable.
-	const [acceptSeek] = useState(() => createRepeatThrottle());
-	const seekBy = useCallback(
-		(direction: 1 | -1, evt: KeyBindingEvent) => {
-			if (!acceptSeek(evt)) return;
-			audioEngine.seekMusic(
-				seekTarget(
-					audioEngine.musicCurrentTime,
-					store.get(seekStepAtom),
-					direction,
-					audioEngine.musicDuration,
-				),
-			);
-		},
-		[acceptSeek, store],
-	);
-
-	useKeyBindingAtom(keySeekForwardAtom, (evt) => seekBy(1, evt), [seekBy], {
+	useKeyBindingAtom(keyPlayPauseAtom, actions.playPause, [actions]);
+	useKeyBindingAtom(keySeekForwardAtom, actions.seekForward, [actions], {
 		repeat: true,
 	});
-
-	useKeyBindingAtom(keySeekBackwardAtom, (evt) => seekBy(-1, evt), [seekBy], {
+	useKeyBindingAtom(keySeekBackwardAtom, actions.seekBackward, [actions], {
 		repeat: true,
 	});
-
-	useKeyBindingAtom(keyVolumeUpAtom, () => {
-		store.set(volumeAtom, (v) => Math.min(1, v + 0.1));
-	}, [store]);
-
-	useKeyBindingAtom(keyVolumeDownAtom, () => {
-		store.set(volumeAtom, (v) => Math.max(0, v - 0.1));
-	}, [store]);
-
-	useKeyBindingAtom(keyPlaybackRateUpAtom, () => {
-		store.set(playbackRateAtom, (v) => stepPlaybackRate(v, 1));
-	}, [store]);
-
-	useKeyBindingAtom(keyPlaybackRateDownAtom, () => {
-		store.set(playbackRateAtom, (v) => stepPlaybackRate(v, -1));
-	}, [store]);
-
-	useKeyBindingAtom(keyPlaybackRateResetAtom, () => {
-		store.set(playbackRateAtom, 1);
-	}, [store]);
+	useKeyBindingAtom(keyVolumeUpAtom, actions.volumeUp, [actions]);
+	useKeyBindingAtom(keyVolumeDownAtom, actions.volumeDown, [actions]);
+	useKeyBindingAtom(keyPlaybackRateUpAtom, actions.faster, [actions]);
+	useKeyBindingAtom(keyPlaybackRateDownAtom, actions.slower, [actions]);
+	useKeyBindingAtom(keyPlaybackRateResetAtom, actions.resetSpeed, [actions]);
 
 	return null;
 });

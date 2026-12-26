@@ -1,4 +1,4 @@
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { EditorView, placeholder as placeholderText } from "@codemirror/view";
 import { SearchRegular, TextWordCountRegular } from "@fluentui/react-icons";
 import {
@@ -9,11 +9,13 @@ import {
 	Text,
 	TextField,
 } from "@radix-ui/themes";
-import { useAtom } from "jotai";
+import { type Atom, useAtom } from "jotai";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ActionTooltip } from "$/components/ActionTooltip";
 import { SectionCategorySelect } from "$/components/SectionCategorySelect";
 import { SlIcon } from "$/components/SlIcon";
+import type { KeyBindingsConfig } from "$/utils/keybindings";
 import {
 	callbacksFacet,
 	dispatchInPlace,
@@ -68,6 +70,10 @@ export interface LyricMarkupTool {
 	key: string;
 	icon: ReactNode;
 	label: string;
+	/** What it does, or why it can't be used now, shown on hover. */
+	hint?: string;
+	/** Its key binding, shown with the hint. */
+	shortcut?: Atom<KeyBindingsConfig>;
 	disabled?: boolean;
 	run: (text: string, lines: LyricMarkupLineRange) => string;
 }
@@ -86,6 +92,8 @@ export function LyricMarkupEditor({
 	placeholder,
 	tools,
 	textOnly = false,
+	leading,
+	extensions = [],
 }: {
 	value: string;
 	onChange: (value: string) => void;
@@ -95,6 +103,10 @@ export function LyricMarkupEditor({
 	tools?: LyricMarkupTool[];
 	/** Text that never goes back into lines: no role or syllable buttons, no hint. */
 	textOnly?: boolean;
+	/** Shown in the toolbar after the line tools. */
+	leading?: ReactNode;
+	/** More CodeMirror extensions, swapped when the value changes. */
+	extensions?: Extension;
 }) {
 	const { t } = useTranslation();
 	const wrapperRef = useRef<HTMLDivElement>(null);
@@ -107,6 +119,7 @@ export function LyricMarkupEditor({
 		format: new Compartment(),
 		labels: new Compartment(),
 		attributes: new Compartment(),
+		extra: new Compartment(),
 	}).current;
 	const [menu, setMenu] = useState<{ line: number; rect: DOMRect } | null>(
 		null,
@@ -209,6 +222,7 @@ export function LyricMarkupEditor({
 					compartments.attributes.of(attributes),
 					callbacksFacet.of(callbacks),
 					lyricMarkupExtensions,
+					compartments.extra.of(extensions),
 					EditorView.updateListener.of((update) => {
 						if (
 							searchOpen.current &&
@@ -255,6 +269,15 @@ export function LyricMarkupEditor({
 			effects: compartments.attributes.reconfigure(attributes),
 		});
 	}, [attributes, compartments]);
+	// The default is a new array each render, so only a passed one reconfigures.
+	const extra = useRef(extensions);
+	useEffect(() => {
+		if (extensions === extra.current) return;
+		extra.current = extensions;
+		viewRef.current?.dispatch({
+			effects: compartments.extra.reconfigure(extensions),
+		});
+	}, [extensions, compartments]);
 
 	// A shortcut or the command palette asked from outside the editor. After
 	// the effect that creates the view, so a request made before it opened lands.
@@ -381,6 +404,7 @@ export function LyricMarkupEditor({
 				>
 					<SearchRegular />
 				</IconButton>
+				{leading}
 				{!textOnly && (
 					<Text size="1" className={styles.hint}>
 						{t(
@@ -390,22 +414,36 @@ export function LyricMarkupEditor({
 					</Text>
 				)}
 				{tools && tools.length > 0 && (
-					<Flex gap="1" align="center" className={styles.tools}>
-						{tools.map((tool) => (
-							<Button
-								key={tool.key}
-								size="1"
-								variant="ghost"
-								color="gray"
-								disabled={tool.disabled}
-								// Keeps focus, and the scroll position, in the editor.
-								onMouseDown={(event) => event.preventDefault()}
-								onClick={() => runTool(tool)}
-							>
-								{tool.icon}
-								{tool.label}
-							</Button>
-						))}
+					<Flex gap="3" align="center" className={styles.tools}>
+						{tools.map((tool) => {
+							const button = (
+								<Button
+									key={tool.key}
+									size="1"
+									variant="ghost"
+									color="gray"
+									disabled={tool.disabled}
+									// Keeps focus, and the scroll position, in the editor.
+									onMouseDown={(event) => event.preventDefault()}
+									onClick={() => runTool(tool)}
+								>
+									{tool.icon}
+									{tool.label}
+								</Button>
+							);
+							return tool.hint ? (
+								<ActionTooltip
+									key={tool.key}
+									label={tool.label}
+									description={tool.hint}
+									shortcut={tool.shortcut}
+								>
+									{button}
+								</ActionTooltip>
+							) : (
+								button
+							);
+						})}
 					</Flex>
 				)}
 			</Flex>

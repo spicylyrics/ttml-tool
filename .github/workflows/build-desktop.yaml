@@ -269,7 +269,7 @@ jobs:
         run: install -Dm755 linux-build/release/amll-ttml-tool src-tauri/target/release/amll-ttml-tool
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: packaging/flatpak/io.github.spicylyrics.TTMLTool.yml
+          manifest-path: src-tauri/packaging/flatpak/io.github.spicylyrics.TTMLTool.yml
           bundle: Spicy-Lyrics-TTML-Tool_x86_64.flatpak
           artifact-name: Spicy Lyrics TTML Tool flatpak-x86_64
           cache-key: flatpak-builder-${{ github.sha }}
@@ -296,7 +296,7 @@ jobs:
           test -n "$deb"
           work="$RUNNER_TEMP/arch"
           mkdir -p "$work"
-          cp packaging/archlinux/bin/PKGBUILD LICENSE "$work/"
+          cp src-tauri/packaging/archlinux/bin/PKGBUILD LICENSE "$work/"
           cp "$deb" "$work/amll-ttml-tool.deb"
           # pacman versions can't contain "-". A beta 0.23.0-2 becomes 0.23.0beta2,
           # which pacman sorts below 0.23.0, so the stable release still upgrades it.
