@@ -32,6 +32,7 @@ import { isMigrationPath } from "$/modules/domain-migration/config";
 import { MigrationRouteApp } from "$/modules/domain-migration/MigrationRouteApp";
 import { globalStore } from "./states/store.ts";
 import { startErrorLog } from "./utils/errorLog.ts";
+import { releasePointerFocus } from "./utils/release-pointer-focus.ts";
 
 async function startApp() {
 	const rootEl = document.getElementById("root");
@@ -62,6 +63,7 @@ async function startApp() {
 
 	enableMapSet();
 	startErrorLog();
+	releasePointerFocus();
 
 	Sentry.init({
 		dsn: import.meta.env.SENTRY_DSN,

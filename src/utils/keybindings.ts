@@ -2,6 +2,7 @@ import { type Atom, atom, type createStore, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { type DependencyList, useEffect } from "react";
 import { warn } from "./logging.ts";
+import { isPopover } from "./release-pointer-focus.ts";
 
 export type KeyBindingsConfig = string[];
 export interface KeyBindingEvent {
@@ -474,11 +475,19 @@ function isEditingElement(event: KeyboardEvent | MouseEvent) {
 /**
  * Plain keys (Space, arrows, letters) belong to an open dialog, not to the
  * editor behind it. Chords with Ctrl, Cmd or Alt still reach their actions.
+ * A popover leaves the editor usable, so it only keeps them while focus is
+ * inside it, plus Escape, which closes it.
  */
 function isBehindOpenDialog(event: KeyboardEvent | MouseEvent) {
 	if (event.ctrlKey || event.metaKey || event.altKey) return false;
-	return !!document.querySelector?.(
+	const open = document.querySelectorAll?.(
 		'[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
+	);
+	return [...(open ?? [])].some(
+		(overlay) =>
+			!isPopover(overlay) ||
+			("key" in event && event.key === "Escape") ||
+			overlay.contains(document.activeElement),
 	);
 }
 

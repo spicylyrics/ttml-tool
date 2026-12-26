@@ -94,7 +94,12 @@ export const UrbanDictionaryDialog = () => {
 		<>
 			{state.open && (
 				<Box className={styles.overlay} onClick={handleClose}>
-					<Box className={styles.dialog} onClick={(e) => e.stopPropagation()}>
+					<Box
+						className={styles.dialog}
+						role="dialog"
+						aria-label={t("urbanDictionary.title")}
+						onClick={(e) => e.stopPropagation()}
+					>
 						<SectionHeader
 							as="h2"
 							size="3"
