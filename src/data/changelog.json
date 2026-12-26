@@ -1,5 +1,28 @@
 [
 	{
+		"version": "1.0.0-2",
+		"summary": "Sync keys stay on lyrics",
+		"color": "teal",
+		"date": "2026-12-26",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "fix",
+				"title": "Shortcuts keep working after you use a slider or menu",
+				"body": "Change speed, gain, an offset or a Time mode setting and the sync keys stay on your word",
+				"highlight": false,
+				"impact": 4
+			},
+			{
+				"type": "fix",
+				"title": "Clicking a line in Time mode keeps a word selected",
+				"body": "The same line keeps your word and another line picks its first, while Shift-click selects just lines",
+				"highlight": false,
+				"impact": 3
+			}
+		]
+	},
+	{
 		"version": "1.0.0-1",
 		"summary": "No more lost edits",
 		"color": "orange",
