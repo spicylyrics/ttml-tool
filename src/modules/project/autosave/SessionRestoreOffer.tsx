@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { useLoadAudio } from "$/hooks/useLoadAudio";
 import {
+	clearRestoreAfterUpdate,
 	getProjectList,
 	markProjectSaved,
 	type ProjectInfo,
@@ -64,8 +65,10 @@ const AlwaysRestoreCheckbox = () => {
 /**
  * After a reload the editor starts empty even though autosave kept the work.
  * When the last session ended with unsaved changes, offer to bring it back:
- * lyrics, file name and audio. Audio only returns when the file can still be
- * read (desktop, picked through a native dialog); otherwise it asks for it.
+ * lyrics, file name and audio. Work an update closed the app on comes back
+ * without asking, even with autosave off. Audio only returns when the file can
+ * still be read (desktop, picked through a native dialog); otherwise it asks
+ * for it.
  */
 export const SessionRestoreOffer = () => {
 	const { t } = useTranslation();
@@ -140,18 +143,25 @@ export const SessionRestoreOffer = () => {
 		};
 
 		(async () => {
-			if (!store.get(autosaveEnabledAtom)) return;
 			try {
-				const latest = (await getProjectList()).find(
+				const unsaved = (await getProjectList()).filter(
 					(p) =>
 						p.unsaved !== false &&
 						p.id !== "legacy_autosave_archive" &&
 						p.latestState.lyricLines.length > 0,
 				);
+				if (cancelled) return;
+				const updated = unsaved.find((p) => p.restoreAfterUpdate);
+				if (updated) await clearRestoreAfterUpdate(updated.id);
+				else if (!store.get(autosaveEnabledAtom)) return;
+				const latest = updated ?? unsaved[0];
 				if (cancelled || !latest) return;
 				if (store.get(lyricLinesAtom).lyricLines.length > 0) return;
 
-				if (isTauri() && store.get(restoreSessionAutomaticallyAtom)) {
+				if (
+					updated ||
+					(isTauri() && store.get(restoreSessionAutomaticallyAtom))
+				) {
 					await restore(latest);
 					toast.info(
 						audio.current.t(

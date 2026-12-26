@@ -14,6 +14,7 @@ vi.mock("idb", () => ({
 		transaction: () => ({
 			objectStore: () => ({
 				...storage,
+				get: async () => undefined,
 				index: () => ({
 					openCursor: async () => null,
 					getAllKeys: async () => [],
