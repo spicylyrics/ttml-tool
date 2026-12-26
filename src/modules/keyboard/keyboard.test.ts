@@ -219,13 +219,15 @@ describe("shortcut normalization and dispatch", () => {
 		const tap = vi.fn();
 		cleanups.push(keyboard.registerKeyBindings(["KeyG"], editor));
 		cleanups.push(keyboard.registerKeyBindings(["KeyG"], tap, false, true));
-		Object.assign(document, { querySelector: () => ({}) });
-		cleanups.push(() => Reflect.deleteProperty(document, "querySelector"));
+		Object.assign(document, {
+			querySelectorAll: () => [{ closest: () => null }],
+		});
+		cleanups.push(() => Reflect.deleteProperty(document, "querySelectorAll"));
 		key("keydown", "KeyG");
 		key("keyup", "KeyG");
 		expect(tap).toHaveBeenCalledOnce();
 		expect(editor).not.toHaveBeenCalled();
-		Reflect.deleteProperty(document, "querySelector");
+		Reflect.deleteProperty(document, "querySelectorAll");
 		key("keydown", "KeyG");
 		key("keyup", "KeyG");
 		expect(editor).toHaveBeenCalledOnce();

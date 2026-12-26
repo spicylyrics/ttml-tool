@@ -58,6 +58,11 @@ export function SyncOffsetControl({
 			style={compact ? { width: "8em" } : undefined}
 			value={value}
 			onCommit={setValue}
+			onKeyDown={(event) => {
+				// In the ribbon, Enter hands the keys back to syncing; leaving the
+				// field saves it. In Preferences, focus stays in the dialog.
+				if (compact && event.key === "Enter") event.currentTarget.blur();
+			}}
 		/>
 	);
 }
