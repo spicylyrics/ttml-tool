@@ -61,7 +61,11 @@ jobs:
           key: cef-${{ hashFiles('src-tauri/Cargo.lock') }}
       - run: pnpm install --frozen-lockfile
       - name: Build release bundles (deb, rpm, AppImage)
-        run: pnpm tauri build
+        shell: bash
+        # The fork has no TAURI_SIGNING_PRIVATE_KEY secret and the updater
+        # endpoint points at upstream regardless, so the bundler's updater
+        # artifacts are skipped instead of failing the signing step.
+        run: pnpm tauri build --config '{"bundle":{"createUpdaterArtifacts":false}}'
       - name: Assemble the zip and the Flatpak app tree
         shell: bash
         run: |
