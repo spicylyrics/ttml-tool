@@ -713,7 +713,17 @@ pub fn run() {
     // so the rest of the code stays runtime-agnostic over the erased DynRuntime.
     #[cfg(target_os = "linux")]
     {
-        builder = builder.runtime(tauri_runtime_cef::Cef::default());
+        let mut cef = tauri_runtime_cef::Cef::default();
+        // CEF_REMOTE_DEBUG_PORT exposes Chromium's DevTools protocol on that
+        // localhost port for debugging. Off by default: the protocol has no
+        // authentication, and anything reaching it can read every page.
+        if let Ok(Ok(port)) = std::env::var("CEF_REMOTE_DEBUG_PORT").map(|v| v.parse::<u16>()) {
+            cef = cef.remote_debugging(tauri_runtime_cef::RemoteDebugging::Port {
+                port,
+                allowed_origins: vec![],
+            });
+        }
+        builder = builder.runtime(cef);
     }
     #[cfg(not(target_os = "linux"))]
     {
@@ -837,6 +847,22 @@ pub fn run() {
                     if let Err(error) = main_window.set_decorations(false) {
                         log::warn!("Couldn't remove the native title bar: {error}");
                     }
+                }
+            }
+            #[cfg(target_os = "linux")]
+            {
+                use tauri::Manager;
+
+                // CEF on Linux leaves the X11 input focus on the GTK toplevel, so the
+                // browser window never receives keyboard events. Re-focus the webview
+                // whenever the window becomes active; see tauri-apps/tauri#16351.
+                if let Some(main_window) = app.get_webview_window("main") {
+                    let window_for_focus = main_window.clone();
+                    main_window.on_window_event(move |evt| {
+                        if let tauri::WindowEvent::Focused(true) = evt {
+                            let _ = window_for_focus.set_focus();
+                        }
+                    });
                 }
             }
             system_accent::watch_system_accent(app.handle());

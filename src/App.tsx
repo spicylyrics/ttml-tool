@@ -461,6 +461,9 @@ function App() {
 	useEffect(() => {
 		// Dev reloads constantly; the "unsaved changes" prompt only gets in the way.
 		if (import.meta.env.DEV) return;
+		// A desktop window closes with the app; the browser-style "leave site"
+		// confirmation has no place here (CEF shows it as a native dialog).
+		if (import.meta.env.TAURI_ENV_PLATFORM) return;
 		const onBeforeClose = (evt: BeforeUnloadEvent) => {
 			const currentLyricLines = store.get(lyricLinesAtom);
 			if (
