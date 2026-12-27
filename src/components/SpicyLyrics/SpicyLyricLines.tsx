@@ -54,6 +54,7 @@ export function SpicyLyricLines({
 			{rows.map(({ index, start }) => {
 				const line = lines[index];
 				if (!line) return null;
+				const gap = rowGap(lines, index);
 				return (
 					<div
 						key={line.id}
@@ -62,7 +63,7 @@ export function SpicyLyricLines({
 						className={styles.row}
 						style={{
 							transform: `translateY(${start}px)`,
-							paddingBottom: `${rowGap(lines, index)}cqw`,
+							paddingBottom: `${gap.size}${gap.unit}`,
 						}}
 					>
 						<SpicyLineRow

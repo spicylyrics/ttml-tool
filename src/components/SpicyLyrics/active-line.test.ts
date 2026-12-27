@@ -25,6 +25,27 @@ describe("Spicy active scroll anchor", () => {
 			),
 		).toBe(2);
 	});
+	it("counts lines with only a background vocal between them as adjacent", () => {
+		const lines = (isBackground: boolean) => [
+			{ startTime: 100, endTime: 1000 },
+			{ startTime: 150, endTime: 180, isBackground },
+			{ startTime: 200, endTime: 500 },
+			{ startTime: 600, endTime: 900 },
+		];
+		expect(findSpicyActiveIndex(lines(true), 300)).toBe(0);
+		expect(findSpicyActiveIndex(lines(false), 300)).toBe(2);
+	});
+	it("keeps the view when a background vocal is sung ahead of its line", () => {
+		// The third line starts at 400 for its background vocal; its own words
+		// start at 600, after the first line has ended.
+		const lines = (firstWord: number) => [
+			{ startTime: 0, endTime: 500 },
+			{ startTime: 100, endTime: 700 },
+			{ startTime: 400, endTime: 900, words: [{ startTime: firstWord }] },
+		];
+		expect(findSpicyActiveIndex(lines(600), 450)).toBe(0);
+		expect(findSpicyActiveIndex(lines(400), 450)).toBe(2);
+	});
 	it("keeps end-of-song anchoring, gaps and empty lyrics", () => {
 		const lines = [
 			{ startTime: 100, endTime: 200 },

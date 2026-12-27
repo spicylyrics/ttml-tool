@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Mostra i pulsanti Inizia, Avanti e Termina per gli schermi touch.",
       "previewShowTranslationDesc": "Mostra le righe di traduzione nell'anteprima.",
       "previewShowRomanDesc": "Mostra la romanizzazione nell'anteprima.",
-      "simpleLyricsDesc": "Riproduce la modalità Simple Lyrics di Spicy Lyrics, con animazioni delle parole più tranquille.",
+      "simpleLyricsDesc": "Animazioni delle parole più tranquille, dalla modalità Simple Lyrics delle vecchie versioni di Spicy Lyrics.",
       "instantFadeDesc": "Rimuove l'evidenziazione di una parola appena finisce invece di sfumarla lentamente.",
       "timingOverviewAutoScrollDesc": "La panoramica dei tempi segue il cursore di riproduzione.",
       "vsyncDesc": "Aggiorna le anteprime Standard e Toxi a ogni fotogramma invece di circa 30 volte al secondo. Più fluido, ma usa più CPU.",

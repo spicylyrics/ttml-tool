@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Affiche les boutons Démarrer, Suivant et Terminer pour les écrans tactiles.",
       "previewShowTranslationDesc": "Affiche les lignes de traduction dans l'aperçu.",
       "previewShowRomanDesc": "Affiche la romanisation dans l'aperçu.",
-      "simpleLyricsDesc": "Reproduit le mode Simple Lyrics de Spicy Lyrics, avec des animations de mots plus calmes.",
+      "simpleLyricsDesc": "Animations de mots plus calmes, issues du mode Simple Lyrics des anciennes versions de Spicy Lyrics.",
       "instantFadeDesc": "Retire le surlignage d'un mot dès qu'il se termine au lieu de l'estomper lentement.",
       "timingOverviewAutoScrollDesc": "La vue d’ensemble des temps suit la tête de lecture.",
       "vsyncDesc": "Met à jour les aperçus Standard et Toxi à chaque image au lieu d'environ 30 fois par seconde. Plus fluide, mais consomme plus de CPU.",

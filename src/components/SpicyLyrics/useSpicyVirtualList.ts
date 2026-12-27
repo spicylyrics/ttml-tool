@@ -20,10 +20,10 @@ import { previewScrollTop } from "$/modules/playback-clock/preview-scroll";
 import type { SpicyLine } from "./model";
 
 const OVERSCAN = 5;
-// Gaps in cqw, baked into each row's padding so rows can differ.
-const GAP_NORMAL = 1;
-// A background vocal sits closer to its lead.
-const GAP_LINE_TO_BG = 0.2;
+// Gaps are baked into each row's padding so rows can differ. Lines are spaced
+// by the lyric size; a background vocal sits a sliver of the width from its lead.
+const GAP_NORMAL_EM = 0.6;
+const GAP_LINE_TO_BG_CQW = 0.2;
 const ESTIMATE_LINE = 66;
 const ESTIMATE_BACKGROUND = 50;
 // Times, and for how long, a scroll may re-aim while rows it revealed replace
@@ -31,11 +31,27 @@ const ESTIMATE_BACKGROUND = 50;
 const MAX_CORRECTIONS = 10;
 const AIM_WINDOW_MS = 500;
 
-/** Trailing gap of a row in cqw. Interlude rows carry their own gap in CSS. */
-export function rowGap(lines: SpicyLine[], index: number) {
-	if (index >= lines.length - 1 || lines[index].isDotLine) return 0;
+export interface RowGap {
+	size: number;
+	unit: "em" | "cqw";
+}
+
+/** Trailing gap of a row. Interlude rows carry their own gap in CSS. */
+export function rowGap(lines: SpicyLine[], index: number): RowGap {
+	if (index >= lines.length - 1 || lines[index].isDotLine)
+		return { size: 0, unit: "em" };
 	const next = lines[index + 1];
-	return next.isBackground && !next.isDotLine ? GAP_LINE_TO_BG : GAP_NORMAL;
+	return next.isBackground && !next.isDotLine
+		? { size: GAP_LINE_TO_BG_CQW, unit: "cqw" }
+		: { size: GAP_NORMAL_EM, unit: "em" };
+}
+
+/** A row's gap in px, for a viewport this wide with lyrics this big. */
+export function rowGapPx(
+	gap: RowGap,
+	{ width, lineSize }: { width: number; lineSize: number },
+) {
+	return gap.unit === "em" ? gap.size * lineSize : (gap.size * width) / 100;
 }
 
 export interface SpicyVirtualRow {
@@ -67,7 +83,13 @@ export function useSpicyVirtualList(
 		HTMLDivElement
 	> | null>(null);
 	const signatureRef = useRef("");
-	const geometry = useRef({ padTop: 0, padBottom: 0, width: 0, height: 0 });
+	const geometry = useRef({
+		padTop: 0,
+		padBottom: 0,
+		width: 0,
+		height: 0,
+		lineSize: 0,
+	});
 	// The last scroll aimed at a line, kept to re-aim it once measured.
 	const aimRef = useRef<{
 		index: number;
@@ -103,8 +125,8 @@ export function useSpicyVirtualList(
 			const v = virtualizerRef.current;
 			const item = v?.measurementsCache[index];
 			if (!v || !item) return undefined;
-			const { padTop, padBottom, width, height } = geometry.current;
-			const gap = (rowGap(linesRef.current, index) * width) / 100;
+			const { padTop, padBottom, height } = geometry.current;
+			const gap = rowGapPx(rowGap(linesRef.current, index), geometry.current);
 			const maxTop = Math.max(
 				0,
 				padTop + v.getTotalSize() + padBottom - height,
@@ -132,6 +154,7 @@ export function useSpicyVirtualList(
 				padBottom: Number.parseFloat(style.paddingBottom) || 0,
 				width: viewport.clientWidth,
 				height: viewport.clientHeight,
+				lineSize: Number.parseFloat(style.fontSize) || 0,
 			};
 			const marginChanged = next.padTop !== geometry.current.padTop;
 			geometry.current = next;
@@ -163,8 +186,7 @@ export function useSpicyVirtualList(
 			getScrollElement: () => viewportRef.current,
 			estimateSize: (index) => {
 				const line = linesRef.current[index];
-				const gap =
-					(rowGap(linesRef.current, index) * geometry.current.width) / 100;
+				const gap = rowGapPx(rowGap(linesRef.current, index), geometry.current);
 				if (!line || line.isDotLine) return gap;
 				return (line.isBackground ? ESTIMATE_BACKGROUND : ESTIMATE_LINE) + gap;
 			},

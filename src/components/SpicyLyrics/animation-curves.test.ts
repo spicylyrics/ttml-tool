@@ -15,6 +15,7 @@ import {
 describe("Spicy animation curves", () => {
 	it("preserves resting/sung scales and the smaller simple-mode held-letter peak", () => {
 		expect(scaleSpline.at(0)).toBeCloseTo(0.95);
+		expect(scaleSpline.at(0.7)).toBeCloseTo(1.04);
 		expect(scaleSpline.at(1)).toBeCloseTo(1);
 		expect(letterScaleSpline.at(0.7)).toBeCloseTo(1.175);
 		expect(simpleLetterScaleSpline.at(0.7)).toBeCloseTo(1.07);

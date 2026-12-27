@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Vis knapperne Start, Næste og Slut på skærmen til berøring.",
       "previewShowTranslationDesc": "Vis oversættelseslinjer i forhåndsvisningen.",
       "previewShowRomanDesc": "Vis romanisering i forhåndsvisningen.",
-      "simpleLyricsDesc": "Efterlign Spicy Lyrics' Simple Lyrics-tilstand med roligere ordanimationer.",
+      "simpleLyricsDesc": "Roligere ordanimationer fra Simple Lyrics-tilstanden i ældre versioner af Spicy Lyrics.",
       "instantFadeDesc": "Fjern et ords fremhævning, så snart det slutter, i stedet for at tone det langsomt ud.",
       "timingOverviewAutoScrollDesc": "Hold tidsoversigten rullet til afspilningspositionen.",
       "vsyncDesc": "Opdater Standard- og Toxi-forhåndsvisningerne hvert billede i stedet for cirka 30 gange i sekundet. Mere flydende, men bruger mere CPU.",

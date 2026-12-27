@@ -57,6 +57,44 @@ export function wordGradientAt(
 const gradientProperty = (simple: boolean) =>
 	simple ? "--spicy-slm-gradient-position" : "--gradient-position";
 
+/**
+ * Damping of a word's lift, and of a held letter's lift and scale. A sung word
+ * settles instead of bouncing, and a held letter replays the whole rise by
+ * itself, so it needs near-critical damping. Simple Lyrics mode keeps the
+ * looser springs it was made with.
+ */
+const dampingFor = (simple: boolean) =>
+	simple
+		? { wordY: 0.4, letterY: 0.4, letterScale: 0.64 }
+		: { wordY: 0.52, letterY: 0.75, letterScale: 0.8 };
+
+/** A held letter's glow, from its spring value: blur in px and alpha. */
+export const letterGlowAt = (glow: number, simple: boolean) => ({
+	blur: 4 + (simple ? 12 : 8) * glow,
+	alpha: Math.min(1, glow * (simple ? 1.85 : 0.8)),
+});
+
+/**
+ * Where a held letter is heading while its word is sung. Each letter follows
+ * its own timing, so the ones around it stay put. Its glow runs from its start
+ * to the end of the word, fading out slowly behind the singing.
+ */
+export function heldLetterTargets(
+	time: number,
+	start: number,
+	end: number,
+	wordEnd: number,
+) {
+	const progress = progressAt(time, start, end);
+	return {
+		scale: letterScaleSpline.at(progress),
+		y: letterYSpline.at(progress),
+		// The curve bulges past 1 between its two peaks; over this longer span
+		// that would hold the glow at full strength.
+		glow: Math.min(1, glowSpline.at(progressAt(time, start, wordEnd))),
+	};
+}
+
 export function createTokenAnimator({
 	springs,
 	wordNodes,
@@ -66,6 +104,7 @@ export function createTokenAnimator({
 	dt,
 	time,
 }: TokenAnimationContext) {
+	const damping = dampingFor(simple);
 	const animateNode = (
 		nodeKey: string,
 		node: HTMLElement | undefined,
@@ -82,7 +121,11 @@ export function createTokenAnimator({
 					isDot ? 0.7 : 0.88,
 					isDot ? 0.6 : 0.64,
 				),
-				y: new Spring(isDot ? 0 : 0.01, isDot ? 1.25 : 1.45, 0.4),
+				y: new Spring(
+					isDot ? 0 : 0.01,
+					isDot ? 1.25 : 1.45,
+					isDot ? 0.4 : damping.wordY,
+				),
 				glow: new Spring(0, isDot ? 1 : 1.18, isDot ? 0.5 : 0.56),
 				opacity: new Spring(isDot ? 0.35 : 1, 1, 0.5),
 			};
@@ -153,7 +196,7 @@ export function createTokenAnimator({
 		if (!set) {
 			set = {
 				scale: new Spring(0.95, 0.88, 0.64),
-				y: new Spring(0.01, 1.45, 0.4),
+				y: new Spring(0.01, 1.45, damping.wordY),
 				glow: new Spring(0, 1.18, 0.56),
 				opacity: new Spring(1, 1, 0.5),
 			};
@@ -207,8 +250,8 @@ export function createTokenAnimator({
 			let set = springs.current.get(nodeKey);
 			if (!set) {
 				set = {
-					scale: new Spring(letterScale.at(0), 0.88, 0.64),
-					y: new Spring(letterY.at(0), 1.45, 0.4),
+					scale: new Spring(letterScale.at(0), 0.88, damping.letterScale),
+					y: new Spring(letterY.at(0), 1.45, damping.letterY),
 					glow: new Spring(glowSpline.at(0), 1.18, 0.56),
 					opacity: new Spring(1, 1, 0.5),
 				};
@@ -216,41 +259,34 @@ export function createTokenAnimator({
 			}
 
 			// Spicy has distinct whole-group branches: before a held word, every
-			// letter rests; after it, every letter finishes at its sung value. The
-			// per-letter proximity wave only runs while its group is active.
+			// letter rests; after it, every letter finishes at its sung value.
 			const letterState =
 				groupState === "active" ? stateAt(time, start, end) : groupState;
 			let targetScale = letterScale.at(groupState === "sung" ? 1 : 0);
 			let targetY = letterY.at(groupState === "sung" ? 1 : 0);
 			let targetGlow = glowSpline.at(groupState === "sung" ? 1 : 0);
-			if (groupState === "active" && activeIndex !== -1) {
-				const progress = simple
-					? progressAt(time, word.startTime, word.endTime)
-					: activeProgress;
+			if (groupState === "active" && !simple) {
+				const targets = heldLetterTargets(time, start, end, word.endTime);
+				targetScale = targets.scale;
+				targetY = targets.y;
+				targetGlow = targets.glow;
+			} else if (groupState === "active" && activeIndex !== -1) {
+				// Simple Lyrics mode: a wave around the active letter instead.
+				const progress = progressAt(time, word.startTime, word.endTime);
 				const strength =
 					word.endTime - word.startTime > 1500
 						? { glow: 0.4, y: 0.45, scale: 1.103 }
 						: { glow: 0.285, y: 0.1, scale: 1.09 };
-				const baseScale =
-					letterScale.at(progress) * (simple ? strength.scale : 1);
-				const baseY = letterY.at(progress) * (simple ? strength.y : 1);
-				const baseGlow = glowSpline.at(progress) * (simple ? strength.glow : 1);
+				const baseScale = letterScale.at(progress) * strength.scale;
+				const baseY = letterY.at(progress) * strength.y;
+				const baseGlow = glowSpline.at(progress) * strength.glow;
 				const distance = Math.abs(index - activeIndex);
 				const falloff = 1 / (1 + distance ** 2.8);
 				const glowFalloff = 1 / (1 + distance * 0.9);
 				targetScale += (baseScale - targetScale) * falloff;
 				targetY += (baseY - targetY) * falloff;
 				targetGlow += (baseGlow - targetGlow) * glowFalloff;
-			}
-			if (groupState === "active" && letterState === "not-sung" && !simple) {
-				targetScale = letterScale.at(0);
-				targetY = letterY.at(0);
-				targetGlow = glowSpline.at(0);
-			} else if (
-				groupState === "active" &&
-				letterState === "sung" &&
-				activeIndex === -1
-			) {
+			} else if (groupState === "active" && letterState === "sung") {
 				targetGlow = glowSpline.at(0.2);
 			}
 			set.scale.setGoal(targetScale, snap);
@@ -276,11 +312,9 @@ export function createTokenAnimator({
 			node.style.setProperty(gradientProperty(simple), `${gradient}%`);
 			node.style.transform = `translateY(${currentY * 2}em)`;
 			node.style.scale = String(currentScale);
-			node.style.setProperty("--shadow-blur", `${4 + 12 * currentGlow}px`);
-			node.style.setProperty(
-				"--shadow-alpha",
-				String(Math.min(1, currentGlow * 1.85)),
-			);
+			const { blur, alpha } = letterGlowAt(currentGlow, simple);
+			node.style.setProperty("--shadow-blur", `${blur}px`);
+			node.style.setProperty("--shadow-alpha", String(alpha));
 		}
 	};
 	return { animateNode, animateHeldGroup, animateHeldLetters };

@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Pokaż ekranowe przyciski Początek, Dalej i Koniec dla ekranów dotykowych.",
       "previewShowTranslationDesc": "Pokaż wersy tłumaczenia w podglądzie.",
       "previewShowRomanDesc": "Pokaż transkrypcję łacińską w podglądzie.",
-      "simpleLyricsDesc": "Odwzoruj tryb Simple Lyrics ze Spicy Lyrics ze spokojniejszymi animacjami słów.",
+      "simpleLyricsDesc": "Spokojniejsze animacje słów z trybu Simple Lyrics ze starszych wersji Spicy Lyrics.",
       "instantFadeDesc": "Usuń wyróżnienie słowa od razu po jego zakończeniu zamiast powoli je wygaszać.",
       "timingOverviewAutoScrollDesc": "Utrzymuj przegląd czasów przewinięty do pozycji odtwarzania.",
       "vsyncDesc": "Aktualizuj podglądy Standard i Toxi w każdej klatce zamiast około 30 razy na sekundę. Płynniej, ale większe użycie CPU.",

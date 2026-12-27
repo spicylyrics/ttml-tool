@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Toon de knoppen Start, Volgende en Einde op het scherm voor aanraakbediening.",
       "previewShowTranslationDesc": "Toon vertaalregels in het voorbeeld.",
       "previewShowRomanDesc": "Toon romanisatie in het voorbeeld.",
-      "simpleLyricsDesc": "Volg de Simple Lyrics-modus van Spicy Lyrics, met rustigere woordanimaties.",
+      "simpleLyricsDesc": "Rustigere woordanimaties uit de Simple Lyrics-modus van oudere Spicy Lyrics-versies.",
       "instantFadeDesc": "Haal de markering van een woord weg zodra het eindigt in plaats van het langzaam te laten vervagen.",
       "timingOverviewAutoScrollDesc": "Houd het timingoverzicht gescrold naar de afspeelpositie.",
       "vsyncDesc": "Werk de Standard- en Toxi-voorbeelden elk frame bij in plaats van ongeveer 30 keer per seconde. Vloeiender, maar gebruikt meer CPU.",

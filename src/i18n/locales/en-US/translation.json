@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Show on-screen Start, Next and End buttons for touch screens.",
       "previewShowTranslationDesc": "Show translation lines in the preview.",
       "previewShowRomanDesc": "Show romanization in the preview.",
-      "simpleLyricsDesc": "Match Spicy Lyrics' Simple Lyrics mode, with calmer word animations.",
+      "simpleLyricsDesc": "Calmer word animations, from the Simple Lyrics mode older Spicy Lyrics versions had.",
       "instantFadeDesc": "Drop a word's highlight as soon as it ends instead of fading it out slowly.",
       "timingOverviewAutoScrollDesc": "Keep the timing overview scrolled to the playhead.",
       "vsyncDesc": "Update the Standard and Toxi previews every frame instead of about 30 times per second. Smoother, but uses more CPU.",
