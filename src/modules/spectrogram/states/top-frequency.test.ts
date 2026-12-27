@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createStore } from "jotai";
+import { type Atom, createStore } from "jotai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const KEY = "settings_spectrogramTopFrequency";
@@ -18,24 +18,43 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
+describe("spectrogram defaults", () => {
+	/** The settings as the app sees them once something is showing them. */
+	async function settings() {
+		const states = await loadStates();
+		const store = createStore();
+		const read = <T>(atom: Atom<T>) => {
+			store.sub(atom, () => {});
+			return store.get(atom);
+		};
+		return [
+			read(states.spectrogramFrequencyScaleAtom),
+			read(states.spectrogramTopFrequencyAtom),
+			read(states.spectrogramFftSizeAtom),
+		];
+	}
+
+	it("show voices up close when nothing was ever changed", async () => {
+		expect(await settings()).toEqual(["mel", "voice", 2048]);
+		// Not saved, so a later default can still reach these users.
+		expect(localStorage.length).toBe(0);
+	});
+
+	it("leave settings someone picked alone, even the old defaults", async () => {
+		localStorage.setItem("settings_spectrogramFrequencyScale", '"linear"');
+		localStorage.setItem(KEY, '"full"');
+		localStorage.setItem("settings_spectrogramFftSize", "1024");
+		expect(await settings()).toEqual(["linear", "full", 1024]);
+	});
+
+	it("replace saved values the app doesn't know", async () => {
+		localStorage.setItem("settings_spectrogramFrequencyScale", '"bark"');
+		localStorage.setItem(KEY, '"treble"');
+		expect(await settings()).toEqual(["mel", "voice", 2048]);
+	});
+});
+
 describe("spectrogramTopFrequencyAtom", () => {
-	it("defaults to full", async () => {
-		const { spectrogramTopFrequencyAtom } = await loadStates();
-		expect(createStore().get(spectrogramTopFrequencyAtom)).toBe("full");
-	});
-
-	it("reads a saved voice setting back", async () => {
-		localStorage.setItem(KEY, JSON.stringify("voice"));
-		const { spectrogramTopFrequencyAtom } = await loadStates();
-		expect(createStore().get(spectrogramTopFrequencyAtom)).toBe("voice");
-	});
-
-	it("reads an unknown saved value as full", async () => {
-		localStorage.setItem(KEY, JSON.stringify("treble"));
-		const { spectrogramTopFrequencyAtom } = await loadStates();
-		expect(createStore().get(spectrogramTopFrequencyAtom)).toBe("full");
-	});
-
 	it("moves the ruler and hover top to about 8 kHz on voice", async () => {
 		const {
 			audioBufferAtom,
@@ -52,6 +71,7 @@ describe("spectrogramTopFrequencyAtom", () => {
 		store.set(spectrogramHeightAtom, 256);
 		store.set(spectrogramHoverPyAtom, 0);
 
+		store.set(spectrogramTopFrequencyAtom, "full");
 		expect(store.get(spectrogramTopHzAtom)).toBeCloseTo(427 * 46.875, 6);
 		store.set(spectrogramTopFrequencyAtom, "voice");
 		expect(store.get(spectrogramTopHzAtom)).toBeCloseTo(171 * 46.875, 6);
