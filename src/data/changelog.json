@@ -1,5 +1,28 @@
 [
 	{
+		"version": "1.0.0-3",
+		"summary": "Truer preview, clearer spectrogram",
+		"color": "ruby",
+		"date": "2026-12-27",
+		"prerelease": true,
+		"entries": [
+			{
+				"type": "change",
+				"title": "Spicy Lyrics preview matches the current extension",
+				"body": "Text size, line breaks, spacing and word animations now look like they do in Spicy Lyrics",
+				"highlight": true,
+				"impact": 5
+			},
+			{
+				"type": "change",
+				"title": "Spectrogram shows voices up close by default",
+				"body": "It now starts on Mel, Voice and an FFT size of 2048, and any of these you already changed stay as you set them",
+				"highlight": true,
+				"impact": 4
+			}
+		]
+	},
+	{
 		"version": "1.0.0-2",
 		"summary": "Sync keys stay on lyrics",
 		"color": "teal",
