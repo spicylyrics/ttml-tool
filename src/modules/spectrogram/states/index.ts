@@ -44,35 +44,44 @@ export const spectrogramAppliedScrollAtom = atom<{
 } | null>(null);
 export const pendingTimelineStartTimeAtom = atom<number | null>(null);
 export const spectrogramContainerWidthAtom = atom(0);
+/**
+ * People sync to voices, so a voice fills the height unless they pick
+ * otherwise. Only a changed setting is saved, so these also reach everyone who
+ * never touched theirs.
+ */
+const DEFAULT_FFT_SIZE = 2048;
+const DEFAULT_FREQUENCY_SCALE: FrequencyScale = "mel";
+const DEFAULT_TOP_FREQUENCY: TopFrequency = "voice";
+
 export const spectrogramFftSizeAtom = atomWithStorage<number>(
 	"settings_spectrogramFftSize",
-	1024,
+	DEFAULT_FFT_SIZE,
 );
 const storedFrequencyScaleAtom = atomWithStorage<FrequencyScale>(
 	"settings_spectrogramFrequencyScale",
-	"linear",
+	DEFAULT_FREQUENCY_SCALE,
 	undefined,
 	{ getOnInit: true },
 );
-/** Linear, log or mel frequency axis; an unknown stored value reads as linear. */
+/** Linear, log or mel frequency axis; an unknown stored value reads as the default. */
 export const spectrogramFrequencyScaleAtom = atom(
 	(get) => {
 		const value = get(storedFrequencyScaleAtom);
-		return isFrequencyScale(value) ? value : "linear";
+		return isFrequencyScale(value) ? value : DEFAULT_FREQUENCY_SCALE;
 	},
 	(_get, set, next: FrequencyScale) => set(storedFrequencyScaleAtom, next),
 );
 const storedTopFrequencyAtom = atomWithStorage<TopFrequency>(
 	"settings_spectrogramTopFrequency",
-	"full",
+	DEFAULT_TOP_FREQUENCY,
 	undefined,
 	{ getOnInit: true },
 );
-/** Full (20 kHz) or Voice (8 kHz) top; an unknown stored value reads as full. */
+/** Full (20 kHz) or Voice (8 kHz) top; an unknown stored value reads as the default. */
 export const spectrogramTopFrequencyAtom = atom(
 	(get) => {
 		const value = get(storedTopFrequencyAtom);
-		return isTopFrequency(value) ? value : "full";
+		return isTopFrequency(value) ? value : DEFAULT_TOP_FREQUENCY;
 	},
 	(_get, set, next: TopFrequency) => set(storedTopFrequencyAtom, next),
 );
