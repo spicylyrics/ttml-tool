@@ -588,6 +588,10 @@ fn watch_dropped_file_paths(window: &tauri::WebviewWindow) -> tauri::Result<()> 
 
     let emitter = window.clone();
     window.with_webview(move |webview| unsafe {
+        // v3 erases the webview type; the WebView2 handle lives on the wry one.
+        let Some(webview) = webview.downcast_ref::<tauri_runtime_wry::Webview>() else {
+            return;
+        };
         let Ok(core) = webview.controller().CoreWebView2() else {
             return;
         };
