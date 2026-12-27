@@ -105,6 +105,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # The decorum runtime plugin lives in a git submodule.
+          submodules: recursive
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ./src-tauri -> target
@@ -129,7 +131,8 @@ jobs:
         if: matrix.platform == 'ubuntu-latest'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libappindicator3-dev libwebkit2gtk-4.1-dev librsvg2-dev patchelf
+          # GTK4, not WebKitGTK: Linux renders with CEF (tauri-runtime-cef pulls tauri/gtk4).
+          sudo apt-get install -y libasound2-dev libappindicator3-dev librsvg2-dev patchelf libgtk-4-dev libgraphene-1.0-dev
       - run: pnpm install --frozen-lockfile
       - name: Build release and publish immutable tagged release
         id: release
@@ -171,12 +174,16 @@ jobs:
       - name: Build branch artifact
         if: "!startsWith(github.ref, 'refs/tags/v')"
         shell: bash
-        run: pnpm tauri build ${{ matrix.args }} || { [ "$RUNNER_OS" = macOS ] && pnpm tauri build ${{ matrix.args }}; }
+        # The fork has no updater signing key and the feed points upstream, so
+        # bundle without updater artifacts instead of failing at the signing step.
+        run: |
+          pnpm tauri build ${{ matrix.args }} --config '{"bundle":{"createUpdaterArtifacts":false}}' ||
+            { [ "$RUNNER_OS" = macOS ] && pnpm tauri build ${{ matrix.args }} --config '{"bundle":{"createUpdaterArtifacts":false}}'; }
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Install AppImage repacking tool
-        if: matrix.platform == 'ubuntu-latest'
+        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         # Pinned: the rolling "continuous" build changed under us and broke v0.19.0.
         run: |
@@ -186,7 +193,7 @@ jobs:
           echo "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  /usr/local/bin/appimagetool" | sha256sum --check
           chmod +x /usr/local/bin/appimagetool
       - name: Remove host-incompatible libraries from AppImage
-        if: matrix.platform == 'ubuntu-latest'
+        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           appimage_path=$(find src-tauri/target -path '*/release/bundle/appimage/*.AppImage' -type f -print -quit)
@@ -251,7 +258,9 @@ jobs:
     name: Build Flatpak (x86_64)
     needs: build-tauri-desktop
     # Only the Linux binary is needed, so a failed macOS leg must not skip this.
-    if: ${{ !cancelled() && needs.build-tauri-desktop.result != 'skipped' }}
+    # Tags only: this manifest wraps the WebKitGTK binary, while branch builds
+    # ship the CEF flatpak from build-desktop-chromium.yaml instead.
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && !cancelled() && needs.build-tauri-desktop.result != 'skipped' }}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
