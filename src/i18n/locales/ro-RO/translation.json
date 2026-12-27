@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Arată butoanele Începe, Următorul și Încheie pentru ecrane tactile.",
       "previewShowTranslationDesc": "Afișează rândurile de traducere în previzualizare.",
       "previewShowRomanDesc": "Afișează romanizarea în previzualizare.",
-      "simpleLyricsDesc": "Imită modul Simple Lyrics din Spicy Lyrics, cu animații mai calme ale cuvintelor.",
+      "simpleLyricsDesc": "Animații mai calme ale cuvintelor, din modul Simple Lyrics al versiunilor mai vechi de Spicy Lyrics.",
       "instantFadeDesc": "Elimină evidențierea unui cuvânt imediat ce se termină, în loc să o estompeze lent.",
       "timingOverviewAutoScrollDesc": "Vederea de ansamblu a timpilor urmărește cursorul de redare.",
       "vsyncDesc": "Actualizează previzualizările Standard și Toxi la fiecare cadru în loc de aproximativ 30 de ori pe secundă. Mai fluid, dar folosește mai mult procesorul.",

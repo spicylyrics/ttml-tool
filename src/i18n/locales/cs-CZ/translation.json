@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Zobrazit dotyková tlačítka Začátek, Další a Konec.",
       "previewShowTranslationDesc": "Zobrazit v náhledu řádky překladu.",
       "previewShowRomanDesc": "Zobrazit v náhledu přepis do latinky.",
-      "simpleLyricsDesc": "Napodobit režim Simple Lyrics ve Spicy Lyrics s klidnějšími animacemi slov.",
+      "simpleLyricsDesc": "Klidnější animace slov z režimu Simple Lyrics ve starších verzích Spicy Lyrics.",
       "instantFadeDesc": "Zrušit zvýraznění slova hned po jeho skončení místo pomalého vyblednutí.",
       "timingOverviewAutoScrollDesc": "Udržovat přehled časování posunutý na pozici přehrávání.",
       "vsyncDesc": "Aktualizovat náhledy Standard a Toxi v každém snímku místo zhruba 30krát za sekundu. Plynulejší, ale náročnější na CPU.",

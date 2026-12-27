@@ -66,7 +66,7 @@ export const PreviewModeRibbonBar = forwardRef<HTMLDivElement>(
 								action={RIBBON_ACTIONS.simpleLyricsMode}
 								description={t(
 									"settings.workflow.simpleLyricsDesc",
-									"Match Spicy Lyrics' Simple Lyrics mode, with calmer word animations.",
+									"Calmer word animations, from the Simple Lyrics mode older Spicy Lyrics versions had.",
 								)}
 							/>
 							<RibbonLabel

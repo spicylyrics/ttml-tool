@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Dokunmatik ekranlar için Başlat, Sonraki ve Bitir düğmelerini gösterir.",
       "previewShowTranslationDesc": "Önizlemede çeviri satırlarını gösterir.",
       "previewShowRomanDesc": "Önizlemede Latin harflerine çeviriyi gösterir.",
-      "simpleLyricsDesc": "Spicy Lyrics'in Simple Lyrics modunu daha sakin kelime animasyonlarıyla taklit eder.",
+      "simpleLyricsDesc": "Eski Spicy Lyrics sürümlerindeki Simple Lyrics modunun daha sakin kelime animasyonları.",
       "instantFadeDesc": "Kelimenin vurgusunu yavaşça soldurmak yerine biter bitmez kaldırır.",
       "timingOverviewAutoScrollDesc": "Zamanlama görünümünü oynatma konumuna göre kaydırır.",
       "vsyncDesc": "Standard ve Toxi önizlemelerini saniyede yaklaşık 30 kez yerine her karede günceller. Daha akıcıdır, ancak daha fazla CPU kullanır.",

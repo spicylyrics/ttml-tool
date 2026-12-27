@@ -9,6 +9,7 @@ type TimedLine = {
 	endTime: number;
 	isBackground?: boolean;
 	isUntimed?: boolean;
+	words?: { startTime: number }[];
 };
 
 /**
@@ -40,6 +41,20 @@ function lookaheadLine(lines: TimedLine[], lead: number) {
 	return null;
 }
 
+/**
+ * When a row's own words start. Its startTime is pulled back to cover a
+ * background vocal sung ahead of it, which must not take the anchor from the
+ * line above that early.
+ */
+const wordsStartTime = (line: TimedLine) =>
+	Math.max(line.words?.[0]?.startTime ?? line.startTime, line.startTime);
+
+/** Whether a row that isn't a background vocal sits between two others. */
+function hasLeadBetween(lines: TimedLine[], from: number, to: number) {
+	for (let i = from + 1; i < to; i++) if (!lines[i].isBackground) return true;
+	return false;
+}
+
 /** The row Spicy scrolls to: a lead row, chosen from every active group. */
 export function findSpicyActiveIndex(lines: TimedLine[], timeMs: number) {
 	const active: number[] = [];
@@ -66,10 +81,13 @@ export function findSpicyActiveIndex(lines: TimedLine[], timeMs: number) {
 
 	const anchor = leads[0];
 	const lookahead = lookaheadLine(lines, anchor);
-	if (lookahead === null || groupEndTime(lines, anchor) <= lookahead.startTime)
+	if (
+		lookahead === null ||
+		groupEndTime(lines, anchor) <= wordsStartTime(lookahead)
+	)
 		return anchor;
 	const last = leads[leads.length - 1];
-	return last - anchor <= 1 ? anchor : last;
+	return hasLeadBetween(lines, anchor, last) ? last : anchor;
 }
 
 export function findSpicyScrollIndex(lines: TimedLine[], timeMs: number) {

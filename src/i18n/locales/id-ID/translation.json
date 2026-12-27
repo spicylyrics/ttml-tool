@@ -966,7 +966,7 @@
       "touchSyncPanelDesc": "Tampilkan tombol Mulai, Berikutnya, dan Akhiri di layar untuk layar sentuh.",
       "previewShowTranslationDesc": "Tampilkan baris terjemahan di pratinjau.",
       "previewShowRomanDesc": "Tampilkan romanisasi di pratinjau.",
-      "simpleLyricsDesc": "Tiru mode Simple Lyrics di Spicy Lyrics, dengan animasi kata yang lebih tenang.",
+      "simpleLyricsDesc": "Animasi kata yang lebih tenang, dari mode Simple Lyrics di versi lama Spicy Lyrics.",
       "instantFadeDesc": "Hapus sorotan kata segera setelah selesai, bukan memudarkannya perlahan.",
       "timingOverviewAutoScrollDesc": "Jaga ikhtisar waktu tetap tergulir ke posisi pemutaran.",
       "vsyncDesc": "Perbarui pratinjau Standard dan Toxi setiap frame, bukan sekitar 30 kali per detik. Lebih mulus, tetapi memakai lebih banyak CPU.",

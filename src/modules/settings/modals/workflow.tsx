@@ -240,7 +240,7 @@ const previewToggles: readonly ToggleRow[] = [
 		"ribbonBar.previewMode.simpleLyrics",
 		"Simple Lyrics mode",
 		"settings.workflow.simpleLyricsDesc",
-		"Match Spicy Lyrics' Simple Lyrics mode, with calmer word animations.",
+		"Calmer word animations, from the Simple Lyrics mode older Spicy Lyrics versions had.",
 		<TextDescription24Regular key="icon" />,
 		spicySimpleLyricsModeAtom,
 	],
