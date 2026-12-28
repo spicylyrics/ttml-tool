@@ -82,7 +82,8 @@ export function processSingleLine(line: LyricLine): ProcessedLyricLine {
 		endTime,
 		segments: segments,
 		syncInProgress: line.words.some(
-			(w) => w.startTime > 0 && w.endTime <= w.startTime,
+			(w) =>
+				w.word.trim() !== "" && w.startTime > 0 && w.endTime <= w.startTime,
 		),
 	};
 }

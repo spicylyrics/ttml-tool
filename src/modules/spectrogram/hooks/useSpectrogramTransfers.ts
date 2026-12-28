@@ -7,6 +7,7 @@ import {
 	draggingIdAtom,
 	globalEnableInsertAtom,
 } from "$/modules/lyric-editor/components/lyric-line-view-states.ts";
+import { distributeTime } from "$/modules/lyric-editor/utils/distribute-time.ts";
 import { repairSectionIntegrity } from "$/modules/lyric-editor/utils/section-system.ts";
 import { spectrogramSelectionAtom } from "$/modules/spectrogram/states";
 import { insertDuplicatedLines } from "$/modules/spectrogram/utils/duplicate-paste";
@@ -59,28 +60,13 @@ export function useSpectrogramTransfers(store: ReturnType<typeof useStore>) {
 					produce((draft) => {
 						const line = draft.lyricLines.find((l) => l.id === draggingId);
 						if (!line) return;
-						line.startTime = Math.round(selection.start);
-						line.endTime = Math.round(selection.end);
-						let totalChars = 0;
-						for (const word of line.words) {
-							totalChars += word.word.length;
-						}
-						if (totalChars > 0) {
-							const durationMs = line.endTime - line.startTime;
-							let currentWordTime = line.startTime;
-							for (const word of line.words) {
-								const wordDuration = Math.round(
-									(word.word.length / totalChars) * durationMs,
-								);
-								word.startTime = currentWordTime;
-								word.endTime = currentWordTime + wordDuration;
-								currentWordTime += wordDuration;
-							}
-							if (line.words.length > 0) {
-								const lastWord = line.words[line.words.length - 1];
-								lastWord.endTime = line.endTime;
-							}
-						}
+						const start = Math.round(selection.start);
+						const end = Math.round(selection.end);
+						line.startTime = start;
+						line.endTime = end;
+						line.words = distributeTime(line.words, start, end, {
+							weight: "characters",
+						});
 					}),
 				);
 				store.set(spectrogramSelectionAtom, null);

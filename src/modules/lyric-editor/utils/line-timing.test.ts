@@ -176,6 +176,66 @@ describe("line timing transfer", () => {
 		});
 	});
 
+	describe("spaces between words", () => {
+		// Words as the editor stores them: "|" splits a word, a space is its own word.
+		const sung = (text: string, startTime: number, step: number): LyricLine => {
+			let time = startTime;
+			const words = text.split(/(\s)|\|/).flatMap((part) => {
+				if (!part) return [];
+				const word = { ...newLyricWord(), word: part };
+				if (part.trim() && step > 0) {
+					word.startTime = time;
+					time += step;
+					word.endTime = time;
+				}
+				return [word];
+			});
+			return { ...newLyricLine(), startTime, endTime: time, words };
+		};
+		const paste = (source: LyricLine, target: LyricLine) =>
+			applyLineTimingSnapshots(
+				[target],
+				0,
+				createLineTimingSnapshots([source], new Set([source.id])),
+			);
+		const times = (l: LyricLine) =>
+			l.words.map((w) => [w.word, w.startTime, w.endTime]);
+
+		it("gives every word a time when the lines are split in different places", () => {
+			const target = sung("one two three", 1_000, 0);
+			const result = paste(sung("sun|ny day", 100, 10), target);
+
+			expect(result.wordCountMismatchCount).toBe(0);
+			expect(times(target)).toEqual([
+				["one", 1_000, 1_010],
+				[" ", 0, 0],
+				["two", 1_010, 1_020],
+				[" ", 0, 0],
+				["three", 1_020, 1_030],
+			]);
+		});
+
+		it("counts only sung words as a mismatch and keeps the spaces untimed", () => {
+			const target = sung("one two", 1_000, 0);
+			const result = paste(sung("sun|ny day", 100, 10), target);
+
+			expect(result.wordCountMismatchCount).toBe(1);
+			expect(times(target)).toEqual([
+				["one", 1_000, 1_010],
+				[" ", 0, 0],
+				["two", 1_010, 1_020],
+			]);
+		});
+
+		it("clears a time an earlier copy left on a space", () => {
+			const target = sung("one two", 1_000, 10);
+			Object.assign(target.words[1], { startTime: 1_200, endTime: 1_400 });
+			paste(sung("red", 100, 10), target);
+
+			expect(times(target)[1]).toEqual([" ", 0, 0]);
+		});
+	});
+
 	it("snaps selected line and word timings with one shared offset", () => {
 		const lines = [line("one", 100, 2), line("skip", 200), line("two", 400, 2)];
 		const selected = new Set([lines[0].id, lines[2].id]);
