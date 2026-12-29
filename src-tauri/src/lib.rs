@@ -588,6 +588,10 @@ fn watch_dropped_file_paths(window: &tauri::WebviewWindow) -> tauri::Result<()> 
 
     let emitter = window.clone();
     window.with_webview(move |webview| unsafe {
+        // v3 erases the webview type; the WebView2 handle lives on the wry one.
+        let Some(webview) = webview.downcast_ref::<tauri_runtime_wry::Webview>() else {
+            return;
+        };
         let Ok(core) = webview.controller().CoreWebView2() else {
             return;
         };
@@ -708,6 +712,29 @@ fn show_main_window_if_frontend_stalls(app: &tauri::App) {
 pub fn run() {
     let mut builder = tauri::Builder::default();
 
+    // Linux renders with Chromium (CEF) when the `cef` cargo feature is on,
+    // and with the system webview (wry) otherwise, like every other platform.
+    // The runtime is selected here rather than deep in the code, so the rest
+    // stays runtime-agnostic over the erased DynRuntime.
+    #[cfg(all(target_os = "linux", feature = "cef"))]
+    {
+        let mut cef = tauri_runtime_cef::Cef::default();
+        // CEF_REMOTE_DEBUG_PORT exposes Chromium's DevTools protocol on that
+        // localhost port for debugging. Off by default: the protocol has no
+        // authentication, and anything reaching it can read every page.
+        if let Ok(Ok(port)) = std::env::var("CEF_REMOTE_DEBUG_PORT").map(|v| v.parse::<u16>()) {
+            cef = cef.remote_debugging(tauri_runtime_cef::RemoteDebugging::Port {
+                port,
+                allowed_origins: vec![],
+            });
+        }
+        builder = builder.runtime(cef);
+    }
+    #[cfg(not(all(target_os = "linux", feature = "cef")))]
+    {
+        builder = builder.runtime(tauri_runtime_wry::Wry::default());
+    }
+
     // Has to be the first plugin. A second launch (say, double-clicking a
     // .ttml while the app is open) focuses this window and passes the file on.
     #[cfg(desktop)]
@@ -727,7 +754,7 @@ pub fn run() {
 
     builder = builder
         .plugin(tauri_plugin_os::init())
-        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_decorum::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
@@ -736,7 +763,7 @@ pub fn run() {
         // A file drop the page doesn't take makes the webview load the file
         // as a page, replacing the app. Never leave the app for a local file.
         .plugin(
-            tauri::plugin::Builder::<tauri::Wry>::new("navigation-guard")
+            tauri::plugin::Builder::<tauri::DynRuntime>::new("navigation-guard")
                 .on_navigation(|_, url| url.scheme() != "file")
                 .build(),
         );
@@ -795,7 +822,6 @@ pub fn run() {
             }
             #[cfg(target_os = "macos")]
             {
-                use tao::rwh_06::HasWindowHandle;
                 use tauri::Manager;
                 use tauri_plugin_decorum::WebviewWindowExt;
 

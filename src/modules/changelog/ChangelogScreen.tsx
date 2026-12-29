@@ -5,7 +5,7 @@ import {
 	SparkleRegular,
 } from "@fluentui/react-icons";
 import { Badge, Box, Button, Flex, Heading, Text } from "@radix-ui/themes";
-import { open } from "@tauri-apps/plugin-shell";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChangeMarkdown } from "$/components/Dialogs/change-notes.tsx";
@@ -168,7 +168,7 @@ function ReleaseItem({
 const openCommits = async () => {
 	const repoUrl = "https://github.com/spicylyrics/ttml-tool/commits/main";
 	if (import.meta.env.TAURI_ENV_PLATFORM) {
-		await open(repoUrl);
+		await openUrl(repoUrl);
 	} else {
 		window.open(repoUrl, "_blank");
 	}

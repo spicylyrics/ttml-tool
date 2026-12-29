@@ -1,6 +1,9 @@
 .radixTheme {
 	--color-panel-translucent: var(--gray-a5) !important;
 	--color-panel-solid: var(--gray-2) !important;
+	/* The page itself paints its background: CEF composites a transparent
+	   page over white, which shows through wherever no panel covers it. */
+	background-color: var(--color-background);
 }
 
 .glassPanel {

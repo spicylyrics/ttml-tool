@@ -1,4 +1,4 @@
-import { open } from "@tauri-apps/plugin-shell";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useAtomValue, useSetAtom, useStore } from "jotai";
 import { useSetImmerAtom, withImmer } from "jotai-immer";
 import { useCallback, useMemo } from "react";
@@ -208,7 +208,7 @@ export const useTopMenuActions = () => {
 
 	const onOpenGitHub = useCallback(async () => {
 		if (import.meta.env.TAURI_ENV_PLATFORM) {
-			await open("https://github.com/spicylyrics/ttml-tool");
+			await openUrl("https://github.com/spicylyrics/ttml-tool");
 		} else {
 			window.open("https://github.com/spicylyrics/ttml-tool");
 		}
@@ -217,7 +217,7 @@ export const useTopMenuActions = () => {
 	const onOpenGuides = useCallback(async () => {
 		const url = getGuideUrl("intro");
 		if (import.meta.env.TAURI_ENV_PLATFORM) {
-			await open(url);
+			await openUrl(url);
 		} else {
 			window.open(url);
 		}
