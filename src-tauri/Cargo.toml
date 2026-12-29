@@ -13,6 +13,9 @@ edition = "2024"
 # frontend; a manual `cargo build --release --features custom-protocol` does the
 # same without running the full bundler.
 custom-protocol = ["tauri/custom-protocol"]
+# Opt-in Chromium (CEF) rendering on Linux. Without it Linux uses the system
+# webview (WebKitGTK) like every other platform.
+cef = ["dep:tauri-runtime-cef"]
 
 [lib]
 name = "amll_ttml_tool_lib"
@@ -40,15 +43,20 @@ tauri-plugin-persisted-scope = "3.0.0-alpha.3"
 # Renders the recolored logo for the window and shortcut icons. No text support needed.
 resvg = { version = "0.49", default-features = false }
 
-# Linux renders with Chromium (CEF); every other platform keeps the system webview (wry).
-# Vendored from tauri-runtime-cef 3.0.0-alpha.8 with a Linux keyboard-focus fix
-# (tauri-apps/tauri#16251, #16351); re-sync the vendor dir when bumping Tauri.
 [target.'cfg(target_os = "linux")'.dependencies]
-tauri-runtime-cef = { path = "vendor/tauri-runtime-cef", features = ["devtools"] }
 # System accent color (src/system_accent.rs). Both already come in through Tauri.
 ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
 futures-util = { version = "0.3", default-features = false }
 tokio = { version = "1", features = ["time"] }
+# wry stays in the Linux graph even on the CEF build: cargo ignores `feature`
+# predicates in target tables and the Tauri CLI can only add features, so the
+# CEF crate is the one that is optional. The unused webkit2gtk-sys still
+# compiles on the CEF leg, so its build script needs the webkit dev packages.
+tauri-runtime-wry = { version = "3.0.0-alpha.7", features = ["devtools"] }
+# Vendored from tauri-runtime-cef 3.0.0-alpha.8 with a Linux keyboard-focus fix
+# (tauri-apps/tauri#16251, #16351); re-sync the vendor dir when bumping Tauri.
+# Optional so default builds never compile it or download the CEF distribution.
+tauri-runtime-cef = { path = "vendor/tauri-runtime-cef", features = ["devtools"], optional = true }
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 tauri-runtime-wry = { version = "3.0.0-alpha.7", features = ["devtools"] }

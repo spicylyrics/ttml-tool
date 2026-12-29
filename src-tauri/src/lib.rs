@@ -712,10 +712,11 @@ fn show_main_window_if_frontend_stalls(app: &tauri::App) {
 pub fn run() {
     let mut builder = tauri::Builder::default();
 
-    // Linux renders with Chromium (CEF); every other platform keeps the system
-    // webview (wry). The runtime is selected here rather than by a cargo feature,
-    // so the rest of the code stays runtime-agnostic over the erased DynRuntime.
-    #[cfg(target_os = "linux")]
+    // Linux renders with Chromium (CEF) when the `cef` cargo feature is on,
+    // and with the system webview (wry) otherwise, like every other platform.
+    // The runtime is selected here rather than deep in the code, so the rest
+    // stays runtime-agnostic over the erased DynRuntime.
+    #[cfg(all(target_os = "linux", feature = "cef"))]
     {
         let mut cef = tauri_runtime_cef::Cef::default();
         // CEF_REMOTE_DEBUG_PORT exposes Chromium's DevTools protocol on that
@@ -729,7 +730,7 @@ pub fn run() {
         }
         builder = builder.runtime(cef);
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(all(target_os = "linux", feature = "cef")))]
     {
         builder = builder.runtime(tauri_runtime_wry::Wry::default());
     }

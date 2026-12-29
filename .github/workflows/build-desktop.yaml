@@ -88,6 +88,12 @@ jobs:
             args: ""
             name: linux
             arch: x86_64
+          # The alternative Linux runtime: the same formats, rendered with the
+          # bundled Chromium (CEF) instead of the system WebKitGTK.
+          - platform: ubuntu-latest
+            args: "--features cef"
+            name: linux-cef
+            arch: x86_64
           - platform: windows-latest
             args: ""
             name: windows
@@ -131,12 +137,23 @@ jobs:
         if: matrix.platform == 'ubuntu-latest'
         run: |
           sudo apt-get update
-          # GTK4, not WebKitGTK: Linux renders with CEF (tauri-runtime-cef pulls tauri/gtk4).
-          sudo apt-get install -y libasound2-dev libappindicator3-dev librsvg2-dev patchelf libgtk-4-dev libgraphene-1.0-dev
+          # Both Linux legs compile wry (on the CEF leg only its runtime goes
+          # unused), so the WebKitGTK dev packages are needed everywhere; the
+          # CEF leg adds GTK4, which tauri-runtime-cef forces.
+          sudo apt-get install -y libasound2-dev libappindicator3-dev libwebkit2gtk-4.1-dev librsvg2-dev patchelf
+          if [ "${{ matrix.name }}" = "linux-cef" ]; then
+            sudo apt-get install -y libgtk-4-dev libgraphene-1.0-dev
+          fi
+      - name: Cache the CEF distribution
+        if: matrix.name == 'linux-cef'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/tauri-cef
+          key: cef-${{ hashFiles('src-tauri/Cargo.lock') }}
       - run: pnpm install --frozen-lockfile
       - name: Build release and publish immutable tagged release
         id: release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.name != 'linux-cef'
         # hdiutil intermittently fails DMG packaging on GitHub's macOS runners; retry once below.
         continue-on-error: ${{ matrix.platform == 'macos-latest' }}
         uses: tauri-apps/tauri-action@v0
@@ -155,7 +172,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Retry tagged release build
-        if: steps.release.outcome == 'failure'
+        if: steps.release.outcome == 'failure' && matrix.name != 'linux-cef'
         uses: tauri-apps/tauri-action@v0
         with:
           tagName: ${{ github.ref_name }}
@@ -172,7 +189,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Build branch artifact
-        if: "!startsWith(github.ref, 'refs/tags/v')"
+        if: "!startsWith(github.ref, 'refs/tags/v') || matrix.name == 'linux-cef'"
         shell: bash
         # The fork has no updater signing key and the feed points upstream, so
         # bundle without updater artifacts instead of failing at the signing step.
@@ -183,7 +200,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Install AppImage repacking tool
-        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v')
+        if: matrix.platform == 'ubuntu-latest' && matrix.name == 'linux' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         # Pinned: the rolling "continuous" build changed under us and broke v0.19.0.
         run: |
@@ -193,7 +210,7 @@ jobs:
           echo "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0  /usr/local/bin/appimagetool" | sha256sum --check
           chmod +x /usr/local/bin/appimagetool
       - name: Remove host-incompatible libraries from AppImage
-        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v')
+        if: matrix.platform == 'ubuntu-latest' && matrix.name == 'linux' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           appimage_path=$(find src-tauri/target -path '*/release/bundle/appimage/*.AppImage' -type f -print -quit)
@@ -208,7 +225,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       # finalize-release copies the new .sig into latest.json.
       - name: Replace published Linux AppImage
-        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v')
+        if: matrix.platform == 'ubuntu-latest' && matrix.name == 'linux' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           appimage_path=$(find src-tauri/target -path '*/release/bundle/appimage/*.AppImage' -type f -print -quit)
@@ -225,7 +242,7 @@ jobs:
       # so latest.json's URL still matches. The .rpm gets the same in
       # repack-beta-rpm, which needs Fedora's rpmrebuild.
       - name: Give the beta .deb a pre-release version
-        if: matrix.platform == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref_name, '-')
+        if: matrix.platform == 'ubuntu-latest' && matrix.name == 'linux' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref_name, '-')
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
@@ -251,52 +268,114 @@ jobs:
             src-tauri/target/**/release/bundle/**/*
             src-tauri/target/**/release/amll-ttml-tool.exe
             src-tauri/target/**/release/amll-ttml-tool
+      - name: Assemble the CEF zip and Flatpak app tree
+        if: matrix.name == 'linux-cef'
+        shell: bash
+        # The .deb carries the binary, libcef.so and every CEF resource in one
+        # directory (the binary's RUNPATH is $ORIGIN), plus the GStreamer asset
+        # plugin under usr/lib. Extract it and reassemble that tree once for
+        # the user-facing zip, once for the Flatpak.
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          deb=$(find src-tauri/target/release/bundle/deb -name '*.deb' -type f -print -quit)
+          test -n "$deb"
+          dpkg-deb -x "$deb" "$RUNNER_TEMP/deb"
+          artifacts="$GITHUB_WORKSPACE/artifacts"
+          mkdir -p "$RUNNER_TEMP/cef-app" "$RUNNER_TEMP/ziproot" "$artifacts"
+          cp -a "$RUNNER_TEMP/deb/usr/share/AMLL TTML Tool/." "$RUNNER_TEMP/cef-app/"
+          cp -a "$RUNNER_TEMP/deb/usr/lib/AMLL TTML Tool/gstreamer-1.0" "$RUNNER_TEMP/cef-app/"
+          zip_name="Spicy-Lyrics-TTML-Tool-${version}-linux-x86_64-cef"
+          cp -a "$RUNNER_TEMP/cef-app" "$RUNNER_TEMP/ziproot/$zip_name"
+          (cd "$RUNNER_TEMP/ziproot" && zip -qry9 "$artifacts/$zip_name.zip" "$zip_name")
+          tar -C "$RUNNER_TEMP" -czf "$artifacts/cef-app.tar.gz" cef-app
+      - name: Upload the CEF bundles to the release
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.name == 'linux-cef'
+        shell: bash
+        # Renamed with a -cef suffix: the filenames are identical to the
+        # WebKitGTK leg's, and --clobber would overwrite them in place.
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cef-release"
+          mkdir -p "$out"
+          for f in src-tauri/target/release/bundle/deb/*.deb src-tauri/target/release/bundle/rpm/*.rpm src-tauri/target/release/bundle/appimage/*.AppImage; do
+            [ -e "$f" ] || continue
+            cp "$f" "$out/$(basename "${f%.*}")-cef.${f##*.}"
+          done
+          cp "$GITHUB_WORKSPACE"/artifacts/*.zip "$out/"
+          gh release upload "${{ github.ref_name }}" "$out"/* --repo "$GITHUB_REPOSITORY" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v6
+        if: matrix.name == 'linux-cef'
+        with:
+          name: Spicy Lyrics TTML Tool linux-cef-zip-x86_64
+          path: artifacts/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: matrix.name == 'linux-cef'
+        with:
+          name: Spicy Lyrics TTML Tool linux-cef-appdir-x86_64
+          path: artifacts/cef-app.tar.gz
+          if-no-files-found: error
 
   # The main Linux package. Wraps the Linux binary from the matrix in the GNOME
-  # runtime, so WebKitGTK, GStreamer and GLib match on every distro.
+  # runtime, so WebKitGTK, GStreamer and GLib match on every distro. Builds both
+  # Linux runtimes: the system WebKitGTK one and the bundled Chromium one.
   build-flatpak:
-    name: Build Flatpak (x86_64)
+    name: Build Flatpak (${{ matrix.runtime }})
     needs: build-tauri-desktop
     # Only the Linux binary is needed, so a failed macOS leg must not skip this.
-    # Tags only: this manifest wraps the WebKitGTK binary, while branch builds
-    # ship the CEF flatpak from build-desktop-chromium.yaml instead.
     if: ${{ startsWith(github.ref, 'refs/tags/v') && !cancelled() && needs.build-tauri-desktop.result != 'skipped' }}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [webkitgtk, cef]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: Spicy Lyrics TTML Tool linux-x86_64
+          name: Spicy Lyrics TTML Tool ${{ matrix.runtime == 'cef' && 'linux-cef' || 'linux' }}-x86_64
           path: linux-build
+      - name: Stage the CEF app tree where the manifest expects it
+        if: matrix.runtime == 'cef'
+        shell: bash
+        run: tar -C src-tauri/packaging/flatpak -xzf "$PWD/linux-build/cef-app.tar.gz"
       - name: Place the Linux binary where the manifest expects it
+        if: matrix.runtime == 'webkitgtk'
         shell: bash
         # Not any other copy: the AppImage's AppDir one has been rewritten by
         # patchelf, and stripping that left a binary with no program headers.
         run: install -Dm755 linux-build/release/amll-ttml-tool src-tauri/target/release/amll-ttml-tool
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: src-tauri/packaging/flatpak/io.github.spicylyrics.TTMLTool.yml
-          bundle: Spicy-Lyrics-TTML-Tool_x86_64.flatpak
-          artifact-name: Spicy Lyrics TTML Tool flatpak-x86_64
-          cache-key: flatpak-builder-${{ github.sha }}
+          manifest-path: ${{ matrix.runtime == 'cef' && 'src-tauri/packaging/flatpak/io.github.spicylyrics.TTMLTool.cef.yml' || 'src-tauri/packaging/flatpak/io.github.spicylyrics.TTMLTool.yml' }}
+          bundle: ${{ matrix.runtime == 'cef' && 'Spicy-Lyrics-TTML-Tool-cef_x86_64.flatpak' || 'Spicy-Lyrics-TTML-Tool_x86_64.flatpak' }}
+          artifact-name: ${{ matrix.runtime == 'cef' && 'Spicy Lyrics TTML Tool cef-flatpak-x86_64' || 'Spicy Lyrics TTML Tool flatpak-x86_64' }}
+          cache-key: flatpak-builder-${{ matrix.runtime }}-${{ github.sha }}
 
   # A pacman package for Arch and its derivatives, installed with `pacman -U`.
-  # Repacks the matrix's .deb, so it uses the system's WebKitGTK like the .deb.
+  # Repacks the .deb from the matrix, so it uses the runtime's own libraries.
   build-arch:
-    name: Build Arch package (x86_64)
+    name: Build Arch package (${{ matrix.runtime }})
     needs: build-tauri-desktop
     if: ${{ !cancelled() && needs.build-tauri-desktop.result != 'skipped' }}
     runs-on: ubuntu-latest
     container:
       image: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [webkitgtk, cef]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
-          name: Spicy Lyrics TTML Tool linux-x86_64
+          name: Spicy Lyrics TTML Tool ${{ matrix.runtime == 'cef' && 'linux-cef' || 'linux' }}-x86_64
           path: linux-build
       - name: Build the package
         shell: bash
@@ -320,7 +399,7 @@ jobs:
           cp "$work"/*.pkg.tar.zst arch-out/
       - uses: actions/upload-artifact@v6
         with:
-          name: Spicy Lyrics TTML Tool arch-x86_64
+          name: Spicy Lyrics TTML Tool ${{ matrix.runtime == 'cef' && 'cef-arch' || 'arch' }}-x86_64
           path: arch-out/*.pkg.tar.zst
           if-no-files-found: error
 
@@ -376,24 +455,75 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
+      # The Flatpak and Arch jobs are matrices over the two Linux runtimes, so
+      # a failure in one leg must not drop the other's assets: every download
+      # tolerates a missing artifact and every upload checks for files.
       - uses: actions/download-artifact@v7
-        if: needs.build-arch.result == 'success'
+        if: ${{ !cancelled() && needs.build-arch.result != 'skipped' }}
         with:
           name: Spicy Lyrics TTML Tool arch-x86_64
           path: arch
+          if-no-files-found: ignore
       - name: Upload Arch package
-        if: needs.build-arch.result == 'success'
-        run: gh release upload "${{ github.ref_name }}" arch/*.pkg.tar.zst --repo "$GITHUB_REPOSITORY" --clobber
+        if: ${{ !cancelled() && needs.build-arch.result != 'skipped' }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(arch/*.pkg.tar.zst)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "${{ github.ref_name }}" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v7
-        if: needs.build-flatpak.result == 'success'
+        if: ${{ !cancelled() && needs.build-arch.result != 'skipped' }}
+        with:
+          name: Spicy Lyrics TTML Tool cef-arch-x86_64
+          path: cef-arch
+          if-no-files-found: ignore
+      - name: Upload the CEF Arch package
+        if: ${{ !cancelled() && needs.build-arch.result != 'skipped' }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(cef-arch/*.pkg.tar.zst)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "${{ github.ref_name }}" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v7
+        if: ${{ !cancelled() && needs.build-flatpak.result != 'skipped' }}
         with:
           name: Spicy Lyrics TTML Tool flatpak-x86_64
           path: flatpak
+          if-no-files-found: ignore
       - name: Upload Flatpak bundle
-        if: needs.build-flatpak.result == 'success'
-        run: gh release upload "${{ github.ref_name }}" flatpak/*.flatpak --repo "$GITHUB_REPOSITORY" --clobber
+        if: ${{ !cancelled() && needs.build-flatpak.result != 'skipped' }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(flatpak/*.flatpak)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "${{ github.ref_name }}" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v7
+        if: ${{ !cancelled() && needs.build-flatpak.result != 'skipped' }}
+        with:
+          name: Spicy Lyrics TTML Tool cef-flatpak-x86_64
+          path: cef-flatpak
+          if-no-files-found: ignore
+      - name: Upload the CEF Flatpak bundle
+        if: ${{ !cancelled() && needs.build-flatpak.result != 'skipped' }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(cef-flatpak/*.flatpak)
+          if [ ${#files[@]} -gt 0 ]; then
+            gh release upload "${{ github.ref_name }}" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v7
