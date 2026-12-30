@@ -16,6 +16,7 @@ import { currentTimeAtom } from "$/modules/audio/states/index.ts";
 import type { LyricLine, TTMLLyric } from "$/types/ttml.ts";
 import styles from "../index.module.css";
 import { useFlashOnChange } from "../use-flash-on-change";
+import { watchPlayhead } from "./playhead-watch";
 import { useSyncWordEditing } from "./use-sync-word-editing";
 
 export const useSyncWordLifecycle = ({
@@ -45,19 +46,22 @@ export const useSyncWordLifecycle = ({
 	// Keep mutable refs for active-highlight settings to avoid re-subscribing on every settings change
 	const highlightActiveWordRef = useRef(highlightActiveWord);
 
-	const activeStateRef = useRef({ active: false });
-	const updateActive = useCallback(
-		(force = false) => {
+	const activeRef = useRef(false);
+	const applyActive = useCallback(
+		(time: number, force: boolean) => {
 			const el = wordContainerRef.current;
 			if (!el) return;
-			const time = store.get(currentTimeAtom);
 			const active =
 				highlightActiveWordRef.current && time >= startTime && time < endTime;
-			if (force || active !== activeStateRef.current.active)
+			if (force || active !== activeRef.current)
 				el.classList.toggle(styles.active, active);
-			activeStateRef.current = { active };
+			activeRef.current = active;
 		},
-		[store, startTime, endTime],
+		[startTime, endTime],
+	);
+	const updateActive = useCallback(
+		(force = false) => applyActive(store.get(currentTimeAtom), force),
+		[store, applyActive],
 	);
 
 	useEffect(() => {
@@ -71,14 +75,14 @@ export const useSyncWordLifecycle = ({
 		updateActive(true);
 	});
 
-	// Drive the active/animated classes imperatively via store.sub
-	// instead of subscribing to currentTimeAtom inside React (which causes ~60fps
-	// re-renders of every visible word).
+	// Drive the active/animated classes imperatively instead of subscribing to
+	// currentTimeAtom inside React (which re-renders every visible word on every
+	// frame).
 	useEffect(() => {
 		updateActive();
 		if (!highlightActiveWord) return;
-		return store.sub(currentTimeAtom, updateActive);
-	}, [store, updateActive, highlightActiveWord]);
+		return watchPlayhead(store, (time) => applyActive(time, false));
+	}, [store, updateActive, applyActive, highlightActiveWord]);
 
 	// Keep editing hooks between active highlighting and timestamp effects, as in the original component.
 	const editing = useSyncWordEditing({

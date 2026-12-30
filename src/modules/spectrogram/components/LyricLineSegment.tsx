@@ -36,6 +36,9 @@ interface LyricLineSegmentProps {
 	lineEndLabels?: LineEndLabels;
 	/** The editor's line number to show on the bar when zoomed out, if any. */
 	lineNumber?: number;
+	/** Percent of the overlay, for a line that shares the height with others. */
+	top?: number;
+	height?: number;
 }
 
 const LyricLineSegmentImpl: FC<LyricLineSegmentProps> = ({
@@ -46,6 +49,8 @@ const LyricLineSegmentImpl: FC<LyricLineSegmentProps> = ({
 	offset = 0,
 	lineEndLabels,
 	lineNumber,
+	top,
+	height,
 }) => {
 	const previewLine = useAtomValue(previewLineAtom);
 	const setSelectedLines = useSetAtom(selectedLinesAtom);
@@ -135,6 +140,7 @@ const LyricLineSegmentImpl: FC<LyricLineSegmentProps> = ({
 		left: `${left}px`,
 		width: `${width}px`,
 		cursor: isGhost ? "default" : "auto",
+		...(height !== undefined && { top: `${top}%`, height: `${height}%` }),
 	};
 
 	const compact = zoom < WORD_DETAIL_MIN_ZOOM;

@@ -18,6 +18,14 @@ export const spectrogramFollowStyleAtom = atomWithStorage<FollowStyle>(
 /** Continuous following is active right now, so zooming anchors on the playhead. */
 export const spectrogramFollowEngagedAtom = atom(false);
 
+/**
+ * The playhead is being dragged on the spectrogram. The drag puts the playhead
+ * under the pointer whenever the view scrolls, so following must not scroll the
+ * view to the playhead meanwhile: the two would chase each other through the
+ * song.
+ */
+export const spectrogramScrubbingAtom = atom(false);
+
 export const spectrogramFollowModeAtom = atom<FollowMode>((get) =>
 	get(spectrogramFollowOnAtom) ? get(spectrogramFollowStyleAtom) : "off",
 );

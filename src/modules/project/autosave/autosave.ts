@@ -49,6 +49,11 @@ export interface ProjectInfo {
 	 * can't be reopened (web, or the file moved).
 	 */
 	audioName?: string;
+	/**
+	 * @description Set when an update closed the app on unsaved work, so the next
+	 * launch restores it without asking.
+	 */
+	restoreAfterUpdate?: boolean;
 }
 
 /** What autosave remembers about the session besides the lyrics. */
@@ -56,6 +61,7 @@ export interface SessionExtras {
 	fileName?: string;
 	audioPath?: string | null;
 	audioName?: string;
+	restoreAfterUpdate?: boolean;
 }
 
 /**
@@ -182,6 +188,7 @@ export async function autoSaveProject(
 	const projectStore = tx.objectStore("projects");
 	const versionStore = tx.objectStore("versions");
 
+	const previous = await projectStore.get(projectId);
 	await projectStore.put({
 		id: projectId,
 		name: identity.displayName,
@@ -191,6 +198,9 @@ export async function autoSaveProject(
 		fileName: extras.fileName,
 		audioPath: extras.audioPath ?? undefined,
 		audioName: extras.audioName,
+		// A regular autosave may still land while the update installs.
+		restoreAfterUpdate:
+			extras.restoreAfterUpdate ?? previous?.restoreAfterUpdate,
 		preview: lyrics.lyricLines[0]?.words.map((w) => w.word).join("") || "",
 	});
 
@@ -232,7 +242,27 @@ export async function markProjectSaved(projectId: string): Promise<void> {
 	const tx = db.transaction("projects", "readwrite");
 	const project = await tx.store.get(projectId);
 	if (project && project.unsaved !== false) {
-		await tx.store.put({ ...project, unsaved: false });
+		await tx.store.put({
+			...project,
+			unsaved: false,
+			restoreAfterUpdate: undefined,
+		});
+	}
+	await tx.done;
+}
+
+/**
+ * @description Forgets that the project should come back after an update: it
+ * already did, or the update wasn't installed.
+ */
+export async function clearRestoreAfterUpdate(
+	projectId: string,
+): Promise<void> {
+	const db = await getDB();
+	const tx = db.transaction("projects", "readwrite");
+	const project = await tx.store.get(projectId);
+	if (project?.restoreAfterUpdate) {
+		await tx.store.put({ ...project, restoreAfterUpdate: undefined });
 	}
 	await tx.done;
 }

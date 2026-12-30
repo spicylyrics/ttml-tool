@@ -1,6 +1,9 @@
 import { MusicNote2Filled } from "@fluentui/react-icons";
 import { Button, Flex, Text, Theme } from "@radix-ui/themes";
+import { useAtomValue } from "jotai";
 import { useRef } from "react";
+import { ToolMode, toolModeAtom } from "$/states/main.ts";
+import { releaseTextField } from "$/utils/release-pointer-focus.ts";
 import type { useAudioSpectrogram } from "../hooks/useAudioSpectrogram";
 import { useScrollTransform } from "../hooks/useScrollTransform";
 import styles from "./AudioSpectrogram.module.css";
@@ -8,7 +11,6 @@ import { HoverCursor, HoverTimeTooltip } from "./HoverIndicators.tsx";
 import { LyricTimelineOverlay } from "./LyricTimelineOverlay.tsx";
 import { PlayheadCursor, ScrubHandle } from "./Playhead";
 import { SpectrogramContext } from "./SpectrogramContext.ts";
-import { SpectrogramLaneLabels } from "./SpectrogramLaneLabels.tsx";
 import {
 	SpectrogramGainSidebar,
 	SpectrogramSettingsSidebar,
@@ -69,6 +71,7 @@ export function SpectrogramView({
 	setDataHeight,
 }: ReturnType<typeof useAudioSpectrogram>) {
 	const contentRef = useRef<HTMLDivElement>(null);
+	const toolMode = useAtomValue(toolModeAtom);
 	useScrollTransform(contentRef, zoom, scrollLeft, isZooming, !!audioBuffer);
 
 	return (
@@ -87,7 +90,12 @@ export function SpectrogramView({
 					gainPercent={gainPercent}
 					thumbOffsetPx={thumbOffsetPx}
 				/>
-				<div className={styles.mainContent}>
+				<div
+					className={styles.mainContent}
+					onMouseDownCapture={(event) => {
+						if (toolMode === ToolMode.Sync) releaseTextField(event.target);
+					}}
+				>
 					{!audioBuffer ? (
 						<div className={styles.emptyState}>
 							<Flex direction="column" align="center" gap="3">
@@ -199,9 +207,7 @@ export function SpectrogramView({
 										</Theme>
 									</SpectrogramContext.Provider>
 								</div>
-								<Theme appearance="dark">
-									<SpectrogramLaneLabels />
-								</Theme>
+								<Theme appearance="dark"></Theme>
 							</div>
 							<TimeShiftToolbar />
 						</>

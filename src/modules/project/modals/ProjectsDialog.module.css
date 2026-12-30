@@ -10,6 +10,13 @@
 	justify-content: center;
 }
 
+/* The scroll area wraps its content in a box that grows to the widest child,
+   so one long file name pushed the row buttons past the edge. Holding the box
+   to the dialog lets names truncate and keeps the buttons in view. */
+.list :global(.rt-ScrollAreaViewport) > div {
+	max-width: 100%;
+}
+
 @keyframes fadeIn {
 	from {
 		opacity: 0;

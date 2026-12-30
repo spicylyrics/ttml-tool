@@ -304,8 +304,10 @@ export function useLineDragDrop({
 			const drag = store.get(lineDragAtom);
 			if (!drag || (event && drag.pointerId !== event.pointerId)) return;
 			const sectionId = drag.sectionId;
-			const slot = sectionSlot;
 			const apply = commit && drag.isDragging;
+			// The list may have scrolled under a still pointer since the last frame.
+			if (apply) updateDropTarget();
+			const slot = sectionSlot;
 			if (apply && sectionId) {
 				if (slot)
 					editLyricLines((state) => {
@@ -364,6 +366,8 @@ export function useLineDragDrop({
 			);
 			const maxScrollTop = viewEl.scrollHeight - viewEl.clientHeight;
 			viewEl.scrollTop = clampScrollTop(viewEl.scrollTop, delta, maxScrollTop);
+			// Another line is under the pointer now, so the next frame moves the marker.
+			ensureScrolling();
 			event.preventDefault();
 		};
 		// Losing the window or the pointer, or pressing Escape, cancels the drag;

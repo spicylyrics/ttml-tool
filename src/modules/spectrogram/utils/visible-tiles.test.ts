@@ -196,7 +196,7 @@ describe("spectrogram worker requests", () => {
 				}
 			},
 		);
-		const client = new SpectrogramWorkerClient(new Float32Array(100), 48000);
+		const client = new SpectrogramWorkerClient([new Float32Array(100)], 48000);
 		return {
 			client,
 			messages,

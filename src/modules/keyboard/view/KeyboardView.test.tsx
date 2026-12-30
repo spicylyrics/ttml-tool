@@ -68,18 +68,33 @@ function key(type: "keydown" | "keyup", code: string) {
 }
 
 describe("keyboard view", () => {
-	it("moves a Latin binding to the cap with its character", () => {
+	it("keeps plain keys in place and moves Ctrl ones to their letter", () => {
 		const { store, container } = mount();
 		act(() => {
 			store.set(keyboardViewLayoutAtom, "qwertz");
-			store.set(keyBindingListAtom(cmdSyncStart), [["KeyZ"]]);
+			store.set(keyBindingListAtom(cmdSyncStart), [
+				["KeyY"],
+				["Control", "Alt", "KeyZ"],
+			]);
 		});
-		expect(cap(container, "KeyY")?.textContent).toBe("Z");
+		expect(cap(container, "KeyY")?.textContent).toContain("Z");
 		expect(cap(container, "KeyY")?.dataset.category).toBe("sync");
 		expect(cap(container, "KeyZ")?.dataset.category).not.toBe("sync");
 		act(() => cap(container, "KeyY")?.click());
 		expect(cap(container, "KeyY")?.dataset.selected).toBe("true");
 		expect(container.querySelector("section[aria-label='Z']")).not.toBeNull();
+		for (const code of ["Control", "Alt"]) {
+			act(() =>
+				container
+					.querySelector<HTMLButtonElement>(`button[data-code="${code}"]`)
+					?.click(),
+			);
+		}
+		expect(cap(container, "KeyY")?.dataset.category).toBe("sync");
+		expect(cap(container, "KeyZ")?.dataset.category).not.toBe("sync");
+		expect(
+			container.querySelector("section[aria-label='Ctrl+Alt+Z']"),
+		).not.toBeNull();
 	});
 
 	it("colors bound keys by category and leaves free keys blank", () => {

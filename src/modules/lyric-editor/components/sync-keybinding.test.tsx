@@ -209,6 +209,31 @@ describe("normal-word sync controls", () => {
 		}
 	});
 
+	it("F on a later word starts a line with no times yet, and leaves a timed line's start", () => {
+		const view = mount();
+		try {
+			view.store.set(selectedWordsAtom, new Set([view.words[2].id]));
+			press(keySyncStartAtom, 85);
+			const line = () => view.store.get(lyricLinesAtom).lyricLines[0];
+			// Left at 0, the preview would jump to this line in every gap before it.
+			expect(line().startTime).toBe(85_000);
+
+			press(keySyncStartAtom, 86);
+			expect(line().words[2].startTime).toBe(86_000);
+			expect(line().startTime).toBe(85_000);
+
+			// A line with its own time and no word times yet keeps it too.
+			view.store.set(lyricLinesAtom, {
+				...view.document,
+				lyricLines: [{ ...view.first, startTime: 80_000 }, view.second],
+			});
+			press(keySyncStartAtom, 85);
+			expect(line().startTime).toBe(80_000);
+		} finally {
+			view.cleanup();
+		}
+	});
+
 	it("G on the song's last word ends the last line", () => {
 		const view = mount();
 		try {

@@ -20,6 +20,7 @@ import {
 	startFreshLyricDocumentAtom,
 } from "$/states/main";
 import type { TTMLLyric } from "$/types/ttml";
+import { isAbortError } from "$/utils/abort-error";
 import { log, error as logError } from "$/utils/logging";
 import { AUDIO_EXTS, loadProjectAudioFile } from "./audio-io";
 import { isLinkedProjectDir } from "./linked-projects";
@@ -219,10 +220,15 @@ export async function loadProjectFromDir(
 		try {
 			await audioEngine.loadMusic(audioFile);
 		} catch (e) {
-			logError("Failed to load project audio into audio engine", e);
-			toast.error(
-				t("error.folderProjectAudioLoadFailed", "Failed to load project audio"),
-			);
+			if (!isAbortError(e)) {
+				logError("Failed to load project audio into audio engine", e);
+				toast.error(
+					t(
+						"error.folderProjectAudioLoadFailed",
+						"Failed to load project audio",
+					),
+				);
+			}
 		}
 	} else {
 		audioEngine.unloadMusic();
@@ -370,10 +376,15 @@ export async function importProjectDir(
 		try {
 			await audioEngine.loadMusic(audioFile);
 		} catch (e) {
-			logError("Failed to load project audio into audio engine", e);
-			toast.error(
-				t("error.folderProjectAudioLoadFailed", "Failed to load project audio"),
-			);
+			if (!isAbortError(e)) {
+				logError("Failed to load project audio into audio engine", e);
+				toast.error(
+					t(
+						"error.folderProjectAudioLoadFailed",
+						"Failed to load project audio",
+					),
+				);
+			}
 		}
 	} else {
 		audioEngine.unloadMusic();

@@ -12,6 +12,7 @@
 import type { KeyboardEvent, MouseEvent, PointerEvent, RefObject } from "react";
 import { extendWordSelection } from "$/modules/time-mode-editing/word-selection";
 import type { LyricLine, LyricWord } from "$/types/ttml.ts";
+import { releaseTextField } from "$/utils/release-pointer-focus.ts";
 import { msToTimestamp } from "$/utils/timestamp.ts";
 import type { useSyncWordEditing } from "./use-sync-word-editing";
 
@@ -87,6 +88,9 @@ export const useSyncWordEvents = ({
 	const onWordClick = (evt: MouseEvent<HTMLDivElement>) => {
 		evt.stopPropagation();
 		evt.preventDefault();
+		// Not on pointer down: saving a timestamp can resize its word, and the
+		// click would then land beside the word that was pressed.
+		releaseTextField(evt.target);
 
 		const now = Date.now();
 		const clickInterval = now - lastClickTimeRef.current;

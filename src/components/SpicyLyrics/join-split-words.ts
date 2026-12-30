@@ -12,8 +12,10 @@ const MAX_JOIN_GAP_MS = 100;
 const MAX_PACE_RATIO = 3;
 
 const hasSpace = (text: string) => /\s/u.test(text);
-// "Ah-" "ah-" "ah": a trailing dash marks a deliberate break, so the parts stay apart.
-const endsWithDash = (text: string) => /[-‐-―]$/u.test(text);
+// A dash or slash between two parts ends a word there: "tea" "ry-" "eyed" is
+// "teary-" then "eyed", and "Ah-" "ah-" "ah" stays three.
+const startsNewWord = (text: string, next: string) =>
+	/[-‐-―/]$/u.test(text) || /^[-‐-―/]/u.test(next);
 // Scripts written without spaces: there the parts of a "word" can run the whole
 // line, which would join into one, so they stay as they were timed.
 const unspacedScript =
@@ -69,7 +71,6 @@ function canJoin(run: LyricWord[], background: boolean) {
 	)
 		return false;
 
-	if (texts.slice(0, -1).some(endsWithDash)) return false;
 	if (texts.some((text) => unspacedScript.test(text))) return false;
 
 	for (let index = 1; index < run.length; index++) {
@@ -131,9 +132,9 @@ function join(run: LyricWord[]): JoinedLyricWord {
 
 /**
  * Spicy Lyrics' "Join Split Words": put the parts of a split word back into one
- * syllable. A word that doesn't join cleanly (a gap, an uneven pace, a space
- * inside, a dash between parts) stays split. Returns the same array when
- * nothing joins.
+ * syllable, ending a word at a dash or slash between them. A word that doesn't
+ * join cleanly (a gap, an uneven pace, a space inside) stays split. Returns the
+ * same array when nothing joins.
  */
 export function joinSplitWords(
 	words: LyricWord[],
@@ -147,7 +148,11 @@ export function joinSplitWords(
 		if (isSyllable(words[index], background)) {
 			while (
 				end + 1 < words.length &&
-				continuesInto(words[end], words[end + 1], background)
+				continuesInto(words[end], words[end + 1], background) &&
+				!startsNewWord(
+					clean(words[end].word, background),
+					clean(words[end + 1].word, background),
+				)
 			)
 				end++;
 		}

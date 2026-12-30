@@ -25,6 +25,7 @@ class PcmPlayer extends AudioWorkletProcessor {
 	private rendererPort: MessagePort | null = null;
 	private destroyed = false;
 	private scrub: ScrubVoice | null = null;
+	private scrubChannels: Float32Array[] = [];
 	private voices = {
 		music: new BufferedPcmVoice((packet) => this.recycle(packet)),
 		audition: new BufferedPcmVoice((packet) => this.recycle(packet)),
@@ -37,6 +38,7 @@ class PcmPlayer extends AudioWorkletProcessor {
 			if (command.type === "init") {
 				if (command.scrub) {
 					const { channels, sampleRate, signalsmithWasm } = command.scrub;
+					this.scrubChannels = channels;
 					try {
 						this.scrub = new ScrubVoice(
 							channels,
@@ -65,8 +67,16 @@ class PcmPlayer extends AudioWorkletProcessor {
 				this.voices[command.voice].setState(command.state);
 			} else if (command.type === "scrub") {
 				this.scrub?.set(command.state);
+			} else if (command.type === "source") {
+				// The scrub voice and its stretcher hold this array.
+				this.scrubChannels.splice(
+					0,
+					this.scrubChannels.length,
+					...command.channels,
+				);
 			} else {
 				this.scrub = null;
+				this.scrubChannels = [];
 				this.voices.music.clear();
 				this.voices.audition.clear();
 				this.rendererPort?.close();

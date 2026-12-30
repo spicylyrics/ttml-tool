@@ -71,11 +71,6 @@
     "progress": "Stap {current} van {total}",
     "tuck": "Wegstoppen",
     "exit": "Gids afsluiten",
-    "beforeStart": {
-      "title": "Voordat je begint:",
-      "text": "Je kunt het uiterlijk van de editor aanpassen. Open hieronder de instellingen. Probeer de eenvoudige indeling, of kies de geavanceerde indeling voor volledige controle.",
-      "link": "Uiterlijk van de editor aanpassen"
-    },
     "status": {
       "complete": "Klaar. De tool heeft gedetecteerd dat deze stap voltooid is."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Gids voltooien",
     "steps": {
-      "intro": {
-        "title": "Lees eerst de volledige gids",
-        "description": "Deze ingebouwde gids is een praktische aanvulling op de volledige TTML-gids. Lees de volledige gids voor de concepten en houd dit paneel open terwijl je ze in de editor toepast.",
-        "waiting": "Lees de volledige gids en ga verder wanneer je klaar bent om te beginnen."
-      },
       "audio": {
         "title": "Importeer het nummer",
         "description": "Kies precies de opname waarvoor je de songtekst maakt. De gids gaat verder zodra het geluid is geladen.",
@@ -431,7 +421,7 @@
     "preview": "Voorbeeld"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# bestand is overgeslagen} other {# bestanden zijn overgeslagen}}: open één songtekstbestand en één audiobestand tegelijk.",
+    "openFilesIgnored": "{count, plural, one {# bestand is overgeslagen} other {# bestanden zijn overgeslagen}}: open één songtekstbestand, één nummer en de zang ervan.",
     "createProjectPrompt": {
       "title": "Een project aanmaken?",
       "description": "Bewaar de audio en songteksten bij elkaar in een projectmap.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Toon de knoppen Start, Volgende en Einde op het scherm voor aanraakbediening.",
       "previewShowTranslationDesc": "Toon vertaalregels in het voorbeeld.",
       "previewShowRomanDesc": "Toon romanisatie in het voorbeeld.",
-      "simpleLyricsDesc": "Volg de Simple Lyrics-modus van Spicy Lyrics, met rustigere woordanimaties.",
+      "simpleLyricsDesc": "Rustigere woordanimaties uit de Simple Lyrics-modus van oudere Spicy Lyrics-versies.",
       "instantFadeDesc": "Haal de markering van een woord weg zodra het eindigt in plaats van het langzaam te laten vervagen.",
       "timingOverviewAutoScrollDesc": "Houd het timingoverzicht gescrold naar de afspeelpositie.",
       "vsyncDesc": "Werk de Standard- en Toxi-voorbeelden elk frame bij in plaats van ongeveer 30 keer per seconde. Vloeiender, maar gebruikt meer CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Snelheid",
       "resetSpeed": "Normale snelheid",
       "volume": "Volume",
+      "vocals": "Alleen zang",
       "all": "Alle sneltoetsen"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Transcriptie - Snelheid herstellen",
       "transcribeVolumeDown": "Transcriptie - Volume omlaag",
       "transcribeVolumeUp": "Transcriptie - Volume omhoog",
+      "transcribeToggleVocals": "Transcriptie - Wissel nummer / zang",
       "transcribeBold": "Transcriptie - Vet",
       "transcribeItalic": "Transcriptie - Cursief",
       "transcribeSinger1": "Transcriptie - Zanger 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Afspelen - Snelheid verhogen",
       "playbackRateDown": "Afspelen - Snelheid verlagen",
       "playbackRateReset": "Afspelen - Snelheid herstellen",
+      "toggleVocals": "Afspelen - Wissel nummer / zang",
       "duplicatePaste": "Bewerken - Dupliceren bij afspeelkop",
       "auditionSelectionBefore": "Selectie afspelen (+0,5 s ervoor)",
       "auditionSelection": "Selectie afspelen",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Vervangen",
     "resetSpeed": "Terug naar 1×",
     "playPause": "Muziek afspelen / onderbreken",
-    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram"
+    "expandSpectrogram": "Uitvouwen / samenvouwen spectrogram",
+    "removeVocals": "Zang verwijderen",
+    "trackSong": "Nummer",
+    "trackVocals": "Zang",
+    "vocalsOnly": "Alleen zang",
+    "addTrack": "Bestand toevoegen",
+    "trackLonger": "{seconds} s langer dan het nummer",
+    "trackShorter": "{seconds} s korter dan het nummer",
+    "trackLengthDiffers": "{name} is niet even lang als het nummer, dus het loopt mogelijk niet gelijk.",
+    "trackLoadFailed": "Kan {name} niet laden"
   },
   "latencyTestDialog": {
     "invalidOffset": "Voer een verschuiving in hele milliseconden in",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Openen op GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Aparte sporen",
-    "settingDesc": "Toon achtergrondregels in een eigen spoor onder de hoofdregels. Sporen zijn alleen voor weergave: wijzig de rol van een regel in de bewerkmodus.",
-    "menu": "Sporen",
-    "visibleLanes": "Sporen tonen",
-    "duetLane": "Apart duetspoor",
-    "lane": {
-      "main": "Hoofd",
-      "duet": "Duet",
-      "bg": "Achtergrond"
-    }
+    "toggle": "Overlappende regels scheiden"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Einde van de regel en het laatste woord. Sleep met Alt om er maar één te verplaatsen.",

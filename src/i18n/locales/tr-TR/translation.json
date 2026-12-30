@@ -71,11 +71,6 @@
     "progress": "Adım {current}/{total}",
     "tuck": "Gizle",
     "exit": "Rehberden çık",
-    "beforeStart": {
-      "title": "Başlamadan önce:",
-      "text": "Düzenleyicinin görünümünü kendinize göre ayarlayabilirsiniz. Aşağıdan ayarları açıp basit düzeni deneyin veya tam kontrol için gelişmiş düzene geçin.",
-      "link": "Düzenleyici görünümünü özelleştir"
-    },
     "status": {
       "complete": "Tamam. Araç bu adımın tamamlandığını algıladı."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Rehberi bitir",
     "steps": {
-      "intro": {
-        "title": "Önce tam rehberi okuyun",
-        "description": "Bu yerleşik rehber, tam TTML rehberinin uygulamalı bir yardımcısıdır. Kavramlar için tam rehberi okuyun, ardından bunları düzenleyicide uygularken bu paneli açık tutun.",
-        "waiting": "Tam rehberi okuyun, başlamaya hazır olduğunuzda devam edin."
-      },
       "audio": {
         "title": "Şarkıyı içe aktarın",
         "description": "Şarkı sözlerini hazırladığınız kaydın tam olarak kendisini seçin. Ses yüklendiğinde rehber devam eder.",
@@ -431,7 +421,7 @@
     "preview": "Önizleme"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: aynı anda bir şarkı sözü dosyası ve bir ses dosyası açın.",
+    "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: bir şarkı sözü dosyası, bir şarkı ve vokalini açın.",
     "createProjectPrompt": {
       "title": "Proje oluşturulsun mu?",
       "description": "Sesi ve şarkı sözlerini bir proje klasöründe bir arada tutun.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Dokunmatik ekranlar için Başlat, Sonraki ve Bitir düğmelerini gösterir.",
       "previewShowTranslationDesc": "Önizlemede çeviri satırlarını gösterir.",
       "previewShowRomanDesc": "Önizlemede Latin harflerine çeviriyi gösterir.",
-      "simpleLyricsDesc": "Spicy Lyrics'in Simple Lyrics modunu daha sakin kelime animasyonlarıyla taklit eder.",
+      "simpleLyricsDesc": "Eski Spicy Lyrics sürümlerindeki Simple Lyrics modunun daha sakin kelime animasyonları.",
       "instantFadeDesc": "Kelimenin vurgusunu yavaşça soldurmak yerine biter bitmez kaldırır.",
       "timingOverviewAutoScrollDesc": "Zamanlama görünümünü oynatma konumuna göre kaydırır.",
       "vsyncDesc": "Standard ve Toxi önizlemelerini saniyede yaklaşık 30 kez yerine her karede günceller. Daha akıcıdır, ancak daha fazla CPU kullanır.",
@@ -1158,6 +1148,7 @@
       "speed": "Hız",
       "resetSpeed": "Normal hız",
       "volume": "Ses düzeyi",
+      "vocals": "Yalnızca vokal",
       "all": "Tüm kısayollar"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Döküm - Hızı sıfırla",
       "transcribeVolumeDown": "Döküm - Sesi azalt",
       "transcribeVolumeUp": "Döküm - Sesi aç",
+      "transcribeToggleVocals": "Döküm - Şarkı / vokal geçişi",
       "transcribeBold": "Döküm - Kalın",
       "transcribeItalic": "Döküm - İtalik",
       "transcribeSinger1": "Döküm - Şarkıcı 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Oynatma - Hızı artır",
       "playbackRateDown": "Oynatma - Hızı azalt",
       "playbackRateReset": "Oynatma - Hızı sıfırla",
+      "toggleVocals": "Oynatma - Şarkı / vokal geçişi",
       "duplicatePaste": "Düzenle - Oynatma konumuna çoğalt",
       "auditionSelectionBefore": "Seçimi oynat (+0,5 sn önce)",
       "auditionSelection": "Seçimi oynat",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Değiştir",
     "resetSpeed": "1× değerine sıfırla",
     "playPause": "Müziği oynat/duraklat",
-    "expandSpectrogram": "Spektrogramı genişlet/daralt"
+    "expandSpectrogram": "Spektrogramı genişlet/daralt",
+    "removeVocals": "Vokali kaldır",
+    "trackSong": "Şarkı",
+    "trackVocals": "Vokal",
+    "vocalsOnly": "Yalnızca vokal",
+    "addTrack": "Dosya ekle",
+    "trackLonger": "şarkıdan {seconds} sn daha uzun",
+    "trackShorter": "şarkıdan {seconds} sn daha kısa",
+    "trackLengthDiffers": "{name} şarkıyla aynı uzunlukta değil, bu yüzden hizalanmayabilir.",
+    "trackLoadFailed": "{name} yüklenemedi"
   },
   "latencyTestDialog": {
     "invalidOffset": "Tam milisaniye cinsinden bir kayma girin",
@@ -2029,16 +2031,7 @@
     "openGitHub": "GitHub'da aç"
   },
   "spectrogramLanes": {
-    "settingTitle": "Ayrı şeritler",
-    "settingDesc": "Arka vokal satırlarını ana satırların altında kendi şeritlerinde göster. Şeritler yalnızca görüntü içindir: bir satırın rolünü Düzenle modunda değiştirin.",
-    "menu": "Şeritler",
-    "visibleLanes": "Şeritleri göster",
-    "duetLane": "Ayrı düet şeridi",
-    "lane": {
-      "main": "Ana",
-      "duet": "Düet",
-      "bg": "Arka vokal"
-    }
+    "toggle": "Çakışan satırları ayır"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Satırın ve son kelimenin sonu. Yalnızca birini taşımak için Alt ile sürükleyin.",

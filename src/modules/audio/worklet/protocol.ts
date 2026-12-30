@@ -24,10 +24,17 @@ export interface ScrubSource {
 	signalsmithWasm: ArrayBuffer;
 }
 
+/** Plays another track of the same song: same channel count, length and sample rate. */
+export interface SourceCommand {
+	type: "source";
+	channels: Float32Array[];
+}
+
 export type PlayerCommand =
 	| { type: "init"; port: MessagePort; scrub: ScrubSource | null }
 	| { type: "voice"; voice: VoiceId; state: VoiceState }
 	| { type: "scrub"; state: ScrubState }
+	| SourceCommand
 	| { type: "destroy" };
 
 export interface RenderReport {
@@ -59,6 +66,7 @@ export type RendererCommand =
 			sampleRate: number;
 			port: MessagePort;
 	  }
+	| SourceCommand
 	| Extract<PlayerCommand, { type: "voice" }>
 	| {
 			type: "recycle";

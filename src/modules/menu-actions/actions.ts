@@ -366,14 +366,13 @@ export const MENU_ACTIONS = {
 			},
 		},
 	),
-	// Time mode's right-click word items, on the word the sync cursor is on.
-	// Edit rather than Sync: the palette leaves the Sync timing keys out.
+	// Word editing in both Edit and Time mode.
 	splitSelectedWord: defineAction(
 		"splitSelectedWord",
 		"Edit",
 		[key("contextMenu.splitWord"), "Split word..."],
 		{
-			modes: ["sync"],
+			modes: SELECTION_MODES,
 			enabledAtom: hasSelectedWordAtom,
 			run: ({ store }) => openSplitSelectedWord(store),
 		},
@@ -383,7 +382,7 @@ export const MENU_ACTIONS = {
 		"Edit",
 		[key("contextMenu.replaceWord"), "Replace word..."],
 		{
-			modes: ["sync"],
+			modes: SELECTION_MODES,
 			enabledAtom: hasSelectedWordAtom,
 			run: ({ store }) => openReplaceSelectedWord(store),
 		},

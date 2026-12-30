@@ -1,5 +1,6 @@
 import type { IpadicFeatures, Tokenizer } from "kuromoji";
 import { kanaToRomaji as toRomaji } from "kuroshiro/lib/util";
+import { buildJapaneseTokenizer } from "./japanese-dictionary";
 
 /**
  * Japanese romanization on the device, like Spicy Lyrics Mobile: kuromoji
@@ -11,8 +12,6 @@ import { kanaToRomaji as toRomaji } from "kuroshiro/lib/util";
  *
  * The dictionary loads the first time it's needed.
  */
-
-const DICT_PATH = `${import.meta.env.BASE_URL}kuromoji-dict/`;
 
 let tokenizer: Promise<Tokenizer<IpadicFeatures>> | undefined;
 /** The tokenizer once loaded, for code that can't wait for it. */
@@ -35,17 +34,7 @@ export const loadedJapaneseWordFinder = (text: string) => {
 };
 
 export function loadJapaneseTokenizer() {
-	// The browser build: the package's main entry needs Node's path module.
-	tokenizer ??= import("kuromoji/build/kuromoji.js")
-		.then(
-			({ default: kuromoji }) =>
-				new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
-					kuromoji.builder({ dicPath: DICT_PATH }).build((error, built) => {
-						if (error) reject(error);
-						else resolve(built);
-					});
-				}),
-		)
+	tokenizer ??= buildJapaneseTokenizer()
 		.then((built) => {
 			loadedTokenizer = built;
 			return built;

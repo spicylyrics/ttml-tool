@@ -24,6 +24,7 @@ type Voice = {
 };
 let port: MessagePort;
 let voices: Record<VoiceId, Voice>;
+let source: Float32Array[] = [];
 let channelCount = 0;
 let failed = false;
 
@@ -80,7 +81,13 @@ function schedule(id: VoiceId) {
 
 self.onmessage = (event: MessageEvent<RendererCommand>) => {
 	const command = event.data;
+	if (command.type === "source") {
+		// The voices hold this array, so swapping its contents switches them all.
+		source.splice(0, source.length, ...command.channels);
+		return;
+	}
 	if (command.type !== "init") return;
+	source = command.channels;
 	port = command.port;
 	channelCount = command.channels.length;
 	try {
@@ -110,7 +117,8 @@ self.onmessage = (event: MessageEvent<RendererCommand>) => {
 		voices = { music: createVoice(), audition: createVoice() };
 		port.onmessage = (event: MessageEvent<RendererCommand>) => {
 			const message = event.data;
-			if (failed || message.type === "init") return;
+			if (failed || message.type === "init" || message.type === "source")
+				return;
 			const voice = voices[message.voice];
 			if (message.type === "voice") {
 				if (voice.state && message.state.generation <= voice.state.generation)

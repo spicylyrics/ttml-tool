@@ -24,7 +24,7 @@ import {
 import styles from "./AudioSpectrogram.module.css";
 import { FollowPlayheadButton } from "./FollowPlayheadButton.tsx";
 import { FrequencyRuler } from "./FrequencyRuler.tsx";
-import { SpectrogramLaneToggles } from "./SpectrogramLaneToggles.tsx";
+import { SpectrogramLaneToggle } from "./SpectrogramLaneToggle.tsx";
 
 type SpectrogramState = ReturnType<typeof useAudioSpectrogram>;
 
@@ -134,8 +134,6 @@ function SettingsSidebar({
 				</IconButton>
 			</Tooltip>
 
-			<SpectrogramLaneToggles />
-
 			<Tooltip content={t("timeShiftDialog.title", "Time Shift")} side="left">
 				<IconButton
 					variant="ghost"
@@ -150,6 +148,8 @@ function SettingsSidebar({
 			</Tooltip>
 
 			<FollowPlayheadButton />
+
+			<SpectrogramLaneToggle />
 
 			<Popover.Root>
 				<Popover.Trigger>

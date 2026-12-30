@@ -695,6 +695,7 @@ export const ImportLyricsDialog = () => {
 									makeSections={makeSections}
 									onMakeSectionsChange={setMakeSections}
 									canProcess={!!text.trim() && !japaneseDictionary.loading}
+									loadingDictionary={japaneseDictionary.loading}
 									canRestore={originalText !== null}
 									canSplit={
 										!!text.trim() &&

@@ -71,11 +71,6 @@
     "progress": "第 {current} 步，共 {total} 步",
     "tuck": "收起",
     "exit": "退出引导",
-    "beforeStart": {
-      "title": "开始之前：",
-      "text": "你可以按喜好调整编辑器外观。点击下方打开设置，尝试简洁布局，或切换到高级布局以获得完整控制。",
-      "link": "自定义编辑器外观"
-    },
     "status": {
       "complete": "完成：工具已检测到此步骤已完成。"
     },
@@ -108,11 +103,6 @@
     },
     "finish": "完成引导",
     "steps": {
-      "intro": {
-        "title": "请先阅读完整指南",
-        "description": "这份内置引导是完整 TTML 指南的实操伴侣。请先阅读完整指南了解概念，然后在编辑器中实践时保持此面板打开。",
-        "waiting": "阅读完整指南后，准备好开始时点击继续。"
-      },
       "audio": {
         "title": "导入歌曲",
         "description": "选择你要制作歌词的那个录音版本。音频加载完成后引导会继续。",
@@ -431,7 +421,7 @@
     "preview": "预览"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：每次请打开一个歌词文件和一个音频文件。",
+    "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：请打开一个歌词文件、一首歌曲及其人声。",
     "createProjectPrompt": {
       "title": "创建一个项目？",
       "description": "将音频和歌词放在一个项目文件夹中。",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "在屏幕上显示“开始”“下一个”和“结束”按钮，方便触控打轴。",
       "previewShowTranslationDesc": "在预览中显示译文行。",
       "previewShowRomanDesc": "在预览中显示罗马音。",
-      "simpleLyricsDesc": "模拟 Spicy Lyrics 的 Simple Lyrics 模式，单词动画更平缓。",
+      "simpleLyricsDesc": "使用旧版 Spicy Lyrics 中 Simple Lyrics 模式的更平缓的单词动画。",
       "instantFadeDesc": "字结束后立即取消高亮，而非缓慢淡出。",
       "timingOverviewAutoScrollDesc": "让时间轴概览始终滚动到播放位置。",
       "vsyncDesc": "每帧更新 Standard 和 Toxi 预览，而不是每秒约 30 次。更流畅，但占用更多 CPU。",
@@ -1158,6 +1148,7 @@
       "speed": "速度",
       "resetSpeed": "正常速度",
       "volume": "音量",
+      "vocals": "仅人声",
       "all": "所有快捷键"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "听写 - 重置速度",
       "transcribeVolumeDown": "听写 - 减小音量",
       "transcribeVolumeUp": "听写 - 增大音量",
+      "transcribeToggleVocals": "听写 - 切换歌曲/人声",
       "transcribeBold": "听写 - 粗体",
       "transcribeItalic": "听写 - 斜体",
       "transcribeSinger1": "听写 - 歌手 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "播放 - 加快速度",
       "playbackRateDown": "播放 - 降低速度",
       "playbackRateReset": "播放 - 重置速度",
+      "toggleVocals": "播放 - 切换歌曲/人声",
       "duplicatePaste": "编辑 - 在播放指针处复制",
       "auditionSelectionBefore": "试听选区（含前 0.5 秒）",
       "auditionSelection": "试听选区",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "替换",
     "resetSpeed": "重置为 1×",
     "playPause": "播放 / 暂停音乐",
-    "expandSpectrogram": "展开 / 收起频谱图"
+    "expandSpectrogram": "展开 / 收起频谱图",
+    "removeVocals": "移除人声",
+    "trackSong": "歌曲",
+    "trackVocals": "人声",
+    "vocalsOnly": "仅人声",
+    "addTrack": "添加文件",
+    "trackLonger": "比歌曲长 {seconds} 秒",
+    "trackShorter": "比歌曲短 {seconds} 秒",
+    "trackLengthDiffers": "{name} 与歌曲长度不同，可能无法对齐。",
+    "trackLoadFailed": "无法加载 {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "请输入整数毫秒的偏移值",
@@ -2029,16 +2031,7 @@
     "openGitHub": "在 GitHub 上打开"
   },
   "spectrogramLanes": {
-    "settingTitle": "分轨显示",
-    "settingDesc": "将背景人声行显示在主歌词行下方的独立轨道中。轨道仅用于查看：请在编辑模式中更改行的角色。",
-    "menu": "轨道",
-    "visibleLanes": "显示轨道",
-    "duetLane": "对唱单独分轨",
-    "lane": {
-      "main": "主唱",
-      "duet": "对唱",
-      "bg": "背景人声"
-    }
+    "toggle": "分开显示重叠的行"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "行尾与最后一个词的结尾。按住 Alt 拖动只移动其中一个。",

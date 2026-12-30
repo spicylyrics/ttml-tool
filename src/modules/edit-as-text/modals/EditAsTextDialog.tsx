@@ -13,6 +13,7 @@ import {
 	Dialog,
 	Flex,
 	ScrollArea,
+	Spinner,
 	Text,
 	VisuallyHidden,
 } from "@radix-ui/themes";
@@ -197,7 +198,11 @@ function EditAsTextBody({
 	const tools: LyricMarkupTool[] = [
 		{
 			key: "process",
-			icon: <SparkleRegular />,
+			icon: japaneseDictionary.loading ? (
+				<Spinner size="1" />
+			) : (
+				<SparkleRegular />
+			),
 			label: t("textImportDialog.processLyrics", "Process lyrics"),
 			disabled: japaneseDictionary.loading,
 			run: (value, lines) => {

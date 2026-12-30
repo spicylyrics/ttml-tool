@@ -149,6 +149,28 @@ describe("joinSplitWords", () => {
 		).toEqual(["redo-"]);
 	});
 
+	it("ends a word at a dash or slash and joins the parts either side", () => {
+		expect(
+			texts(
+				joinSplitWords([
+					w("tea", 0, 300),
+					w("ry-", 300, 600),
+					w("ey", 600, 800),
+					w("ed", 800, 1000),
+				]),
+			),
+		).toEqual(["teary-", "eyed"]);
+		expect(
+			texts(
+				joinSplitWords([
+					w("ei", 0, 300),
+					w("ther", 300, 600),
+					w("/or", 600, 900),
+				]),
+			),
+		).toEqual(["either", "/or"]);
+	});
+
 	it("keeps scripts written without spaces as they were timed", () => {
 		const japanese = [w("さ", 0, 300), w("く", 300, 600), w("ら", 600, 900)];
 		expect(joinSplitWords(japanese)).toBe(japanese);

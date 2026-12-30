@@ -31,7 +31,11 @@ import { lineChanges } from "$/components/LyricMarkupEditor/text-changes";
 import { OptionPicker } from "$/components/OptionPicker";
 import { useLoadAudio } from "$/hooks/useLoadAudio";
 import { usePlaybackActions } from "$/modules/audio/hooks/usePlaybackActions";
-import { loadedAudioAtom, seekStepAtom } from "$/modules/audio/states";
+import {
+	audioTracksAtom,
+	loadedAudioAtom,
+	seekStepAtom,
+} from "$/modules/audio/states";
 import { commandPaletteOpenAtom } from "$/modules/command-palette/states";
 import { keyBindingListAtom } from "$/modules/keyboard/binding-list";
 import {
@@ -51,6 +55,7 @@ import {
 	cmdTranscribeSeekForward,
 	cmdTranscribeSingers,
 	cmdTranscribeSlower,
+	cmdTranscribeToggleVocals,
 	cmdTranscribeVolumeDown,
 	cmdTranscribeVolumeUp,
 } from "$/modules/keyboard/commands";
@@ -71,6 +76,7 @@ import {
 import { error } from "$/utils/logging";
 import {
 	hasLyricsToPullAtom,
+	hasOriginalTextAtom,
 	hasTranscriptTextAtom,
 	singerCountAtom,
 	transcriptViewAtom,
@@ -154,6 +160,7 @@ const TYPING_COMMANDS = [
 	cmdTranscribeResetSpeed,
 	cmdTranscribeVolumeDown,
 	cmdTranscribeVolumeUp,
+	cmdTranscribeToggleVocals,
 	cmdTranscribeBold,
 	cmdTranscribeItalic,
 	...cmdTranscribeSingers,
@@ -236,6 +243,9 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 	const hasText = !!text.trim();
 	const setHasText = useSetAtom(hasTranscriptTextAtom);
 	useEffect(() => setHasText(hasText), [hasText, setHasText]);
+	const hasOriginal = !!doc.original.trim();
+	const setHasOriginal = useSetAtom(hasOriginalTextAtom);
+	useEffect(() => setHasOriginal(hasOriginal), [hasOriginal, setHasOriginal]);
 	const setViewAtom = useSetAtom(transcriptViewAtom);
 	useEffect(() => setViewAtom(view), [view, setViewAtom]);
 	const setSingerCount = useSetAtom(singerCountAtom);
@@ -545,7 +555,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 						"transcription.views.romanizeHint",
 						"Fills the empty rows with a romanization of the original, line by line. Needs the original text first.",
 					),
-					disabled: romanizing || !filled,
+					disabled: romanizing || !hasOriginal,
 					run: (current) => {
 						void romanize();
 						return current;
@@ -591,6 +601,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		[
 			doc,
 			hasLyrics,
+			hasOriginal,
 			romanizing,
 			romanize,
 			pullText,
@@ -884,6 +895,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[cmdTranscribeResetSpeed.id, actions.resetSpeed],
 			[cmdTranscribeVolumeDown.id, actions.volumeDown],
 			[cmdTranscribeVolumeUp.id, actions.volumeUp],
+			[cmdTranscribeToggleVocals.id, actions.toggleVocals],
 			[cmdTranscribeBold.id, () => format(BOLD)],
 			[cmdTranscribeItalic.id, () => format(ITALIC)],
 			[
@@ -897,7 +909,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 			[
 				cmdTranscribeRomanize.id,
 				() => {
-					if (view === "romanization" && hasText && !romanizing)
+					if (view === "romanization" && hasOriginal && !romanizing)
 						void romanize();
 				},
 			],
@@ -924,6 +936,7 @@ function Transcript({ song }: { song: TranscriptSong | undefined }) {
 		copyText,
 		editorView,
 		format,
+		hasOriginal,
 		hasText,
 		isOriginal,
 		pullText,
@@ -1274,6 +1287,7 @@ function Shortcuts({
 }) {
 	const { t } = useTranslation();
 	const step = useAtomValue(seekStepAtom);
+	const hasVocals = !!useAtomValue(audioTracksAtom).vocals;
 	// An action's first shortcut; nothing when it has none.
 	const chord = (command: KeyBindingCommand) => {
 		const keys = bindings.get(command.id)?.find((list) => list.length > 0);
@@ -1303,6 +1317,11 @@ function Shortcuts({
 			[chord(cmdTranscribeVolumeDown), chord(cmdTranscribeVolumeUp)],
 		],
 	];
+	if (hasVocals)
+		rows.push([
+			t("transcription.keys.vocals", "Vocals only"),
+			[chord(cmdTranscribeToggleVocals)],
+		]);
 	const bound = rows.filter(([, chords]) =>
 		chords.some((keys) => keys.length > 0),
 	);

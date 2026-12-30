@@ -32,6 +32,7 @@ import {
 	cmdSyncEnd,
 	cmdSyncNext,
 	cmdSyncStart,
+	cmdToggleVocals,
 	cmdToggleWordHighlight,
 	cmdUndo,
 	cmdUnselectAll,
@@ -90,3 +91,4 @@ export const keyVolumeDownAtom = cmdVolumeDown.atom;
 export const keyPlaybackRateUpAtom = cmdPlaybackRateUp.atom;
 export const keyPlaybackRateDownAtom = cmdPlaybackRateDown.atom;
 export const keyPlaybackRateResetAtom = cmdPlaybackRateReset.atom;
+export const keyToggleVocalsAtom = cmdToggleVocals.atom;

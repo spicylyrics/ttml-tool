@@ -1,4 +1,4 @@
-import type { LyricLine } from "$/types/ttml";
+import type { LyricLine, LyricWord } from "$/types/ttml";
 
 export interface WordTimingSnapshot {
 	startTime: number;
@@ -9,6 +9,7 @@ export interface LineTimingSnapshot {
 	sourceLineId: string;
 	startTime: number;
 	endTime: number;
+	/** The sung words only, without the spaces between them. */
 	words: WordTimingSnapshot[];
 }
 
@@ -26,6 +27,9 @@ export interface ApplyLineTimingsResult {
 // An untimed line or word is 0/0; a real timing never ends at 0.
 const isTimed = (item: { startTime: number; endTime: number }) =>
 	item.startTime > 0 || item.endTime > 0;
+
+// The editor stores the space between two words as a word of its own.
+const isSung = (word: LyricWord) => word.word.trim() !== "";
 
 /**
  * Where the copy should start: the target's own start when it is timed,
@@ -50,7 +54,7 @@ export function createLineTimingSnapshots(
 			sourceLineId: line.id,
 			startTime: line.startTime,
 			endTime: line.endTime,
-			words: line.words.map((word) => ({
+			words: line.words.filter(isSung).map((word) => ({
 				startTime: word.startTime,
 				endTime: word.endTime,
 			})),
@@ -100,15 +104,18 @@ export function applyLineTimingSnapshots(
 		const snapshot = snapshots[offset];
 		Object.assign(target, moved(snapshot));
 
-		if (target.words.length !== snapshot.words.length) {
+		// Pair sung words with sung words. Lines split differently have their
+		// spaces in different places, and a timed space shows up as an empty box.
+		const sungWords = target.words.filter(isSung);
+		if (sungWords.length !== snapshot.words.length) {
 			wordCountMismatchCount++;
 		}
-		const copiedWordCount = Math.min(
-			target.words.length,
-			snapshot.words.length,
-		);
+		const copiedWordCount = Math.min(sungWords.length, snapshot.words.length);
 		for (let wordIndex = 0; wordIndex < copiedWordCount; wordIndex++) {
-			Object.assign(target.words[wordIndex], moved(snapshot.words[wordIndex]));
+			Object.assign(sungWords[wordIndex], moved(snapshot.words[wordIndex]));
+		}
+		for (const word of target.words) {
+			if (!isSung(word)) Object.assign(word, { startTime: 0, endTime: 0 });
 		}
 	}
 

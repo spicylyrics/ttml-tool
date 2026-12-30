@@ -71,11 +71,6 @@
     "progress": "Langkah {current} dari {total}",
     "tuck": "Sembunyikan",
     "exit": "Keluar dari panduan",
-    "beforeStart": {
-      "title": "Sebelum memulai:",
-      "text": "Anda dapat menyesuaikan tampilan editor. Buka pengaturan di bawah. Coba tata letak sederhana, atau gunakan tata letak lanjutan untuk kontrol penuh.",
-      "link": "Sesuaikan tampilan editor"
-    },
     "status": {
       "complete": "Selesai. Alat mendeteksi langkah ini sudah selesai."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Selesaikan panduan",
     "steps": {
-      "intro": {
-        "title": "Baca panduan lengkap terlebih dahulu",
-        "description": "Panduan bawaan ini adalah pendamping praktis untuk panduan TTML lengkap. Baca panduan lengkap untuk memahami konsepnya, lalu biarkan panel ini terbuka saat Anda menerapkannya di editor.",
-        "waiting": "Baca panduan lengkap, lalu lanjutkan saat Anda siap memulai."
-      },
       "audio": {
         "title": "Impor lagu",
         "description": "Pilih rekaman yang tepat untuk lirik yang Anda buat. Panduan akan berlanjut setelah audio selesai dimuat.",
@@ -431,7 +421,7 @@
     "preview": "Pratinjau"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik dan satu file audio sekaligus.",
+    "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik, satu lagu beserta vokalnya.",
     "createProjectPrompt": {
       "title": "Buat proyek?",
       "description": "Simpan audio dan lirik bersama-sama dalam folder proyek.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Tampilkan tombol Mulai, Berikutnya, dan Akhiri di layar untuk layar sentuh.",
       "previewShowTranslationDesc": "Tampilkan baris terjemahan di pratinjau.",
       "previewShowRomanDesc": "Tampilkan romanisasi di pratinjau.",
-      "simpleLyricsDesc": "Tiru mode Simple Lyrics di Spicy Lyrics, dengan animasi kata yang lebih tenang.",
+      "simpleLyricsDesc": "Animasi kata yang lebih tenang, dari mode Simple Lyrics di versi lama Spicy Lyrics.",
       "instantFadeDesc": "Hapus sorotan kata segera setelah selesai, bukan memudarkannya perlahan.",
       "timingOverviewAutoScrollDesc": "Jaga ikhtisar waktu tetap tergulir ke posisi pemutaran.",
       "vsyncDesc": "Perbarui pratinjau Standard dan Toxi setiap frame, bukan sekitar 30 kali per detik. Lebih mulus, tetapi memakai lebih banyak CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Kecepatan",
       "resetSpeed": "Kecepatan normal",
       "volume": "Volume",
+      "vocals": "Vokal saja",
       "all": "Semua pintasan"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Transkripsi - Setel ulang kecepatan",
       "transcribeVolumeDown": "Transkripsi - Turunkan volume",
       "transcribeVolumeUp": "Transkripsi - Naikkan volume",
+      "transcribeToggleVocals": "Transkripsi - Ganti lagu / vokal",
       "transcribeBold": "Transkripsi - Tebal",
       "transcribeItalic": "Transkripsi - Miring",
       "transcribeSinger1": "Transkripsi - Penyanyi 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Pemutaran - Tingkatkan kecepatan",
       "playbackRateDown": "Pemutaran - Kurangi kecepatan",
       "playbackRateReset": "Pemutaran - Setel ulang kecepatan",
+      "toggleVocals": "Pemutaran - Ganti lagu / vokal",
       "duplicatePaste": "Edit - Gandakan di penunjuk putar",
       "auditionSelectionBefore": "Putar pilihan (+0,5 dtk sebelum)",
       "auditionSelection": "Putar pilihan",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Ganti",
     "resetSpeed": "Kembalikan ke 1×",
     "playPause": "Putar / jeda musik",
-    "expandSpectrogram": "Perluas / ciutkan spektrogram"
+    "expandSpectrogram": "Perluas / ciutkan spektrogram",
+    "removeVocals": "Hapus vokal",
+    "trackSong": "Lagu",
+    "trackVocals": "Vokal",
+    "vocalsOnly": "Vokal saja",
+    "addTrack": "Tambah file",
+    "trackLonger": "{seconds} dtk lebih panjang dari lagu",
+    "trackShorter": "{seconds} dtk lebih pendek dari lagu",
+    "trackLengthDiffers": "Panjang {name} tidak sama dengan lagu, jadi mungkin tidak pas.",
+    "trackLoadFailed": "Tidak dapat memuat {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Masukkan offset dalam milidetik bulat",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Buka di GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Jalur terpisah",
-    "settingDesc": "Tampilkan baris vokal latar di jalurnya sendiri di bawah baris utama. Jalur hanya untuk tampilan: ubah peran baris di mode edit.",
-    "menu": "Jalur",
-    "visibleLanes": "Tampilkan jalur",
-    "duetLane": "Jalur duet terpisah",
-    "lane": {
-      "main": "Utama",
-      "duet": "Duet",
-      "bg": "Latar"
-    }
+    "toggle": "Pisahkan baris yang tumpang tindih"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Akhir baris dan kata terakhir. Seret dengan Alt untuk menggeser salah satunya saja.",

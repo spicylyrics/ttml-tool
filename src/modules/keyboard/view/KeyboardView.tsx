@@ -29,6 +29,7 @@ import {
 import {
 	capFaceLabel,
 	capLabel,
+	capRefs,
 	capShortcutKey,
 	formatViewCombo,
 } from "./labels";
@@ -68,7 +69,6 @@ const Cap: FC<{ cap: KeyCap; context: CapContext }> = ({ cap, context }) => {
 	const { code } = cap;
 	const label = capLabel(code, context.layout);
 	const face = capFaceLabel(code, context.layout);
-	const shortcutKey = capShortcutKey(code, context.layout);
 	const style = { "--w": cap.width ?? 1 } as CSSProperties;
 
 	if (isModifierCode(code)) {
@@ -89,7 +89,7 @@ const Cap: FC<{ cap: KeyCap; context: CapContext }> = ({ cap, context }) => {
 		);
 	}
 
-	const allRefs = context.index.get(shortcutKey) ?? [];
+	const allRefs = capRefs(context.index, code, context.layout);
 	const refs = refsInLayer(allRefs, context.layer);
 	const category = refs[0] ? viewCategoryOf(refs[0].command) : undefined;
 	const names = refs.map((ref) => context.nameOf(ref.command));
@@ -104,7 +104,7 @@ const Cap: FC<{ cap: KeyCap; context: CapContext }> = ({ cap, context }) => {
 			style={style}
 			data-code={code}
 			data-category={category}
-			data-selected={context.selected === shortcutKey || undefined}
+			data-selected={context.selected === code || undefined}
 			data-match={match === undefined ? undefined : String(match)}
 			aria-hidden={cap.continuation || undefined}
 			tabIndex={cap.continuation ? -1 : undefined}
@@ -116,7 +116,7 @@ const Cap: FC<{ cap: KeyCap; context: CapContext }> = ({ cap, context }) => {
 						})
 					: t("keyboardView.keyFree", { key: label })
 			}
-			onClick={() => context.onSelect(shortcutKey)}
+			onClick={() => context.onSelect(code)}
 		>
 			<span className={styles.capLabel}>{cap.continuation ? "" : face}</span>
 			{category && !cap.continuation && (
@@ -315,10 +315,10 @@ export const KeyboardView: FC = () => {
 				</Box>
 				{selected && (
 					<KeyDetailsPanel
-						code={selected}
+						code={capShortcutKey(selected, layout, layer)}
 						layer={layer}
 						layout={layout}
-						refs={index.get(selected) ?? []}
+						refs={capRefs(index, selected, layout)}
 						bindings={bindings}
 						onClose={() => setSelected(undefined)}
 					/>

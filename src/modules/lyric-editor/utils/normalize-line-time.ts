@@ -20,6 +20,33 @@ export function normalizeLineTime(line: LyricLine) {
 	line.endTime = last.endTime || line.endTime;
 }
 
+/** Whether neither the line's start nor any of its sung words has a time yet. */
+export const isUntimedLine = (line: LyricLine) =>
+	line.startTime === 0 && !line.words.some(isTimedText);
+
+/**
+ * Sets one edge of a word, and moves the line's edge along when this word set
+ * it or now passes it. A line edge set wider than its words stays put. Mutates
+ * `line` (an Immer draft is fine).
+ */
+export function setWordEdge(
+	line: LyricLine,
+	word: LyricWord,
+	edge: "startTime" | "endTime",
+	time: number,
+) {
+	const isStart = edge === "startTime";
+	const passes = (value: number) =>
+		isStart ? value <= line.startTime : value >= line.endTime;
+	// A word with no time yet has 0 here, which didn't set an edge that has one.
+	const ownsEdge = passes(word[edge]) && (word[edge] > 0 || line[edge] === 0);
+	word[edge] = time;
+	if (!ownsEdge && !passes(time)) return;
+	const edges = line.words.filter(isTimedText).map((item) => item[edge]);
+	if (edges.length > 0)
+		line[edge] = isStart ? Math.min(...edges) : Math.max(...edges);
+}
+
 /**
  * The time a word inserted at `index` starts from: where the word it goes in
  * front of starts, else where the closest timed word before it ends, else

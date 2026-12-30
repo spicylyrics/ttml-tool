@@ -5,7 +5,7 @@
 import { CubicSpline } from "./math";
 export const scaleSpline = new CubicSpline([
 	[0, 0.95],
-	[0.7, 1.0505],
+	[0.7, 1.04],
 	[1, 1],
 ]);
 export const letterScaleSpline = new CubicSpline([

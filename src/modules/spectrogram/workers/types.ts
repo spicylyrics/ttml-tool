@@ -16,7 +16,7 @@ export interface TileGenerationParams {
 export type WorkerRequest =
 	| {
 			type: "INIT";
-			audioData: Float32Array;
+			channels: Float32Array[];
 			sampleRate: number;
 			generation: number;
 	  }

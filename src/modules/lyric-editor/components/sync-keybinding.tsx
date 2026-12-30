@@ -11,6 +11,7 @@ import {
 	isInSyncLane,
 	isSynchronizableLine,
 } from "$/modules/lyric-editor/utils/lyric-states";
+import { isUntimedLine } from "$/modules/lyric-editor/utils/normalize-line-time";
 import { calculateSyncTime } from "$/modules/lyric-editor/utils/sync-timing";
 import {
 	highlightActiveWordAtom,
@@ -283,7 +284,9 @@ export const SyncKeyBinding: FC = () => {
 
 				const nextLines = state.lyricLines.slice();
 				const nextLine = cloneLineWithWords(prevLine);
-				if (location.isFirstWord) nextLine.startTime = currentTime;
+				// An untimed line starts at its first stamp, whichever word gets it.
+				if (location.isFirstWord || isUntimedLine(prevLine))
+					nextLine.startTime = currentTime;
 				setUnitStartTimeCloned(nextLine, location.wordIndex, currentTime);
 				nextLines[location.lineIndex] = nextLine;
 

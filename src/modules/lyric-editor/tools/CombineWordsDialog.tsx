@@ -1,8 +1,11 @@
 import { Button, Checkbox, Dialog, Flex, Text } from "@radix-ui/themes";
-import { useAtom, useAtomValue, useStore } from "jotai";
+import { useAtom, useStore } from "jotai";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useLyricLinesWhileOpen } from "$/hooks/useLyricLinesWhileOpen.ts";
+import {
+	useAtomValueWhileOpen,
+	useLyricLinesWhileOpen,
+} from "$/hooks/useLyricLinesWhileOpen.ts";
 import { combineWordsDialogAtom } from "$/states/dialogs";
 import { selectedWordsAtom } from "$/states/main";
 import { applyCombine } from "../utils/apply-combine";
@@ -18,7 +21,10 @@ export const CombineWordsDialog = memo(() => {
 	const [applyToAll, setApplyToAll] = useAtom(combineWordsApplyToAllAtom);
 	const [ignoreCase, setIgnoreCase] = useAtom(combineWordsIgnoreCaseAtom);
 	const lyricLines = useLyricLinesWhileOpen(dialogState.open);
-	const selectedWordIds = useAtomValue(selectedWordsAtom);
+	const selectedWordIds = useAtomValueWhileOpen(
+		selectedWordsAtom,
+		dialogState.open,
+	);
 	const store = useStore();
 
 	const selection = useMemo(() => {

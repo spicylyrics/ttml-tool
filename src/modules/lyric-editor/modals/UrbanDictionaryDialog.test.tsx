@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import { Theme } from "@radix-ui/themes";
+import { open } from "@tauri-apps/plugin-shell";
 import { createStore, Provider } from "jotai";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { urbanDictionaryDialogAtom } from "$/states/urban-dictionary";
 import { UrbanDictionaryDialog } from "./UrbanDictionaryDialog";
+
+vi.mock("@tauri-apps/plugin-shell", () => ({ open: vi.fn() }));
 
 (
 	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -27,6 +30,8 @@ beforeEach(() => {
 afterEach(() => {
 	for (const cleanup of cleanups.splice(0)) cleanup();
 	vi.unstubAllGlobals();
+	vi.unstubAllEnvs();
+	vi.clearAllMocks();
 });
 
 function setup() {
@@ -64,6 +69,38 @@ function pressEscape(init: KeyboardEventInit = {}) {
 }
 
 describe("UrbanDictionaryDialog", () => {
+	it("opens a definition in the system browser on desktop", async () => {
+		vi.stubEnv("TAURI_ENV_PLATFORM", "windows");
+		const permalink =
+			"https://www.urbandictionary.com/define.php?term=yeet&defid=42";
+		vi.mocked(fetch).mockResolvedValue({
+			json: async () => ({
+				list: [
+					{
+						definition: "A slang expression",
+						permalink,
+						thumbs_up: 1,
+						author: "example",
+						word: "yeet",
+						defid: 42,
+						example: "",
+						thumbs_down: 0,
+					},
+				],
+			}),
+		} as Response);
+		setup();
+		await act(async () => {});
+
+		const link = document.querySelector<HTMLAnchorElement>(
+			`a[href="${permalink}"]`,
+		);
+		expect(link).not.toBeNull();
+		act(() => link?.click());
+
+		expect(open).toHaveBeenCalledWith(permalink);
+	});
+
 	it("focuses close, closes on Escape and gives focus back", () => {
 		const { store, opener } = setup();
 		expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");

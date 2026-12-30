@@ -1,7 +1,6 @@
 import type { TTMLLyric } from "$/types/ttml";
 
 export type GuideStepId =
-	| "intro"
 	| "audio"
 	| "lyrics"
 	| "review"
@@ -11,7 +10,6 @@ export type GuideStepId =
 	| "test";
 
 export const GUIDE_STEP_IDS: GuideStepId[] = [
-	"intro",
 	"audio",
 	"lyrics",
 	"review",
@@ -23,7 +21,8 @@ export const GUIDE_STEP_IDS: GuideStepId[] = [
 
 const DOCS_BASE = "https://guides.spicylyrics.org/s/ttml";
 
-const GUIDE_ANCHORS: Record<GuideStepId, string> = {
+/** Every page the app links to; "intro" is the guide's home, not a step. */
+const GUIDE_ANCHORS: Record<GuideStepId | "intro", string> = {
 	intro: "",
 	audio: "/doc/1-import-the-song-iHfycCuOSU",
 	lyrics: "/doc/2-import-the-lyrics-CK0YxRxPwp",
@@ -35,8 +34,8 @@ const GUIDE_ANCHORS: Record<GuideStepId, string> = {
 };
 
 export const getGuideStepNumber = (step: number) => ({
-	current: Math.min(Math.max(step, 0), GUIDE_STEP_IDS.length - 1),
-	total: GUIDE_STEP_IDS.length - 1,
+	current: Math.min(Math.max(step, 0), GUIDE_STEP_IDS.length - 1) + 1,
+	total: GUIDE_STEP_IDS.length,
 });
 
 export const getGuideProgress = (step: number) => {
@@ -44,7 +43,7 @@ export const getGuideProgress = (step: number) => {
 	return (current / total) * 100;
 };
 
-export const getGuideUrl = (id: GuideStepId) =>
+export const getGuideUrl = (id: GuideStepId | "intro") =>
 	`${DOCS_BASE}${GUIDE_ANCHORS[id]}`;
 
 export const hasImportedLyrics = (lyrics: TTMLLyric) =>

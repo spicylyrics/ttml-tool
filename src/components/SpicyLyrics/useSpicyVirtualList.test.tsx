@@ -3,7 +3,7 @@ import { act, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SpicyLine } from "./model";
-import { useSpicyVirtualList } from "./useSpicyVirtualList";
+import { rowGap, rowGapPx, useSpicyVirtualList } from "./useSpicyVirtualList";
 
 /** Row heights by index. jsdom has no layout, so the test supplies it. */
 let heights: number[] = [];
@@ -92,6 +92,25 @@ afterEach(() => {
 			Object.defineProperty(HTMLElement.prototype, name, descriptor);
 	observers.clear();
 	vi.unstubAllGlobals();
+});
+
+describe("Spicy row gaps", () => {
+	const line = (over: Partial<SpicyLine> = {}) =>
+		({ isDotLine: false, isBackground: false, ...over }) as SpicyLine;
+	const view = { width: 1000, lineSize: 40 };
+
+	it("space lines by the lyric size and keep a background vocal close", () => {
+		const lines = [line(), line({ isBackground: true }), line(), line()];
+		expect(rowGapPx(rowGap(lines, 0), view)).toBeCloseTo(2);
+		expect(rowGapPx(rowGap(lines, 1), view)).toBeCloseTo(24);
+		expect(rowGapPx(rowGap(lines, 2), view)).toBeCloseTo(24);
+	});
+
+	it("leave none after an interlude or the last line", () => {
+		const lines = [line({ isDotLine: true }), line()];
+		expect(rowGap(lines, 0).size).toBe(0);
+		expect(rowGap(lines, 1).size).toBe(0);
+	});
 });
 
 describe("Spicy virtual list", () => {

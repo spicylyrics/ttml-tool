@@ -3,6 +3,9 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { Update } from "@tauri-apps/plugin-updater";
 import { useAtom, useStore } from "jotai";
 import { useCallback } from "react";
+import { clearRestoreAfterUpdate } from "$/modules/project/autosave/autosave";
+import { saveSessionBeforeUpdate } from "$/modules/project/autosave/save-before-update";
+import { projectIdAtom } from "$/states/main";
 import {
 	betaUpdatesAtom,
 	canSelfUpdateAtom,
@@ -57,6 +60,18 @@ export function useAppUpdate() {
 		[setStatus, setUpdate, setErrorMsg, store],
 	);
 
+	// Starts the installed binary again. Reloading the page would keep the old
+	// version running until the user quits the app themselves.
+	const restartApp = useCallback(async () => {
+		try {
+			// Editing went on while the update installed.
+			await saveSessionBeforeUpdate(store);
+			await relaunch();
+		} catch (e) {
+			console.error("Relaunch failed", e);
+		}
+	}, [store]);
+
 	const installUpdate = useCallback(async () => {
 		if (!update || !store.get(canSelfUpdateAtom)) return;
 
@@ -67,7 +82,7 @@ export function useAppUpdate() {
 		let totalBytes = 0;
 
 		try {
-			await update.downloadAndInstall((event) => {
+			await update.download((event) => {
 				switch (event.event) {
 					case "Started":
 						totalBytes = event.data.contentLength || 0;
@@ -86,6 +101,10 @@ export function useAppUpdate() {
 				}
 			});
 
+			// On Windows, installing closes the app right away.
+			await saveSessionBeforeUpdate(store);
+			await update.install();
+
 			setStatus("ready");
 			await restartApp();
 		} catch (e) {
@@ -93,8 +112,11 @@ export function useAppUpdate() {
 			setStatus("install-failed");
 			// The raw reason, so a report can say why (release builds keep no log).
 			setErrorMsg(String(e));
+			await clearRestoreAfterUpdate(store.get(projectIdAtom)).catch((err) =>
+				console.error("Failed to clear the update restore", err),
+			);
 		}
-	}, [update, setStatus, setProgress, setErrorMsg, store]);
+	}, [update, setStatus, setProgress, setErrorMsg, store, restartApp]);
 
 	return {
 		status,
@@ -105,14 +127,4 @@ export function useAppUpdate() {
 		installUpdate,
 		restartApp,
 	};
-}
-
-// Starts the installed binary again. Reloading the page would keep the old
-// version running until the user quits the app themselves.
-async function restartApp() {
-	try {
-		await relaunch();
-	} catch (e) {
-		console.error("Relaunch failed", e);
-	}
 }

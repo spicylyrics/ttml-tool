@@ -71,11 +71,6 @@
     "progress": "Vaihe {current}/{total}",
     "tuck": "Piilota",
     "exit": "Poistu oppaasta",
-    "beforeStart": {
-      "title": "Ennen kuin aloitat:",
-      "text": "Voit muokata editorin ulkoasua. Avaa asetukset alta. Kokeile yksinkertaista asettelua tai vaihda edistyneeseen, jos haluat hallita kaikkia asetuksia.",
-      "link": "Muokkaa editorin ulkoasua"
-    },
     "status": {
       "complete": "Valmis. Työkalu havaitsi, että tämä vaihe on suoritettu."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Viimeistele opas",
     "steps": {
-      "intro": {
-        "title": "Lue ensin koko opas",
-        "description": "Tämä sisäänrakennettu opas on käytännön apu koko TTML-oppaan rinnalle. Lue käsitteet koko oppaasta ja pidä tämä paneeli auki, kun sovellat niitä editorissa.",
-        "waiting": "Lue koko opas ja jatka, kun olet valmis aloittamaan."
-      },
       "audio": {
         "title": "Tuo kappale",
         "description": "Valitse juuri se tallenne, jolle teet sanoitukset. Opas jatkuu, kun ääni on latautunut.",
@@ -431,7 +421,7 @@
     "preview": "Esikatselu"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa kerralla yksi sanoitustiedosto ja yksi äänitiedosto.",
+    "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa yksi sanoitustiedosto, yksi kappale ja sen laulu.",
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
       "description": "Säilytä ääni ja sanat yhdessä projektikansiossa.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Näytä Aloita-, Seuraava- ja Lopeta-painikkeet kosketusnäyttöä varten.",
       "previewShowTranslationDesc": "Näytä käännösrivit esikatselussa.",
       "previewShowRomanDesc": "Näytä latinalaistus esikatselussa.",
-      "simpleLyricsDesc": "Jäljittele Spicy Lyricsin Simple Lyrics -tilaa rauhallisemmilla sana-animaatioilla.",
+      "simpleLyricsDesc": "Rauhallisemmat sana-animaatiot Spicy Lyricsin vanhempien versioiden Simple Lyrics -tilasta.",
       "instantFadeDesc": "Poista sanan korostus heti sen päätyttyä hitaan häivytyksen sijaan.",
       "timingOverviewAutoScrollDesc": "Pidä ajoituskatsaus vieritettynä toistokohtaan.",
       "vsyncDesc": "Päivitä Standard- ja Toxi-esikatselut joka ruudulla noin 30 kertaa sekunnissa tapahtuvan päivityksen sijaan. Sulavampi, mutta kuormittaa suoritinta enemmän.",
@@ -1158,6 +1148,7 @@
       "speed": "Nopeus",
       "resetSpeed": "Normaali nopeus",
       "volume": "Äänenvoimakkuus",
+      "vocals": "Vain laulu",
       "all": "Kaikki pikanäppäimet"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Litterointi - Nollaa nopeus",
       "transcribeVolumeDown": "Litterointi - Vähennä äänenvoimakkuutta",
       "transcribeVolumeUp": "Litterointi - Lisää äänenvoimakkuutta",
+      "transcribeToggleVocals": "Litterointi - Vaihda kappale / laulu",
       "transcribeBold": "Litterointi - Lihavointi",
       "transcribeItalic": "Litterointi - Kursivointi",
       "transcribeSinger1": "Litterointi - Laulaja 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Toisto - Lisää nopeutta",
       "playbackRateDown": "Toisto - Vähennä nopeutta",
       "playbackRateReset": "Toisto - Nollaa nopeus",
+      "toggleVocals": "Toisto - Vaihda kappale / laulu",
       "duplicatePaste": "Muokkaus - Monista toistokohdistimen kohdalle",
       "auditionSelectionBefore": "Toista valinta (+0,5 s ennen)",
       "auditionSelection": "Toista valinta",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Korvaa",
     "resetSpeed": "Palauta 1×",
     "playPause": "Toista / keskeytä musiikki",
-    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi"
+    "expandSpectrogram": "Laajenna / tiivistä spektrogrammi",
+    "removeVocals": "Poista laulu",
+    "trackSong": "Kappale",
+    "trackVocals": "Laulu",
+    "vocalsOnly": "Vain laulu",
+    "addTrack": "Lisää tiedosto",
+    "trackLonger": "{seconds} s kappaletta pidempi",
+    "trackShorter": "{seconds} s kappaletta lyhyempi",
+    "trackLengthDiffers": "{name} ei ole samanpituinen kuin kappale, joten ne eivät välttämättä kohdistu.",
+    "trackLoadFailed": "Tiedostoa {name} ei voitu ladata"
   },
   "latencyTestDialog": {
     "invalidOffset": "Anna siirtymä kokonaisina millisekunteina",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Avaa GitHubissa"
   },
   "spectrogramLanes": {
-    "settingTitle": "Erilliset raidat",
-    "settingDesc": "Näytä taustalaulurivit omalla raidallaan päärivien alla. Raidat ovat vain näyttöä varten: vaihda rivin rooli muokkaustilassa.",
-    "menu": "Raidat",
-    "visibleLanes": "Näytä raidat",
-    "duetLane": "Erillinen duettoraita",
-    "lane": {
-      "main": "Pää",
-      "duet": "Duetto",
-      "bg": "Tausta"
-    }
+    "toggle": "Erota päällekkäiset rivit"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Rivin ja viimeisen sanan loppu. Siirrä vain toista Alt-vedolla.",

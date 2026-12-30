@@ -393,6 +393,14 @@ export const cmdPlaybackRateReset = registerCommand(
 	"Audio",
 );
 
+// Flips to the vocals and back, without leaving the keys.
+export const cmdToggleVocals = registerCommand(
+	"toggleVocals",
+	["KeyV"],
+	t("settingsDialog.keybindings.toggleVocals"),
+	"Audio",
+);
+
 export const cmdDuplicatePaste = registerCommand(
 	"duplicatePaste",
 	[CONTROL_KEY, "KeyL"],
@@ -511,6 +519,12 @@ export const cmdTranscribeVolumeUp = transcribeCommand(
 	"transcribeVolumeUp",
 	["Alt", "ArrowUp"],
 	t("settingsDialog.keybindings.transcribeVolumeUp"),
+);
+
+export const cmdTranscribeToggleVocals = transcribeCommand(
+	"transcribeToggleVocals",
+	["Alt", "KeyV"],
+	t("settingsDialog.keybindings.transcribeToggleVocals"),
 );
 
 export const cmdTranscribeBold = transcribeCommand(

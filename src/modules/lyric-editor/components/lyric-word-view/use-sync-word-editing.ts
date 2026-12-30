@@ -19,6 +19,7 @@ import {
 } from "react";
 import type { LyricLine, TTMLLyric } from "$/types/ttml.ts";
 import { parseTimespan } from "$/utils/timestamp.ts";
+import { setWordEdge } from "../../utils/normalize-line-time.ts";
 
 export const useSyncWordEditing = ({
 	editLyricLines,
@@ -119,8 +120,12 @@ export const useSyncWordEditing = ({
 					if (!targetLine) return;
 					const word = targetLine.words[wordIndex];
 					if (!word) return;
-					if (field === "start") word.startTime = newMs;
-					else word.endTime = newMs;
+					setWordEdge(
+						targetLine,
+						word,
+						field === "start" ? "startTime" : "endTime",
+						newMs,
+					);
 				});
 			} catch {
 				// invalid format — silently revert

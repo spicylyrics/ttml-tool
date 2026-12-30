@@ -71,11 +71,6 @@
     "progress": "Krok {current} z {total}",
     "tuck": "Schovať",
     "exit": "Ukončiť sprievodcu",
-    "beforeStart": {
-      "title": "Skôr než začnete:",
-      "text": "Vzhľad editora si môžete upraviť podľa seba. Nižšie otvorte nastavenia a vyskúšajte jednoduché rozloženie alebo prepnite na pokročilé pre úplnú kontrolu.",
-      "link": "Prispôsobiť vzhľad editora"
-    },
     "status": {
       "complete": "Hotovo. Nástroj zistil, že tento krok je dokončený."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Dokončiť sprievodcu",
     "steps": {
-      "intro": {
-        "title": "Najprv si prečítajte celého sprievodcu",
-        "description": "Tento vstavaný sprievodca je praktickým doplnkom celého sprievodcu TTML. Koncepty nájdete v celom sprievodcovi; tento panel majte otvorený, kým ich uplatňujete v editore.",
-        "waiting": "Prečítajte si celého sprievodcu a pokračujte, keď budete pripravení začať."
-      },
       "audio": {
         "title": "Importujte skladbu",
         "description": "Vyberte presne tú nahrávku, pre ktorú text vytvárate. Sprievodca bude pokračovať, keď sa zvuk načíta.",
@@ -431,7 +421,7 @@
     "preview": "Náhľad"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# súbor bol vynechaný} few {# súbory boli vynechané} many {# súboru bolo vynechaného} other {# súborov bolo vynechaných}}: otvárajte naraz jeden súbor s textom a jeden zvukový súbor.",
+    "openFilesIgnored": "{count, plural, one {# súbor bol vynechaný} few {# súbory boli vynechané} many {# súboru bolo vynechaného} other {# súborov bolo vynechaných}}: otvorte jeden súbor s textom, jednu skladbu a jej vokály.",
     "createProjectPrompt": {
       "title": "Vytvoriť projekt?",
       "description": "Majte zvuk a texty spolu v priečinku projektu.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Zobraziť dotykové tlačidlá Začiatok, Ďalšie a Koniec.",
       "previewShowTranslationDesc": "Zobraziť v náhľade riadky prekladu.",
       "previewShowRomanDesc": "Zobraziť v náhľade prepis do latinky.",
-      "simpleLyricsDesc": "Napodobniť režim Simple Lyrics v Spicy Lyrics s pokojnejšími animáciami slov.",
+      "simpleLyricsDesc": "Pokojnejšie animácie slov z režimu Simple Lyrics v starších verziách Spicy Lyrics.",
       "instantFadeDesc": "Zrušiť zvýraznenie slova hneď po jeho skončení namiesto pomalého vyblednutia.",
       "timingOverviewAutoScrollDesc": "Udržiavať prehľad časovania posunutý na pozíciu prehrávania.",
       "vsyncDesc": "Aktualizovať náhľady Standard a Toxi v každej snímke namiesto približne 30-krát za sekundu. Plynulejšie, ale náročnejšie na CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Rýchlosť",
       "resetSpeed": "Normálna rýchlosť",
       "volume": "Hlasitosť",
+      "vocals": "Iba vokály",
       "all": "Všetky skratky"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Prepis – obnoviť rýchlosť",
       "transcribeVolumeDown": "Prepis – znížiť hlasitosť",
       "transcribeVolumeUp": "Prepis – zvýšiť hlasitosť",
+      "transcribeToggleVocals": "Prepis – Prepnúť skladbu / vokály",
       "transcribeBold": "Prepis – tučné",
       "transcribeItalic": "Prepis – kurzíva",
       "transcribeSinger1": "Prepis – spevák 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Prehrávanie – zvýšiť rýchlosť",
       "playbackRateDown": "Prehrávanie – znížiť rýchlosť",
       "playbackRateReset": "Prehrávanie – obnoviť rýchlosť",
+      "toggleVocals": "Prehrávanie – Prepnúť skladbu / vokály",
       "duplicatePaste": "Úpravy – duplikovať na pozícii prehrávania",
       "auditionSelectionBefore": "Prehrať výber (+0,5 s pred)",
       "auditionSelection": "Prehrať výber",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Nahradiť",
     "resetSpeed": "Obnoviť na 1×",
     "playPause": "Prehrať / pozastaviť hudbu",
-    "expandSpectrogram": "Rozbaliť / zbaliť spektrogram"
+    "expandSpectrogram": "Rozbaliť / zbaliť spektrogram",
+    "removeVocals": "Odstrániť vokály",
+    "trackSong": "Skladba",
+    "trackVocals": "Vokály",
+    "vocalsOnly": "Iba vokály",
+    "addTrack": "Pridať súbor",
+    "trackLonger": "o {seconds} s dlhšie ako skladba",
+    "trackShorter": "o {seconds} s kratšie ako skladba",
+    "trackLengthDiffers": "{name} nemá rovnakú dĺžku ako skladba, takže nemusí sedieť.",
+    "trackLoadFailed": "Nepodarilo sa načítať {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Zadajte posun v celých milisekundách",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Otvoriť na GitHube"
   },
   "spectrogramLanes": {
-    "settingTitle": "Oddelené stopy",
-    "settingDesc": "Zobrazí sprievodné riadky vo vlastnej stope pod hlavnými riadkami. Stopy slúžia len na zobrazenie: rolu riadka zmeníte v režime úprav.",
-    "menu": "Stopy",
-    "visibleLanes": "Zobraziť stopy",
-    "duetLane": "Samostatná stopa pre duet",
-    "lane": {
-      "main": "Hlavná",
-      "duet": "Duet",
-      "bg": "Sprievod"
-    }
+    "toggle": "Oddeliť prekrývajúce sa riadky"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Koniec riadka a posledného slova. Ťahaním s Alt posuniete len jedno.",

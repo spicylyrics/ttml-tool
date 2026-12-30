@@ -11,7 +11,10 @@ import { useAtom, useAtomValue, useStore } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLyricLinesWhileOpen } from "$/hooks/useLyricLinesWhileOpen.ts";
+import {
+	useAtomValueWhileOpen,
+	useLyricLinesWhileOpen,
+} from "$/hooks/useLyricLinesWhileOpen.ts";
 import { currentDurationAtom } from "$/modules/audio/states";
 import { timeStretchDialogAtom } from "$/states/dialogs";
 import { lyricLinesAtom, selectedLinesAtom } from "$/states/main";
@@ -32,7 +35,7 @@ export const TimeStretchDialog = () => {
 	const [open, setOpen] = useAtom(timeStretchDialogAtom);
 	const store = useStore();
 	const lyricLines = useLyricLinesWhileOpen(open);
-	const selectedLines = useAtomValue(selectedLinesAtom);
+	const selectedLines = useAtomValueWhileOpen(selectedLinesAtom, open);
 	const setLyricLines = useSetImmerAtom(lyricLinesAtom);
 	const [oldDurationInput, setOldDurationInput] = useState("");
 	const [newDurationInput, setNewDurationInput] = useState("");

@@ -2,6 +2,7 @@ import { type Atom, atom, type createStore, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import { type DependencyList, useEffect } from "react";
 import { warn } from "./logging.ts";
+import { isPopover } from "./release-pointer-focus.ts";
 
 export type KeyBindingsConfig = string[];
 export interface KeyBindingEvent {
@@ -91,9 +92,32 @@ const KEY_LABELS: Record<string, string> = {
 	NumpadEnter: "Num Enter",
 };
 
-function formatKeyName(key: string): string {
+/**
+ * What each key prints on the current layout, where the browser can tell
+ * (Chromium and WebView2). Elsewhere letters keep their QWERTY names.
+ */
+let layoutLabels: ReadonlyMap<string, string> | undefined;
+
+function loadLayoutLabels() {
+	const { keyboard } = navigator as {
+		keyboard?: { getLayoutMap?(): Promise<ReadonlyMap<string, string>> };
+	};
+	keyboard
+		?.getLayoutMap?.()
+		.then((map) => {
+			layoutLabels = map;
+		})
+		// Blocked in some frames and permission policies; fall back quietly.
+		.catch(() => {});
+}
+
+function formatKeyName(key: string, byLetter: boolean): string {
 	const label = KEY_LABELS[key];
 	if (label) return label;
+	if (!byLetter && /^Key[A-Z]$/.test(key)) {
+		const printed = layoutLabels?.get(key);
+		if (printed && /^[!-~]$/.test(printed)) return printed.toUpperCase();
+	}
 	const match = /^(?:Key([A-Z])|Digit(\d)|Numpad(\d))$/.exec(key);
 	if (match) return match[1] ?? match[2] ?? `Num ${match[3]}`;
 	return key;
@@ -115,6 +139,7 @@ export function formatKeyBindingsAsArray(cfg: KeyBindingsConfig): string[] {
 		if (indexB !== -1) return 1;
 		return a.localeCompare(b);
 	});
+	const byLetter = followsLetter(sorted);
 	return sorted.map((key) => {
 		if (navigator.userAgent.includes("Mac")) {
 			if (key === "Control") return "⌃";
@@ -126,7 +151,7 @@ export function formatKeyBindingsAsArray(cfg: KeyBindingsConfig): string[] {
 			if (key === "Meta" && navigator.userAgent.includes("Windows"))
 				return "Win";
 		}
-		return formatKeyName(key);
+		return formatKeyName(key, byLetter);
 	});
 }
 
@@ -162,8 +187,19 @@ export function normalizeKeyCode(code: string): string {
 }
 
 /**
- * The binding key an event presses. Letters A-Z follow the character the
- * layout types, so Ctrl+Z is the key printed Z on QWERTZ, AZERTY or Dvorak.
+ * Whether a shortcut's letters follow what the layout types. Shortcuts with
+ * Ctrl, Cmd or Alt are known by their letter; plain and Shift ones by where
+ * the fingers rest.
+ */
+export function followsLetter(modifiers: readonly string[]): boolean {
+	return ["Control", "Meta", "Alt"].some((key) => modifiers.includes(key));
+}
+
+/**
+ * The binding key an event presses. Plain and Shift shortcuts keep their
+ * physical position, so the sync keys F, G and H stay side by side on Colemak,
+ * Dvorak or AZERTY. With Ctrl, Cmd or Alt, letters A-Z follow the character the
+ * layout types, so Ctrl+Z is the key printed Z.
  * Every other key keeps its physical position: digits and punctuation move
  * between layouts, dead keys type nothing, and macOS Option or AltGr turn
  * letters into other characters (Option+C types ç), so matching their
@@ -171,9 +207,11 @@ export function normalizeKeyCode(code: string): string {
  * physical too, since their letters are not A-Z.
  */
 export function shortcutKeyFromEvent(
-	event: Pick<KeyboardEvent, "code" | "key">,
+	event: Pick<KeyboardEvent, "code" | "key" | "ctrlKey" | "metaKey" | "altKey">,
 ): string {
-	if (/^[a-z]$/i.test(event.key)) return `Key${event.key.toUpperCase()}`;
+	const byLetter = event.ctrlKey || event.metaKey || event.altKey;
+	if (byLetter && /^[a-z]$/i.test(event.key))
+		return `Key${event.key.toUpperCase()}`;
 	return normalizeKeyCode(event.code);
 }
 
@@ -193,7 +231,6 @@ const repeatingCallbacks = new WeakSet<KeyBindingCallback>();
 const dialogCallbacks = new WeakSet<KeyBindingCallback>();
 /** Keys that went down behind a dialog, so their release can't reach the editor after it closes. */
 const dialogDownCodes = new Set<string>();
-let downTime = 0;
 
 const MODIFIER_ORDER = ["Control", "Meta", "Alt", "Shift"];
 export function getShortcutKey(cfg: KeyBindingsConfig | Set<string>) {
@@ -220,6 +257,39 @@ function clearPressingKeys() {
 }
 
 /**
+ * Switching the keyboard layout (Win+Space, Alt+Shift) can swallow a modifier's
+ * keyup, and a modifier stuck as held turns every plain shortcut into an unbound
+ * chord. The flags on the event say what is really down. AltGr is skipped: it
+ * turns the Ctrl and Alt flags off while it is held.
+ */
+function releaseStaleModifiers(evt: KeyboardEvent) {
+	if (evt.getModifierState?.("AltGraph")) return;
+	const held: Record<string, boolean> = {
+		Control: evt.ctrlKey,
+		Meta: evt.metaKey,
+		Alt: evt.altKey,
+		Shift: evt.shiftKey,
+	};
+	for (const [code, key] of heldKeyCodes) {
+		if (held[key] !== false) continue;
+		pressingKeys.delete(key);
+		keyDownTimes.delete(key);
+		heldKeyCodes.delete(code);
+	}
+}
+
+/**
+ * When the held shortcut was pressed. A modifier may be held long before the
+ * key it goes with, or through several of them, so it only counts on its own.
+ */
+function shortcutDownTime(evt: KeyboardEvent) {
+	const held = [...keyDownTimes];
+	const keys = held.filter(([key]) => !MODIFIER_ORDER.includes(key));
+	const times = (keys.length > 0 ? keys : held).map(([, time]) => time);
+	return times.length > 0 ? Math.min(...times) : evt.timeStamp;
+}
+
+/**
  * Fast syncing rolls keys: G goes down before H comes up. The held H would turn
  * the press into an unbound "G + H" and drop it, so fall back to the pressed key
  * with only the held modifiers.
@@ -232,7 +302,7 @@ function dispatchPressingKeys(
 ) {
 	const joined = getShortcutKey(pressingKeys);
 	if (registeredKeyBindings.has(joined) || MODIFIER_ORDER.includes(code)) {
-		triggerCallbacks(joined, evt, downTime, repeat, dialogOnly);
+		triggerCallbacks(joined, evt, shortcutDownTime(evt), repeat, dialogOnly);
 		return;
 	}
 	const modifiers = [...pressingKeys].filter((key) =>
@@ -299,9 +369,7 @@ window.addEventListener("keydown", (evt) => {
 	const inDialog = isBehindOpenDialog(evt);
 	if (inDialog) dialogDownCodes.add(evt.code);
 	else dialogDownCodes.delete(evt.code);
-	if (pressingKeys.size === 0) {
-		downTime = evt.timeStamp;
-	}
+	releaseStaleModifiers(evt);
 
 	const code = shortcutKeyFromEvent(evt);
 	heldKeyCodes.set(evt.code, code);
@@ -344,6 +412,9 @@ window.addEventListener("keyup", (evt) => {
 });
 window.addEventListener("blur", clearPressingKeys);
 window.addEventListener("focus", clearPressingKeys);
+// The layout can change while another window has focus.
+window.addEventListener("focus", loadLayoutLabels);
+loadLayoutLabels();
 
 export function forceInvokeKeyBindingAtom(
 	store: ReturnType<typeof createStore>,
@@ -404,11 +475,19 @@ function isEditingElement(event: KeyboardEvent | MouseEvent) {
 /**
  * Plain keys (Space, arrows, letters) belong to an open dialog, not to the
  * editor behind it. Chords with Ctrl, Cmd or Alt still reach their actions.
+ * A popover leaves the editor usable, so it only keeps them while focus is
+ * inside it, plus Escape, which closes it.
  */
 function isBehindOpenDialog(event: KeyboardEvent | MouseEvent) {
 	if (event.ctrlKey || event.metaKey || event.altKey) return false;
-	return !!document.querySelector?.(
+	const open = document.querySelectorAll?.(
 		'[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
+	);
+	return [...(open ?? [])].some(
+		(overlay) =>
+			!isPopover(overlay) ||
+			("key" in event && event.key === "Escape") ||
+			overlay.contains(document.activeElement),
 	);
 }
 

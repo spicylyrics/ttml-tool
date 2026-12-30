@@ -71,11 +71,6 @@
     "progress": "Step {current} of {total}",
     "tuck": "Tuck",
     "exit": "Exit guide",
-    "beforeStart": {
-      "title": "Before you start:",
-      "text": "You can change how the editor looks to suit you. Click below to open the settings. Try the simple layout, or switch to the advanced layout for full control.",
-      "link": "Customize editor appearance"
-    },
     "status": {
       "complete": "Done. The tool detected that this step is complete."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Finish guide",
     "steps": {
-      "intro": {
-        "title": "Read the full guide first",
-        "description": "This built-in guide is a hands-on companion to the full TTML guide. Read the full guide for the concepts, then keep this panel open while you apply them in the editor.",
-        "waiting": "Read the full guide, then continue when you are ready to begin."
-      },
       "audio": {
         "title": "Import the song",
         "description": "Choose the exact recording you are making lyrics for. The guide will continue once the audio finishes loading.",
@@ -431,7 +421,7 @@
     "preview": "Preview"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file and one audio file at a time.",
+    "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file, one song and its vocals.",
     "createProjectPrompt": {
       "title": "Create a project?",
       "description": "Keep the audio and lyrics together in a project folder.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Show on-screen Start, Next and End buttons for touch screens.",
       "previewShowTranslationDesc": "Show translation lines in the preview.",
       "previewShowRomanDesc": "Show romanization in the preview.",
-      "simpleLyricsDesc": "Match Spicy Lyrics' Simple Lyrics mode, with calmer word animations.",
+      "simpleLyricsDesc": "Calmer word animations, from the Simple Lyrics mode older Spicy Lyrics versions had.",
       "instantFadeDesc": "Drop a word's highlight as soon as it ends instead of fading it out slowly.",
       "timingOverviewAutoScrollDesc": "Keep the timing overview scrolled to the playhead.",
       "vsyncDesc": "Update the Standard and Toxi previews every frame instead of about 30 times per second. Smoother, but uses more CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Speed",
       "resetSpeed": "Normal speed",
       "volume": "Volume",
+      "vocals": "Vocals only",
       "all": "All shortcuts"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Transcribe - Reset speed",
       "transcribeVolumeDown": "Transcribe - Volume down",
       "transcribeVolumeUp": "Transcribe - Volume up",
+      "transcribeToggleVocals": "Transcribe - Switch song / vocals",
       "transcribeBold": "Transcribe - Bold",
       "transcribeItalic": "Transcribe - Italic",
       "transcribeSinger1": "Transcribe - Singer 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Playback - Increase speed",
       "playbackRateDown": "Playback - Decrease speed",
       "playbackRateReset": "Playback - Reset speed",
+      "toggleVocals": "Playback - Switch song / vocals",
       "duplicatePaste": "Edit - Duplicate at playhead",
       "auditionSelectionBefore": "Play selection (+0.5 s before)",
       "auditionSelection": "Play selection",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Replace",
     "resetSpeed": "Reset to 1×",
     "playPause": "Play / pause music",
-    "expandSpectrogram": "Expand / collapse spectrogram"
+    "expandSpectrogram": "Expand / collapse spectrogram",
+    "removeVocals": "Remove vocals",
+    "trackSong": "Song",
+    "trackVocals": "Vocals",
+    "vocalsOnly": "Vocals only",
+    "addTrack": "Add file",
+    "trackLonger": "{seconds} s longer than the song",
+    "trackShorter": "{seconds} s shorter than the song",
+    "trackLengthDiffers": "{name} isn't the same length as the song, so it may not line up.",
+    "trackLoadFailed": "Couldn't load {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Enter an offset in whole milliseconds",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Open on GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Separate lanes",
-    "settingDesc": "Draw background lines in their own row under the main lines. Lanes are view-only: change a line's role in Edit mode.",
-    "menu": "Lanes",
-    "visibleLanes": "Show lanes",
-    "duetLane": "Separate duet lane",
-    "lane": {
-      "main": "Main",
-      "duet": "Duet",
-      "bg": "Background"
-    }
+    "toggle": "Separate overlapping lines"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Line and last word end. Alt-drag to move only one.",

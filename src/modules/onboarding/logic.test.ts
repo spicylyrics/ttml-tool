@@ -82,9 +82,8 @@ describe("beginner guide predicates", () => {
 });
 
 describe("beginner guide navigation", () => {
-	it("numbers the preparation step as zero without increasing the task count", () => {
+	it("starts with the song and counts it as step one", () => {
 		expect(GUIDE_STEP_IDS).toEqual([
-			"intro",
 			"audio",
 			"lyrics",
 			"review",
@@ -93,10 +92,10 @@ describe("beginner guide navigation", () => {
 			"export",
 			"test",
 		]);
-		expect(getGuideStepNumber(0)).toEqual({ current: 0, total: 7 });
-		expect(getGuideStepNumber(7)).toEqual({ current: 7, total: 7 });
-		expect(getGuideProgress(0)).toBe(0);
-		expect(getGuideProgress(7)).toBe(100);
+		expect(getGuideStepNumber(0)).toEqual({ current: 1, total: 7 });
+		expect(getGuideStepNumber(6)).toEqual({ current: 7, total: 7 });
+		expect(getGuideProgress(0)).toBeCloseTo(100 / 7);
+		expect(getGuideProgress(6)).toBe(100);
 	});
 
 	it("builds URLs using the documentation's generated heading IDs", () => {

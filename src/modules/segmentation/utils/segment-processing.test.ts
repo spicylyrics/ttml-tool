@@ -123,4 +123,16 @@ describe("live timeline bounds", () => {
 		expect(processSingleLine(syncing).syncInProgress).toBe(true);
 		expect(processSingleLine(done).syncInProgress).toBe(false);
 	});
+
+	it("doesn't take a zero-length space for a word being synced", () => {
+		const line = {
+			...newLyricLine(),
+			words: [
+				{ ...newLyricWord(), word: "red", startTime: 1000, endTime: 1300 },
+				{ ...newLyricWord(), word: " ", startTime: 1300, endTime: 1300 },
+				{ ...newLyricWord(), word: "sky", startTime: 1300, endTime: 1600 },
+			],
+		};
+		expect(processSingleLine(line).syncInProgress).toBe(false);
+	});
 });

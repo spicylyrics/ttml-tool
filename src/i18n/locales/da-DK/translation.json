@@ -71,11 +71,6 @@
     "progress": "Trin {current} af {total}",
     "tuck": "Gem væk",
     "exit": "Afslut guide",
-    "beforeStart": {
-      "title": "Før du starter:",
-      "text": "Du kan tilpasse editorens udseende. Åbn indstillingerne nedenfor. Prøv det enkle layout, eller skift til det avancerede for fuld kontrol.",
-      "link": "Tilpas editorens udseende"
-    },
     "status": {
       "complete": "Færdig. Værktøjet har registreret, at dette trin er fuldført."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Afslut guiden",
     "steps": {
-      "intro": {
-        "title": "Læs hele guiden først",
-        "description": "Denne indbyggede guide er en praktisk ledsager til den fulde TTML-guide. Læs den fulde guide for begreberne, og hold derefter dette panel åbent, mens du anvender dem i editoren.",
-        "waiting": "Læs hele guiden, og fortsæt, når du er klar til at begynde."
-      },
       "audio": {
         "title": "Importér sangen",
         "description": "Vælg præcis den indspilning, du laver sangtekst til. Guiden fortsætter, når lyden er færdig med at indlæse.",
@@ -431,7 +421,7 @@
     "preview": "Forhåndsvisning"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# fil blev udeladt} other {# filer blev udeladt}}: åbn én tekstfil og én lydfil ad gangen.",
+    "openFilesIgnored": "{count, plural, one {# fil blev udeladt} other {# filer blev udeladt}}: åbn én tekstfil, én sang og dens vokal.",
     "createProjectPrompt": {
       "title": "Opret et projekt?",
       "description": "Hold lyden og sangteksten sammen i en projektmappe.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Vis knapperne Start, Næste og Slut på skærmen til berøring.",
       "previewShowTranslationDesc": "Vis oversættelseslinjer i forhåndsvisningen.",
       "previewShowRomanDesc": "Vis romanisering i forhåndsvisningen.",
-      "simpleLyricsDesc": "Efterlign Spicy Lyrics' Simple Lyrics-tilstand med roligere ordanimationer.",
+      "simpleLyricsDesc": "Roligere ordanimationer fra Simple Lyrics-tilstanden i ældre versioner af Spicy Lyrics.",
       "instantFadeDesc": "Fjern et ords fremhævning, så snart det slutter, i stedet for at tone det langsomt ud.",
       "timingOverviewAutoScrollDesc": "Hold tidsoversigten rullet til afspilningspositionen.",
       "vsyncDesc": "Opdater Standard- og Toxi-forhåndsvisningerne hvert billede i stedet for cirka 30 gange i sekundet. Mere flydende, men bruger mere CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Hastighed",
       "resetSpeed": "Normal hastighed",
       "volume": "Lydstyrke",
+      "vocals": "Kun vokal",
       "all": "Alle genveje"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Transskription - Nulstil hastighed",
       "transcribeVolumeDown": "Transskription - Skru ned",
       "transcribeVolumeUp": "Transskription - Skru op",
+      "transcribeToggleVocals": "Transskription - Skift sang / vokal",
       "transcribeBold": "Transskription - Fed",
       "transcribeItalic": "Transskription - Kursiv",
       "transcribeSinger1": "Transskription - Sanger 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Afspilning - Øg hastighed",
       "playbackRateDown": "Afspilning - Reducer hastighed",
       "playbackRateReset": "Afspilning - Nulstil hastighed",
+      "toggleVocals": "Afspilning - Skift sang / vokal",
       "duplicatePaste": "Rediger - Duplikér ved afspilningsmarkør",
       "auditionSelectionBefore": "Afspil markering (+0,5 s før)",
       "auditionSelection": "Afspil markering",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Erstat",
     "resetSpeed": "Nulstil til 1×",
     "playPause": "Afspil / pause musik",
-    "expandSpectrogram": "Udvid / skjul spektrogram"
+    "expandSpectrogram": "Udvid / skjul spektrogram",
+    "removeVocals": "Fjern vokal",
+    "trackSong": "Sang",
+    "trackVocals": "Vokal",
+    "vocalsOnly": "Kun vokal",
+    "addTrack": "Tilføj fil",
+    "trackLonger": "{seconds} s længere end sangen",
+    "trackShorter": "{seconds} s kortere end sangen",
+    "trackLengthDiffers": "{name} har ikke samme længde som sangen, så den passer måske ikke.",
+    "trackLoadFailed": "Kunne ikke indlæse {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Indtast en forskydning i hele millisekunder",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Åbn på GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Separate spor",
-    "settingDesc": "Vis baggrundslinjer i deres eget spor under hovedlinjerne. Spor er kun til visning: skift en linjes rolle i redigeringstilstand.",
-    "menu": "Spor",
-    "visibleLanes": "Vis spor",
-    "duetLane": "Separat duetspor",
-    "lane": {
-      "main": "Hoved",
-      "duet": "Duet",
-      "bg": "Baggrund"
-    }
+    "toggle": "Adskil overlappende linjer"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Slut på linje og sidste ord. Træk med Alt for kun at flytte det ene.",

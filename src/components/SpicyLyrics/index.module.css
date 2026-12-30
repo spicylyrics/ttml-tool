@@ -168,7 +168,15 @@
 	z-index: 1;
 	flex: 1;
 	overflow-y: auto;
-	padding: 25cqh 15cqw 45cqh;
+	/* Spicy Lyrics sizes its text from the lyrics column, not from the whole
+	 * window. These are its side paddings with the Now Bar closed, since the
+	 * preview has no cover either, so lines wrap where they do there. */
+	--column-start: 18cqw;
+	--column-size: calc(100cqw - var(--column-start) - 15.5cqw);
+	--line-size: clamp(1.85rem, calc(var(--column-size) * 0.07), 3.5rem);
+	/* Row gaps are in em of the lyric size. */
+	font-size: var(--line-size);
+	padding: 25cqh 0 45cqh;
 	scroll-behavior: smooth;
 	mask-image: linear-gradient(
 		to bottom,
@@ -190,7 +198,9 @@
  * with the gap to the next row as its bottom padding. */
 .virtualContent {
 	position: relative;
-	width: 100%;
+	/* A width of its own, so the scrollbar doesn't take from the column. */
+	width: var(--column-size);
+	margin-left: var(--column-start);
 }
 .row {
 	position: absolute;
@@ -202,7 +212,6 @@
 
 .line {
 	--blur: 0px;
-	--line-size: clamp(1.85rem, 7cqw, 3.5rem);
 	display: flex;
 	flex-wrap: wrap;
 	box-sizing: border-box;
@@ -277,18 +286,18 @@
 	);
 }
 .hasDuetLines .line:not(.dotLine, .duet) {
-	padding-right: 15cqw;
+	padding-right: calc(var(--column-size) * 0.15);
 }
 .hasDuetLines .line.duet:not(.dotLine) {
-	padding-left: 15cqw;
+	padding-left: calc(var(--column-size) * 0.15);
 }
 .hasDuetLines .line.rtl:not(.dotLine, .duet) {
 	padding-right: 0;
-	padding-left: 15cqw;
+	padding-left: calc(var(--column-size) * 0.15);
 }
 .hasDuetLines .line.rtl.duet:not(.dotLine) {
 	padding-left: 0;
-	padding-right: 15cqw;
+	padding-right: calc(var(--column-size) * 0.15);
 }
 .backgroundLine {
 	font-size: calc(var(--line-size) * 0.75);
@@ -312,14 +321,14 @@
 	z-index: 0;
 	height: auto;
 	/* A hidden interlude takes no space; an open one adds its own row gap. */
-	padding-bottom: 1cqw;
+	padding-bottom: calc(var(--line-size) * 0.6);
 	overflow: visible;
 	line-height: 1.1818;
 	opacity: 1;
 }
 .dotGroup {
 	display: flex;
-	gap: clamp(0.005rem, 1.7cqw, 0.18rem);
+	gap: clamp(0.005rem, calc(var(--column-size) * 0.017), 0.18rem);
 	transform-origin: center;
 	transform: scale(1);
 	transition: transform 0.3s;

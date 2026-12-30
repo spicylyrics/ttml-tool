@@ -84,6 +84,23 @@ describe("originalRows", () => {
 			"四",
 		]);
 	});
+
+	it("matches the blank rows of a song without section headers", () => {
+		const original = "一\n二\n\n三";
+		const blank = syncParallel(original, "", "");
+		expect(blank.trim()).toBe("");
+		expect(originalRows(blank, original)).toEqual(["一", "二", "", "三"]);
+	});
+
+	it("matches blank rows before the first section header", () => {
+		const original = "一\n\n[Chorus]\n二";
+		expect(originalRows(syncParallel(original, "", ""), original)).toEqual([
+			"一",
+			"",
+			"",
+			"二",
+		]);
+	});
 });
 
 describe("pullHeaders", () => {

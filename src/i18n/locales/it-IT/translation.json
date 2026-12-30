@@ -71,11 +71,6 @@
     "progress": "Passaggio {current} di {total}",
     "tuck": "Nascondi",
     "exit": "Esci dalla guida",
-    "beforeStart": {
-      "title": "Prima di iniziare:",
-      "text": "Puoi adattare l’aspetto dell’editor alle tue preferenze. Fai clic qui sotto per aprire le impostazioni. Prova il layout semplice o passa a quello avanzato per avere il pieno controllo.",
-      "link": "Personalizza l'aspetto dell'editor"
-    },
     "status": {
       "complete": "Fatto: lo strumento ha rilevato che questo passaggio è completato."
     },
@@ -108,11 +103,6 @@
     },
     "finish": "Termina guida",
     "steps": {
-      "intro": {
-        "title": "Leggi prima la guida completa",
-        "description": "Questa guida integrata accompagna in pratica la guida TTML completa. Leggi la guida completa per i concetti, poi tieni aperto questo pannello mentre li applichi nell'editor.",
-        "waiting": "Leggi la guida completa, poi continua quando sei pronto a iniziare."
-      },
       "audio": {
         "title": "Importa il brano",
         "description": "Scegli esattamente la registrazione per cui stai creando il testo. La guida continuerà quando l'audio avrà finito di caricarsi.",
@@ -431,7 +421,7 @@
     "preview": "Anteprima"
   },
   "dialog": {
-    "openFilesIgnored": "{count, plural, one {# file è stato escluso} many {# file sono stati esclusi} other {# file sono stati esclusi}}: apri un file di testo e un file audio alla volta.",
+    "openFilesIgnored": "{count, plural, one {# file è stato escluso} many {# file sono stati esclusi} other {# file sono stati esclusi}}: apri un file di testo, un brano e la sua voce.",
     "createProjectPrompt": {
       "title": "Creare un progetto?",
       "description": "Conserva l'audio e i testi insieme in una cartella di progetto.",
@@ -976,7 +966,7 @@
       "touchSyncPanelDesc": "Mostra i pulsanti Inizia, Avanti e Termina per gli schermi touch.",
       "previewShowTranslationDesc": "Mostra le righe di traduzione nell'anteprima.",
       "previewShowRomanDesc": "Mostra la romanizzazione nell'anteprima.",
-      "simpleLyricsDesc": "Riproduce la modalità Simple Lyrics di Spicy Lyrics, con animazioni delle parole più tranquille.",
+      "simpleLyricsDesc": "Animazioni delle parole più tranquille, dalla modalità Simple Lyrics delle vecchie versioni di Spicy Lyrics.",
       "instantFadeDesc": "Rimuove l'evidenziazione di una parola appena finisce invece di sfumarla lentamente.",
       "timingOverviewAutoScrollDesc": "La panoramica dei tempi segue il cursore di riproduzione.",
       "vsyncDesc": "Aggiorna le anteprime Standard e Toxi a ogni fotogramma invece di circa 30 volte al secondo. Più fluido, ma usa più CPU.",
@@ -1158,6 +1148,7 @@
       "speed": "Velocità",
       "resetSpeed": "Velocità normale",
       "volume": "Volume",
+      "vocals": "Solo voce",
       "all": "Tutte le scorciatoie"
     }
   },
@@ -1250,6 +1241,7 @@
       "transcribeResetSpeed": "Trascrizione - Ripristina velocità",
       "transcribeVolumeDown": "Trascrizione - Abbassa volume",
       "transcribeVolumeUp": "Trascrizione - Alza volume",
+      "transcribeToggleVocals": "Trascrizione - Alterna brano / voce",
       "transcribeBold": "Trascrizione - Grassetto",
       "transcribeItalic": "Trascrizione - Corsivo",
       "transcribeSinger1": "Trascrizione - Cantante 1",
@@ -1292,6 +1284,7 @@
       "playbackRateUp": "Riproduzione - Aumenta la velocità",
       "playbackRateDown": "Riproduzione - Diminuisci velocità",
       "playbackRateReset": "Riproduzione - Ripristina velocità",
+      "toggleVocals": "Riproduzione - Alterna brano / voce",
       "duplicatePaste": "Modifica - Duplica al cursore di riproduzione",
       "auditionSelectionBefore": "Riproduci selezione (+0,5 s prima)",
       "auditionSelection": "Riproduci selezione",
@@ -1438,7 +1431,16 @@
     "replaceAudio": "Sostituisci",
     "resetSpeed": "Ripristina a 1×",
     "playPause": "Riproduci / metti in pausa la musica",
-    "expandSpectrogram": "Espandi / comprimi lo spettrogramma"
+    "expandSpectrogram": "Espandi / comprimi lo spettrogramma",
+    "removeVocals": "Rimuovi voce",
+    "trackSong": "Brano",
+    "trackVocals": "Voce",
+    "vocalsOnly": "Solo voce",
+    "addTrack": "Aggiungi file",
+    "trackLonger": "{seconds} s più lungo del brano",
+    "trackShorter": "{seconds} s più corto del brano",
+    "trackLengthDiffers": "{name} non dura quanto il brano, quindi potrebbe non essere allineato.",
+    "trackLoadFailed": "Impossibile caricare {name}"
   },
   "latencyTestDialog": {
     "invalidOffset": "Inserisci uno scostamento in millisecondi interi",
@@ -2029,16 +2031,7 @@
     "openGitHub": "Apri su GitHub"
   },
   "spectrogramLanes": {
-    "settingTitle": "Tracce separate",
-    "settingDesc": "Mostra i versi dei cori su una traccia propria sotto i versi principali. Le tracce servono solo alla visualizzazione: cambia il ruolo di un verso in modalità modifica.",
-    "menu": "Tracce",
-    "visibleLanes": "Mostra tracce",
-    "duetLane": "Traccia separata per il duetto",
-    "lane": {
-      "main": "Principale",
-      "duet": "Duetto",
-      "bg": "Cori"
-    }
+    "toggle": "Separa le righe sovrapposte"
   },
   "spectrogramLineEnds": {
     "mergedHandle": "Fine della riga e dell'ultima parola. Trascina con Alt per spostarne solo una.",

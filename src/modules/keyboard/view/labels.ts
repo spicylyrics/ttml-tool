@@ -1,9 +1,10 @@
 import {
+	followsLetter,
 	formatKeyBindingsAsArray,
 	shortcutKeyFromEvent,
 } from "$/utils/keybindings";
 import type { KeyBindingsConfig } from "../types";
-import { splitBinding } from "./key-index";
+import { type KeyBindingRef, splitBinding } from "./key-index";
 import { isModifierCode, layoutLabel } from "./layouts";
 import type { KeyboardLayoutInfo } from "./use-keyboard-layout";
 
@@ -39,19 +40,45 @@ export function capFaceLabel(code: string, layout: KeyboardLayoutInfo): string {
 	return CAP_FACE_LABELS[code] ?? capLabel(code, layout);
 }
 
-/** The binding key a cap presses, matching `shortcutKeyFromEvent`. */
+/** The binding key a cap presses with `modifiers` held, matching `shortcutKeyFromEvent`. */
 export function capShortcutKey(
 	code: string,
 	layout: KeyboardLayoutInfo,
+	modifiers: readonly string[] = [],
 ): string {
 	const key = layout.labels?.get(code) ?? layoutLabel(layout.layout, code);
-	return key ? shortcutKeyFromEvent({ code, key }) : code;
+	if (!key) return code;
+	return shortcutKeyFromEvent({
+		code,
+		key,
+		ctrlKey: modifiers.includes("Control"),
+		metaKey: modifiers.includes("Meta"),
+		altKey: modifiers.includes("Alt"),
+	});
+}
+
+/** Every binding a cap runs, on any layer. */
+export function capRefs(
+	index: ReadonlyMap<string, KeyBindingRef[]>,
+	code: string,
+	layout: KeyboardLayoutInfo,
+): KeyBindingRef[] {
+	const keys = new Set([
+		capShortcutKey(code, layout),
+		capShortcutKey(code, layout, ["Control"]),
+	]);
+	return [...keys].flatMap((key) =>
+		(index.get(key) ?? []).filter(
+			(ref) => capShortcutKey(code, layout, ref.modifiers) === key,
+		),
+	);
 }
 
 /**
  * A shortcut the way the keyboard view prints it: modifiers from the shared
- * formatter, letters as themselves (they follow the layout), other keys as
- * their caps print them (they keep their position), so it matches the board.
+ * formatter, letters as themselves where they follow the layout (Ctrl+Z), other
+ * keys as their caps print them (they keep their position), so it matches the
+ * board.
  */
 export function formatViewCombo(
 	binding: KeyBindingsConfig,
@@ -61,7 +88,9 @@ export function formatViewCombo(
 	const parts = [
 		...formatKeyBindingsAsArray(modifiers),
 		...keys.map((code) =>
-			/^Key[A-Z]$/.test(code) ? code.slice(3) : capLabel(code, layout),
+			followsLetter(modifiers) && /^Key[A-Z]$/.test(code)
+				? code.slice(3)
+				: capLabel(code, layout),
 		),
 	];
 	return parts.join(navigator.userAgent.includes("Mac") ? "" : "+");
