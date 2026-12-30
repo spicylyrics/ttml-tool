@@ -22,7 +22,9 @@
 	position: absolute;
 	top: 0;
 	height: 100%;
-	z-index: 2;
+	/* Above WaveSurfer's own wrapper (2). Switching tracks adds a new waveform
+	   after this box, so on a tie the waveform would take its drags. */
+	z-index: 3;
 	display: flex;
 	justify-content: space-between;
 	pointer-events: none;
