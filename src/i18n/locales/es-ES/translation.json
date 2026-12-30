@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {Se omitió # archivo} many {Se omitieron # archivos} other {Se omitieron # archivos}}: abre un archivo de letra, una canción y sus voces.",
+    "whichIsVocals": {
+      "title": "¿Qué archivo contiene las voces?",
+      "description": "El otro archivo se carga como la canción.",
+      "oneTitle": "¿Son estas las voces?",
+      "oneDescription": "{name} dura lo mismo que la canción abierta.",
+      "replace": "Reemplazar la canción",
+      "add": "Añadir como voces"
+    },
     "createProjectPrompt": {
       "title": "¿Crear un proyecto?",
       "description": "Guarda el audio y la letra juntos en una carpeta de proyecto.",

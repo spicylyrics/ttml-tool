@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { audioEngine } from "$/modules/audio/audio-engine";
 import { audioTracksAtom } from "$/modules/audio/states";
 import { maybePromptCreateProject } from "$/modules/project/folder-project/project-create";
+import { whichIsVocalsDialogAtom } from "$/states/dialogs";
 import { isAbortError } from "$/utils/abort-error";
 import { AUDIO_EXTENSIONS, AUDIO_FILE_FILTERS } from "$/utils/audio-formats";
 import type { DialogPlace } from "$/utils/dialog-folders";
@@ -17,6 +18,7 @@ import {
 	extensionOf,
 	type PickedAudio,
 	sortPickedFiles,
+	stemOf,
 } from "$/utils/picked-files";
 import { loadAudioFile } from "./load-audio";
 import { useOpenLyricFile } from "./useOpenLyricFile";
@@ -117,12 +119,59 @@ export function useLoadAudio() {
 	);
 
 	/**
+	 * Opens an audio file that came alone while a song is loaded. It joins the
+	 * song if its name says it is the vocals. Unnamed vocals are as long as the
+	 * song, and another song hardly ever is, so only then is the user asked.
+	 */
+	const openLoneAudio = useCallback(
+		async (file: File) => {
+			const stem = stemOf(file.name);
+			if (stem === "vocals") return addVocals(file);
+			if (!stem) {
+				try {
+					if (await audioEngine.isAsLongAsSong(file)) {
+						store.set(whichIsVocalsDialogAtom, {
+							open: true,
+							files: [file],
+							onPick: (vocals) => void addVocals(vocals),
+							onReplace: () => void openAudioFile(file),
+						});
+						return;
+					}
+				} catch (error) {
+					// Something newer is loading. Other errors show up in the load below.
+					if (isAbortError(error)) return;
+				}
+			}
+			await openAudioFile(file);
+		},
+		[store, addVocals, openAudioFile],
+	);
+
+	/**
 	 * Loads a song and the vocals that came with it. Vocals alone join the loaded
 	 * song; with none loaded, or with lyrics opened alongside for a song of their
-	 * own, another of the files stands in as the song.
+	 * own, another of the files stands in as the song. When the names don't say
+	 * which file is which, nothing loads until the user has.
 	 */
 	const openAudio = useCallback(
-		async ({ song, vocals, instrumental }: PickedAudio, withLyrics = false) => {
+		async (
+			{ song, vocals, instrumental, unsure }: PickedAudio,
+			withLyrics = false,
+		) => {
+			if (unsure) {
+				const [first, second] = unsure;
+				store.set(whichIsVocalsDialogAtom, {
+					open: true,
+					files: unsure,
+					onPick: (picked) =>
+						void openAudio({
+							song: picked === first ? second : first,
+							vocals: picked,
+						}),
+				});
+				return;
+			}
 			if (!song && (withLyrics || !store.get(audioTracksAtom).song)) {
 				song = instrumental ?? vocals;
 				if (song === vocals) vocals = undefined;
@@ -136,11 +185,18 @@ export function useLoadAudio() {
 	/**
 	 * Opens what was picked or dropped: a lyric file, audio, or both. With both,
 	 * the audio loads once the lyrics are open, so keeping unsaved changes
-	 * cancels the lot.
+	 * cancels the lot. An audio file alone can be the loaded song's vocals,
+	 * unless `asSong` says it was picked to be the song.
 	 */
 	const openPickedFiles = useCallback(
-		(files: File[]) => {
+		(files: File[], asSong = false) => {
 			const { lyric, audio, ignored } = sortPickedFiles(files);
+			// An older question would be about a song that may be on its way out.
+			if (audio)
+				store.set(whichIsVocalsDialogAtom, (state) => ({
+					...state,
+					open: false,
+				}));
 			if (ignored > 0) toastLeftOut(ignored);
 			if (lyric)
 				openLyricFile(
@@ -148,9 +204,16 @@ export function useLoadAudio() {
 					undefined,
 					audio ? () => void openAudio(audio, true) : undefined,
 				);
+			else if (
+				!asSong &&
+				files.length === 1 &&
+				audio?.song &&
+				store.get(audioTracksAtom).song
+			)
+				void openLoneAudio(audio.song);
 			else if (audio) void openAudio(audio);
 		},
-		[openLyricFile, openAudio, toastLeftOut],
+		[store, openLyricFile, openLoneAudio, openAudio, toastLeftOut],
 	);
 
 	/** Opens a file dialog that takes lyrics, audio or both. */
@@ -163,7 +226,10 @@ export function useLoadAudio() {
 					place,
 				});
 				if (!picked) return;
-				openPickedFiles(Array.isArray(picked) ? picked : [picked]);
+				openPickedFiles(
+					Array.isArray(picked) ? picked : [picked],
+					place === "loadAudio",
+				);
 			} catch (error) {
 				logError("Failed to pick files", error);
 				toast.error(t("error.openFileFailed", "Failed to open file"));

@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, other {有 # 个文件未打开}}：请打开一个歌词文件、一首歌曲及其人声。",
+    "whichIsVocals": {
+      "title": "哪个文件是人声？",
+      "description": "另一个文件会作为歌曲加载。",
+      "oneTitle": "这是人声吗？",
+      "oneDescription": "{name} 与当前歌曲长度相同。",
+      "replace": "替换歌曲",
+      "add": "添加为人声"
+    },
     "createProjectPrompt": {
       "title": "创建一个项目？",
       "description": "将音频和歌词放在一个项目文件夹中。",

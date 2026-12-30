@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# dosya dışarıda bırakıldı} other {# dosya dışarıda bırakıldı}}: bir şarkı sözü dosyası, bir şarkı ve vokalini açın.",
+    "whichIsVocals": {
+      "title": "Vokal hangi dosyada?",
+      "description": "Diğer dosya şarkı olarak yüklenir.",
+      "oneTitle": "Bu vokal mi?",
+      "oneDescription": "{name} açık şarkıyla aynı uzunlukta.",
+      "replace": "Şarkıyı değiştir",
+      "add": "Vokal olarak ekle"
+    },
     "createProjectPrompt": {
       "title": "Proje oluşturulsun mu?",
       "description": "Sesi ve şarkı sözlerini bir proje klasöründe bir arada tutun.",

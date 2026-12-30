@@ -1,0 +1,14 @@
+/* File names can be long and differ only at the end, so they wrap in full. */
+.names {
+	overflow-wrap: anywhere;
+}
+
+.file {
+	justify-content: flex-start;
+	height: auto;
+	min-height: var(--space-7);
+	padding: var(--space-2) var(--space-3);
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}

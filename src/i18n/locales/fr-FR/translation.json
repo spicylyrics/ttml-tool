@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# fichier a été ignoré} many {# fichiers ont été ignorés} other {# fichiers ont été ignorés}} : ouvrez un fichier de paroles, un morceau et sa voix.",
+    "whichIsVocals": {
+      "title": "Quel fichier contient la voix ?",
+      "description": "L'autre fichier est chargé comme morceau.",
+      "oneTitle": "Est-ce la voix ?",
+      "oneDescription": "{name} a la même durée que le morceau ouvert.",
+      "replace": "Remplacer le morceau",
+      "add": "Ajouter comme voix"
+    },
     "createProjectPrompt": {
       "title": "Créer un projet ?",
       "description": "Conservez l'audio et les paroles ensemble dans un dossier de projet.",

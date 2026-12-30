@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# bestand is overgeslagen} other {# bestanden zijn overgeslagen}}: open één songtekstbestand, één nummer en de zang ervan.",
+    "whichIsVocals": {
+      "title": "Welk bestand is de zang?",
+      "description": "Het andere bestand wordt als nummer geladen.",
+      "oneTitle": "Is dit de zang?",
+      "oneDescription": "{name} is even lang als het geopende nummer.",
+      "replace": "Nummer vervangen",
+      "add": "Toevoegen als zang"
+    },
     "createProjectPrompt": {
       "title": "Een project aanmaken?",
       "description": "Bewaar de audio en songteksten bij elkaar in een projectmap.",

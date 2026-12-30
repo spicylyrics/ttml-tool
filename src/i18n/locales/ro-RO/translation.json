@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# fișier a fost omis} few {# fișiere au fost omise} other {# de fișiere au fost omise}}: deschide un fișier cu versuri, o melodie și vocea ei.",
+    "whichIsVocals": {
+      "title": "Care fișier conține vocea?",
+      "description": "Celălalt fișier se încarcă drept melodie.",
+      "oneTitle": "Aceasta este vocea?",
+      "oneDescription": "{name} are aceeași durată cu melodia deschisă.",
+      "replace": "Înlocuiește melodia",
+      "add": "Adaugă ca voce"
+    },
     "createProjectPrompt": {
       "title": "Creezi un proiect?",
       "description": "Păstrează sunetul și versurile împreună într-un folder de proiect.",

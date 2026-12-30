@@ -42,6 +42,14 @@ export const confirmDialogAtom = atom<{
 	title: "",
 	description: "",
 });
+/** Audio files whose names don't say which is the vocals: two opened together, or one alone. */
+export const whichIsVocalsDialogAtom = atom<{
+	open: boolean;
+	files: File[];
+	onPick?: (vocals: File) => void;
+	/** Only for a file opened alone: it takes the loaded song's place. */
+	onReplace?: () => void;
+}>({ open: false, files: [] });
 export const historyRestoreDialogAtom = atom(false);
 export const songwriterFinderDialogAtom = atom(false);
 export const copyAsTextDialogAtom = atom(false);

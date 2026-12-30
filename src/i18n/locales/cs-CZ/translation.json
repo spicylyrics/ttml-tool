@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# soubor byl vynechán} few {# soubory byly vynechány} many {# souboru bylo vynecháno} other {# souborů bylo vynecháno}}: otevřete jeden soubor s textem, jednu skladbu a její vokály.",
+    "whichIsVocals": {
+      "title": "Který soubor obsahuje vokály?",
+      "description": "Druhý soubor se načte jako skladba.",
+      "oneTitle": "Jsou tohle vokály?",
+      "oneDescription": "{name} je stejně dlouhý jako otevřená skladba.",
+      "replace": "Nahradit skladbu",
+      "add": "Přidat jako vokály"
+    },
     "createProjectPrompt": {
       "title": "Vytvořit projekt?",
       "description": "Uchovávejte zvuk a texty společně ve složce projektu.",
