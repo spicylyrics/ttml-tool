@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, other {# file dilewati}}: buka satu file lirik, satu lagu beserta vokalnya.",
+    "whichIsVocals": {
+      "title": "File mana yang berisi vokal?",
+      "description": "File lainnya dimuat sebagai lagu.",
+      "oneTitle": "Apakah ini vokalnya?",
+      "oneDescription": "Panjang {name} sama dengan lagu yang terbuka.",
+      "replace": "Ganti lagu",
+      "add": "Tambahkan sebagai vokal"
+    },
     "createProjectPrompt": {
       "title": "Buat proyek?",
       "description": "Simpan audio dan lirik bersama-sama dalam folder proyek.",

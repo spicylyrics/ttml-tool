@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# arquivo ficou de fora} many {# arquivos ficaram de fora} other {# arquivos ficaram de fora}}: abra um arquivo de letra, uma música e seus vocais.",
+    "whichIsVocals": {
+      "title": "Qual arquivo contém os vocais?",
+      "description": "O outro arquivo é carregado como a música.",
+      "oneTitle": "Estes são os vocais?",
+      "oneDescription": "{name} tem a mesma duração da música aberta.",
+      "replace": "Substituir a música",
+      "add": "Adicionar como vocais"
+    },
     "createProjectPrompt": {
       "title": "Criar um projeto?",
       "description": "Mantenha o áudio e a letra juntos em uma pasta do projeto.",

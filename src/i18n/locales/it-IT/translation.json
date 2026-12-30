@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# file è stato escluso} many {# file sono stati esclusi} other {# file sono stati esclusi}}: apri un file di testo, un brano e la sua voce.",
+    "whichIsVocals": {
+      "title": "Quale file contiene la voce?",
+      "description": "L'altro file viene caricato come brano.",
+      "oneTitle": "È la voce?",
+      "oneDescription": "{name} dura quanto il brano aperto.",
+      "replace": "Sostituisci il brano",
+      "add": "Aggiungi come voce"
+    },
     "createProjectPrompt": {
       "title": "Creare un progetto?",
       "description": "Conserva l'audio e i testi insieme in una cartella di progetto.",

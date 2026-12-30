@@ -17,10 +17,11 @@ describe("sortPickedFiles", () => {
 			file("b.ttml"),
 			file("a.flac"),
 			file("b.wav"),
+			file("c.mp3"),
 		]);
 		expect(picked.lyric?.name).toBe("a.lrc");
 		expect(picked.audio?.song?.name).toBe("a.flac");
-		expect(picked.ignored).toBe(2);
+		expect(picked.ignored).toBe(3);
 	});
 
 	it("handles a pick of only one kind", () => {
@@ -119,6 +120,27 @@ describe("sortPickedFiles with stems", () => {
 
 	it("loads a lone file as the song, whatever its name", () => {
 		expect(names(["Song (Vocals).mp3"]).song).toBe("Song (Vocals).mp3");
+	});
+
+	it("leaves two files whose names say nothing for the user", () => {
+		const [a, b] = [file("track 1.mp3"), file("track 2.wav")];
+		expect(sortPickedFiles([a, b, file("a.ttml")])).toMatchObject({
+			audio: { unsure: [a, b] },
+			ignored: 0,
+		});
+		expect(sortPickedFiles([a, file("Instrumental.wav"), b])).toEqual({
+			lyric: undefined,
+			audio: { unsure: [a, b] },
+			ignored: 1,
+		});
+	});
+
+	it("is sure once one name says it is the vocals", () => {
+		for (const files of [
+			["a.mp3", "vocals.wav"],
+			["a.mp3", "b.mp3", "vocals.wav"],
+		])
+			expect(sortPickedFiles(files.map(file)).audio?.unsure).toBeUndefined();
 	});
 
 	it("counts a second vocals file as left out", () => {

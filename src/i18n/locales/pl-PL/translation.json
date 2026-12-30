@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {Pominięto # plik} few {Pominięto # pliki} many {Pominięto # plików} other {Pominięto # pliku}}: otwieraj jeden plik z tekstem, jeden utwór i jego wokal.",
+    "whichIsVocals": {
+      "title": "Który plik to wokal?",
+      "description": "Drugi plik zostanie wczytany jako utwór.",
+      "oneTitle": "Czy to wokal?",
+      "oneDescription": "{name} ma taką samą długość jak otwarty utwór.",
+      "replace": "Zastąp utwór",
+      "add": "Dodaj jako wokal"
+    },
     "createProjectPrompt": {
       "title": "Utworzyć projekt?",
       "description": "Trzymaj dźwięk i teksty razem w folderze projektu.",

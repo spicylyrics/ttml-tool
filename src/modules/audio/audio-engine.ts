@@ -180,6 +180,8 @@ export class AudioEngine extends EventTarget {
 	private playerReady: Promise<void> | null = null;
 	private loadGeneration = 0;
 	private vocalsGeneration = 0;
+	/** Decoded to check its length, for the load that follows to use. */
+	private decoded: { src: Blob; buffer: AudioBuffer } | null = null;
 	private loadAbort: AbortController | null = null;
 	private workletReady: Promise<void> | null = null;
 	private wasmBytes: Promise<ArrayBuffer> | null = null;
@@ -717,6 +719,9 @@ export class AudioEngine extends EventTarget {
 			if (!current())
 				throw new DOMException("Audio load replaced", "AbortError");
 		};
+		const decoded = this.decoded;
+		this.decoded = null;
+		if (decoded?.src === src) return decoded.buffer;
 		const bytes = await src.arrayBuffer();
 		assertCurrent();
 		let buffer: AudioBuffer;
@@ -732,6 +737,28 @@ export class AudioEngine extends EventTarget {
 		}
 		assertCurrent();
 		return buffer;
+	}
+
+	/**
+	 * Whether a file is as long as the loaded song, as its vocals would be. If
+	 * not, it is likely the next song, so loading it won't decode it again.
+	 */
+	async isAsLongAsSong(src: Blob) {
+		const song = this.tracks.song?.buffer;
+		if (!song) return false;
+		const generation = this.loadGeneration;
+		const request = ++this.vocalsGeneration;
+		const current = () =>
+			generation === this.loadGeneration && request === this.vocalsGeneration;
+		globalStore.set(audioTaskStateAtom, { type: "LOADING", progress: 0 });
+		try {
+			const buffer = await this.decodeFile(src, current);
+			if (lengthDifference(buffer, song) === 0) return true;
+			this.decoded = { src, buffer };
+			return false;
+		} finally {
+			if (current()) globalStore.set(audioTaskStateAtom, null);
+		}
 	}
 
 	/**

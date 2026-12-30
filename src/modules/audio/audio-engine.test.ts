@@ -582,6 +582,20 @@ describe("multi-track audio", () => {
 		expect(globalStore.get(audioTracksAtom).vocals?.offBy).toBe(0.5);
 	});
 
+	it("tells a file as long as the song from another song, decoded once", async () => {
+		await engine.loadMusic(new Blob(["song"]));
+		expect(await engine.isAsLongAsSong(new Blob(["same"]))).toBe(true);
+
+		const next = new Blob(["next"]);
+		const longer = { ...trackBuffer(0.5), duration: 9 } as AudioBuffer;
+		context.decodeAudioData.mockResolvedValueOnce(longer);
+		expect(await engine.isAsLongAsSong(next)).toBe(false);
+		expect(globalStore.get(audioTaskStateAtom)).toBeNull();
+		const decodes = context.decodeAudioData.mock.calls.length;
+		expect(await engine.loadVocals(next)).toMatchObject({ offBy: 8 });
+		expect(context.decodeAudioData).toHaveBeenCalledTimes(decodes);
+	});
+
 	it("flips between the song and its vocals", async () => {
 		await loadVocals();
 		const active = () => globalStore.get(activeAudioTrackAtom);

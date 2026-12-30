@@ -32,6 +32,7 @@ import { SongwriterFinderDialog } from "$/modules/songwriters/modals/SongwriterF
 import { TTMLChecklistDialog } from "$/modules/ttml-checklist/TTMLChecklistDialog.tsx";
 import { ConfirmationDialog } from "./confirmation.tsx";
 import { CreateProjectPromptDialog } from "./create-project-prompt.tsx";
+import { WhichIsVocalsDialog } from "./which-is-vocals.tsx";
 
 export const Dialogs = () => {
 	return (
@@ -49,6 +50,7 @@ export const Dialogs = () => {
 			<TTMLChecklistDialog />
 			<ConfirmationDialog />
 			<CreateProjectPromptDialog />
+			<WhichIsVocalsDialog />
 			<HistoryRestoreDialog />
 			<Suspense fallback={null}>
 				<ProjectsDialog />

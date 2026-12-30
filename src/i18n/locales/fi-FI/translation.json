@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# tiedosto jätettiin pois} other {# tiedostoa jätettiin pois}}: avaa yksi sanoitustiedosto, yksi kappale ja sen laulu.",
+    "whichIsVocals": {
+      "title": "Kumpi tiedosto on laulu?",
+      "description": "Toinen tiedosto ladataan kappaleena.",
+      "oneTitle": "Onko tämä laulu?",
+      "oneDescription": "{name} on yhtä pitkä kuin avoin kappale.",
+      "replace": "Korvaa kappale",
+      "add": "Lisää lauluna"
+    },
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
       "description": "Säilytä ääni ja sanat yhdessä projektikansiossa.",

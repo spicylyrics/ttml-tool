@@ -422,6 +422,14 @@
   },
   "dialog": {
     "openFilesIgnored": "{count, plural, one {# file was left out} other {# files were left out}}: open one lyric file, one song and its vocals.",
+    "whichIsVocals": {
+      "title": "Which one is the vocals?",
+      "description": "The other file is loaded as the song.",
+      "oneTitle": "Is this the vocals?",
+      "oneDescription": "{name} is as long as the open song.",
+      "replace": "Replace the song",
+      "add": "Add as vocals"
+    },
     "createProjectPrompt": {
       "title": "Create a project?",
       "description": "Keep the audio and lyrics together in a project folder.",
