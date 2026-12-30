@@ -7,7 +7,13 @@ import { audioPlayingAtom } from "$/modules/audio/states";
 import { spectrogramScrollLeftAtom } from "$/modules/spectrogram/states";
 import { spectrogramLanesEnabledAtom } from "$/modules/spectrogram/states/lanes";
 import {
+	timeShiftPreviewActiveAtom,
+	timeShiftPreviewOffsetAtom,
+	timeShiftPreviewScopeAtom,
+} from "$/states/dialogs";
+import {
 	lyricLinesAtom,
+	selectedLinesAtom,
 	showUnselectedLinesAtom,
 	ToolMode,
 	toolModeAtom,
@@ -128,6 +134,90 @@ describe("spectrogram overlay rows", () => {
 				["alone", "", ""],
 				["main", "", ""],
 			]);
+		} finally {
+			act(() => root.unmount());
+		}
+	});
+
+	it("gives a line shown alone the full height", () => {
+		const { store, container, root, main, bg } = setup();
+		try {
+			act(() => {
+				store.set(showUnselectedLinesAtom, false);
+				store.set(selectedLinesAtom, new Set([main.id]));
+			});
+			expect(boxes(container)).toEqual([["main", "", ""]]);
+			act(() => store.set(selectedLinesAtom, new Set([main.id, bg.id])));
+			expect(boxes(container)).toEqual([
+				["main", "0%", "50%"],
+				["echo", "50%", "50%"],
+			]);
+		} finally {
+			act(() => root.unmount());
+		}
+	});
+
+	it("ignores the selection while every line shows", () => {
+		const { store, container, root, main, bg } = setup();
+		try {
+			const before = boxes(container);
+			act(() => store.set(selectedLinesAtom, new Set([main.id])));
+			expect(boxes(container)).toEqual(before);
+			act(() => store.set(selectedLinesAtom, new Set([bg.id])));
+			expect(boxes(container)).toEqual(before);
+		} finally {
+			act(() => root.unmount());
+		}
+	});
+
+	it("keeps a lone line full height through a sync pass", () => {
+		const { store, container, root, alone, main, bg } = setup();
+		try {
+			act(() => {
+				store.set(toolModeAtom, ToolMode.Sync);
+				store.set(audioPlayingAtom, true);
+				store.set(selectedLinesAtom, new Set([main.id]));
+			});
+			// Held rows, now out of date: main and echo no longer overlap.
+			act(() =>
+				store.set(lyricLinesAtom, {
+					metadata: [],
+					lyricLines: [alone, { ...main, endTime: 1500 }, bg],
+				}),
+			);
+			const held = boxes(container);
+			expect(held[1]).toEqual(["main", "0%", "50%"]);
+
+			act(() => store.set(showUnselectedLinesAtom, false));
+			expect(boxes(container)).toEqual([["main", "", ""]]);
+			act(() => store.set(selectedLinesAtom, new Set([bg.id])));
+			expect(boxes(container)).toEqual([["echo", "", ""]]);
+
+			act(() => store.set(showUnselectedLinesAtom, true));
+			expect(boxes(container)).toEqual(held);
+		} finally {
+			act(() => root.unmount());
+		}
+	});
+
+	it("keeps rows for hidden lines that a time shift preview draws", () => {
+		const { store, container, root, main } = setup();
+		try {
+			act(() => {
+				store.set(showUnselectedLinesAtom, false);
+				store.set(selectedLinesAtom, new Set([main.id]));
+				store.set(timeShiftPreviewActiveAtom, true);
+				store.set(timeShiftPreviewOffsetAtom, 100);
+				store.set(timeShiftPreviewScopeAtom, "all");
+			});
+			const ghosts = [
+				...container.querySelectorAll<HTMLElement>("[style*='height']"),
+			].map((box) => [box.textContent, box.style.top, box.style.height]);
+			expect(ghosts).toContainEqual(["main", "0%", "50%"]);
+			expect(ghosts).toContainEqual(["echo", "50%", "50%"]);
+
+			act(() => store.set(timeShiftPreviewScopeAtom, "selected"));
+			expect(boxes(container)[0]).toEqual(["main", "", ""]);
 		} finally {
 			act(() => root.unmount());
 		}

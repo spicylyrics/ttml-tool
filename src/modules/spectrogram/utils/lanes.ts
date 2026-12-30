@@ -3,9 +3,11 @@
  * height between them; everything else keeps all of it, the way a calendar
  * shows meetings that clash.
  *
- * Rows come from the committed line times only, never from the view, the
- * selection or a drag preview, so nothing changes height while you scroll, zoom
- * or drag. They also hold still during a sync pass.
+ * Rows come from the committed times of the lines being shown, never from the
+ * view or a drag preview, so nothing changes height while you scroll, zoom or
+ * drag. The selection only matters while the unselected lines are hidden: those
+ * take no room, so a line shown alone gets the full height. With every line
+ * showing, rows also hold still during a sync pass.
  */
 
 export interface LaneLine {
@@ -66,7 +68,7 @@ function placeCluster(cluster: LaneLine[], slots: Map<string, LaneSlot>) {
 		slots.set(span.id, { row, rows: rows.length });
 }
 
-function layoutLanes(lines: readonly LaneLine[]): LaneSlots {
+export function layoutLanes(lines: readonly LaneLine[]): LaneSlots {
 	const slots = new Map<string, LaneSlot>();
 	let cluster: LaneLine[] = [];
 	let clusterEnd = 0;
