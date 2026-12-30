@@ -1,290 +1,195 @@
 [
 	{
-		"version": "1.0.0-3",
-		"summary": "Truer preview, clearer spectrogram",
-		"color": "ruby",
-		"date": "2026-12-27",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "change",
-				"title": "Spicy Lyrics preview matches the current extension",
-				"body": "Text size, line breaks, spacing and word animations now look like they do in Spicy Lyrics",
-				"highlight": true,
-				"impact": 5
-			},
-			{
-				"type": "change",
-				"title": "Spectrogram shows voices up close by default",
-				"body": "It now starts on Mel, Voice and an FFT size of 2048, and any of these you already changed stay as you set them",
-				"highlight": true,
-				"impact": 4
-			}
-		]
-	},
-	{
-		"version": "1.0.0-2",
-		"summary": "Sync keys stay on lyrics",
-		"color": "teal",
-		"date": "2026-12-26",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "fix",
-				"title": "Shortcuts keep working after you use a slider or menu",
-				"body": "Change speed, gain, an offset or a Time mode setting and the sync keys stay on your word",
-				"highlight": false,
-				"impact": 4
-			},
-			{
-				"type": "fix",
-				"title": "Clicking a line in Time mode keeps a word selected",
-				"body": "The same line keeps your word and another line picks its first, while Shift-click selects just lines",
-				"highlight": false,
-				"impact": 3
-			}
-		]
-	},
-	{
-		"version": "1.0.0-1",
-		"summary": "No more lost edits",
-		"color": "orange",
-		"date": "2026-12-26",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "fix",
-				"title": "Auto-scroll waits while you type",
-				"body": "Pausing mid-edit during playback no longer jumps to the playing line and drops what you typed",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Updating no longer loses unsaved lyrics",
-				"body": "Your work is saved before the app closes to update, and opens again by itself in the new version",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Scrolling away no longer drops what you typed",
-				"body": "Text and times you were editing are saved when their line scrolls out of view, as when you click away",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Playback survives switching vocals mid-drag",
-				"body": "Pressing `V` while dragging on the audio bar no longer leaves the song silent until you drag again",
-				"highlight": false,
-				"impact": 3,
-				"betaOnly": true
-			},
-			{
-				"type": "fix",
-				"title": "Typing a word's time moves its line too",
-				"body": "Lines timed by typing no longer start at 0, which made the preview jump to them between other lines",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Dragged lines land where you point after scrolling",
-				"body": "Using the mouse wheel while dragging a line no longer drops it at the spot from before the scroll",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Dropping a file on a word no longer moves words",
-				"body": "After dragging a word far down the song, a dropped file could move the selected words onto the line under it",
-				"highlight": false,
-				"impact": 2
-			},
-			{
-				"type": "fix",
-				"title": "Unfinished words survive scrolling away",
-				"body": "Text in a line's **Insert word** field is still there when you scroll back or switch modes",
-				"highlight": false,
-				"impact": 2
-			},
-			{
-				"type": "fix",
-				"title": "Sync shortcuts with a modifier stamp the right time",
-				"body": "Holding `Shift`, `Ctrl` or `Alt` before the key no longer makes the timestamp too early",
-				"highlight": false,
-				"impact": 2
-			},
-			{
-				"type": "fix",
-				"title": "Starting a line from a later word gives it a start time",
-				"body": "Pressing `F` on any word of an untimed line no longer leaves that line starting at 0",
-				"highlight": false,
-				"impact": 2
-			},
-			{
-				"type": "fix",
-				"title": "Switching vocals keeps the spectrogram in place",
-				"body": "The view stays where you scrolled it instead of jumping back to the playhead",
-				"highlight": false,
-				"impact": 2,
-				"betaOnly": true
-			},
-			{
-				"type": "fix",
-				"title": "The last vocals you add are the ones you get",
-				"body": "Adding other vocals while the first were still loading could leave you with the first",
-				"highlight": false,
-				"impact": 1,
-				"betaOnly": true
-			},
-			{
-				"type": "fix",
-				"title": "No error when you switch songs while one is loading",
-				"body": "Opening another song or project before the first finishes no longer says the file failed to open",
-				"highlight": false,
-				"impact": 1
-			},
-			{
-				"type": "fix",
-				"title": "Switching tracks brings back a failed spectrogram",
-				"body": "If the spectrogram stopped drawing, switching between the song and its vocals starts it again",
-				"highlight": false,
-				"impact": 1,
-				"betaOnly": true
-			},
-			{
-				"type": "fix",
-				"title": "Stems dropped with lyrics load as a new song",
-				"body": "Opening lyrics, an instrumental and vocals together no longer adds those vocals to the song already loaded",
-				"highlight": false,
-				"impact": 1,
-				"betaOnly": true
-			}
-		]
-	},
-	{
-		"version": "0.28.0-2",
-		"summary": "Crash fix, lighter syncing",
-		"color": "violet",
-		"date": "2026-12-24",
-		"prerelease": true,
-		"entries": [
-			{
-				"type": "fix",
-				"title": "No more crash when playing mid-drag",
-				"body": "Pressing play while holding the playhead in the spectrogram no longer crashes the app or jumps through the song",
-				"highlight": true,
-				"impact": 4
-			},
-			{
-				"type": "fix",
-				"title": "Japanese lyrics are ready to process sooner",
-				"body": "The dictionary no longer freezes the page as it loads, and Process lyrics shows a spinner until it's ready",
-				"highlight": false,
-				"impact": 3
-			},
-			{
-				"type": "fix",
-				"title": "Switching to the vocals no longer freezes",
-				"body": "The app no longer stalls, and the spectrogram swaps over at once instead of loading again",
-				"highlight": false,
-				"impact": 3,
-				"betaOnly": true
-			},
-			{
-				"type": "fix",
-				"title": "Romanize works without section headers",
-				"body": "In **Transcribe**, songs with no section headers can be romanized, and the original shows on blank rows again",
-				"highlight": false,
-				"impact": 2
-			},
-			{
-				"type": "fix",
-				"title": "Lighter syncing in long songs",
-				"body": "Playback and sync key presses do less work, which helps most in Firefox",
-				"highlight": false,
-				"impact": 2
-			}
-		]
-	},
-	{
-		"version": "0.28.0-1",
-		"summary": "Vocals and overlapping lines",
+		"version": "1.0.0",
+		"summary": "Vocals, truer preview, many fixes",
 		"color": "cyan",
-		"date": "2026-12-23",
-		"prerelease": true,
+		"date": "2026-12-30",
 		"entries": [
 			{
 				"type": "feature",
 				"title": "Listen to just the vocals",
 				"body": "Add the song's vocals from the audio menu, then press V to flip between the two without losing your place",
-				"highlight": true,
-				"impact": 4
+				"highlight": true
 			},
 			{
 				"type": "feature",
 				"title": "Overlapping lines no longer cover each other",
 				"body": "Replaces Separate lanes: only overlapping lines share the spectrogram's height, toggled from its side bar",
-				"highlight": true,
-				"impact": 4
+				"highlight": true
+			},
+			{
+				"type": "change",
+				"title": "Spicy Lyrics preview matches the current extension",
+				"body": "Text size, line breaks, spacing and word animations now look like they do in Spicy Lyrics",
+				"highlight": true
 			},
 			{
 				"type": "change",
 				"title": "Sync keys stay in place on every keyboard layout",
 				"body": "Plain and Shift shortcuts now follow the key's position, so re-record custom ones if your layout isn't QWERTY",
-				"highlight": false,
-				"impact": 4
+				"highlight": false
+			},
+			{
+				"type": "change",
+				"title": "Spectrogram shows voices up close by default",
+				"body": "It now starts on Mel, Voice and an FFT size of 2048, and any of these you already changed stay as you set them",
+				"highlight": true
+			},
+			{
+				"type": "fix",
+				"title": "No more crash when playing mid-drag",
+				"body": "Pressing play while holding the playhead in the spectrogram no longer crashes the app or jumps through the song",
+				"highlight": true
+			},
+			{
+				"type": "fix",
+				"title": "Shortcuts keep working after you use a slider or menu",
+				"body": "Change speed, gain, an offset or a Time mode setting and the sync keys stay on your word",
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Shortcuts survive a keyboard layout switch",
 				"body": "Switching with Win+Space or Alt+Shift no longer leaves a modifier stuck and blocks every shortcut",
-				"highlight": false,
-				"impact": 3
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Japanese lyrics are ready to process sooner",
+				"body": "The dictionary no longer freezes the page as it loads, and Process lyrics shows a spinner until it's ready",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Auto-scroll waits while you type",
+				"body": "Pausing mid-edit during playback no longer jumps to the playing line and drops what you typed",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Updating no longer loses unsaved lyrics",
+				"body": "Your work is saved before the app closes to update, and opens again by itself in the new version",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Scrolling away no longer drops what you typed",
+				"body": "Text and times you were editing are saved when their line scrolls out of view, as when you click away",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Typing a word's time moves its line too",
+				"body": "Lines timed by typing no longer start at 0, which made the preview jump to them between other lines",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Dragged lines land where you point after scrolling",
+				"body": "Using the mouse wheel while dragging a line no longer drops it at the spot from before the scroll",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Clicking a line in Time mode keeps a word selected",
+				"body": "The same line keeps your word and another line picks its first, while Shift-click selects just lines",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Copied timings no longer land on the spaces between words",
+				"body": "Lines split differently get every word's time, with no empty boxes left on the spectrogram",
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Open desktop links in the default browser",
 				"body": "Full guide, testing steps, Genius API Clients and Urban Dictionary links now open in your default browser on desktop",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Disabled buttons look disabled",
 				"body": "Buttons you can't press yet are greyed out in the Spicy Lyrics design instead of looking ready to click",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Word editing shortcuts in Edit mode",
 				"body": "Use the assigned Split word and Replace word shortcuts in both Edit and Time mode",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "The in-app guide starts with your song",
 				"body": "It no longer asks you to read the whole guide first, and each step still links to its own page",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Long file names no longer hide the delete button",
 				"body": "Names in the Projects window are cut to fit, so the buttons on each row stay in view",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
 			},
 			{
 				"type": "fix",
 				"title": "Project folder settings are desktop-only",
 				"body": "Folder projects and auto save for project files now stay disabled in the web app and remain available on desktop",
-				"highlight": false,
-				"impact": 2
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Romanize works without section headers",
+				"body": "In **Transcribe**, songs with no section headers can be romanized, and the original shows on blank rows again",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Lighter syncing in long songs",
+				"body": "Playback and sync key presses do less work, which helps most in Firefox",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Dropping a file on a word no longer moves words",
+				"body": "After dragging a word far down the song, a dropped file could move the selected words onto the line under it",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Unfinished words survive scrolling away",
+				"body": "Text in a line's **Insert word** field is still there when you scroll back or switch modes",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Sync shortcuts with a modifier stamp the right time",
+				"body": "Holding `Shift`, `Ctrl` or `Alt` before the key no longer makes the timestamp too early",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Starting a line from a later word gives it a start time",
+				"body": "Pressing `F` on any word of an untimed line no longer leaves that line starting at 0",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Lines can be dragged again after their timing is shifted",
+				"body": "Shifting times or snapping to the playhead no longer blocks dragging the whole line on the spectrogram",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "No error when you switch songs while one is loading",
+				"body": "Opening another song or project before the first finishes no longer says the file failed to open",
+				"highlight": false
+			},
+			{
+				"type": "fix",
+				"title": "Dropping a line on a spectrogram selection skips its spaces",
+				"body": "The selected time is split between the words only, with no empty boxes between them",
+				"highlight": false
 			}
 		]
 	},
