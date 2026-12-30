@@ -27,6 +27,7 @@ import {
 	isTouchingLaneEnd,
 	isTouchingLaneStart,
 	type LaneSlots,
+	layoutLanes,
 } from "$/modules/spectrogram/utils/lanes.ts";
 import { getUpdatedLineForMergedEnd } from "$/modules/spectrogram/utils/line-end-handles.ts";
 import { pickNumberedLines } from "$/modules/spectrogram/utils/line-number-labels.ts";
@@ -110,13 +111,30 @@ const LyricTimelineOverlayImpl: FC<LyricTimelineOverlayProps> = ({
 	const playing = useAtomValue(audioPlayingAtom);
 	// Rows wait for a pause during a sync pass, so key presses never move them.
 	const holdRows = useAtomValue(toolModeAtom) === ToolMode.Sync && playing;
-	const slots = useMemo(
+	const allSlots = useMemo(
 		() => (lanesEnabled ? layOutLanes(processedLines, holdRows) : NO_SLOTS),
 		[lanesEnabled, layOutLanes, processedLines, holdRows],
 	);
+	// A time shift preview can draw unselected lines even while they're hidden.
+	const ghostsShowUnselected =
+		previewActive && previewOffset !== 0 && previewScope !== "selected";
+	const onlySelected = !showUnselectedLines && !ghostsShowUnselected;
+	// Stays the same list while every line shows, so selecting costs nothing.
+	const rowLines = useMemo(
+		() =>
+			onlySelected
+				? processedLines.filter((line) => selectedLines.has(line.id))
+				: processedLines,
+		[onlySelected, processedLines, selectedLines],
+	);
+	// Not held in a sync pass: the next line would get the last one's rows.
+	const slots = useMemo(
+		() => (onlySelected && lanesEnabled ? layoutLanes(rowLines) : allSlots),
+		[onlySelected, lanesEnabled, rowLines, allSlots],
+	);
 	const boundaries = useMemo(
-		() => buildLaneBoundaries(processedLines, slots),
-		[processedLines, slots],
+		() => buildLaneBoundaries(rowLines, slots),
+		[rowLines, slots],
 	);
 	/** A line's share of the height, when it has to share it. */
 	const laneStyleOf = (id: string) => {
