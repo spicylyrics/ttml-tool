@@ -7,14 +7,15 @@ export const ConfirmationDialog = () => {
 	const [dialogState, setDialogState] = useAtom(confirmDialogAtom);
 	const { t } = useTranslation();
 
+	// Closed before the callback runs, so a callback can open the next dialog.
 	const handleConfirm = () => {
-		dialogState.onConfirm?.();
 		setDialogState({ ...dialogState, open: false });
+		dialogState.onConfirm?.();
 	};
 
 	const handleCancel = () => {
-		dialogState.onCancel?.();
 		setDialogState({ ...dialogState, open: false });
+		dialogState.onCancel?.();
 	};
 
 	return (

@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "This song has no songwriters. Save anyway?"
     },
+    "missingSongwriters": {
+      "title": "No songwriters added",
+      "description": "Spicy Lyrics doesn't accept TTML files without songwriters. Add at least one in the metadata before you submit.",
+      "exportAnyway": "Export anyway",
+      "goBack": "Go back"
+    },
     "newProject": {
       "title": "Create a new project?",
       "description": "You have unsaved changes. If you proceed, these changes will be lost. Are you sure you want to create a new project?"

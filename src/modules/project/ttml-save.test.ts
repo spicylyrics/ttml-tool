@@ -37,6 +37,7 @@ const document = (word = "hello"): TTMLLyric => ({
 	metadata: [
 		{ key: "artists", value: ["Artist"] },
 		{ key: "musicName", value: ["Title"] },
+		{ key: "songwriter", value: ["Writer"] },
 	],
 	lyricLines: [
 		{
@@ -147,6 +148,46 @@ describe("shared TTML save action", () => {
 			expect(navigator.clipboard.writeText).toHaveBeenCalledOnce(),
 		);
 		expect(store.get(isDirtyAtom)).toBe(true);
+	});
+	it.each([
+		["no songwriter field", []],
+		["only blank songwriters", [{ key: "songwriter", value: [" "] }]],
+	])("asks before exporting with %s", async (_name, metadata) => {
+		const store = setup({ ...document(), metadata });
+		const onSaved = vi.fn();
+		expect(await saveTTML(store, t, { onSaved })).toBe(false);
+		const dialog = store.get(confirmDialogAtom);
+		expect(dialog).toMatchObject({
+			open: true,
+			confirmText: "Export anyway",
+			cancelText: "Go back",
+		});
+		dialog.onCancel?.();
+		expect(saveFile).not.toHaveBeenCalled();
+		dialog.onConfirm?.();
+		await vi.waitFor(() => expect(onSaved).toHaveBeenCalledOnce());
+		expect(saveFile).toHaveBeenCalledOnce();
+	});
+	it("asks about songwriters after the untimed warning is confirmed", async () => {
+		const lyric = { ...document(), metadata: [] };
+		lyric.lyricLines[0].endTime = 0;
+		const store = setup(lyric);
+		await saveTTML(store, t);
+		expect(store.get(confirmDialogAtom).title).toBe("Untimed lyrics found");
+		store.get(confirmDialogAtom).onConfirm?.();
+		expect(store.get(confirmDialogAtom).title).toBe("No songwriters added");
+		expect(saveFile).not.toHaveBeenCalled();
+		store.get(confirmDialogAtom).onConfirm?.();
+		await vi.waitFor(() => expect(saveFile).toHaveBeenCalledOnce());
+	});
+	it("warns about songwriters in recovery without blocking the save", async () => {
+		const store = setup({ ...document(), metadata: [] });
+		const onWarning = vi.fn();
+		expect(await saveTTML(store, t, { recovery: true, onWarning })).toBe(true);
+		expect(onWarning).toHaveBeenCalledWith(
+			expect.stringContaining("without songwriters"),
+		);
+		expect(store.get(confirmDialogAtom).open).toBe(false);
 	});
 	it("respects folder and linked projects even if the feature toggle is off", async () => {
 		for (const linked of [

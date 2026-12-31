@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Nie podano autorów utworu. Zapisać mimo to?"
     },
+    "missingSongwriters": {
+      "title": "Nie dodano autorów utworu",
+      "description": "Spicy Lyrics nie przyjmuje plików TTML bez autorów utworu. Przed wysłaniem dodaj co najmniej jednego w metadanych.",
+      "exportAnyway": "Eksportuj mimo to",
+      "goBack": "Wróć"
+    },
     "newProject": {
       "title": "Utworzyć nowy projekt?",
       "description": "Masz niezapisane zmiany. Jeśli kontynuujesz, zostaną utracone. Czy na pewno chcesz utworzyć nowy projekt?"

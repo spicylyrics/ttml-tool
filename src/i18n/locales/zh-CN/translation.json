@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "此歌曲未填写词曲作者。仍然保存？"
     },
+    "missingSongwriters": {
+      "title": "未填写词曲作者",
+      "description": "Spicy Lyrics 不接受没有词曲作者的 TTML 文件。提交前请在元数据中至少添加一位。",
+      "exportAnyway": "仍然导出",
+      "goBack": "返回"
+    },
     "newProject": {
       "title": "创建新项目？",
       "description": "你有未保存的更改。继续操作将丢失这些更改。确定要创建新项目吗？"
