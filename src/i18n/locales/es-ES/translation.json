@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Esta canción no tiene compositores. ¿Guardar igualmente?"
     },
+    "missingSongwriters": {
+      "title": "Faltan los compositores",
+      "description": "Spicy Lyrics no acepta archivos TTML sin compositores. Añade al menos uno en los metadatos antes de enviarlo.",
+      "exportAnyway": "Exportar de todos modos",
+      "goBack": "Volver"
+    },
     "newProject": {
       "title": "¿Crear un proyecto nuevo?",
       "description": "Tienes cambios sin guardar. Si continúas, se perderán. ¿Seguro que quieres crear un proyecto nuevo?"

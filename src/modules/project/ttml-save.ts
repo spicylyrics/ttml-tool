@@ -65,6 +65,7 @@ export async function withTTMLExport(
 		const lyric = store.get(lyricLinesAtom);
 		let review: ReturnType<typeof reviewTTMLExport> = {
 			untimed: undefined,
+			missingSongwriters: false,
 		};
 		try {
 			review = reviewTTMLExport(lyric);
@@ -109,6 +110,34 @@ export async function withTTMLExport(
 				return false;
 			}
 		};
+		const checkSongwriters = async () => {
+			if (!review.missingSongwriters) return await execute();
+			const description = t(
+				"confirmDialog.missingSongwriters.description",
+				"Spicy Lyrics doesn't accept TTML files without songwriters. Add at least one in the metadata before you submit.",
+			);
+			if (recovery) {
+				notify(description);
+				return await execute();
+			}
+			store.set(confirmDialogAtom, {
+				open: true,
+				title: t(
+					"confirmDialog.missingSongwriters.title",
+					"No songwriters added",
+				),
+				description,
+				confirmText: t(
+					"confirmDialog.missingSongwriters.exportAnyway",
+					"Export anyway",
+				),
+				cancelText: t("confirmDialog.missingSongwriters.goBack", "Go back"),
+				onConfirm: () => {
+					void execute();
+				},
+			});
+			return false;
+		};
 		if (review.untimed) {
 			const { line, unit } = review.untimed;
 			const description = t(
@@ -133,7 +162,7 @@ export async function withTTMLExport(
 					),
 					cancelText: t("confirmDialog.untimedLyrics.fixIt", "Fix it"),
 					onConfirm: () => {
-						void execute();
+						void checkSongwriters();
 					},
 					onCancel: () => {
 						store.set(selectedLinesAtom, new Set([line.id]));
@@ -145,7 +174,7 @@ export async function withTTMLExport(
 				return false;
 			}
 		}
-		return await execute();
+		return await checkSongwriters();
 	} catch (e) {
 		error("Failed to prepare TTML export", e);
 		return false;

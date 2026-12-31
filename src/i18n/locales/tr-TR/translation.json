@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Şarkı yazarı belirtilmemiş. Yine de kaydedilsin mi?"
     },
+    "missingSongwriters": {
+      "title": "Şarkı yazarı eklenmemiş",
+      "description": "Spicy Lyrics, şarkı yazarı olmayan TTML dosyalarını kabul etmez. Göndermeden önce meta verilere en az bir tane ekleyin.",
+      "exportAnyway": "Yine de dışa aktar",
+      "goBack": "Geri dön"
+    },
     "newProject": {
       "title": "Yeni proje oluşturulsun mu?",
       "description": "Kaydedilmemiş değişiklikleriniz var. Devam ederseniz bu değişiklikler kaybolacak. Yeni bir proje oluşturmak istediğinizden emin misiniz?"

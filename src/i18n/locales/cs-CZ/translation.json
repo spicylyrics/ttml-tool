@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Skladba nemá uvedené autory. Přesto uložit?"
     },
+    "missingSongwriters": {
+      "title": "Chybí autoři skladby",
+      "description": "Spicy Lyrics nepřijímá soubory TTML bez autorů skladby. Před odesláním přidejte do metadat alespoň jednoho.",
+      "exportAnyway": "Přesto exportovat",
+      "goBack": "Zpět"
+    },
     "newProject": {
       "title": "Vytvořit nový projekt?",
       "description": "Máte neuložené změny. Pokud budete pokračovat, budou ztraceny. Opravdu chcete vytvořit nový projekt?"

@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Esta música não tem compositores. Salvar mesmo assim?"
     },
+    "missingSongwriters": {
+      "title": "Nenhum compositor adicionado",
+      "description": "O Spicy Lyrics não aceita arquivos TTML sem compositores. Adicione pelo menos um nos metadados antes de enviar.",
+      "exportAnyway": "Exportar mesmo assim",
+      "goBack": "Voltar"
+    },
     "newProject": {
       "title": "Criar um novo projeto?",
       "description": "Você tem alterações não salvas. Se continuar, elas serão perdidas. Tem certeza de que deseja criar um novo projeto?"

@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Lagu ini belum memiliki penulis lagu. Tetap simpan?"
     },
+    "missingSongwriters": {
+      "title": "Penulis lagu belum ditambahkan",
+      "description": "Spicy Lyrics tidak menerima file TTML tanpa penulis lagu. Tambahkan setidaknya satu di metadata sebelum mengirim.",
+      "exportAnyway": "Tetap ekspor",
+      "goBack": "Kembali"
+    },
     "newProject": {
       "title": "Buat proyek baru?",
       "description": "Ada perubahan yang belum disimpan. Jika Anda melanjutkan, perubahan ini akan hilang. Yakin ingin membuat proyek baru?"

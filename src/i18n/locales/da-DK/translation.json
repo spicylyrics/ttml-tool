@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Sangen har ingen sangskrivere. Gem alligevel?"
     },
+    "missingSongwriters": {
+      "title": "Ingen sangskrivere tilføjet",
+      "description": "Spicy Lyrics accepterer ikke TTML-filer uden sangskrivere. Tilføj mindst én i metadataene, før du indsender.",
+      "exportAnyway": "Eksportér alligevel",
+      "goBack": "Gå tilbage"
+    },
     "newProject": {
       "title": "Opret et nyt projekt?",
       "description": "Du har ændringer, der ikke er gemt. Hvis du fortsætter, går de tabt. Er du sikker på, at du vil oprette et nyt projekt?"

@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Melodia nu are compozitori. Salvezi oricum?"
     },
+    "missingSongwriters": {
+      "title": "Niciun compozitor adăugat",
+      "description": "Spicy Lyrics nu acceptă fișiere TTML fără compozitori. Adaugă cel puțin unul în metadate înainte de trimitere.",
+      "exportAnyway": "Exportă oricum",
+      "goBack": "Înapoi"
+    },
     "newProject": {
       "title": "Creezi un proiect nou?",
       "description": "Ai modificări nesalvate. Dacă continui, acestea se vor pierde. Sigur vrei să creezi un proiect nou?"

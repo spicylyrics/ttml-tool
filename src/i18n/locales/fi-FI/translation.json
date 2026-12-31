@@ -368,6 +368,12 @@
     "noSongwriter": {
       "description": "Kappaleelle ei ole lisätty lauluntekijöitä. Tallennetaanko silti?"
     },
+    "missingSongwriters": {
+      "title": "Lauluntekijöitä ei ole lisätty",
+      "description": "Spicy Lyrics ei hyväksy TTML-tiedostoja ilman lauluntekijöitä. Lisää vähintään yksi metatietoihin ennen lähettämistä.",
+      "exportAnyway": "Vie joka tapauksessa",
+      "goBack": "Palaa takaisin"
+    },
     "newProject": {
       "title": "Luodaanko uusi projekti?",
       "description": "Sinulla on tallentamattomia muutoksia. Jos jatkat, ne menetetään. Haluatko varmasti luoda uuden projektin?"
