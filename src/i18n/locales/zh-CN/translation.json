@@ -151,6 +151,10 @@
     "backToText": "返回文本",
     "showResults": "显示搜索结果",
     "usingTrack": "来自 {artist} 的《{title}》的信息",
+    "wordSynced": "逐字同步",
+    "lineSynced": "逐行同步",
+    "importTimed": "连同时间轴导入",
+    "importTimedHint": "导入原始歌词行及其时间轴。此处对文本的修改不会被使用。",
     "dropTrack": "不使用这些信息",
     "prepareTitle": "整理",
     "processHint": "拆分单词，清理标点和空格，并把括号内的人声移到背景歌词行。",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} 与当前歌曲长度相同。",
       "replace": "替换歌曲",
       "add": "添加为人声"
+    },
+    "backgroundVocals": {
+      "title": "这些背景人声要转换成什么？",
+      "description": "其中一些位于歌曲开头或连续出现，没有自己的主歌词行。",
+      "duet": "对唱歌词",
+      "background": "背景人声",
+      "needsSetting": "背景人声需要开启“{setting}”。",
+      "enable": "开启"
     },
     "createProjectPrompt": {
       "title": "创建一个项目？",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "ASS 字幕"
       },
       "spectrogramHoverSync": "按鼠标位置打轴",
@@ -1304,6 +1317,7 @@
       "exportQrc": "导出歌词：QRC",
       "exportYrc": "导出歌词：YRC",
       "exportLys": "导出歌词：Lyricify Syllable",
+      "exportLyricsfile": "导出歌词：LRCLIB Lyricsfile (YAML)",
       "exportAss": "导出歌词：ASS 字幕",
       "newLyricLine": "新建歌词行",
       "advancedRibbonControls": "高级功能区控件",

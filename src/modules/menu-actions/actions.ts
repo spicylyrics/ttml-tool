@@ -240,6 +240,12 @@ export const MENU_ACTIONS = {
 		[key("topBar.menu.exportLyric.toASS"), "ASS subtitles"],
 		key("settingsDialog.keybindings.exportAss"),
 	),
+	exportLyricsfile: exportAction(
+		"exportLyricsfile",
+		"yaml",
+		[key("topBar.menu.exportLyric.toLyricsfile"), "LRCLIB Lyricsfile (YAML)"],
+		key("settingsDialog.keybindings.exportLyricsfile"),
+	),
 	copyAsText: defineAction(
 		"copyAsText",
 		"File",

@@ -151,6 +151,10 @@
     "backToText": "Kembali ke teks",
     "showResults": "Tampilkan hasil pencarian",
     "usingTrack": "Detail dari {title} oleh {artist}",
+    "wordSynced": "Sinkron per kata",
+    "lineSynced": "Sinkron per baris",
+    "importTimed": "Impor dengan waktu",
+    "importTimedHint": "Mengimpor baris asli beserta waktunya. Perubahan pada teks di sini tidak digunakan.",
     "dropTrack": "Jangan gunakan detail ini",
     "prepareTitle": "Rapikan",
     "processHint": "Memisahkan kata, merapikan tanda baca dan spasi, serta memindahkan vokal dalam kurung ke baris latar.",
@@ -429,6 +433,14 @@
       "oneDescription": "Panjang {name} sama dengan lagu yang terbuka.",
       "replace": "Ganti lagu",
       "add": "Tambahkan sebagai vokal"
+    },
+    "backgroundVocals": {
+      "title": "Vokal latar ini mau dijadikan apa?",
+      "description": "Sebagian mengawali lagu atau muncul berurutan, tanpa baris utama sendiri.",
+      "duet": "Lirik duet",
+      "background": "Vokal latar",
+      "needsSetting": "Vokal latar memerlukan \"{setting}\" diaktifkan.",
+      "enable": "Aktifkan"
     },
     "createProjectPrompt": {
       "title": "Buat proyek?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Subtitle ASS"
       },
       "spectrogramHoverSync": "Sinkronkan di posisi mouse",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Ekspor lirik: QRC",
       "exportYrc": "Ekspor lirik: YRC",
       "exportLys": "Ekspor lirik: Lyricify Syllable",
+      "exportLyricsfile": "Ekspor lirik: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Ekspor lirik: Subtitle ASS",
       "newLyricLine": "Baris lirik baru",
       "advancedRibbonControls": "Kontrol pita lanjutan",

@@ -8,6 +8,7 @@ import {
 import { uid } from "uid";
 import type { TTMLLyric } from "$/types/ttml";
 import { parseLrc } from "$/utils/parse-lrc";
+import { lyricsfileToLyric, readLyricsfile } from "./lyricsfile";
 import { parseLyric as parseTTML } from "./ttml-parser";
 
 const LYRIC_PARSERS = new Map<string, (text: string) => LyricLine[]>([
@@ -20,7 +21,7 @@ const LYRIC_PARSERS = new Map<string, (text: string) => LyricLine[]>([
 
 export type ParsedLyricFile =
 	| { kind: "ok"; lyric: TTMLLyric }
-	/** Not a lyric format we read (a stray `package.json`, a PDF, ...). */
+	/** Not a lyric format we read (a stray `package.json`, a PDF, a newer Lyricsfile, ...). */
 	| { kind: "unsupported" }
 	/** Read fine but holds no lyric lines: broken XML, or a file that isn't lyrics. */
 	| { kind: "empty" };
@@ -49,6 +50,14 @@ export function parseLyricFile(text: string, ext: string): ParsedLyricFile {
 	let lyric: TTMLLyric;
 	if (ext === "ttml") {
 		lyric = parseTTML(text);
+	} else if (ext === "yaml" || ext === "yml") {
+		try {
+			const file = readLyricsfile(text);
+			if (!file) return { kind: "unsupported" };
+			lyric = lyricsfileToLyric(file);
+		} catch {
+			return { kind: "empty" };
+		}
 	} else {
 		const parse = LYRIC_PARSERS.get(ext);
 		if (!parse) return { kind: "unsupported" };

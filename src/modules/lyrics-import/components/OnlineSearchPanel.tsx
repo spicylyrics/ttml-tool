@@ -196,6 +196,16 @@ export function OnlineResults({
 							{track.album ? ` · ${track.album}` : ""}
 						</Text>
 					</Flex>
+					{track.timed && (
+						<Badge
+							color={track.timed.sync === "word" ? undefined : "gray"}
+							className={styles.sync}
+						>
+							{track.timed.sync === "word"
+								? t("importLyrics.wordSynced", "Word sync")
+								: t("importLyrics.lineSynced", "Line sync")}
+						</Badge>
+					)}
 					{track.duration !== undefined && Number.isFinite(track.duration) && (
 						<Flex align="center" gap="2" flexShrink="0">
 							{matchesAudioDuration(track.duration, audioDuration) && (
@@ -215,15 +225,24 @@ export function OnlineResults({
 	);
 }
 
-/** Shows which song's details will be filled in on import. */
+/**
+ * Shows which song's details will be filled in on import, with a way to take
+ * the song's own lines and timing instead of the text when it has them.
+ */
 export function PickedTrack({
 	track,
 	onDrop,
+	onImportTimed,
 }: {
 	track: ImportTrack;
 	onDrop: () => void;
+	onImportTimed: () => void;
 }) {
 	const { t } = useTranslation();
+	const timedHint = t(
+		"importLyrics.importTimedHint",
+		"Imports the original lines with their timing. Changes to the text here aren't used.",
+	);
 	return (
 		<Flex align="center" gap="2" className={styles.picked}>
 			<Text size="1" color="gray" truncate>
@@ -242,6 +261,17 @@ export function PickedTrack({
 			>
 				<DismissRegular />
 			</IconButton>
+			{track.timed && (
+				<Button
+					size="1"
+					variant="soft"
+					className={styles.importTimed}
+					title={timedHint}
+					onClick={onImportTimed}
+				>
+					{t("importLyrics.importTimed", "Import with timing")}
+				</Button>
+			)}
 		</Flex>
 	);
 }

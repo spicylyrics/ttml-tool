@@ -151,6 +151,10 @@
     "backToText": "Retour au texte",
     "showResults": "Afficher les résultats",
     "usingTrack": "Infos de {title} par {artist}",
+    "wordSynced": "Synchro par mot",
+    "lineSynced": "Synchro par ligne",
+    "importTimed": "Importer avec le minutage",
+    "importTimedHint": "Importe les lignes d'origine avec leur minutage. Les modifications du texte ici ne sont pas utilisées.",
     "dropTrack": "Ne pas utiliser ces infos",
     "prepareTitle": "Nettoyage",
     "processHint": "Sépare les mots, corrige la ponctuation et les espaces, et place les voix entre parenthèses sur des lignes de chœurs.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} a la même durée que le morceau ouvert.",
       "replace": "Remplacer le morceau",
       "add": "Ajouter comme voix"
+    },
+    "backgroundVocals": {
+      "title": "Que doivent devenir ces chœurs ?",
+      "description": "Certains ouvrent le morceau ou se suivent, sans ligne principale à eux.",
+      "duet": "Paroles de duo",
+      "background": "Chœurs",
+      "needsSetting": "Les chœurs nécessitent que \"{setting}\" soit activé.",
+      "enable": "Activer"
     },
     "createProjectPrompt": {
       "title": "Créer un projet ?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Sous-titres ASS"
       },
       "spectrogramHoverSync": "Synchroniser à la position de la souris",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Exporter les paroles : QRC",
       "exportYrc": "Exporter les paroles : YRC",
       "exportLys": "Exporter les paroles : Lyricify Syllable",
+      "exportLyricsfile": "Exporter les paroles : LRCLIB Lyricsfile (YAML)",
       "exportAss": "Exporter les paroles : Sous-titres ASS",
       "newLyricLine": "Nouvelle ligne de paroles",
       "advancedRibbonControls": "Commandes avancées du ruban",

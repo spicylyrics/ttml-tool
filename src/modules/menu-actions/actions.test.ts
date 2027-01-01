@@ -131,6 +131,7 @@ describe("menu actions as keyboard commands", () => {
 				"exportAss",
 				"exportEslrc",
 				"exportLrc",
+				"exportLyricsfile",
 				"exportLys",
 				"exportQrc",
 				"exportTtml",

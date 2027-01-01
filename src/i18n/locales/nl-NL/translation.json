@@ -151,6 +151,10 @@
     "backToText": "Terug naar de tekst",
     "showResults": "Zoekresultaten tonen",
     "usingTrack": "Gegevens van {title} door {artist}",
+    "wordSynced": "Woordsync",
+    "lineSynced": "Regelsync",
+    "importTimed": "Importeren met timing",
+    "importTimedHint": "Importeert de originele regels met hun timing. Wijzigingen in de tekst hier worden niet gebruikt.",
     "dropTrack": "Deze gegevens niet gebruiken",
     "prepareTitle": "Opschonen",
     "processHint": "Splitst woorden, ruimt leestekens en spaties op en zet zang tussen haakjes op achtergrondregels.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} is even lang als het geopende nummer.",
       "replace": "Nummer vervangen",
       "add": "Toevoegen als zang"
+    },
+    "backgroundVocals": {
+      "title": "Wat moet deze achtergrondzang worden?",
+      "description": "Een deel opent het nummer of volgt op elkaar, zonder eigen hoofdregel.",
+      "duet": "Duettekst",
+      "background": "Achtergrondzang",
+      "needsSetting": "Voor achtergrondzang moet \"{setting}\" aanstaan.",
+      "enable": "Inschakelen"
     },
     "createProjectPrompt": {
       "title": "Een project aanmaken?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "ASS-ondertitels"
       },
       "spectrogramHoverSync": "Synchroniseren op muispositie",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Songtekst exporteren: QRC",
       "exportYrc": "Songtekst exporteren: YRC",
       "exportLys": "Songtekst exporteren: Lyricify Syllable",
+      "exportLyricsfile": "Songtekst exporteren: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Songtekst exporteren: ASS-ondertitels",
       "newLyricLine": "Nieuwe songtekstregel",
       "advancedRibbonControls": "Geavanceerde lintopties",

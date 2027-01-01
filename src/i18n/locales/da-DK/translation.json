@@ -151,6 +151,10 @@
     "backToText": "Tilbage til teksten",
     "showResults": "Vis søgeresultater",
     "usingTrack": "Oplysninger fra {title} af {artist}",
+    "wordSynced": "Ordsynk",
+    "lineSynced": "Linjesynk",
+    "importTimed": "Importér med timing",
+    "importTimedHint": "Importerer de originale linjer med deres timing. Ændringer i teksten her bruges ikke.",
     "dropTrack": "Brug ikke disse oplysninger",
     "prepareTitle": "Ryd op",
     "processHint": "Opdeler ord, rydder op i tegnsætning og mellemrum og flytter vokal i parentes til baggrundslinjer.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} er lige så lang som den åbne sang.",
       "replace": "Erstat sangen",
       "add": "Tilføj som vokal"
+    },
+    "backgroundVocals": {
+      "title": "Hvad skal denne baggrundsvokal blive til?",
+      "description": "Noget af den starter sangen eller kommer lige efter hinanden uden sin egen hovedlinje.",
+      "duet": "Duettekst",
+      "background": "Baggrundsvokal",
+      "needsSetting": "Baggrundsvokal kræver, at \"{setting}\" er slået til.",
+      "enable": "Slå til"
     },
     "createProjectPrompt": {
       "title": "Opret et projekt?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "ASS-undertekster"
       },
       "spectrogramHoverSync": "Synkronisér ved musens position",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Eksportér sangtekster: QRC",
       "exportYrc": "Eksportér sangtekster: YRC",
       "exportLys": "Eksportér sangtekster: Lyricify Syllable",
+      "exportLyricsfile": "Eksportér sangtekster: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Eksportér sangtekster: ASS-undertekster",
       "newLyricLine": "Ny sangtekstlinje",
       "advancedRibbonControls": "Avancerede kontroller i båndet",

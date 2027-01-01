@@ -151,6 +151,10 @@
     "backToText": "Wróć do tekstu",
     "showResults": "Pokaż wyniki wyszukiwania",
     "usingTrack": "Dane z utworu {title} ({artist})",
+    "wordSynced": "Synchronizacja słów",
+    "lineSynced": "Synchronizacja wersów",
+    "importTimed": "Importuj z synchronizacją",
+    "importTimedHint": "Importuje oryginalne wersy z ich czasami. Zmiany w tekście tutaj nie są używane.",
     "dropTrack": "Nie używaj tych danych",
     "prepareTitle": "Porządkowanie",
     "processHint": "Dzieli słowa, porządkuje interpunkcję i odstępy oraz przenosi wokale w nawiasach do wersów w tle.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} ma taką samą długość jak otwarty utwór.",
       "replace": "Zastąp utwór",
       "add": "Dodaj jako wokal"
+    },
+    "backgroundVocals": {
+      "title": "Czym mają stać się te wokale w tle?",
+      "description": "Niektóre zaczynają utwór lub następują po sobie, bez własnego głównego wersu.",
+      "duet": "Tekst duetu",
+      "background": "Wokale w tle",
+      "needsSetting": "Wokale w tle wymagają włączenia \"{setting}\".",
+      "enable": "Włącz"
     },
     "createProjectPrompt": {
       "title": "Utworzyć projekt?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Napisy ASS"
       },
       "spectrogramHoverSync": "Synchronizuj w pozycji myszy",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Eksportuj tekst: QRC",
       "exportYrc": "Eksportuj tekst: YRC",
       "exportLys": "Eksportuj tekst: Lyricify Syllable",
+      "exportLyricsfile": "Eksportuj tekst: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Eksportuj tekst: Napisy ASS",
       "newLyricLine": "Nowy wers tekstu",
       "advancedRibbonControls": "Zaawansowane opcje wstążki",

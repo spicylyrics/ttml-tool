@@ -14,6 +14,7 @@ const EXPORT_ACTIONS = [
 	MENU_ACTIONS.exportYrc,
 	MENU_ACTIONS.exportLys,
 	MENU_ACTIONS.exportAss,
+	MENU_ACTIONS.exportLyricsfile,
 ];
 
 export const ImportExportLyric = ({

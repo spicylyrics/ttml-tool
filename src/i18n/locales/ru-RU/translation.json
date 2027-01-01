@@ -151,6 +151,10 @@
     "backToText": "Вернуться к тексту",
     "showResults": "Показать результаты поиска",
     "usingTrack": "Данные из {title} ({artist})",
+    "wordSynced": "По словам",
+    "lineSynced": "По строкам",
+    "importTimed": "Импортировать с таймингом",
+    "importTimedHint": "Импортирует исходные строки с их таймингом. Изменения текста здесь не используются.",
     "dropTrack": "Не использовать эти данные",
     "prepareTitle": "Очистка",
     "processHint": "Разделяет слова, чистит пунктуацию и пробелы и переносит вокал в скобках в строки бэк-вокала.",
@@ -429,6 +433,14 @@
       "oneDescription": "Длина {name} совпадает с открытой песней.",
       "replace": "Заменить песню",
       "add": "Добавить как вокал"
+    },
+    "backgroundVocals": {
+      "title": "Во что превратить этот бэк-вокал?",
+      "description": "Часть его начинает песню или идёт подряд, без своей основной строки.",
+      "duet": "Текст дуэта",
+      "background": "Бэк-вокал",
+      "needsSetting": "Для бэк-вокала нужно включить \"{setting}\".",
+      "enable": "Включить"
     },
     "createProjectPrompt": {
       "title": "Создать проект?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Субтитры ASS"
       },
       "spectrogramHoverSync": "Синхронизировать в позиции мыши",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Экспортировать текст: QRC",
       "exportYrc": "Экспортировать текст: YRC",
       "exportLys": "Экспортировать текст: Lyricify Syllable",
+      "exportLyricsfile": "Экспортировать текст: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Экспортировать текст: Субтитры ASS",
       "newLyricLine": "Новая строка текста",
       "advancedRibbonControls": "Дополнительные элементы ленты",

@@ -25,6 +25,8 @@ import { currentDurationAtom, loadedAudioAtom } from "$/modules/audio/states";
 import { GeniusLyricsBlockedError } from "$/modules/genius/api/client";
 import { applyReviewedSections } from "$/modules/lyric-editor/utils/section-system.ts";
 import type { ImportSourceId } from "$/modules/lyrics-import/components/ImportSourceCards";
+import { resolveBackgroundVocals } from "$/modules/project/background-vocals";
+import { parseLyricFile } from "$/modules/project/logic/lyric-file-open";
 import {
 	metadataValues,
 	setMetadataValues,
@@ -58,7 +60,7 @@ import {
 	selectedLinesAtom,
 	selectedWordsAtom,
 } from "$/states/main.ts";
-import { newLyricWord } from "$/types/ttml";
+import { type LyricLine, newLyricWord } from "$/types/ttml";
 import {
 	normalizeImportedLyricApostrophes,
 	normalizeImportedLyricCyrillicEs,
@@ -79,7 +81,12 @@ import {
 	segmentImportText,
 	toSectionOverrides,
 } from "../logic/import-text";
-import { type ImportTrack, searchOnlineLyrics } from "../logic/online-sources";
+import {
+	type ImportTrack,
+	searchOnlineLyrics,
+	type TimedLyrics,
+	trackFromLyricsfile,
+} from "../logic/online-sources";
 import {
 	autoProcessImportAtom,
 	bgLyricPrefixAtom,
@@ -367,6 +374,13 @@ export const ImportLyricsDialog = () => {
 
 	const handleTextChange = (next: string) => {
 		const arrived = !text.trim() && next.trim().includes("\n");
+		const pasted = arrived ? trackFromLyricsfile(next) : null;
+		if (pasted?.lyrics) {
+			setText(pasted.lyrics);
+			setPickedTrack(pasted);
+			queueAutoProcess(pasted.lyrics);
+			return;
+		}
 		setText(next);
 		if (arrived) queueAutoProcess(next);
 	};
@@ -419,9 +433,9 @@ export const ImportLyricsDialog = () => {
 		setReviewed((current) => mergeReviewedSections(current, detectedSections));
 	}, [detectedSections, step]);
 
-	const performImport = useCallback(
-		async (sections: ReviewedSection[]) => {
-			const lines = importTextToLines(text, format, willMakeSections);
+	/** Replaces the lyrics with these lines, and their sections when there are any. */
+	const importLines = useCallback(
+		async (lines: LyricLine[], sections: ReviewedSection[] | null) => {
 			if (lines.length === 0) {
 				toast.error(
 					t(
@@ -444,8 +458,7 @@ export const ImportLyricsDialog = () => {
 				lyricLines: normalized.lyricLines,
 				sections: [],
 			};
-			if (willMakeSections)
-				applyReviewedSections(next, toSectionOverrides(sections));
+			if (sections) applyReviewedSections(next, toSectionOverrides(sections));
 			store.set(lyricLinesAtom, next);
 			store.set(selectedLinesAtom, new Set([lines[0].id]));
 			store.set(
@@ -512,7 +525,6 @@ export const ImportLyricsDialog = () => {
 			}
 		},
 		[
-			format,
 			geniusApiKey,
 			pickedTrack,
 			setIsOpen,
@@ -521,15 +533,32 @@ export const ImportLyricsDialog = () => {
 			setText,
 			store,
 			t,
-			text,
-			willMakeSections,
 		],
 	);
 
-	const confirmAndImport = (sections: ReviewedSection[]) => {
+	const importText = async (sections: ReviewedSection[]) =>
+		importLines(
+			importTextToLines(text, format, willMakeSections),
+			willMakeSections ? sections : null,
+		);
+
+	/** Takes the picked song's own lines and timing instead of the text. */
+	const importTimed = async ({ text: file, ext }: TimedLyrics) => {
+		const parsed = parseLyricFile(file, ext);
+		// Hides this dialog while the question about background vocals is up.
+		setConfirming(true);
+		const lines = await resolveBackgroundVocals(
+			store,
+			parsed.kind === "ok" ? parsed.lyric.lyricLines : [],
+		);
+		setConfirming(false);
+		if (lines) await importLines(lines, null);
+	};
+
+	const confirmAndImport = (performImport: () => Promise<void>) => {
 		const run = () => {
 			setConfirming(false);
-			performImport(sections).catch((e) => {
+			performImport().catch((e) => {
 				toast.error(
 					t(
 						"importLyrics.importFailed",
@@ -562,7 +591,9 @@ export const ImportLyricsDialog = () => {
 			setStep("review");
 			return;
 		}
-		confirmAndImport(step === "review" ? reviewed : detectSections(text));
+		confirmAndImport(() =>
+			importText(step === "review" ? reviewed : detectSections(text)),
+		);
 	};
 
 	const sourceOptions = [
@@ -669,6 +700,10 @@ export const ImportLyricsDialog = () => {
 							<PickedTrack
 								track={pickedTrack}
 								onDrop={() => setPickedTrack(null)}
+								onImportTimed={() => {
+									const { timed } = pickedTrack;
+									if (timed) confirmAndImport(() => importTimed(timed));
+								}}
 							/>
 						)}
 					</Flex>

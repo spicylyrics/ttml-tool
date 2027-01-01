@@ -151,6 +151,10 @@
     "backToText": "Înapoi la text",
     "showResults": "Arată rezultatele căutării",
     "usingTrack": "Detalii din {title} de {artist}",
+    "wordSynced": "Sincronizare pe cuvânt",
+    "lineSynced": "Sincronizare pe rând",
+    "importTimed": "Importă cu sincronizare",
+    "importTimedHint": "Importă rândurile originale cu sincronizarea lor. Modificările textului de aici nu sunt folosite.",
     "dropTrack": "Nu folosi aceste detalii",
     "prepareTitle": "Curățare",
     "processHint": "Împarte cuvintele, corectează punctuația și spațiile și mută vocile din paranteze pe versuri de fundal.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} are aceeași durată cu melodia deschisă.",
       "replace": "Înlocuiește melodia",
       "add": "Adaugă ca voce"
+    },
+    "backgroundVocals": {
+      "title": "Ce să devină aceste voci de fundal?",
+      "description": "Unele încep melodia sau vin una după alta, fără un rând principal propriu.",
+      "duet": "Versuri de duet",
+      "background": "Voci de fundal",
+      "needsSetting": "Vocile de fundal au nevoie de \"{setting}\" activat.",
+      "enable": "Activează"
     },
     "createProjectPrompt": {
       "title": "Creezi un proiect?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Subtitrări ASS"
       },
       "spectrogramHoverSync": "Sincronizează la poziția mouse-ului",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Exportă versuri: QRC",
       "exportYrc": "Exportă versuri: YRC",
       "exportLys": "Exportă versuri: Lyricify Syllable",
+      "exportLyricsfile": "Exportă versuri: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Exportă versuri: Subtitrări ASS",
       "newLyricLine": "Vers nou",
       "advancedRibbonControls": "Controale avansate ale panglicii",

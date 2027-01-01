@@ -151,6 +151,10 @@
     "backToText": "Takaisin tekstiin",
     "showResults": "Näytä hakutulokset",
     "usingTrack": "Tiedot kappaleesta {title}, esittäjä {artist}",
+    "wordSynced": "Sanasynkronointi",
+    "lineSynced": "Rivisynkronointi",
+    "importTimed": "Tuo ajoituksineen",
+    "importTimedHint": "Tuo alkuperäiset rivit ajoituksineen. Tähän tekstiin tehtyjä muutoksia ei käytetä.",
     "dropTrack": "Älä käytä näitä tietoja",
     "prepareTitle": "Siistiminen",
     "processHint": "Jakaa sanat, siistii välimerkit ja välilyönnit ja siirtää sulkeissa olevan laulun taustalauluriveille.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} on yhtä pitkä kuin avoin kappale.",
       "replace": "Korvaa kappale",
       "add": "Lisää lauluna"
+    },
+    "backgroundVocals": {
+      "title": "Miksi nämä taustalaulut muutetaan?",
+      "description": "Osa niistä aloittaa kappaleen tai tulee peräkkäin ilman omaa päärivää.",
+      "duet": "Duettosanoitus",
+      "background": "Taustalaulu",
+      "needsSetting": "Taustalaulu vaatii, että \"{setting}\" on käytössä.",
+      "enable": "Ota käyttöön"
     },
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "ASS-tekstitys"
       },
       "spectrogramHoverSync": "Ajoita hiiren kohdalla",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Vie sanoituksia: QRC",
       "exportYrc": "Vie sanoituksia: YRC",
       "exportLys": "Vie sanoituksia: Lyricify Syllable",
+      "exportLyricsfile": "Vie sanoituksia: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Vie sanoituksia: ASS-tekstitys",
       "newLyricLine": "Uusi sanoitusrivi",
       "advancedRibbonControls": "Valintanauhan lisäasetukset",

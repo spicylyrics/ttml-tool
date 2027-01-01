@@ -151,6 +151,10 @@
     "backToText": "Späť na text",
     "showResults": "Zobraziť výsledky hľadania",
     "usingTrack": "Údaje zo skladby {title} od {artist}",
+    "wordSynced": "Časovanie slov",
+    "lineSynced": "Časovanie riadkov",
+    "importTimed": "Importovať s časovaním",
+    "importTimedHint": "Importuje pôvodné riadky aj s ich časovaním. Zmeny textu tu sa nepoužijú.",
     "dropTrack": "Nepoužívať tieto údaje",
     "prepareTitle": "Úprava",
     "processHint": "Rozdelí slová, upraví interpunkciu a medzery a presunie vokály v zátvorkách na sprievodné riadky.",
@@ -429,6 +433,14 @@
       "oneDescription": "{name} má rovnakú dĺžku ako otvorená skladba.",
       "replace": "Nahradiť skladbu",
       "add": "Pridať ako vokály"
+    },
+    "backgroundVocals": {
+      "title": "Čím sa majú tieto sprievodné vokály stať?",
+      "description": "Niektoré začínajú skladbu alebo idú po sebe a nemajú vlastný hlavný riadok.",
+      "duet": "Text duetu",
+      "background": "Sprievodné vokály",
+      "needsSetting": "Sprievodné vokály vyžadujú zapnuté nastavenie \"{setting}\".",
+      "enable": "Zapnúť"
     },
     "createProjectPrompt": {
       "title": "Vytvoriť projekt?",
@@ -1054,6 +1066,7 @@
         "toQRC": "QRC",
         "toYRC": "YRC",
         "toLrcfySylb": "Lyricify Syllable",
+        "toLyricsfile": "LRCLIB Lyricsfile (YAML)",
         "toASS": "Titulky ASS"
       },
       "spectrogramHoverSync": "Synchronizovať na pozícii myši",
@@ -1304,6 +1317,7 @@
       "exportQrc": "Exportovať text piesne: QRC",
       "exportYrc": "Exportovať text piesne: YRC",
       "exportLys": "Exportovať text piesne: Lyricify Syllable",
+      "exportLyricsfile": "Exportovať text piesne: LRCLIB Lyricsfile (YAML)",
       "exportAss": "Exportovať text piesne: Titulky ASS",
       "newLyricLine": "Nový riadok textu",
       "advancedRibbonControls": "Pokročilé ovládacie prvky pásu kariet",
