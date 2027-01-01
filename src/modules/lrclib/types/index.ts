@@ -21,4 +21,8 @@ export interface LrcLibTrack {
 	 * LRC 歌词
 	 */
 	syncedLyrics: string | null;
+	/** The whole record as a Lyricsfile YAML document. */
+	lyricsfile?: string | null;
+	/** Whether `lyricsfile` times single words. */
+	hasWordSync?: boolean;
 }

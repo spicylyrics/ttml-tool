@@ -79,7 +79,8 @@
 		"to-jyutping": "3.1.1",
 		"uid": "^2.0.2",
 		"wanakana": "^5.3.1",
-		"wavesurfer.js": "^7.12.1"
+		"wavesurfer.js": "^7.12.1",
+		"yaml": "2.8.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.10",

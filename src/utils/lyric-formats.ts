@@ -6,4 +6,6 @@ export const LYRIC_FILE_EXTENSIONS: ReadonlySet<string> = new Set([
 	"qrc",
 	"yrc",
 	"lys",
+	"yaml",
+	"yml",
 ]);

@@ -63,6 +63,15 @@
 	object-fit: cover;
 }
 
+.sync,
+.importTimed {
+	flex-shrink: 0;
+}
+
+.importTimed {
+	margin-inline-start: auto;
+}
+
 .picked {
 	min-width: 0;
 }

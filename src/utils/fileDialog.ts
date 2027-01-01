@@ -11,7 +11,10 @@ export interface OpenFileOptions {
 
 export const LYRIC_FILE_FILTERS = [
 	{ name: "TTML", extensions: ["ttml"] },
-	{ name: "Lyrics", extensions: ["lrc", "eslrc", "qrc", "yrc", "lys"] },
+	{
+		name: "Lyrics",
+		extensions: ["lrc", "eslrc", "qrc", "yrc", "lys", "yaml", "yml"],
+	},
 ];
 
 const LYRIC_EXTENSIONS = LYRIC_FILE_FILTERS.flatMap((f) => f.extensions);

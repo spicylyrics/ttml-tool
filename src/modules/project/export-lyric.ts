@@ -7,15 +7,24 @@ import {
 	stringifyYrc,
 } from "@applemusic-like-lyrics/lyric";
 import type { createStore } from "jotai";
+import { currentDurationAtom } from "$/modules/audio/states";
 import { lyricTextNormalizationOptionsAtom } from "$/modules/settings/states";
 import { lyricLinesAtom, saveFileNameAtom } from "$/states/main.ts";
+import type { TTMLLyric } from "$/types/ttml";
 import { normalizeLyricText } from "$/utils/apostrophe-normalization";
 import { saveFile } from "$/utils/fileSystem.ts";
 import { error } from "$/utils/logging.ts";
 import { stringifyAss } from "$/utils/stringify-ass.ts";
+import { stringifyLyricsfile } from "./logic/lyricsfile";
 
 type Store = ReturnType<typeof createStore>;
 type Translate = (key: string, fallback: string) => string;
+/** Most formats hold only lines; `lyric` and the song's length are for the rest. */
+type Exporter = (
+	lines: LyricLine[],
+	lyric: TTMLLyric,
+	durationMs: number,
+) => string;
 
 /** The non-TTML formats under File > Export lyrics, by file extension. */
 export const LYRIC_EXPORTERS = {
@@ -25,7 +34,8 @@ export const LYRIC_EXPORTERS = {
 	yrc: stringifyYrc,
 	lys: stringifyLys,
 	ass: stringifyAss,
-} satisfies Record<string, (lines: LyricLine[]) => string>;
+	yaml: (_lines, lyric, durationMs) => stringifyLyricsfile(lyric, durationMs),
+} satisfies Record<string, Exporter>;
 
 export type LyricExportFormat = keyof typeof LYRIC_EXPORTERS;
 
@@ -63,10 +73,18 @@ export async function exportLyric(
 		})),
 	}));
 	const saveFileName = store.get(saveFileNameAtom);
-	const baseName = saveFileName.replace(/\.[^.]*$/, "");
-	const fileName = `${baseName}.${extension}`;
+	const baseName = saveFileName.replace(/(\.lyricsfile)?\.[^.]*$/i, "");
+	const fileName =
+		extension === "yaml"
+			? `${baseName}.lyricsfile.yaml`
+			: `${baseName}.${extension}`;
 	try {
-		const data = LYRIC_EXPORTERS[extension](lyricForExport);
+		const stringify: Exporter = LYRIC_EXPORTERS[extension];
+		const data = stringify(
+			lyricForExport,
+			lyricState,
+			store.get(currentDurationAtom),
+		);
 		await saveFile(data, {
 			suggestedName: fileName,
 			types: [

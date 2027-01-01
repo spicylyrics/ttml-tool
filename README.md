@@ -46,6 +46,7 @@ Background vocals sit under their line, duet parts move to the other side, just 
 | **Romanization** | Japanese, Mandarin, Cantonese, Korean, Cyrillic and Greek, worked out on your device. |
 | **Sections** | Rename, move and reuse the timing of a `[Chorus]`. |
 | **Fixing timing** | Shift, stretch, snap to the playhead, and checks for untimed or overlapping words. |
+| **Formats** | Open TTML, LRC, ESLRC, QRC, YRC, Lyricify Syllable and LRCLIB Lyricsfile YAML. Export to all of them, plus ASS subtitles. |
 | **Credits** | Find songwriters on MusicBrainz and Genius. |
 | **Your work** | Folder projects on desktop, a list of songs to sync, backup and restore. |
 | **Your look** | Themes, custom colors, 16 languages, Discord Rich Presence on desktop. |
