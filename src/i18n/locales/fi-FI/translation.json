@@ -434,6 +434,14 @@
       "replace": "Korvaa kappale",
       "add": "Lisää lauluna"
     },
+    "backgroundVocals": {
+      "title": "Miksi nämä taustalaulut muutetaan?",
+      "description": "Osa niistä aloittaa kappaleen tai tulee peräkkäin ilman omaa päärivää.",
+      "duet": "Duettosanoitus",
+      "background": "Taustalaulu",
+      "needsSetting": "Taustalaulu vaatii, että \"{setting}\" on käytössä.",
+      "enable": "Ota käyttöön"
+    },
     "createProjectPrompt": {
       "title": "Luodaanko projekti?",
       "description": "Säilytä ääni ja sanat yhdessä projektikansiossa.",

@@ -434,6 +434,14 @@
       "replace": "Şarkıyı değiştir",
       "add": "Vokal olarak ekle"
     },
+    "backgroundVocals": {
+      "title": "Bu arka vokaller neye dönüşsün?",
+      "description": "Bazıları şarkıyı başlatıyor veya art arda geliyor ve kendi ana satırları yok.",
+      "duet": "Düet sözleri",
+      "background": "Arka vokaller",
+      "needsSetting": "Arka vokaller için \"{setting}\" açık olmalı.",
+      "enable": "Aç"
+    },
     "createProjectPrompt": {
       "title": "Proje oluşturulsun mu?",
       "description": "Sesi ve şarkı sözlerini bir proje klasöründe bir arada tutun.",

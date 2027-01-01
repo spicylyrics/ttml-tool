@@ -434,6 +434,14 @@
       "replace": "Ganti lagu",
       "add": "Tambahkan sebagai vokal"
     },
+    "backgroundVocals": {
+      "title": "Vokal latar ini mau dijadikan apa?",
+      "description": "Sebagian mengawali lagu atau muncul berurutan, tanpa baris utama sendiri.",
+      "duet": "Lirik duet",
+      "background": "Vokal latar",
+      "needsSetting": "Vokal latar memerlukan \"{setting}\" diaktifkan.",
+      "enable": "Aktifkan"
+    },
     "createProjectPrompt": {
       "title": "Buat proyek?",
       "description": "Simpan audio dan lirik bersama-sama dalam folder proyek.",

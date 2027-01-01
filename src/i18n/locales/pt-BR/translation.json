@@ -434,6 +434,14 @@
       "replace": "Substituir a música",
       "add": "Adicionar como vocais"
     },
+    "backgroundVocals": {
+      "title": "O que estes vocais de apoio devem virar?",
+      "description": "Alguns abrem a música ou vêm um após o outro, sem uma linha principal própria.",
+      "duet": "Letra de dueto",
+      "background": "Vocais de apoio",
+      "needsSetting": "Os vocais de apoio precisam de \"{setting}\" ativado.",
+      "enable": "Ativar"
+    },
     "createProjectPrompt": {
       "title": "Criar um projeto?",
       "description": "Mantenha o áudio e a letra juntos em uma pasta do projeto.",

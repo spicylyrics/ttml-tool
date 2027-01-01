@@ -50,6 +50,13 @@ export const whichIsVocalsDialogAtom = atom<{
 	/** Only for a file opened alone: it takes the loaded song's place. */
 	onReplace?: () => void;
 }>({ open: false, files: [] });
+export type BackgroundVocalsChoice = "duet" | "background";
+/** What to do with imported background lines that have no main line of their own. */
+export const backgroundVocalsDialogAtom = atom<{
+	open: boolean;
+	/** Null when the user cancels. */
+	onPick?: (choice: BackgroundVocalsChoice | null) => void;
+}>({ open: false });
 export const historyRestoreDialogAtom = atom(false);
 export const songwriterFinderDialogAtom = atom(false);
 export const copyAsTextDialogAtom = atom(false);

@@ -127,16 +127,8 @@ function trimSpaces(words: LyricWord[]) {
 }
 
 const OPEN = /^[（(]/;
-const CLOSE = /[）)]$/;
-
-/** Makes a line of words in parentheses a background line, without them. */
-function toBackground(line: LyricLine): LyricLine {
-	const words = line.words.map((word) => ({ ...word }));
-	words[0].word = words[0].word.replace(OPEN, "");
-	const last = words[words.length - 1];
-	last.word = last.word.replace(CLOSE, "");
-	return { ...line, words: trimSpaces(words), isBG: true };
-}
+/** The end of a word in parentheses, and the punctuation after it. */
+const CLOSE = /^([^（(）)]*)[）)]([^\s（(）)\p{L}\p{N}]*)$/u;
 
 const lineText = (line: LyricLine) =>
 	line.words.map((word) => word.word).join("");
@@ -146,27 +138,70 @@ const isParenthesized = (text: string) => /^[（(][^()（）]+[）)]$/.test(text
 
 /**
  * Lyricsfile has no background vocals and writes them in parentheses. Timed
- * words in parentheses at the end of a line become its background line.
+ * words in parentheses, anywhere in a line, become one background line after
+ * it, or the line itself when nothing else is in it. A line whose parentheses
+ * don't pair up, or that are part of a word, stays as it is. Only for lines
+ * timed by word: TTML has no background vocals in line-synced ones.
  */
 function splitBackground(line: LyricLine): LyricLine[] {
-	const open = line.words.map((word) => OPEN.test(word.word)).lastIndexOf(true);
-	if (open <= 0) return [line];
-	const rest = { ...line, words: line.words.slice(open) };
-	const main = trimSpaces(line.words.slice(0, open));
-	if (!main.length || !isParenthesized(lineText(rest))) return [line];
+	const main: LyricWord[] = [];
+	const background: LyricWord[] = [];
+	let inside = false;
+	for (const [index, source] of line.words.entries()) {
+		const word = { ...source };
+		const previous = line.words[index - 1];
+		if (!inside && OPEN.test(word.word) && (!previous || !isSung(previous))) {
+			inside = true;
+			word.word = word.word.replace(OPEN, "");
+			if (background.length) background.push(timedWord(" ", 0, 0));
+		}
+		if (!inside) {
+			const last = main[main.length - 1];
+			// Taking words out from the middle leaves the spaces on both sides.
+			if (isSung(word) || (last && isSung(last))) main.push(word);
+			continue;
+		}
+		if (/[（(）)]/.test(word.word)) {
+			const close = word.word.match(CLOSE);
+			if (!close) return [line];
+			inside = false;
+			word.word = close[1];
+			// "spot (huh), she" keeps its comma: "spot, she".
+			const last = trimSpaces(main).pop();
+			if (last && close[2] && !/\p{P}$/u.test(last.word)) last.word += close[2];
+		}
+		if (word.word) background.push(word);
+	}
+	const mainWords = trimSpaces(main);
+	const backgroundWords = trimSpaces(background);
+	if (inside || !backgroundWords.length) return [line];
+	if (!mainWords.length)
+		return [{ ...line, words: backgroundWords, isBG: true }];
+
+	const starts = mainWords[0].startTime <= backgroundWords[0].startTime;
+	const mainLast = mainWords[mainWords.length - 1];
+	const backgroundLast = backgroundWords[backgroundWords.length - 1];
+	const ends = mainLast.startTime >= backgroundLast.startTime;
 	return [
-		{ ...line, words: main, endTime: main[main.length - 1].endTime },
-		toBackground({
-			...rest,
+		{
+			...line,
+			words: mainWords,
+			startTime: starts ? line.startTime : mainWords[0].startTime,
+			endTime: ends ? line.endTime : mainLast.endTime,
+		},
+		{
+			...line,
 			id: newLyricLine().id,
-			startTime: rest.words[0].startTime,
-		}),
+			words: backgroundWords,
+			startTime: backgroundWords[0].startTime,
+			endTime: backgroundLast.endTime,
+			isBG: true,
+		},
 	];
 }
 
 function timedLines(file: Lyricsfile): LyricLine[] {
 	const result: LyricLine[] = [];
-	let main: LyricLine | undefined;
 	const sung = file.lines.filter((line) => line.text.trim() || line.words[0]);
 	for (const [index, source] of sung.entries()) {
 		const words = source.words.filter((word) => word.text.trim());
@@ -211,14 +246,7 @@ function timedLines(file: Lyricsfile): LyricLine[] {
 			line.isLineSynced = true;
 		}
 
-		// A line in parentheses sung over the one before it is its background.
-		if (main && start < main.endTime && isParenthesized(lineText(line))) {
-			result.push(toBackground(line));
-			continue;
-		}
-		const split = wordSynced ? splitBackground(line) : [line];
-		main = split[0];
-		result.push(...split);
+		result.push(...(wordSynced ? splitBackground(line) : [line]));
 	}
 	return result;
 }

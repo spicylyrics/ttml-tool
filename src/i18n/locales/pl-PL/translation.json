@@ -434,6 +434,14 @@
       "replace": "Zastąp utwór",
       "add": "Dodaj jako wokal"
     },
+    "backgroundVocals": {
+      "title": "Czym mają stać się te wokale w tle?",
+      "description": "Niektóre zaczynają utwór lub następują po sobie, bez własnego głównego wersu.",
+      "duet": "Tekst duetu",
+      "background": "Wokale w tle",
+      "needsSetting": "Wokale w tle wymagają włączenia \"{setting}\".",
+      "enable": "Włącz"
+    },
     "createProjectPrompt": {
       "title": "Utworzyć projekt?",
       "description": "Trzymaj dźwięk i teksty razem w folderze projektu.",

@@ -24,7 +24,10 @@ vi.mock("@applemusic-like-lyrics/lyric", () => ({
 }));
 
 import { toast } from "react-toastify";
-import { confirmDialogAtom } from "$/states/dialogs";
+import {
+	backgroundVocalsDialogAtom,
+	confirmDialogAtom,
+} from "$/states/dialogs";
 import { lyricLinesAtom, savedLyricLinesAtom } from "$/states/main";
 import { newLyricLine, newLyricWord, type TTMLLyric } from "$/types/ttml";
 import { useOpenLyricFile } from "./useOpenLyricFile";
@@ -114,5 +117,56 @@ describe("opening a lyric file", () => {
 		await act(async () => open(file("song.lrc", "[00:01.00]hello")));
 		expect(store.get(confirmDialogAtom).open).toBe(false);
 		expect(store.get(lyricLinesAtom).lyricLines).toHaveLength(1);
+	});
+
+	describe("a Lyricsfile that starts with background vocals", () => {
+		const yaml = `version: '1.0'
+metadata:
+  title: Song
+  artist: Someone
+lines:
+- text: (Hey)
+  start_ms: 0
+  end_ms: 900
+  words:
+  - text: (Hey)
+    start_ms: 0
+- text: you
+  start_ms: 1000
+  end_ms: 2000
+  words:
+  - text: you
+    start_ms: 1000
+`;
+
+		it("asks, then opens with the answer", async () => {
+			const afterOpen = vi.fn();
+			await act(async () =>
+				open(file("song.lyricsfile.yaml", yaml), undefined, afterOpen),
+			);
+			expect(store.get(lyricLinesAtom).lyricLines).toHaveLength(0);
+			expect(afterOpen).not.toHaveBeenCalled();
+			await act(async () =>
+				store.get(backgroundVocalsDialogAtom).onPick?.("duet"),
+			);
+			const { lyricLines } = store.get(lyricLinesAtom);
+			expect(lyricLines.map((line) => [line.isBG, line.isDuet])).toEqual([
+				[false, true],
+				[false, false],
+			]);
+			expect(afterOpen).toHaveBeenCalledOnce();
+		});
+
+		it("keeps the open lyrics when the question is cancelled", async () => {
+			const mine = makeDirty();
+			const afterOpen = vi.fn();
+			await act(async () => open(file("song.yml", yaml), undefined, afterOpen));
+			await act(async () => store.get(confirmDialogAtom).onConfirm?.());
+			await act(async () =>
+				store.get(backgroundVocalsDialogAtom).onPick?.(null),
+			);
+			expect(store.get(lyricLinesAtom)).toBe(mine);
+			expect(afterOpen).not.toHaveBeenCalled();
+		});
 	});
 });

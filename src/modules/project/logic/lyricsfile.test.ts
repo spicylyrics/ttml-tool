@@ -129,7 +129,7 @@ describe("opening a Lyricsfile", () => {
 		expect([background.startTime, background.endTime]).toEqual([3500, 5000]);
 	});
 
-	it("keeps a line that is all parentheses, or has them in the middle", () => {
+	it("makes a whole line, or words in the middle, background too", () => {
 		const lyric = open(`${HEAD}lines:
 - text: (Banger)
   start_ms: 0
@@ -149,8 +149,36 @@ describe("opening a Lyricsfile", () => {
     start_ms: 1500
 `);
 		expect(lyric.lyricLines.map((line) => [text(line), line.isBG])).toEqual([
+			["Banger", true],
+			["spot, she", false],
+			["huh", true],
+		]);
+		const [, main, background] = lyric.lyricLines;
+		expect([main.startTime, main.endTime]).toEqual([1000, 2000]);
+		expect([background.startTime, background.endTime]).toEqual([1200, 1500]);
+	});
+
+	it("keeps parentheses in line-synced lines and inside words", () => {
+		const lyric = open(`${HEAD}lines:
+- text: (Banger)
+  start_ms: 0
+  end_ms: 1000
+- text: Von (on the beat)
+  start_ms: 500
+  end_ms: 2000
+- text: word(s) (open
+  start_ms: 2000
+  end_ms: 3000
+  words:
+  - text: 'word(s) '
+    start_ms: 2000
+  - text: (open
+    start_ms: 2500
+`);
+		expect(lyric.lyricLines.map((line) => [text(line), line.isBG])).toEqual([
 			["(Banger)", false],
-			["spot (huh), she", false],
+			["Von (on the beat)", false],
+			["word(s) (open", false],
 		]);
 	});
 

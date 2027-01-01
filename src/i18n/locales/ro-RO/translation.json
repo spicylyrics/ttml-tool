@@ -434,6 +434,14 @@
       "replace": "Înlocuiește melodia",
       "add": "Adaugă ca voce"
     },
+    "backgroundVocals": {
+      "title": "Ce să devină aceste voci de fundal?",
+      "description": "Unele încep melodia sau vin una după alta, fără un rând principal propriu.",
+      "duet": "Versuri de duet",
+      "background": "Voci de fundal",
+      "needsSetting": "Vocile de fundal au nevoie de \"{setting}\" activat.",
+      "enable": "Activează"
+    },
     "createProjectPrompt": {
       "title": "Creezi un proiect?",
       "description": "Păstrează sunetul și versurile împreună într-un folder de proiect.",

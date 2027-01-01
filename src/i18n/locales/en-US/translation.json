@@ -434,6 +434,14 @@
       "replace": "Replace the song",
       "add": "Add as vocals"
     },
+    "backgroundVocals": {
+      "title": "What should these background vocals become?",
+      "description": "Some of them start the song or come one after another, without a main line of their own.",
+      "duet": "Duet lyrics",
+      "background": "Background lyrics",
+      "needsSetting": "Background lyrics need \"{setting}\" turned on.",
+      "enable": "Turn on"
+    },
     "createProjectPrompt": {
       "title": "Create a project?",
       "description": "Keep the audio and lyrics together in a project folder.",

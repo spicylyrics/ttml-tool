@@ -434,6 +434,14 @@
       "replace": "Reemplazar la canción",
       "add": "Añadir como voces"
     },
+    "backgroundVocals": {
+      "title": "¿En qué se convierten estas voces de fondo?",
+      "description": "Algunas empiezan la canción o van una tras otra, sin una línea principal propia.",
+      "duet": "Letra de dúo",
+      "background": "Voces de fondo",
+      "needsSetting": "Las voces de fondo necesitan que \"{setting}\" esté activado.",
+      "enable": "Activar"
+    },
     "createProjectPrompt": {
       "title": "¿Crear un proyecto?",
       "description": "Guarda el audio y la letra juntos en una carpeta de proyecto.",

@@ -30,6 +30,7 @@ import { SplitWordDialog } from "$/modules/segmentation/components/split-word.ts
 import { SettingsDialog } from "$/modules/settings/modals/index.tsx";
 import { SongwriterFinderDialog } from "$/modules/songwriters/modals/SongwriterFinderDialog.tsx";
 import { TTMLChecklistDialog } from "$/modules/ttml-checklist/TTMLChecklistDialog.tsx";
+import { BackgroundVocalsDialog } from "./background-vocals.tsx";
 import { ConfirmationDialog } from "./confirmation.tsx";
 import { CreateProjectPromptDialog } from "./create-project-prompt.tsx";
 import { WhichIsVocalsDialog } from "./which-is-vocals.tsx";
@@ -51,6 +52,7 @@ export const Dialogs = () => {
 			<ConfirmationDialog />
 			<CreateProjectPromptDialog />
 			<WhichIsVocalsDialog />
+			<BackgroundVocalsDialog />
 			<HistoryRestoreDialog />
 			<Suspense fallback={null}>
 				<ProjectsDialog />

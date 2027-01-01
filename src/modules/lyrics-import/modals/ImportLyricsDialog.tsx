@@ -25,6 +25,7 @@ import { currentDurationAtom, loadedAudioAtom } from "$/modules/audio/states";
 import { GeniusLyricsBlockedError } from "$/modules/genius/api/client";
 import { applyReviewedSections } from "$/modules/lyric-editor/utils/section-system.ts";
 import type { ImportSourceId } from "$/modules/lyrics-import/components/ImportSourceCards";
+import { resolveBackgroundVocals } from "$/modules/project/background-vocals";
 import { parseLyricFile } from "$/modules/project/logic/lyric-file-open";
 import {
 	metadataValues,
@@ -544,10 +545,14 @@ export const ImportLyricsDialog = () => {
 	/** Takes the picked song's own lines and timing instead of the text. */
 	const importTimed = async ({ text: file, ext }: TimedLyrics) => {
 		const parsed = parseLyricFile(file, ext);
-		await importLines(
+		// Hides this dialog while the question about background vocals is up.
+		setConfirming(true);
+		const lines = await resolveBackgroundVocals(
+			store,
 			parsed.kind === "ok" ? parsed.lyric.lyricLines : [],
-			null,
 		);
+		setConfirming(false);
+		if (lines) await importLines(lines, null);
 	};
 
 	const confirmAndImport = (performImport: () => Promise<void>) => {

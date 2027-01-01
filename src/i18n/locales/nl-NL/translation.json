@@ -434,6 +434,14 @@
       "replace": "Nummer vervangen",
       "add": "Toevoegen als zang"
     },
+    "backgroundVocals": {
+      "title": "Wat moet deze achtergrondzang worden?",
+      "description": "Een deel opent het nummer of volgt op elkaar, zonder eigen hoofdregel.",
+      "duet": "Duettekst",
+      "background": "Achtergrondzang",
+      "needsSetting": "Voor achtergrondzang moet \"{setting}\" aanstaan.",
+      "enable": "Inschakelen"
+    },
     "createProjectPrompt": {
       "title": "Een project aanmaken?",
       "description": "Bewaar de audio en songteksten bij elkaar in een projectmap.",

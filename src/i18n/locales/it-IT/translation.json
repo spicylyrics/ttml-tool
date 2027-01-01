@@ -434,6 +434,14 @@
       "replace": "Sostituisci il brano",
       "add": "Aggiungi come voce"
     },
+    "backgroundVocals": {
+      "title": "Cosa devono diventare questi cori?",
+      "description": "Alcuni aprono la canzone o sono uno dopo l'altro, senza una riga principale propria.",
+      "duet": "Testo del duetto",
+      "background": "Cori",
+      "needsSetting": "Per i cori serve attivare \"{setting}\".",
+      "enable": "Attiva"
+    },
     "createProjectPrompt": {
       "title": "Creare un progetto?",
       "description": "Conserva l'audio e i testi insieme in una cartella di progetto.",

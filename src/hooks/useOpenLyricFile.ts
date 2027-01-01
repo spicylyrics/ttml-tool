@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { uid } from "uid";
 import { getProjectList } from "$/modules/project/autosave/autosave";
+import { resolveBackgroundVocals } from "$/modules/project/background-vocals";
 import { maybePromptCreateProject } from "$/modules/project/folder-project/project-create";
 import { pendingLyricSourceAtom } from "$/modules/project/folder-project/state";
 import { parseLyricFile } from "$/modules/project/logic/lyric-file-open";
@@ -147,7 +148,7 @@ export const useOpenLyricFile = () => {
 		/**
 		 * @param forceExt parse as this format instead of the file's extension
 		 * @param afterOpen runs once the lyrics are open, or when the file was
-		 *   refused, but not when the user keeps their unsaved changes
+		 *   refused, but not when the user cancels
 		 */
 		(file: File, forceExt?: string, afterOpen?: () => void) => {
 			const run = async () => {
@@ -159,7 +160,13 @@ export const useOpenLyricFile = () => {
 				}
 
 				const open = async () => {
-					await applyLyricFile(file, ext, lyricData);
+					// Only Lyricsfile guesses its background vocals, from parentheses.
+					const lyricLines =
+						ext === "yaml" || ext === "yml"
+							? await resolveBackgroundVocals(store, lyricData.lyricLines)
+							: lyricData.lyricLines;
+					if (!lyricLines) return;
+					await applyLyricFile(file, ext, { ...lyricData, lyricLines });
 					afterOpen?.();
 				};
 

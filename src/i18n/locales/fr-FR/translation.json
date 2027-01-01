@@ -434,6 +434,14 @@
       "replace": "Remplacer le morceau",
       "add": "Ajouter comme voix"
     },
+    "backgroundVocals": {
+      "title": "Que doivent devenir ces chœurs ?",
+      "description": "Certains ouvrent le morceau ou se suivent, sans ligne principale à eux.",
+      "duet": "Paroles de duo",
+      "background": "Chœurs",
+      "needsSetting": "Les chœurs nécessitent que \"{setting}\" soit activé.",
+      "enable": "Activer"
+    },
     "createProjectPrompt": {
       "title": "Créer un projet ?",
       "description": "Conservez l'audio et les paroles ensemble dans un dossier de projet.",

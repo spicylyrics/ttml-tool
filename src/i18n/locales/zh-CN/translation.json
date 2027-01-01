@@ -434,6 +434,14 @@
       "replace": "替换歌曲",
       "add": "添加为人声"
     },
+    "backgroundVocals": {
+      "title": "这些背景人声要转换成什么？",
+      "description": "其中一些位于歌曲开头或连续出现，没有自己的主歌词行。",
+      "duet": "对唱歌词",
+      "background": "背景人声",
+      "needsSetting": "背景人声需要开启“{setting}”。",
+      "enable": "开启"
+    },
     "createProjectPrompt": {
       "title": "创建一个项目？",
       "description": "将音频和歌词放在一个项目文件夹中。",

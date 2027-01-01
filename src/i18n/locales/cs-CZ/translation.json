@@ -434,6 +434,14 @@
       "replace": "Nahradit skladbu",
       "add": "Přidat jako vokály"
     },
+    "backgroundVocals": {
+      "title": "Čím se mají tyto doprovodné vokály stát?",
+      "description": "Některé začínají skladbu nebo jdou po sobě a nemají vlastní hlavní řádek.",
+      "duet": "Text duetu",
+      "background": "Doprovodné vokály",
+      "needsSetting": "Doprovodné vokály vyžadují zapnuté nastavení \"{setting}\".",
+      "enable": "Zapnout"
+    },
     "createProjectPrompt": {
       "title": "Vytvořit projekt?",
       "description": "Uchovávejte zvuk a texty společně ve složce projektu.",

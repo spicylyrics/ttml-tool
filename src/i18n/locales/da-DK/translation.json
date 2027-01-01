@@ -434,6 +434,14 @@
       "replace": "Erstat sangen",
       "add": "Tilføj som vokal"
     },
+    "backgroundVocals": {
+      "title": "Hvad skal denne baggrundsvokal blive til?",
+      "description": "Noget af den starter sangen eller kommer lige efter hinanden uden sin egen hovedlinje.",
+      "duet": "Duettekst",
+      "background": "Baggrundsvokal",
+      "needsSetting": "Baggrundsvokal kræver, at \"{setting}\" er slået til.",
+      "enable": "Slå til"
+    },
     "createProjectPrompt": {
       "title": "Opret et projekt?",
       "description": "Hold lyden og sangteksten sammen i en projektmappe.",
